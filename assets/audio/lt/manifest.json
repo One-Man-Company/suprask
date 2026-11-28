@@ -743,6 +743,10 @@
   "n": "n/bd0b4988fa779789-4798df00.mp3",
   "s": "s/bd0b4988fa779789-a88d683b.mp3"
  },
+ "Atitinka taisyklę. Toliau ta pati taisyklė.": {
+  "n": "n/0dc81b98cd4da7aa-5da59172.mp3",
+  "s": "s/0dc81b98cd4da7aa-6879e298.mp3"
+ },
  "Atkarpa ilgesnė. Ji vis dar turi du galus.": {
   "n": "n/96cea72c8e4c28bf-ea64f2e5.mp3",
   "s": "s/96cea72c8e4c28bf-b8c26745.mp3"
@@ -1334,6 +1338,10 @@
  "Dėk toliau, kol lenta baigsis.": {
   "n": "n/9e26240796099d8e-b5dc13a4.mp3",
   "s": "s/9e26240796099d8e-451c8d54.mp3"
+ },
+ "Dėk tris žetonus. Tai bus tavo taisyklė.": {
+  "n": "n/d7be7c6aea3f2fee-acfe3f2a.mp3",
+  "s": "s/d7be7c6aea3f2fee-662b95db.mp3"
  },
  "Dėlionė": {
   "n": "n/02effa582a419044-fec7949a.mp3",
@@ -3263,6 +3271,10 @@
   "n": "n/2b3f14673d68c403-f146694c.mp3",
   "s": "s/2b3f14673d68c403-53cf3a06.mp3"
  },
+ "Pradedam iš naujo. Taisyklė ta pati.": {
+  "n": "n/09740f1152163cbf-02ec6591.mp3",
+  "s": "s/09740f1152163cbf-fa609838.mp3"
+ },
  "Pradedam iš naujo. Tas pats sūris keturiose vietose.": {
   "n": "n/4ba000629b86347d-cd92e48e.mp3",
   "s": "s/4ba000629b86347d-6bb1f1b6.mp3"
@@ -3899,6 +3911,10 @@
   "n": "n/23c691bfa4e5f669-f60e5b20.mp3",
   "s": "s/23c691bfa4e5f669-0208c50e.mp3"
  },
+ "Sudėta. Taisyklė laikosi kiekvienoje grupėje.": {
+  "n": "n/b32aceb4785be76d-9ffa3a9c.mp3",
+  "s": "s/b32aceb4785be76d-d2d1e5cf.mp3"
+ },
  "Sukai pagal laikrodžio rodyklę. Žymė keliauja ratu pagal rodyklę.": {
   "n": "n/e982e3ce11262b87-e431a53b.mp3",
   "s": "s/e982e3ce11262b87-ff808b0d.mp3"
@@ -4019,6 +4035,10 @@
   "n": "n/48575dccd8035cd3-ac4d01c4.mp3",
   "s": "s/48575dccd8035cd3-f727d30a.mp3"
  },
+ "Taisyklė viršuje. Sudėk ją pirmoje eilutėje.": {
+  "n": "n/f7dbf311cab9cfb2-07fb3b1b.mp3",
+  "s": "s/f7dbf311cab9cfb2-78326933.mp3"
+ },
  "Tam": {
   "n": "n/085baa1d3c064c31-23510c12.mp3",
   "s": "s/085baa1d3c064c31-6022b5d4.mp3"
@@ -4050,6 +4070,10 @@
  "Tas pats vaikas, ta pati vieta.": {
   "n": "n/eef975578b01cddd-169acc39.mp3",
   "s": "s/eef975578b01cddd-935f0df5.mp3"
+ },
+ "Tavo taisyklė kartoja tris grupes.": {
+  "n": "n/f0a180c64eb22ebe-ba06fa48.mp3",
+  "s": "s/f0a180c64eb22ebe-e25b50af.mp3"
  },
  "Taškas ant tiesės. Du spinduliai, du galai.": {
   "n": "n/b37bad773e763bbe-f8ff6c4a.mp3",
@@ -4831,6 +4855,10 @@
   "n": "n/cd0aa9856147b6c5-aa87afb1.mp3",
   "s": "s/cd0aa9856147b6c5-f5151f2c.mp3"
  },
+ "geltonas apskritimas": {
+  "n": "n/47ad67286dc4a081-99981a07.mp3",
+  "s": "s/47ad67286dc4a081-f2c96ce0.mp3"
+ },
  "geltonas didelis apskritimas": {
   "n": "n/4db91b510ce61793-7e189ea2.mp3",
   "s": "s/4db91b510ce61793-67ed7e64.mp3"
@@ -4990,6 +5018,10 @@
  "mėlynas mažas apskritimas": {
   "n": "n/562e715b0c15d674-011f50ea.mp3",
   "s": "s/562e715b0c15d674-c14ce319.mp3"
+ },
+ "mėlynas trikampis": {
+  "n": "n/b894518863d420b7-f3d12922.mp3",
+  "s": "s/b894518863d420b7-8016aa4e.mp3"
  },
  "n": {
   "n": "n/1b16b1df538ba12d-e0be721a.mp3",
@@ -5319,6 +5351,10 @@
   "n": "n/6d6f88831dc26d38-c2d34fc3.mp3",
   "s": "s/6d6f88831dc26d38-4fe26aa1.mp3"
  },
+ "Ši vieta skiriasi nuo taisyklės. Palygink su eilute viršuje.": {
+  "n": "n/14cb40d0bab43293-365a001c.mp3",
+  "s": "s/14cb40d0bab43293-1eeaa38a.mp3"
+ },
  "Šiame įrenginyje garso groti nepavyko.": {
   "n": "n/4a9765d2028c9650-d277e61b.mp3",
   "s": "s/4a9765d2028c9650-aaf4740e.mp3"
@@ -5534,6 +5570,10 @@
  "žaidžia": {
   "n": "n/adb96e58edb1ac83-2fc8933a.mp3",
   "s": "s/adb96e58edb1ac83-319a19ab.mp3"
+ },
+ "žalias kvadratas": {
+  "n": "n/1e5b9781a1827933-974d7454.mp3",
+  "s": "s/1e5b9781a1827933-7f413234.mp3"
  },
  "žuvis": {
   "n": "n/989380e2150c9683-e154cad6.mp3",

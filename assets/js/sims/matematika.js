@@ -895,6 +895,370 @@ const desningumai = {
 };
 
 /* ------------------------------------------------------------------ */
+/* 4b. Seka pagal taisyklę (vaikas stato pats)                         */
+/*                                                                    */
+/* Skirtumas nuo `desningumai`: ten seka DUOTA ir klausiama, kas       */
+/* toliau. Čia vaikas pats deda žetonus, o modelis tikrina jo statinį  */
+/* KIEKVIENOJE grupėje, ne tik pirmoje. Todėl vaikas, sudėjęs vieną    */
+/* teisingą grupę ir nustojęs, pamato, kad taisyklė toliau lūžta — tai */
+/* klaidinga nuostata „sudėta teisingai, jei pirma grupė atitinka“.    */
+/*                                                                    */
+/* Sprendžiamumas be spalvos: kiekvienas žetonas turi FORMĄ, o ląstelė  */
+/* rodo sutapimą su taisykle ir kontūru (ne vien atspalviu).           */
+/*                                                                    */
+/* `api.progress` — tik kai TEISINGAI sudėta VISA seka, o ne po        */
+/* pirmos grupės (§4; LL-29, LL-17).                                  */
+/* ------------------------------------------------------------------ */
+const TPS_SHAPES = {
+  apskritimas: (fill) => svgEl("circle", { cx: 24, cy: 24, r: 18, fill }),
+  kvadratas: (fill) => svgEl("rect", { x: 6, y: 6, width: 36, height: 36, rx: 4, fill }),
+  trikampis: (fill) => svgEl("polygon", { points: "24,4 44,42 4,42", fill }),
+  staciakampis: (fill) => svgEl("rect", { x: 2, y: 13, width: 44, height: 22, rx: 4, fill }),
+  rombas: (fill) => svgEl("polygon", { points: "24,3 45,24 24,45 3,24", fill }),
+};
+
+const sekaPagalTaisykle = {
+  mount({ stage, controls, api, config }) {
+    const tokens = config.tokens && typeof config.tokens === "object" ? config.tokens : {};
+    const rule = (Array.isArray(config.rule) ? config.rule : []).filter((k) => tokens[k]);
+    const S = config.sentences || {};
+    const groups = Math.max(2, Math.min(4, Number(config.groups) || 3));
+    const size = rule.length;
+    const total = size * groups;
+
+    if (!size || total < 4) {
+      stage.innerHTML = `<p class="sim-note">Sekos ruošiamos.</p>`;
+      controls.innerHTML = "";
+      return () => {};
+    }
+
+    let placed = [];      // vaiko sudėti žetonai iš eilės
+    let ownRule = [];     // režimas „Mano taisyklė“: vaiko sugalvota grupė
+    let own = false;      // ar vaikas kuria savo taisyklę
+    let reported = false; // api.progress — tik užbaigus VISĄ teisingą seką
+    let rated = "";       // paskutinis grupės įvertinimas — kad balsas nekartotų
+
+    controls.innerHTML = `
+      <div id="st-picks" role="group" aria-label="Žetonai"
+           style="display:grid;grid-template-columns:repeat(auto-fit,minmax(3.4rem,1fr));gap:.5rem;width:100%;max-width:24rem;margin:0 auto"></div>`;
+    controls.insertAdjacentHTML("beforeend", `
+      <button class="btn ghost" type="button" id="st-undo" style="min-width:min(8rem,100%)">Nuimk</button>
+      <button class="btn secondary" type="button" id="st-reset" style="min-width:min(8rem,100%)">Iš naujo</button>`);
+    const pickEl = controls.querySelector("#st-picks");
+    controls.querySelector("#st-undo").addEventListener("click", () => undo());
+    controls.querySelector("#st-reset").addEventListener("click", () => reset());
+
+    const tokenName = (key) => {
+      const t = tokens[key];
+      return t && t.label ? t.label : String(key);
+    };
+
+    function tokenNode(key, maxw = null) {
+      const t = tokens[key];
+      const box = document.createElement("span");
+      box.style.cssText = "display:grid;place-items:center;min-width:0;line-height:1";
+      if (!t || !TPS_SHAPES[t.shape]) {
+        // Be paletės žetono piešti negalima — bet tuščio langelio irgi negalima
+        // palikti, nes vaikas nematytų, kas ten įdėta.
+        box.textContent = tokenName(key);
+        box.style.fontSize = "0.92rem";
+        box.setAttribute("role", "img");
+        box.setAttribute("aria-label", tokenName(key));
+        return box;
+      }
+      const svg = svgEl("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" });
+      const shape = TPS_SHAPES[t.shape](t.fill || "var(--sky)");
+      shape.setAttribute("stroke", "var(--ink)");
+      shape.setAttribute("stroke-width", "3");
+      shape.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(shape);
+      svg.style.cssText = "display:block;width:100%;height:auto;max-width:" + (maxw ? `${maxw}px` : "100%");
+      box.appendChild(svg);
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", tokenName(key));
+      return box;
+    }
+
+    /** Kuri žetonai privalo stovėti ląstelėje `i`. */
+    function expected(i) {
+      const pattern = own ? ownRule : rule;
+      if (!pattern.length) return null;
+      return pattern[i % size];
+    }
+
+    const groupRange = (g) => [g * size, g * size + size - 1];
+
+    /** Grupės įvertinimas: sutampa / skiriasi / dar nepilna. */
+    function verdictOf(g) {
+      const [from, to] = groupRange(g);
+      const filled = placed.slice(from, to + 1);
+      let differs = -1;
+      for (let k = 0; k < filled.length; k += 1) {
+        if (expected(from + k) && filled[k] !== expected(from + k)) { differs = from + k; break; }
+      }
+      const complete = filled.length === size;
+      return { filled, complete, differs };
+    }
+
+    let ruleEl = null;
+    let groupsEl = null;
+
+    function shell() {
+      stage.innerHTML = `
+        <div style="width:100%;max-width:30rem;min-width:0;display:grid;gap:.45rem">
+          <div id="st-rule" role="group" aria-label="Taisyklė" style="display:flex;gap:.3rem;align-items:center;justify-content:center;flex-wrap:wrap"></div>
+          <div id="st-groups" style="display:grid;gap:.5rem;min-width:0"></div>
+        </div>`;
+      ruleEl = stage.querySelector("#st-rule");
+      groupsEl = stage.querySelector("#st-groups");
+    }
+
+    /* Žetonų mygtukai — atskira juosta, kad „Nuimk“ ir „Iš naujo“ liktų
+       matomi ir tada, kai juosta persikelia į dvi eiles (360 px). */
+    function paintPicker() {
+      pickEl.innerHTML = "";
+      Object.keys(tokens).filter((k) => tokens[k]).forEach((key) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn secondary";
+        b.dataset.token = key;
+        b.style.cssText = "box-sizing:border-box;min-width:0;min-height:72px;padding:.4rem;" +
+          "display:grid;place-items:center;overflow:hidden";
+        b.setAttribute("aria-label", `Įdėk ${tokenName(key)}`);
+        b.appendChild(tokenNode(key, 56));
+        b.addEventListener("click", () => place(key));
+        pickEl.appendChild(b);
+      });
+    }
+
+    function paintRuleRow() {
+      ruleEl.innerHTML = "";
+      const cap = document.createElement("span");
+      cap.style.cssText = "font-size:1rem;font-weight:800;color:var(--ink-soft)";
+      cap.textContent = own ? "Tavo taisyklė:" : "Taisyklė:";
+      ruleEl.appendChild(cap);
+      const pattern = own ? ownRule : rule;
+      if (!pattern.length) {
+        const q = document.createElement("span");
+        q.style.cssText = "font-size:1rem;font-weight:800;color:var(--ink-soft)";
+        q.textContent = "sudėk tris žetonus";
+        ruleEl.appendChild(q);
+        return;
+      }
+      pattern.forEach((key) => {
+        const w = tokenNode(key, 34);
+        w.style.width = "2rem";
+        ruleEl.appendChild(w);
+      });
+    }
+
+    function paintGroups() {
+      groupsEl.innerHTML = "";
+      for (let g = 0; g < groups; g += 1) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "display:grid;gap:.2rem;min-width:0";
+        wrap.setAttribute("role", "group");
+        wrap.setAttribute("aria-label", `${g + 1} grupė`);
+        wrap.dataset.group = String(g);
+
+        const cap = document.createElement("p");
+        cap.style.cssText = "margin:0;font-size:1rem;font-weight:800;color:var(--ink-soft)";
+        cap.textContent = `${g + 1} grupė`;
+        wrap.appendChild(cap);
+
+        const row = document.createElement("div");
+        row.style.cssText = `display:grid;grid-template-columns:repeat(${size},minmax(0,1fr));gap:.35rem;min-width:0`;
+
+        for (let k = 0; k < size; k += 1) {
+          const i = g * size + k;
+          const want = expected(i);
+          const got = placed[i];
+          const cell = document.createElement("span");
+          cell.dataset.cell = String(i);
+          cell.style.cssText = "display:grid;place-items:center;min-width:0;box-sizing:border-box;" +
+            "border-radius:12px;aspect-ratio:1;padding:.15rem;" +
+            "border:3px solid var(--line);background:var(--paper)";
+
+          if (got) {
+            cell.style.borderStyle = "solid";
+            cell.style.borderColor = want && got === want ? "var(--ok)" : "var(--warn)";
+            cell.appendChild(tokenNode(got));
+            cell.setAttribute("role", "img");
+            cell.setAttribute("aria-label",
+              `${g + 1} grupė, ${k + 1} vieta: ${tokenName(got)}` +
+              (want && got === want ? " — atitinka taisyklę" : want ? " — skiriasi nuo taisyklės" : ""));
+          } else if (own && ownRule.length) {
+            // Savo taisyklės režime likusias vietas užpildo modelis — būtent taip
+            // vaikas pamato, kad jo grupė kartojasi, o ne baigiasi.
+            cell.style.borderStyle = "dashed";
+            cell.appendChild(tokenNode(ownRule[i % size]));
+            cell.style.opacity = ".55";
+            cell.setAttribute("role", "img");
+            cell.setAttribute("aria-label",
+              `${g + 1} grupė, ${k + 1} vieta: ${tokenName(ownRule[i % size])} — tęsia tavo taisyklę`);
+          } else {
+            cell.style.borderStyle = "dashed";
+            const q = document.createElement("span");
+            q.textContent = String(k + 1);
+            q.setAttribute("aria-hidden", "true");
+            q.style.cssText = "font-family:var(--font-head);font-weight:900;line-height:1;" +
+              "font-size:clamp(1rem,4vw,1.4rem);color:var(--ink-soft)";
+            cell.appendChild(q);
+            cell.setAttribute("aria-label", `${g + 1} grupė, ${k + 1} vieta: tuščia`);
+          }
+          row.appendChild(cell);
+        }
+        wrap.appendChild(row);
+
+        const verdict = document.createElement("p");
+        verdict.className = "sim-note";
+        verdict.dataset.group = String(g);
+        verdict.style.cssText = "margin:0;text-align:left;font-size:1rem;min-height:1.2rem";
+        const v = verdictOf(g);
+        if (own) {
+          verdict.textContent = ownRule.length ? "Tavo taisyklė kartojasi." : "Dėk po žetoną — tavo taisyklė bus pirma grupė.";
+        } else if (v.differs >= 0) {
+          verdict.textContent = "Skiriasi nuo taisyklės — palygink su eilute viršuje.";
+          verdict.style.color = "color-mix(in srgb, var(--warn) 55%, var(--ink))";
+        } else if (v.complete) {
+          verdict.textContent = "Atitinka taisyklę.";
+          verdict.style.color = "color-mix(in srgb, var(--ok) 55%, var(--ink))";
+        } else {
+          verdict.textContent = "Dar nepilna.";
+        }
+        wrap.appendChild(verdict);
+        groupsEl.appendChild(wrap);
+      }
+    }
+
+    function paint() {
+      paintRuleRow();
+      paintGroups();
+    }
+
+    /** Pirmoji grupė, kuri jau skiriasi nuo taisyklės (arba -1). */
+    function firstBroken() {
+      for (let g = 0; g < groups; g += 1) {
+        if (verdictOf(g).differs >= 0) return g;
+      }
+      return -1;
+    }
+
+    function place(key) {
+      if (own && ownRule.length && placed.length >= size) {
+        // Savo taisyklė jau sudėta — modelis ją tęsia, keisti nereikia.
+        api.readout("Tavo taisyklė jau sudėta. Spausk „Iš naujo“.");
+        return;
+      }
+      if (placed.length >= total) {
+        api.note("Seka pilna. Nuimk žetoną arba spausk „Iš naujo“.");
+        api.readout("Seka jau pilna.");
+        return;
+      }
+      placed.push(key);
+      if (own && !ownRule.length && placed.length === size) ownRule = placed.slice();
+      paint();
+
+      const broken = own ? -1 : firstBroken();
+      if (own && ownRule.length) {
+        api.readout("Tavo taisyklė kartojasi tris kartus.");
+        api.note("Štai kaip tavo taisyklė atrodo toliau. Gali spausk „Iš naujo“.");
+        api.speak(S.ownDone || "");
+        return;
+      }
+      if (broken >= 0) {
+        api.readout(`${broken + 1} grupė skiriasi nuo taisyklės.`);
+        api.note("Žetonas nesutampa su taisyklės vieta. Nuimk jį arba tęsk toliau.");
+        if (rated !== `off${broken}`) { rated = `off${broken}`; api.speak(S.off || ""); }
+        return;
+      }
+      const here = verdictOf(Math.min(groups - 1, Math.floor((placed.length - 1) / size)));
+      if (here.complete) {
+        api.readout(`${Math.floor((placed.length - 1) / size) + 1} grupė atitinka taisyklę.`);
+        api.note(placed.length === total ? "" : "Toliau — kita grupė. Taisyklė ta pati.");
+        if (rated !== `ok`) { rated = "ok"; api.speak(S.ok || ""); }
+      } else {
+        api.readout(`Įdėta ${placed.length} iš ${total}.`);
+        api.note("Taisyklė kartojasi kiekvienoje grupėje, ne tik pirmoje.");
+      }
+
+      if (placed.length === total && firstBroken() < 0) win();
+    }
+
+    function win() {
+      const goal = document.createElement("p");
+      goal.className = "sim-note";
+      goal.style.cssText = "margin:.4rem 0 0;text-align:center;font-size:1rem;font-weight:800;color:var(--ink)";
+      goal.textContent = "Sudėta! Taisyklė laikosi kiekvienoje grupėje.";
+      groupsEl.appendChild(goal);
+      api.readout("Sudėta! Taisyklė laikosi kiekvienoje grupėje.");
+      api.note("Dabar sugalvok savo taisyklę ir sudėk ją taip pat.");
+      api.speak(S.win || "");
+      if (!reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+      if (!controls.querySelector("#st-own")) {
+        const ownBtn = document.createElement("button");
+        ownBtn.type = "button";
+        ownBtn.className = "btn secondary";
+        ownBtn.id = "st-own";
+        ownBtn.textContent = "Sugalvok savo taisyklę";
+        ownBtn.style.cssText = "min-width:min(12rem,100%)";
+        ownBtn.addEventListener("click", () => {
+          own = true;
+          ownRule = [];
+          placed = [];
+          rated = "";
+          paint();
+          api.readout("Dėk tris žetonus — tai bus tavo taisyklė.");
+          api.note("Kai sudėsi tris, modelis tavo taisyklę pakartos tris kartus.");
+          api.speak(S.own || "");
+        });
+        controls.appendChild(ownBtn);
+      }
+    }
+
+    function undo() {
+      if (!placed.length) {
+        api.note("Nieko nėra nuimti — seka dar tuščia.");
+        return;
+      }
+      if (own && ownRule.length && placed.length === ownRule.length) ownRule = [];
+      placed.pop();
+      rated = "";
+      paint();
+      api.readout(`Liko ${placed.length} žetonai.`);
+      api.note("Gali dėti iš naujo.");
+    }
+
+    function reset() {
+      placed = [];
+      ownRule = [];
+      own = false;
+      rated = "";
+      const ownBtn = controls.querySelector("#st-own");
+      if (ownBtn) ownBtn.remove();
+      paint();
+      api.readout(S.start || "Taisyklė: sudėk ją tris kartus.");
+      api.note("Pradedam iš naujo. Taisyklė ta pati.");
+      api.speak(S.again || "");
+    }
+
+    shell();
+    paintPicker();
+    paint();
+    api.readout(S.start || "Taisyklė: sudėk ją grupė po grupės.");
+    api.note("Dėk po vieną žetoną iš kairės į dešinę. Taisyklė kartojasi.");
+    api.speak(S.start || "");
+
+    return () => {
+      pickEl.innerHTML = "";
+    };
+  },
+};
+
+/* ------------------------------------------------------------------ */
 /* 5. Laikrodis su sujungtomis rodyklėmis                              */
 /*                                                                    */
 /* Modelis: ilgoji apeina vieną ratą, trumpoji pasislenka lygiai per   */
@@ -5944,6 +6308,7 @@ export const SIMS = {
   desimtukas,
   figuros,
   desningumai,
+  "seka-pagal-taisykle": sekaPagalTaisykle,
   "laikrodis-sujungtos-rodykles": laikrodisSujungtosRodykles,
   "laikrodis-du-vardai": laikrodisDuVardai,
   "svarstykles-lygybe": svarstyklesLygybe,

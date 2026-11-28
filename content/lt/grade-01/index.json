@@ -357,6 +357,14 @@
      "file": "grade-01/matematika/38-du-pozymiai-paieska.json",
      "minutes": 9,
      "sim": "du-pozymiai-paieska"
+    },
+    {
+     "id": "39-seka-pagal-taisykle",
+     "title": "Seka pagal taisyklę: sudėk ją visur",
+     "subtitle": "Taisyklė galioja kiekvienoje grupėje, ne tik pirmoje",
+     "file": "grade-01/matematika/39-seka-pagal-taisykle.json",
+     "minutes": 9,
+     "sim": "seka-pagal-taisykle"
     }
    ]
   },

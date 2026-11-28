@@ -1,0 +1,119 @@
+{
+  "id": "39-seka-pagal-taisykle",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Seka pagal taisyklę: sudėk ją visur",
+  "subtitle": "Taisyklė galioja kiekvienoje grupėje, ne tik pirmoje",
+  "minutes": 9,
+  "outcomes": [
+    "Sudėlioju žetonus pagal duotą taisyklę.",
+    "Patikrinu, ar taisyklė kartojasi kiekvienoje grupėje.",
+    "Sugalvoju savo taisyklę ir ja tęsiu seką."
+  ],
+  "concept": {
+    "title": "Taisyklė kartoja grupę",
+    "big_idea": "Taisyklė yra žetonų grupė, kuri kartojasi. Kai ją žinai, seka sudėlioji pats — toje pačioje tvarkoje.",
+    "steps": [
+      "Pažiūrėk į taisyklę: geltonas apskritimas, geltonas apskritimas, žalias kvadratas.",
+      "Sudėk tokią grupę pirmoje eilutėje.",
+      "Sudėk tą pačią grupę ir antroje, ir trečioje.",
+      "Pirmoji grupė dar ne viskas. Taisyklė galioja visur."
+    ],
+    "example": "Karoliukų virėlis: geltonas, geltonas, žalias. Tada vėl geltonas."
+  },
+  "sim": {
+    "component": "seka-pagal-taisykle",
+    "config": {
+      "groups": 3,
+      "rule": [
+        "geltonas-apskritimas",
+        "geltonas-apskritimas",
+        "zalias-kvadratas"
+      ],
+      "tokens": {
+        "geltonas-apskritimas": { "label": "geltonas apskritimas", "shape": "apskritimas", "fill": "var(--sun)" },
+        "zalias-kvadratas": { "label": "žalias kvadratas", "shape": "kvadratas", "fill": "var(--mint)" },
+        "melynas-trikampis": { "label": "mėlynas trikampis", "shape": "trikampis", "fill": "var(--sky)" }
+      },
+      "sentences": {
+        "start": "Taisyklė viršuje. Sudėk ją pirmoje eilutėje.",
+        "ok": "Atitinka taisyklę. Toliau ta pati taisyklė.",
+        "off": "Ši vieta skiriasi nuo taisyklės. Palygink su eilute viršuje.",
+        "win": "Sudėta. Taisyklė laikosi kiekvienoje grupėje.",
+        "own": "Dėk tris žetonus. Tai bus tavo taisyklė.",
+        "ownDone": "Tavo taisyklė kartoja tris grupes.",
+        "again": "Pradedam iš naujo. Taisyklė ta pati."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Traukinukas: du raudoni, vienas žalias. Toliau vėl du raudoni. Kas po jų?",
+      "options": [
+        "Žalias",
+        "Raudonas",
+        "Mėlynas"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk, kiek žetonų vienoje grupėje ir kokios jų spalvos.",
+      "why": "Grupė yra trys žetonai: du raudoni ir vienas žalias."
+    },
+    {
+      "q": "Vaikas sudėjo žalią, tada du raudonus. Taisyklė: du raudoni, vienas žalias. Kas ne taip?",
+      "options": [
+        "Trūksta vieno žetono",
+        "Viskas gerai, grupė pilna",
+        "Žetonai stovi ne ta tvarka"
+      ],
+      "answer": 2,
+      "hint": "Palygink savo grupę su taisykle žetoną po žetono.",
+      "why": "Tie patys žetonai, kita tvarka — grupė nebeatitinka taisyklės."
+    },
+    {
+      "q": "Pirmoje grupėje taisyklė atitinka, o antroje — ne. Ar seka sudėta teisingai?",
+      "options": [
+        "Taip, pirmos grupės pakanka",
+        "Ne, taisyklė turi galioti kiekvienoje grupėje",
+        "Taip, jei grupės ilgos"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ar vienos grupės pakanka visai eilei.",
+      "why": "Taisyklė yra grupė, kuri kartojasi visur, o ne vien pradžioje."
+    },
+    {
+      "q": "Tavo taisyklė: žalias, mėlynas. Kiek žetonų reikės trims grupėms?",
+      "options": [
+        "Šeši",
+        "Penki",
+        "Trys"
+      ],
+      "answer": 0,
+      "hint": "Suskaičiuok žetonus kiekvienoje grupėje ir dėk grupę prie grupės.",
+      "why": "Trys grupės po du žetonus — iš viso šeši žetonai.",
+      "optional": true
+    }
+  ],
+  "reflect": "Sugalvok savo grupę iš dviejų žetonų. Pasakyk ją draugui — ar jis tęs toliau?",
+  "teacher": {
+    "goal": "Sąmoningai SUDARYTI seką pagal duotą taisyklę, o ne tik ją tęsti. Vaikas deda žetonus pats, todėl modelis tikrina jo statinį kiekvienoje grupėje ir parodo, kad viena teisinga grupė dar nereiškia teisingos sekos. Tai programos gebėjimas „sudaryti seką pagal nurodytą taisyklę, sukurti savo“.",
+    "prompt": "Pirmoji grupė jau atitinka taisyklę. Kodėl tada seka dar ne sudėta?",
+    "offline": "Duokite vaikui devynias kaladėles: šešias geltonas ir tris žalias. Pasakykite taisyklę „du geltonos, viena žalia“ ir paprašykite, kad sudėtų visą eilę. Tada leiskite vaikui sugalvoti savo taisyklę (pvz., „viena žalia, viena geltona“), o kitas vaikas ar suaugusysis turi ją tęsti toliau. Pabaigoje pakeiskite VIENĄ kaladėlę viduryje ir paklauskite, ar taisyklė dar galioja.",
+    "misconceptions": [
+      "„Seka sudėta, jei pirmoji grupė atitinka taisyklę“ — vaikas sudėlioja vieną grupę ir nustoja. Modelis tikrina kiekvieną grupę ir prie jos rašo atskirą įvertinimą, todėl nebaigta seka atrodo nebaigta, o ne teisinga.",
+      "„Taisyklė priklauso nuo pirmo žetono“ — vaikas tęsia pagal paskutinį matytą žetoną. Modelis grupę rodo atskirai (eilutė su užrašu „1 grupė“), todėl matosi, kur grupė baigiasi ir prasideda nauja.",
+      "„Savo taisyklė yra bet kokia tvarka“ — sugalvojęs taisyklę, vaikas pamato, kad modelis ją pakartoja tris kartus; atsitiktinė tvarka kartojasi taip pat, bet grupės ilgis turi būti aiškus."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Matematika“, sritis „Modeliai ir sąryšiai“, 1 kl.: „1-oje klasėje mokiniai mokysis atpažinti ir apibūdinti įvairias objektų sekas iš 2–3 pasikartojančių narių grupių, jas pratęsti, rasti trūkstamus sekų narius… sudaryti seką pagal nurodytą taisyklę, sukurti savo“ (sources/pradinio-bp-rekomendacijos-2024.txt:918–921; taip pat :33560–33564).",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), 1–2 kl. gebėjimų lentelė: „Tyrinėti objektų sekas iš 2–4 pasikartojančių narių grupių… mokytis jas atpažinti ir apibūdinti, pratęsti, rasti trūkstamus narius, sudaryti seką pagal nurodytą taisyklę, sukurti savo“ (sources/pradinio-bp-rekomendacijos-2024.txt:12296–12300). Saugi 1 kl. riba — 2–3 narių grupė (trijų žetonų taisyklė), nes 1 klasės sekų aprašas nurodo 2–3 narius.",
+    "Matematikos bendroji programa (2022), „Modeliai ir sąryšiai“, 1–2 klasė: objektų sekų atpažinimas, tęsimas ir sudarymas pagal nurodytą taisyklę.",
+    "Skirtumas nuo 07-desningumai (LL: nedubliavimas): ten seka DUOTA ir vaikas atsako, kas eina toliau; čia žetonų eilę KURIA vaikas, o modelis jos statinį pratęsia trims grupėms ir įvertina kiekvieną grupę atskirai."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (taisyklė = pasikartojanti grupė), o ne „viskas apie sekas“; tęsimas paliktas moduliui 07-desningumai",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina sudarymo taisyklę naujose situacijose (traukinukas, neteisinga grupė, dalinė seka), ne įsimintą pavyzdį",
+    "3 žingsnis — pagalba laiku: kiekviena grupė įvertinama atskirai, klaida įvardijama kaip „ši vieta skiriasi“, o ne „neteisingai“; yra „Nuimk“, todėl bandyti galima be perkrovimo; pažanga žymima tik sudėjus visą seką",
+    "5 žingsnis — pozityvi aplinka: jokio laikmačio ir jokio baudimo, klaidingas žetonas lieka matomas; sutapimas su taisykle rodomas ir kontūro spalva, ir žodžiu, todėl spalva nėra vienintelis nešėjas"
+  ]
+}

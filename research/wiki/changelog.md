@@ -2,6 +2,14 @@
 
 Kiekvienas žinių bazės pakeitimas — vienas įrašas. Naujausi viršuje. Formatas: data · failas · kas pasikeitė · kodėl.
 
+## 2026-11-28 — Kūrimas #612: naujas modulis „Seka pagal taisyklę“ — taisyklė turi galioti kiekvienoje grupėje
+
+- **`grades/01` (matematika)** — naujas modulis `39-seka-pagal-taisykle` (9 min., 4 užduotys, 1 `optional`): vaikas pats deda žetonus pagal duotą taisyklę „du geltoni, vienas žalias“, o modelis jo statinį įvertina **kiekvienoje** grupėje ir, paspaudus „Sugalvok savo taisyklę“, pakartoja vaiko grupę visose trijose. Programa 1 klasei reikalauja ne tik tęsti seką, bet ir „sudaryti seką pagal nurodytą taisyklę, sukurti savo“ (NŠA 2024, :918–921, :12296–12300, :33560–33564) — iki šiol platformoje buvo tik tęsėjas (`07-desningumai`).
+- **`assets/js/sims/matematika.js`** — naujas komponentas `seka-pagal-taisykle`. Vienas kintamasis — žetonų eilė; pasekmė matoma iškart. Pažanga žymima tik sudėjus VISĄ seką, o ne po pirmos grupės (§4, LL-29, LL-17). Sąmoningai be `art.js`: tai ne scena, o žetonų lentelė, o kiekvienas žetonas turi formą (apskritimas / kvadratas / trikampis), tad seka sprendžiama ir be spalvos.
+- **`scripts/probe_seka_pagal_taisykle.py`** — elgsenos zondas (22 lūkesčiai, 22/22). Įrodo, ko `check_view.py` nemato: pirma teisinga grupė dar nėra „atlikta“, klaida grupės viduje įvardijama, „Nuimk“ grąžina būseną, „atlikta“ atsiranda tik po devinto žetono, o savo taisyklė pakartojama trečioje grupėje.
+- **`guidelines/pamokos.md`** — LL-245 „Klaidos blokas, kurio matomumo vartai nemato“: `.error-box` simuliacijos scenoje nėra matuojamas nė vienu lauku, o trys matomi žetonų mygtukai ir 501 px scena atrodo kaip tvarkingas modelis. Šiame darbe tikras `mount()` lūžis („Assignment to constant variable“) praėjo `check_view.py` su 0 problemų; jį pamatė tik elgsenos zondas.
+- **`guidelines/pilotai.md`** — P-030 su hipoteze ir matavimo kriterijais.
+
 ## 2026-11-28 — Kūrimas #611: naujas modulis „Lopšinė, maršas ar šokis“ — paskirtį sprendžia tempas, o ne garsumas
 
 - **`grades/01` (muzika)** — naujas modulis `05-lopsine-marsas-sokis` (10 min., 5 užduotys, 1 `optional`): ta pati aštuonių gaidų melodija paleidžiama lėtu, tolygiu ir greitu tempu, o prie jos rodomi trys judesiai (lingavimas, žygiavimas, šokis). Garsumas keičiamas atskiru valdikliu ir paskirties nejudina — būtent tai paneigia klaidingą nuostatą.

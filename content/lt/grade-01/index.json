@@ -566,6 +566,14 @@
      "file": "grade-01/pasaulio-pazinimas/42-transporto-priemone-marsrutui.json",
      "minutes": 10,
      "sim": "transporto-priemone-marsrutui"
+    },
+    {
+     "id": "43-pagalba-prasideda-nuo-saugios-vietos",
+     "title": "Pagalba prasideda nuo saugios vietos",
+     "subtitle": "Pirma nueik toliau nuo stiklo, tada kviesk suaugusį",
+     "file": "grade-01/pasaulio-pazinimas/43-pagalba-prasideda-nuo-saugios-vietos.json",
+     "minutes": 9,
+     "sim": "pagalbos-tvarka"
     }
    ]
   },

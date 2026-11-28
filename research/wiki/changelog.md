@@ -2,6 +2,15 @@
 
 Kiekvienas žinių bazės pakeitimas — vienas įrašas. Naujausi viršuje. Formatas: data · failas · kas pasikeitė · kodėl.
 
+## 2026-11-28 — Kūrimas #613: naujas modulis „Pagalba prasideda nuo saugios vietos“ — pirma saugi vieta, tik tada pagalba
+
+- **`grades/01` (pasaulio pažinimas)** — naujas modulis `43-pagalba-prasideda-nuo-saugios-vietos` (9 min., 5 užduotys, 1 `optional`): vaikas iš eilės spaudžia tris žingsnius (saugi vieta, suaugęs, 112), o modelis sprendžia **tvarką**, ne numerio atmintį. Išsprendžia tai, ko iki šiol nedengė nė vienas modulis: 26.1.1 projekto „Mano elgesys ištikus nelaimei“ klausimą „kur kreiptis pagalbos ištikus nelaimei“ pirmosios pagalbos rekomendacijos pirmu žingsniu laiko saugumo patikrą (NŠA 2024, :14958–14966, :22545–22550).
+- **`assets/js/sims/pasaulis.js`** — naujas komponentas `pagalbos-tvarka`. Vienas kintamasis — žingsnių tvarka; suaugęs ir 112 sąmoningai yra **alternatyvos**, todėl bet kuri tvarka su saugia vieta pirmoje vietoje laikoma teisinga (LL-18). Sėkmė sprendžiama iš dabartinio tvarkos masyvo, o ne iš paspaudimų skaičiaus (LL-17). Scena surenkama iš `art.js` dalių; užrašų `font-size` 18, o ne 16 vienetų, nes 16 vienetų ties 360 px vaikui yra 13,4 px (LL-06).
+- **`scripts/probe_pagalbos_tvarka.py`** — elgsenos zondas (31 lūkesčiai, 31/31): pagalba pirma nepažymima kaip atlikta, klaidinga tvarka iki galo lieka klaidinga, teisinga tvarka atskleidžia `.sim-goal` tik trečio žingsnio gale, alternatyva (112 prieš suaugusį) irgi teisinga, „Iš naujo“ grąžina vaiką prie stiklo.
+- **`guidelines/pilotai.md`** — P-031 su hipoteze ir matavimo kriterijais.
+- **Šaltinis:** NŠA „Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos“ (2024), 26.1.1 „Saugus elgesys“; „Rekomendacijos mokant vaikus pirmosios pagalbos teikimo. Patikrinti situaciją“; „Kreipimas į greitąją pagalbą“.
+- **Poveikis platformai:** 1 klasė — 92 moduliai, 92 simuliacijos, 408 užduotys (`check_docs_facts.py` 0 klaidų). Techninė patikra: `probe_pagalbos_tvarka.py` 31/31, `check_view.py` 3 plotai 0 problemų, `--text-scale 200` 0 problemų, `check_navigation.py` 0 perėjimų ne viršuje.
+
 ## 2026-11-28 — Kūrimas #612: naujas modulis „Seka pagal taisyklę“ — taisyklė turi galioti kiekvienoje grupėje
 
 - **`grades/01` (matematika)** — naujas modulis `39-seka-pagal-taisykle` (9 min., 4 užduotys, 1 `optional`): vaikas pats deda žetonus pagal duotą taisyklę „du geltoni, vienas žalias“, o modelis jo statinį įvertina **kiekvienoje** grupėje ir, paspaudus „Sugalvok savo taisyklę“, pakartoja vaiko grupę visose trijose. Programa 1 klasei reikalauja ne tik tęsti seką, bet ir „sudaryti seką pagal nurodytą taisyklę, sukurti savo“ (NŠA 2024, :918–921, :12296–12300, :33560–33564) — iki šiol platformoje buvo tik tęsėjas (`07-desningumai`).

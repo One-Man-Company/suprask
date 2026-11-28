@@ -7558,6 +7558,323 @@ const transportoPriemoneMarsrutui = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 22. Pagalbos tvarka — pirma saugi vieta, tik tada pagalba            */
+/* ------------------------------------------------------------------ */
+/* Programa 26.1.1 „Saugus elgesys“ (1 kl.) turi projektą „Mano elgesys
+   ištikus nelaimei“: išsiaiškinti, KUR kreiptis pagalbos ištikus nelaimei
+   (`sources/pradinio-bp-rekomendacijos-2024.txt:14958–14966`). Pirmosios
+   pagalbos rekomendacijos pirmą žingsnį vadina būtent saugumo patikra:
+   „Pirmas žingsnis - prieš bandant padėti, vaikas turi įsitikinti, kad
+   situacija yra saugi. … patariame vaikams nueiti į saugią vietą ir
+   pasikviesti pagalbą iš netoliese esančio suaugusiojo arba paskambinus
+   telefonu 112“ (`:22545–22550`). Platformoje buvo traumos priežastis
+   (`25-traumu-prevencija`), kūno apsauga (`38-traumu-prevencija`) ir dūmų
+   kelias (`19-dumai-ir-isejimas`), bet nė vienas modulis nesprendė, NUO KO
+   pagalba prasideda.
+
+   Modelio teiginys: pagalba atranda vaiką ten, kur jis stovi. Kinta VIENAS
+   dalykas — žingsnių tvarka; kiemas, stiklas ir vaikas nesikeičia. Todėl
+   skirtumą galima priskirti tvarkai, o ne vaikui.
+
+   Sąmoninga riba: suaugusysis ir 112 yra ALTERNATYVOS, ne grandinė (taip
+   sako pati rekomendacija „… suaugusiojo ARBA … 112“). Modelis todėl
+   priima bet kurią tvarką, kurioje saugi vieta yra pirma, ir neteigia, kad
+   vienas skambučių turi būti anksčiau už kitą (LL-18). Sprendžiama ne iš
+   paspaudimų skaičiaus, o iš DABARTINĖS tvarkos masyvo (LL-17).
+
+   Jei `config.steps` ar `config.sentences` nesuderinti, komponentas tai
+   pasako žodžiais ir console.error — tyliai nepraleidžia (LL-33). */
+const PG_HAZARD_X = 140;   // vaikas stovi prie stiklo (stiklas baigiasi ties 120)
+const PG_SAFE_X = 250;     // saugi vieta — toliau nuo stiklo, prie suaugusiojo
+const PG_FLOOR = 252;      // grindų viršus
+
+const pagalbosTvarka = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences || {};
+    const STEPS = (Array.isArray(config.steps) ? config.steps : []).filter(Boolean);
+    const esc = (t) => String(t ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* --- Sutarties vartai ------------------------------------------- */
+    const problems = [];
+    if (STEPS.length !== 3) problems.push(`reikia trijų žingsnių (dabar ${STEPS.length})`);
+    STEPS.forEach((s) => {
+      if (!s.key || !s.label) problems.push("žingsnis be key ar užrašo");
+    });
+    if (!STEPS.some((s) => s.key === "saugi-vieta")) problems.push("nėra saugios vietos žingsnio");
+    if (STEPS.length && STEPS.filter((s) => s.key === "saugi-vieta").length !== 1) {
+      problems.push("saugios vietos žingsnis turi būti vienas");
+    }
+    ["start", "startNote", "safeFirst", "safeFirstNote", "safeLate", "safeLateNote",
+      "helpFirst", "helpFirstNote", "helpLate", "helpLateNote", "callFirst",
+      "callFirstNote", "callLate", "callLateNote", "done", "doneNote", "late",
+      "lateNote", "inOrder", "again"].forEach((k) => {
+      if (typeof S[k] !== "string" || !S[k].trim()) problems.push(`sakinio „${k}“ nėra`);
+    });
+    if (problems.length) {
+      console.error(`pagalbos-tvarka: ${problems.join("; ")}`);
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${esc("Scena nesuderinta.")}</p>`;
+      controls.innerHTML = "";
+      api.readout("Scena nesuderinta.");
+      return null;
+    }
+
+    /* --- būsena ------------------------------------------------------ */
+    let order = [];             // paspaustų žingsnių raktai, eilės tvarka
+    let childX = PG_HAZARD_X;
+    let raf = 0;
+    let animating = false;
+    let reported = false;
+
+    const stepOf = (key) => STEPS.find((s) => s.key === key) || null;
+    const used = (key) => order.includes(key);
+    const isSafe = () => childX > (PG_HAZARD_X + PG_SAFE_X) / 2;
+    const safeFirst = () => order[0] === "saugi-vieta";
+
+    stage.innerHTML = `
+      <div style="width:100%;max-width:30rem;margin:0 auto;min-width:0">
+        <svg id="pg-scene" viewBox="0 0 360 300" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label="Kiemas. Vaikas stovi prie suskilusio stiklo, o saugi vieta su suaugusiuoju yra toliau."></svg>
+        <p id="pg-order" style="margin:.35rem 0 0;min-width:0;text-align:center;font-size:.95rem;
+           line-height:1.3;font-weight:700;overflow-wrap:anywhere"></p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.55rem;width:100%;max-width:34rem;margin:0 auto;min-width:0">
+        <p style="margin:0;text-align:center;font-weight:800;font-size:.95rem">Ką darysi? Spausk iš eilės.</p>
+        <div id="pg-steps" role="group" aria-label="Pagalbos žingsniai"
+             style="display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-width:0"></div>
+        <button class="btn ghost" type="button" id="pg-reset"
+                style="min-height:48px;font-size:.95rem">${esc(S.again)}</button>
+      </div>`;
+
+    const svg = stage.querySelector("#pg-scene");
+    const orderEl = stage.querySelector("#pg-order");
+    const stepsBox = controls.querySelector("#pg-steps");
+    const resetBtn = controls.querySelector("#pg-reset");
+
+    stepsBox.innerHTML = STEPS.map((s) => `<button type="button" class="btn secondary"
+      data-step="${esc(s.key)}" aria-pressed="false"
+      style="min-height:56px;min-width:0;padding:.4rem .5rem;font-size:1rem;font-weight:800;
+      line-height:1.15;overflow-wrap:anywhere">${esc(s.label)}</button>`).join("");
+    const stepBtns = Array.from(stepsBox.querySelectorAll("button[data-step]"));
+
+    /* --- piešinys ---------------------------------------------------- */
+    /* Stiklas piešiamas `art.spot` kampuota dėme ir dviem lūžio linijomis,
+       o ne savo stačiakampiu; užrašas „stiklas“ stovi virš jo, todėl
+       piešinys ir sakinys sutaria (LL-13). Suolas — `art.plank`. */
+    /* Scenos užrašai matuojami ekrano pikseliais, o `font-size` SVG vienetais:
+       16 vienetų 360 vienetų scenoje, įsirėmusioje į 330 px, vaikui yra
+       ~13,4 px. Todėl 18 vienetų, o ne 14, kad ties 360 px liktų ≥ 14 px. */
+    function caption(text, x, y, color = "#3a342b") {
+      return `<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui, sans-serif"
+        font-size="18" font-weight="800" fill="${color}">${esc(text)}</text>`;
+    }
+
+    function glassMarkup() {
+      return `${art.spot(58, 240, 62, 14, "#cfe3ec", "kampuota")}
+        ${art.stroke("M70 246 l8 -6 l6 8 l7 -7", 2.4, "#7f98a6", { opacity: 0.9 })}
+        ${art.stroke("M94 247 l7 -5 l5 6", 2.2, "#7f98a6", { opacity: 0.75 })}
+        ${caption("stiklas", 89, 231)}`;
+    }
+
+    /* Suolas yra saugi vieta: užrašas dedamas ant žemės, o ne ore, kad
+       neuždengtų suaugusiojo figūros (LL-24: žymeklis neturi kluoti to,
+       ką žymi). Šviesus užrašas ant rudos žemės išlaiko kontrastą. */
+    function safeMarkup() {
+      return `${art.plank(252, 250, 78, 9)}
+        ${caption("saugi vieta", 291, 288, "#fdf6ea")}`;
+    }
+
+    /* Suaugusysis VISADA stovi saugioje vietoje prie suolo. Tai modelio
+       teiginys, o ne dekoracija: kinta ne suaugusiojo vieta, o vaiko vieta.
+       Todėl „pasikviesti suaugusį“ reiškia nueiti ten, kur jis yra (LL-17:
+       būsena atitinka tai, ką vaikas mato). */
+    function adultMarkup() {
+      return `${art.kid(291, PG_FLOOR, 1.55, "#3f5d8a", "#f2c9a0")}
+        ${caption("suaugęs", 291, 178)}`;
+    }
+
+    /* Ryšys brėžiamas TIK tada, kai suaugusysis tikrai pasikviestas po to,
+       kai vaikas jau saugioje vietoje. Ženklas nieko neuždengia (LL-24):
+       tai linija tarp dviejų figūrų, o ne žymė ant jų. */
+    function linkMarkup() {
+      if (!used("suauges") || !safeFirst()) return "";
+      return art.stroke(`M${childX + 12} ${PG_FLOOR - 6} H${291 - 26}`, 3,
+        "#2f6f4f", { dash: "6 5" });
+    }
+
+    function callMarkup() {
+      if (!used("112") || !safeFirst()) return "";
+      /* Skambučio ženklas rodomas viršutiniame kampe, o ne ant suaugusiojo —
+         taip nieko neuždengia (LL-24). Skydas piešiamas be įrašyto teksto, o
+         „112“ rašomas tuo pačiu 18 vienetų šriftu kaip kiti užrašai: `art.block`
+         įrašytas tekstas (0,42 × kraštinės) ties 360 px būtų 9 px, t. y.
+         neperskaitomas (LL-06), o matomumo vartai jo nemato, nes jis atsiranda
+         tik po paspaudimo. */
+      return `${art.block(292, 88, 44, "#2f7f6f", "", "#1c5a4f")}
+        ${caption("112", 314, 120, "#fdf6ea")}`;
+    }
+
+    function sceneMarkup() {
+      return `${art.defs("pg")}
+        <rect x="0" y="0" width="360" height="300" rx="16" fill="url(#pg-sky)"/>
+        ${art.sun(316, 32, 11, "pg")}
+        ${art.cloud(52, 38, 0.8)}
+        ${art.hills(360, 214)}
+        ${art.soil(0, PG_FLOOR, 360, 48, "pg")}
+        ${glassMarkup()}
+        ${safeMarkup()}
+        ${adultMarkup()}
+        ${linkMarkup()}
+        ${callMarkup()}
+        <g data-child-zone="${isSafe() ? "safe" : "hazard"}">${art.kid(childX, PG_FLOOR, 1)}</g>`;
+    }
+
+    function sceneLabel() {
+      const where = isSafe() ? "Vaikas saugioje vietoje, toliau nuo stiklo."
+        : "Vaikas stovi prie suskilusio stiklo.";
+      const who = used("suauges") && safeFirst() ? " Suaugęs šalia." : "";
+      const call = used("112") && safeFirst() ? " Skambinama 112." : "";
+      return `Kiemas. ${where}${who}${call}`;
+    }
+
+    function orderMarkup() {
+      if (!order.length) return "Žingsniai: dar nepasirinkti.";
+      return order.map((key, i) => `${i + 1}. ${stepOf(key) ? stepOf(key).label : key}`).join(" · ");
+    }
+
+    function drawScene() {
+      svg.innerHTML = sceneMarkup();
+      svg.setAttribute("aria-label", sceneLabel());
+      orderEl.textContent = orderMarkup();
+    }
+
+    function render(focusSel) {
+      drawScene();
+      for (const b of stepBtns) {
+        const on = used(b.dataset.step);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.style.background = on ? "var(--ink)" : "";
+        b.style.color = on ? "var(--paper)" : "";
+        b.setAttribute("aria-label", on
+          ? `${stepOf(b.dataset.step) ? stepOf(b.dataset.step).label : b.dataset.step}. Jau tavo tvarkoje.`
+          : `${stepOf(b.dataset.step) ? stepOf(b.dataset.step).label : b.dataset.step}. Paspausk, jei tai kitas žingsnis.`);
+      }
+      if (focusSel) {
+        const el = controls.querySelector(focusSel);
+        if (el && !el.disabled) el.focus();
+      }
+    }
+
+    /* --- žingsnis ----------------------------------------------------- */
+    /* Judėjimas keičia TIK piešinį; `readout` ir `aria-label` atnaujinami
+       pabaigoje, kad ekrano skaitytuvas nekalbėtų kiekvieno kadro (LL-14). */
+    function walkToSafe(done) {
+      const reduce = typeof window.matchMedia === "function"
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { childX = PG_SAFE_X; done(); return; }
+      animating = true;
+      const from = childX;
+      const t0 = performance.now();
+      const DUR = 700;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / DUR);
+        childX = from + (PG_SAFE_X - from) * k;
+        drawScene();
+        if (k < 1) { raf = requestAnimationFrame(step); return; }
+        animating = false;
+        done();
+      };
+      raf = requestAnimationFrame(step);
+    }
+
+    function choose(key) {
+      if (animating || !stepOf(key)) return;
+      /* Jau įrašytas žingsnis nebededa antro karto, bet ir ne tyli: vaikas
+         turi suprasti, kodėl paspaudimas nieko nepakeitė (LL-04 atvirkštinė
+         pusė — nepaaiškintas neveikiantis valdiklis). */
+      if (used(key)) {
+        api.note(`${stepOf(key).label}. ${S.inOrder}`);
+        api.speak(S.inOrder);
+        return;
+      }
+      order.push(key);
+
+      const say = (readout, note) => {
+        api.readout(readout);
+        api.note(note);
+        api.speak(note);
+      };
+
+      /* Pabaiga vertinama iš DABARTINĖS tvarkos masyvo (LL-17), o ne iš to,
+         kad kažkada buvo trys paspaudimai. */
+      const finish = () => {
+        const ok = safeFirst();
+        say(ok ? S.done : S.late, ok ? S.doneNote : S.lateNote);
+        render("#pg-reset");
+        if (ok && !reported) {
+          reported = true;
+          api.progress({ correct: true });
+        }
+      };
+
+      const later = (readout, note) => {
+        say(readout, note);
+        render();
+        if (order.length === STEPS.length) finish();
+      };
+
+      if (key === "saugi-vieta") {
+        /* Vienintelis žingsnis, kuris keičia PIEŠINĮ: vaikas nueina nuo
+           stiklo. Pagalba nieko nejudina — ji atranda vaiką ten, kur jis
+           stovi, todėl tvarkos skirtumas matomas, o ne įsivaizduojamas. */
+        const first = order.length === 1;
+        if (isSafe()) { later(S.safeFirst, S.safeFirstNote); return; }
+        walkToSafe(() => later(first ? S.safeFirst : S.safeLate,
+          first ? S.safeFirstNote : S.safeLateNote));
+        return;
+      }
+
+      /* Pagalba kviečiama, kol vaikas dar prie stiklo: modelis pasako, kad
+         tai nesaugu, bet nebaudžia — žingsnius galima rinkti iš naujo. */
+      const calling = key === "112";
+      if (!isSafe()) {
+        later(calling ? S.callFirst : S.helpFirst,
+          calling ? S.callFirstNote : S.helpFirstNote);
+        return;
+      }
+      later(calling ? S.callLate : S.helpLate,
+        calling ? S.callLateNote : S.helpLateNote);
+    }
+
+    stepsBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-step]");
+      if (b) choose(b.dataset.step);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      cancelAnimationFrame(raf);
+      animating = false;
+      order = [];
+      childX = PG_HAZARD_X;
+      reported = false;
+      api.readout(S.start);
+      api.note(S.startNote);
+      api.speak(S.again);
+      render("#pg-steps button");
+    });
+
+    render();
+    api.readout(S.start);
+    api.note(S.startNote);
+    api.speak(S.startNote);
+    return () => cancelAnimationFrame(raf);
+  },
+};
+
 export const SIMS = {
   "gyvybes-zenklai": gyvybesZenklai,
   "energijos-saltiniai": energijosSaltiniai,
@@ -7583,4 +7900,5 @@ export const SIMS = {
   "kas-lieka-pievoje": kasLiekaPievoje,
   "augalo-dalys": augaloDalys,
   "transporto-priemone-marsrutui": transportoPriemoneMarsrutui,
+  "pagalbos-tvarka": pagalbosTvarka,
 };

@@ -1,0 +1,149 @@
+{
+  "id": "43-pagalba-prasideda-nuo-saugios-vietos",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Pagalba prasideda nuo saugios vietos",
+  "subtitle": "Pirma nueik toliau nuo stiklo, tada kviesk suaugusį",
+  "minutes": 9,
+  "outcomes": [
+    "Pirmiausia nueinu į saugią vietą, o tik tada kviečiu pagalbą.",
+    "Paaiškinu, kodėl prie pavojaus šaukti pagalbos neužtenka.",
+    "Surikiuoju tris žingsnius ir pasakau, kuris buvo pirmas."
+  ],
+  "concept": {
+    "title": "Pirma saugi vieta",
+    "big_idea": "Prie suskilusio stiklo vaikas pats gali susižeisti. Todėl pirma nueinama į saugią vietą. Tik tada kviečiama pagalba.",
+    "steps": [
+      "Pasirink žingsnį ir žiūrėk, kas nutinka.",
+      "Pirma nueik į saugią vietą, toliau nuo stiklo.",
+      "Tada kviesk suaugusį. Jei jo nėra, skambink 112.",
+      "Palygink: vaikas, kuris šaukė prie stiklo, liko ten pat."
+    ],
+    "example": "Kieme sudužo stiklas. Vaikas išeina prie suolo ir ten pasikalba su suaugusiuoju."
+  },
+  "sim": {
+    "component": "pagalbos-tvarka",
+    "config": {
+      "steps": [
+        {
+          "key": "saugi-vieta",
+          "label": "Nueiti į saugią vietą"
+        },
+        {
+          "key": "suauges",
+          "label": "Kviesti suaugusį"
+        },
+        {
+          "key": "112",
+          "label": "Skambinti 112"
+        }
+      ],
+      "sentences": {
+        "start": "Kieme sudužo stiklas. Ką darysi pirma?",
+        "startNote": "Vaikas stovi prie stiklo. Spausk žingsnius iš eilės.",
+        "safeFirst": "Pirma nuėjai nuo stiklo.",
+        "safeFirstNote": "Saugi vieta pirma. Dabar gali kviesti pagalbą.",
+        "safeLate": "Nueita į saugią vietą, bet vėlai.",
+        "safeLateNote": "Pagalba jau buvo iškviesta prie stiklo.",
+        "helpFirst": "Suaugęs pašauktas, bet vaikas dar prie stiklo.",
+        "helpFirstNote": "Pirma nueik į saugią vietą, tada kviesk.",
+        "helpLate": "Suaugęs pašauktas saugioje vietoje.",
+        "helpLateNote": "Vaikas saugiai, suaugęs šalia. Gerai.",
+        "callFirst": "Skambutis 112 įvyko prie stiklo.",
+        "callFirstNote": "Pirma nueik į saugią vietą, tada skambink.",
+        "callLate": "Skambinama 112 iš saugios vietos.",
+        "callLateNote": "Saugu kalbėti, kai esi toliau nuo stiklo.",
+        "done": "Tvarka teisinga. Pagalba prasideda nuo saugios vietos.",
+        "doneNote": "Pirma saugi vieta, tada pagalba. Ši tvarka gelbsti.",
+        "late": "Tvarka netinkama. Pagalba atėjo, kol vaikas prie stiklo.",
+        "lateNote": "Pirma saugi vieta, tik tada pagalba. Paspausk iš naujo.",
+        "inOrder": "Šis žingsnis jau tavo tvarkoje.",
+        "again": "Iš naujo"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Kiemo takelyje sudužęs stiklas. Kas yra pirmas žingsnis?",
+      "options": [
+        "Nueiti į saugią vietą",
+        "Skambinti 112",
+        "Rinkti stiklus rankomis"
+      ],
+      "answer": 0,
+      "hint": "Pagalvok, ar vaikas pats gali susižeisti.",
+      "why": "Pirma vaikas išeina nuo stiklo, o tik tada kviečia pagalbą."
+    },
+    {
+      "q": "Draugas nukrito nuo dviračio ir guli kelyje. Kas pirmas žingsnis?",
+      "options": [
+        "Sėsti ant dviračio",
+        "Įsitikinti, kad aplink saugu",
+        "Bėgti šaukti kuo toliau"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ar pats vaikas gali susižeisti.",
+      "why": "Pirma įsitikinama, kad situacija saugi, o tik tada padedama."
+    },
+    {
+      "q": "Vaikas pirma paskambino, o paskui išėjo nuo stiklo. Kas ne taip?",
+      "options": [
+        "Skambutis prasidėjo per lėtai",
+        "Stiklas buvo ne jo",
+        "Pagalba prasidėjo ne saugioje vietoje"
+      ],
+      "answer": 2,
+      "hint": "Kur vaikas stovėjo skambindamas?",
+      "why": "Pirma nueinama nuo stiklo, o paskui kviečiama pagalba."
+    },
+    {
+      "q": "Vaikas jau saugioje vietoje, o suaugęs netoliese. Kas toliau?",
+      "options": [
+        "Grįžti prie stiklo",
+        "Laukti, kol kas nors ateis",
+        "Kviesti suaugusį"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok, kur yra suaugęs ir kur vaikas.",
+      "why": "Saugioje vietoje jau galima kviesti suaugusį."
+    },
+    {
+      "q": "Vaikas saugioje vietoje, o suaugusio nėra. Kaip elgtis?",
+      "options": [
+        "Skambina 112",
+        "Grįžta prie stiklo",
+        "Laukia, kol stiklas dings"
+      ],
+      "answer": 0,
+      "hint": "Pagalvok, ką daryti, kai šalia nieko nėra.",
+      "why": "Kai suaugusio nėra, iš saugios vietos skambinama 112.",
+      "optional": true
+    }
+  ],
+  "reflect": "Pasakyk, nuo ko pradėtum, jei kieme pamatytum sudūžusį stiklą.",
+  "teacher": {
+    "goal": "Suprasti, kad pagalba prasideda ne nuo skambučio, o nuo saugumo patikros: vaikas pirma nueina į saugią vietą, o tik tada kviečia suaugusįjį arba 112. Modelis keičia vieną dalyką — žingsnių tvarką; kiemas, stiklas ir vaikas nesikeičia, todėl skirtumą galima priskirti tvarkai, o ne vaikui. Pagalba (suaugęs, 112) nieko nejudina: ji atranda vaiką ten, kur jis stovi, todėl vaikas, šaukęs prie stiklo, lieka prie stiklo. Sąmoningos ribos: suaugusysis ir 112 yra alternatyvos, ne grandinė (taip sako pati rekomendacija), todėl bet kuri tvarka su saugia vieta pirmoje vietoje laikoma teisinga; modelis neparodo, ar sužeista, ir nevertina vaiko.",
+    "prompt": "Paklausk: „Kur vaikas buvo, kai kvietė pagalbą? Ar ten saugu?“",
+    "offline": "Ant grindų pažymėkite dvi vietas: „prie stiklo“ (popieriaus lapas su nupieštu stiklu) ir „saugi vieta“ (kėdė). Vaikas stoja prie stiklo, o kitas vaikas vaidina suaugusįjį ir sėdi ant kėdės. Pirmą kartą vaikas šaukia suaugusįjį stovėdamas prie stiklo — suaugęs prieina ten, todėl abu lieka pavojaus zonoje. Antrą kartą vaikas pirma nueina ant kėdės ir tik tada šaukia. Klausimas vaikui: „Kur tu buvai, kai šaukėi?“ Suaugusiojo darbas — vaidinti pagalbą be paaiškinimo, o ne pasakyti taisyklę.",
+    "misconceptions": [
+      "„Padėti reikia pradėti iškart — kuo greičiau skambini, tuo geriau.“ Modelyje greitas skambutis prie stiklo palieka vaiką prie stiklo: pagalba atvyksta ten, kur vaikas stovi, todėl greitis nepašalina pavojaus.",
+      "„Jei jau paskambinau, aš saugus.“ Skambutis yra pagalbos kvietimas, o ne apsauga: modelio piešinys rodo, kad vaikas vis dar stovi prie stiklo, ir sakinys tai pasako žodžiais.",
+      "„Saugu reiškia, kad nieko neatsitiko.“ Modelis neteigia, kad kas nors sužeistas. Saugi vieta reiškia tik tai, kad vaikas pats toliau nuo pavojaus ir gali ramiai kalbėti.",
+      "„Suaugusį ir 112 reikia rinkti griežta tvarka.“ Rekomendacija sako „suaugusiojo arba 112“, todėl modelis priima abi tvarkas, kai saugi vieta yra pirma. Tai sąmoninga riba, o ne modelio klaida.",
+      "„Jei tvarka netinkama, vaikas blogas.“ Modelis pasako, kas įvyko (pagalba atėjo prie stiklo), ir leidžia rinkti žingsnius iš naujo; žodis „kaltas“ nevartojamas nė karto."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Pasaulio pažinimas“, 26.1.1 „Saugus elgesys“: „Projektas „Mano elgesys ištikus nelaimei“. Projekto tikslas: Išsiaiškinti, kur kreiptis pagalbos ištikus nelaimei, kaip elgtis kilus gaisrui“ (sources/pradinio-bp-rekomendacijos-2024.txt:14958–14966).",
+    "Ten pat, „Rekomendacijos mokant vaikus pirmosios pagalbos teikimo. Patikrinti situaciją“: „Pirmas žingsnis - prieš bandant padėti, vaikas turi įsitikinti, kad situacija yra saugi. Jei yra nors mažiausias pavojus, pavyzdžiui, suskilęs stiklas ar eismo kamščiai, patariame vaikams nueiti į saugią vietą ir pasikviesti pagalbą iš netoliese esančio suaugusiojo arba paskambinus telefonu 112“ (sources/pradinio-bp-rekomendacijos-2024.txt:22545–22550).",
+    "Ten pat, „Kreipimas į greitąją pagalbą“: „Surinkti telefono numerį 112. Aiškiai pasakyti operatoriui, kad reikalinga greitoji pagalba…“ (sources/pradinio-bp-rekomendacijos-2024.txt:22599–22611).",
+    "Ten pat, 1 klasės ilgalaikis planas — 26.1.1 temai 3 val., veiklos „atvejo analizė, situaciniai, vaidybiniai žaidimai“ (sources/pradinio-bp-rekomendacijos-2024.txt:17618–17626).",
+    "Skirtumas nuo esamų modulių: 25-traumu-prevencija sprendžia priežastį vietoje, 38-traumu-prevencija — apsaugos vietą, 19-dumai-ir-isejimas — dūmų kelią; nė vienas neparodo, NUO KO pagalba prasideda."
+  ],
+  "svietimas1": [
+    "1 žingsnis — viena didelė idėja: pagalba prasideda nuo saugios vietos; modelis turi tris žingsnius ir vieną kintamąjį (tvarką), o ne saugaus elgesio taisyklių sąrašą.",
+    "2 žingsnis — vertinamas perkėlimas: tos pačios sąvokos klausiama apie sudužusį stiklą kieme, nukritusį draugą ir vaiką, kuris paskambino prie stiklo, o ne apie modulio sakinį.",
+    "3 žingsnis — pagalba laiku: veiksmas prieš paaiškinimą, kiekviena klaida turi užuominą, kuri nukreipia į tvarką, o ne į atsakymą; nėra laikmačio, o penkta užduotis — praplėtimas.",
+    "P2 / T3.1 / T3.4 / T5.1 / T5.5: vaikas pirma rikiuoja žingsnius ir mato pasekmę; grįžtamasis ryšys įvardija, kas įvyko, o ne koks vaikas; yra praplėtimas; 56 px taikiniai, būsena pasakoma žodžiu ir piešiniu, ne vien spalva."
+  ]
+}

@@ -1963,6 +1963,10 @@
   "n": "n/5c5eff9aee67206b-85d00cb9.mp3",
   "s": "s/5c5eff9aee67206b-bd5447cb.mp3"
  },
+ "Kieme sudužo stiklas. Ką darysi pirma?": {
+  "n": "n/2180ec5f98ab3558-b9657727.mp3",
+  "s": "s/2180ec5f98ab3558-63ea64e1.mp3"
+ },
  "Kiemo takas": {
   "n": "n/37982dd4e99f8d05-d131cd5a.mp3",
   "s": "s/37982dd4e99f8d05-9709be79.mp3"
@@ -2198,6 +2202,10 @@
  "Kvadratas": {
   "n": "n/2604dbae09165b63-51fa9a25.mp3",
   "s": "s/2604dbae09165b63-f89814b5.mp3"
+ },
+ "Kviesti suaugusį": {
+  "n": "n/df0cffe36ed1d04d-89b73ac4.mp3",
+  "s": "s/df0cffe36ed1d04d-1d4a7038.mp3"
  },
  "Kvėpuoja": {
   "n": "n/261471b17ebf54eb-e5a75e73.mp3",
@@ -2667,6 +2675,14 @@
   "n": "n/0b6821d8a9ec0c64-7abc64dc.mp3",
   "s": "s/0b6821d8a9ec0c64-b50a2fe0.mp3"
  },
+ "Nueita į saugią vietą, bet vėlai.": {
+  "n": "n/ea5d0445d1930f5b-7ea1b7db.mp3",
+  "s": "s/ea5d0445d1930f5b-463ea14f.mp3"
+ },
+ "Nueiti į saugią vietą": {
+  "n": "n/684afa92aff21e34-78526203.mp3",
+  "s": "s/684afa92aff21e34-aceadbf2.mp3"
+ },
  "Nuimta.": {
   "n": "n/95da47e524770627-0b0b3783.mp3",
   "s": "s/95da47e524770627-549c9118.mp3"
@@ -2770,6 +2786,10 @@
  "Pagal spalvą: raudonas ir geltonas — skirtinguose būriuose.": {
   "n": "n/23cd2ef6f1c4589e-9e33e337.mp3",
   "s": "s/23cd2ef6f1c4589e-80342a11.mp3"
+ },
+ "Pagalba jau buvo iškviesta prie stiklo.": {
+  "n": "n/0e24705ad8f87876-462ea0e8.mp3",
+  "s": "s/0e24705ad8f87876-8beb11aa.mp3"
  },
  "Pagalvok ir pasakyk": {
   "n": "n/7d0a64f2091b33af-346fa946.mp3",
@@ -3079,6 +3099,18 @@
   "n": "n/bbbfb4885794d2cd-da6961e3.mp3",
   "s": "s/bbbfb4885794d2cd-0ea8cb4a.mp3"
  },
+ "Pirma nueik į saugią vietą, tada kviesk.": {
+  "n": "n/5893ecb8ca774a12-35835152.mp3",
+  "s": "s/5893ecb8ca774a12-79864a07.mp3"
+ },
+ "Pirma nueik į saugią vietą, tada skambink.": {
+  "n": "n/1cbe29d9c65fabdb-66e7a28d.mp3",
+  "s": "s/1cbe29d9c65fabdb-4a470e99.mp3"
+ },
+ "Pirma nuėjai nuo stiklo.": {
+  "n": "n/3d3a2c308b28eb3e-b22cba38.mp3",
+  "s": "s/3d3a2c308b28eb3e-3555d8e9.mp3"
+ },
  "Pirma pasakyk savo spėjimą, tada keisk tempą.": {
   "n": "n/d6ca84a09d5b0c9b-ea95feac.mp3",
   "s": "s/d6ca84a09d5b0c9b-6f41c3f0.mp3"
@@ -3114,6 +3146,14 @@
  "Pirma pasirink žodį.": {
   "n": "n/290261f561bf6ff0-b65dffa2.mp3",
   "s": "s/290261f561bf6ff0-3269216f.mp3"
+ },
+ "Pirma saugi vieta, tada pagalba. Ši tvarka gelbsti.": {
+  "n": "n/c35a94fc9db4addc-c493ddf4.mp3",
+  "s": "s/c35a94fc9db4addc-d230a620.mp3"
+ },
+ "Pirma saugi vieta, tik tada pagalba. Paspausk iš naujo.": {
+  "n": "n/dc49fe624bea4347-79f234cf.mp3",
+  "s": "s/dc49fe624bea4347-9d3d640a.mp3"
  },
  "Pirma spėk, ar liks laiko pusryčiams.": {
   "n": "n/cfec274b298571db-f3d309ce.mp3",
@@ -3595,9 +3635,17 @@
   "n": "n/8de0b3c47f112c59-db2f4c1a.mp3",
   "s": "s/8de0b3c47f112c59-e9441265.mp3"
  },
+ "Saugi vieta pirma. Dabar gali kviesti pagalbą.": {
+  "n": "n/9b62b0f3cdbc0ac5-18d7580d.mp3",
+  "s": "s/9b62b0f3cdbc0ac5-f06a55cd.mp3"
+ },
  "Saugiai.": {
   "n": "n/9427c00adf0a980f-13ec9fac.mp3",
   "s": "s/9427c00adf0a980f-8b3b0df2.mp3"
+ },
+ "Saugu kalbėti, kai esi toliau nuo stiklo.": {
+  "n": "n/14aa1368e865bf4a-f0e2f3bc.mp3",
+  "s": "s/14aa1368e865bf4a-4a5be7f5.mp3"
  },
  "Sausas": {
   "n": "n/8d3988b81979654c-726b894d.mp3",
@@ -3674,6 +3722,18 @@
  "Skaičius vienas pats rodo visą eilutę.": {
   "n": "n/537291b07eaccdf2-72fe053d.mp3",
   "s": "s/537291b07eaccdf2-3c934d76.mp3"
+ },
+ "Skambinama 112 iš saugios vietos.": {
+  "n": "n/44e2edc4511c1747-d7a4c524.mp3",
+  "s": "s/44e2edc4511c1747-c83af649.mp3"
+ },
+ "Skambinti 112": {
+  "n": "n/cc0c4bef2f9f452f-d4b64159.mp3",
+  "s": "s/cc0c4bef2f9f452f-670bf462.mp3"
+ },
+ "Skambutis 112 įvyko prie stiklo.": {
+  "n": "n/9ce2b0686fdeee43-7f3835c2.mp3",
+  "s": "s/9ce2b0686fdeee43-bb918db2.mp3"
  },
  "Skiemenų per daug. Du balsiai greta skamba vienu balsu.": {
   "n": "n/42e1a584c22b7ae6-910841aa.mp3",
@@ -3902,6 +3962,14 @@
  "Su kuo jie sutiko prie vartų?": {
   "n": "n/44c260f5b5d34479-ca7da827.mp3",
   "s": "s/44c260f5b5d34479-b61c4b43.mp3"
+ },
+ "Suaugęs pašauktas saugioje vietoje.": {
+  "n": "n/244bf98d20a5cc87-a0906635.mp3",
+  "s": "s/244bf98d20a5cc87-5619961b.mp3"
+ },
+ "Suaugęs pašauktas, bet vaikas dar prie stiklo.": {
+  "n": "n/bab4b469f1d89d49-4803e7a0.mp3",
+  "s": "s/bab4b469f1d89d49-209d609d.mp3"
  },
  "Sudėk komandas ir spausk Vykdyti. Vėliava yra viršuje.": {
   "n": "n/0fa754c7be689c79-c9b98710.mp3",
@@ -4411,6 +4479,14 @@
   "n": "n/2a4a6afa282a38b6-a037dcb5.mp3",
   "s": "s/2a4a6afa282a38b6-9d0c636f.mp3"
  },
+ "Tvarka netinkama. Pagalba atėjo, kol vaikas prie stiklo.": {
+  "n": "n/14fd9cd38babf007-df1adf15.mp3",
+  "s": "s/14fd9cd38babf007-39c8ec6c.mp3"
+ },
+ "Tvarka teisinga. Pagalba prasideda nuo saugios vietos.": {
+  "n": "n/e9669441b2f3a6f4-c8c79f8c.mp3",
+  "s": "s/e9669441b2f3a6f4-814dd46e.mp3"
+ },
  "Tyla": {
   "n": "n/170ba9b291bd200a-0c170880.mp3",
   "s": "s/170ba9b291bd200a-39cb7c60.mp3"
@@ -4506,6 +4582,14 @@
  "Vaikas paslėpė bandelę nuo katės.": {
   "n": "n/7c1cccab89c64f53-083d60c5.mp3",
   "s": "s/7c1cccab89c64f53-866aa103.mp3"
+ },
+ "Vaikas saugiai, suaugęs šalia. Gerai.": {
+  "n": "n/e2c8576471e9eaa3-6fb48b2e.mp3",
+  "s": "s/e2c8576471e9eaa3-5f5c63a7.mp3"
+ },
+ "Vaikas stovi prie stiklo. Spausk žingsnius iš eilės.": {
+  "n": "n/40e7645bbdaaf0ab-8bef1434.mp3",
+  "s": "s/40e7645bbdaaf0ab-29cf0fb0.mp3"
  },
  "Vaikas vėl žaidžia. Jam energiją duoda maistas.": {
   "n": "n/96d3ef5dc6fa059c-eda98ea2.mp3",
@@ -5390,6 +5474,10 @@
  "Šis siūlas jau ištrauktas. Pasirink kitą lopelį.": {
   "n": "n/e65f3ca51fe02e5d-8fc5d9f3.mp3",
   "s": "s/e65f3ca51fe02e5d-fd6571b1.mp3"
+ },
+ "Šis žingsnis jau tavo tvarkoje.": {
+  "n": "n/dec4eba0208d9d30-105b4b4f.mp3",
+  "s": "s/dec4eba0208d9d30-5b7ba0fa.mp3"
  },
  "Šitą eilę jau radai. Pabandyk kitą.": {
   "n": "n/3438d2ddc8030b74-64bb35bd.mp3",

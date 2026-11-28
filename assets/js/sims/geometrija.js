@@ -1983,6 +1983,295 @@ const duPozymiaiPaieska = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 7. Skaičius ant daikto: vardas ar kiekis? (1 klasė, matematika)     */
+/*                                                                    */
+/* Viena sąvoka: tas pats skaičius kartais yra daikto VARDAS (bato     */
+/* numeris), o kartais — KIEKIS (obuolių skaičius). Modelis keičia    */
+/* tris dalykus ATSKIRAI: skaičių ant kortelės, batų skaičių ir         */
+/* obuolių skaičių. Keičiant numerį ant kortelės batų nepadaugėja, o   */
+/* keičiant obuolius užrašas sutampa su paveikslu — todėl skirtumą      */
+/* vaikas mato tame pačiame kadre, o ne išveda iš taisyklės           */
+/* (research/wiki/foundations/dydis-ir-skaicius.md: „skaičius ant      */
+/* objekto nėra modelis“).                                            */
+/*                                                                    */
+/* Klaidinga nuostata, kurią modelis parodo: „jei ant daikto parašytas */
+/* skaičius, jis pasako, kiek daiktų yra.“ Trys batai su numeriu 31    */
+/* lieka trys, o prie obuolių skaičius keičiasi tik tada, kai keičiasi  */
+/* patys obuoliai.                                                    */
+/*                                                                    */
+/* Skaičius niekada nėra vienintelis informacijos nešėjas: numeris ant */
+/* kortelės turi kortelę ir prisegtą virvelę, o kiekis — atskirą        */
+/* užrašą „Batų“ / „Obuolių“ ir patį daiktų skaičių paveiksle.          */
+/*                                                                    */
+/* Scena surenkama iš `art.js` dalių (LL-13): art.defs/plank/boot/     */
+/* fruit — lentyna, batai ir obuoliai, o ne plokšti stačiakampiai.      */
+/*                                                                    */
+/* `api.progress` — tik tada, kai vaikas pakeitė IR numerį ant         */
+/* kortelės, IR obuolių skaičių, t. y. pamatė abi to paties ženklo      */
+/* puses (LL-29, LL-17).                                              */
+/* ------------------------------------------------------------------ */
+const SAD = {
+  vbW: 340,
+  vbH: 302,
+  bootShelf: 160,      // batų lentynos viršus (batų padas)
+  appleShelf: 284,     // obuolių lentos viršus
+  bootS: 0.78,
+  appleS: 1.5,
+  tagW: 54,
+  tagH: 34,
+  gap: 84,
+  appleGap: 58,
+};
+
+const skaiciusAntDaikto = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const L = config.labels || {};
+    /* Proza — tik iš `config.sentences`: kode nėra nė vieno sakinio,
+       kurio negirdėtų balsas ir nematytų `check_audio.py` (LL-42). */
+    const line = (key) => (typeof S[key] === "string" ? S[key].trim() : "");
+    const lab = (key, fallback) => {
+      const v = typeof L[key] === "string" ? L[key].trim() : "";
+      return v || fallback || "";
+    };
+    const tell = (key) => { const t = line(key); if (t) api.speak(t); };
+
+    const tagMin = Math.max(11, Math.round(Number(config.tagMin) || 31));
+    const tagMax = Math.max(tagMin + 1, Math.round(Number(config.tagMax) || 45));
+    const bootsMax = Math.max(1, Math.min(3, Math.round(Number(config.bootsMax) || 3)));
+    const applesMax = Math.max(2, Math.min(6, Math.round(Number(config.applesMax) || 5)));
+    const applesStart = Math.max(1, Math.min(applesMax, Math.round(Number(config.applesStart) || 2)));
+
+    if (tagMax <= tagMin || bootsMax < 1) {
+      console.error("skaicius-ant-daikto: numerio rėžiai nesuderinti");
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken")}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return null;
+    }
+
+    /* `seenTag` ir `seenApples` — ar vaikas jau pakeitė numerį kortelėje ir
+       obuolių skaičių. Pažanga žymima tik tada, kai matė abu (LL-29). */
+    const st = {
+      tag: tagMin,
+      boots: 1,
+      apples: applesStart,
+      seenTag: false,
+      seenApples: false,
+      reported: false,
+    };
+
+    stage.innerHTML = `
+      <div id="sd-wrap" style="width:100%;max-width:26rem;margin:0 auto;box-sizing:border-box">
+        <svg id="sd-scene" viewBox="0 0 ${SAD.vbW} ${SAD.vbH}" width="100%" role="img"
+             style="display:block;max-height:19rem;margin:0 auto"></svg>
+        <div id="sd-facts" role="group"
+             style="display:grid;gap:.2rem;margin:.55rem 0 0;font-size:1.05rem;line-height:1.35;text-align:center"></div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div id="sd-groups" style="display:flex;flex-direction:column;gap:.5rem;width:100%"></div>
+      <button type="button" class="btn ghost" id="sd-reset" style="min-height:48px;min-width:min(9rem,100%)">${lab("again", "Iš naujo")}</button>`;
+
+    const sceneEl = stage.querySelector("#sd-scene");
+    const factsEl = stage.querySelector("#sd-facts");
+    const groupsEl = controls.querySelector("#sd-groups");
+    const resetBtn = controls.querySelector("#sd-reset");
+
+    /* Trys valdiklių grupės: numeris ant kortelės, batų skaičius, obuolių
+       skaičius. Grupės atskirtos, nes kiekviena keičia KITĄ dalyką —
+       kitaip vaikas manytų, kad numeris ir skaičius yra tas pats. */
+    const GROUPS = [
+      { id: "tag", title: lab("tagGroup", "Skaičius ant bato"), what: "skaičių ant bato" },
+      { id: "boots", title: lab("bootsGroup", "Batų skaičius"), what: "batų skaičių" },
+      { id: "apples", title: lab("applesGroup", "Obuolių skaičius"), what: "obuolių skaičių" },
+    ];
+
+    groupsEl.innerHTML = GROUPS.map((g) => `
+      <div role="group" aria-label="${g.title}"
+           style="min-width:0;border:2px solid var(--line);border-radius:var(--r-s);
+                  background:var(--paper-2);padding:.4rem .45rem">
+        <p style="margin:0 0 .3rem;font-size:1rem;font-weight:800;line-height:1.2">${g.title}</p>
+        <div style="display:flex;gap:.4rem;justify-content:center;min-width:0">
+          <button type="button" class="btn secondary" data-g="${g.id}" data-d="-1"
+                  aria-label="Sumažinti ${g.what} vienu" aria-pressed="false"
+                  style="min-height:52px;min-width:0;flex:1 1 6rem;padding:.35rem .4rem;line-height:1.15">${lab("less", "Vienu mažiau")}</button>
+          <button type="button" class="btn secondary" data-g="${g.id}" data-d="1"
+                  aria-label="Padidinti ${g.what} vienu" aria-pressed="false"
+                  style="min-height:52px;min-width:0;flex:1 1 6rem;padding:.35rem .4rem;line-height:1.15">${lab("more", "Vienu daugiau")}</button>
+        </div>
+      </div>`).join("");
+
+    const buttonAt = (id, d) => groupsEl.querySelector(`[data-g="${id}"][data-d="${d}"]`);
+
+    /** Ar veiksmas galimas; jei ne — kodėl. */
+    function limits(id) {
+      if (id === "tag") return { min: tagMin, max: tagMax };
+      if (id === "boots") return { min: 1, max: bootsMax };
+      return { min: 1, max: applesMax };
+    }
+
+    function icon(cx, baseY, tag) {
+      /* Kortelė su numeriu prisegta virvele: vaikas mato, kad skaičius yra
+         ant DAIKTO (čia — ant kortelės prie bato), o ne prie krūvos. */
+      const top = baseY - 82 * SAD.bootS;      // bato viršus
+      const cardY = top - 10 - SAD.tagH;
+      const x = cx - SAD.tagW / 2;
+      return `${art.boot(cx - 54.5 * SAD.bootS, baseY, SAD.bootS, 0, "nieko", "#8a5a3b")}
+        <line x1="${cx}" y1="${cardY + SAD.tagH}" x2="${cx}" y2="${top}" stroke="#8a5c33"
+              stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="${x}" y="${cardY}" width="${SAD.tagW}" height="${SAD.tagH}" rx="6"
+              fill="#f7f4e9" stroke="#8a6239" stroke-width="2.4"/>
+        <circle cx="${cx}" cy="${cardY + 5}" r="2.6" fill="#8a6239"/>
+        <text x="${cx}" y="${cardY + SAD.tagH * 0.74}" text-anchor="middle"
+              style="font-family:var(--font-head);font-size:21px;font-weight:900;fill:#3a342b">${tag}</text>`;
+    }
+
+    function paintScene() {
+      const n = st.boots;
+      const boots = Array.from({ length: n }, (_, i) => {
+        const cx = SAD.vbW / 2 + (i - (n - 1) / 2) * SAD.gap;
+        return icon(cx, SAD.bootShelf, st.tag);
+      }).join("");
+
+      const m = st.apples;
+      const r = (8 + 4) * SAD.appleS;          // prinokusio obuolio spindulys
+      /* Tarpas skaičiuojamas iš obuolių skaičiaus, o ne imamas pastovus:
+         config leidžia iki 6 obuolių, o 6 × 58 vienetų netilptų į 340 —
+         pirmas ir paskutinis išeitų už scenos (LL-31). */
+      const appleGap = Math.min(SAD.appleGap, (SAD.vbW - 48) / Math.max(1, m - 1));
+      const apples = Array.from({ length: m }, (_, i) => {
+        const cx = SAD.vbW / 2 + (i - (m - 1) / 2) * appleGap;
+        return art.fruit(cx, SAD.appleShelf - r, SAD.appleS, 1);
+      }).join("");
+
+      sceneEl.innerHTML = `${art.defs("sd")}
+        ${art.plank(8, SAD.bootShelf + 10, SAD.vbW - 16, 10)}
+        ${art.plank(8, SAD.appleShelf + 9, SAD.vbW - 16, 9)}
+        ${boots}${apples}`;
+
+      /* Paveikslo aprašymas skaičiuojamas iš tos pačios būsenos, kurią vaikas
+         mato — ne iš tekstų šablono (LL-03, LL-25). */
+      const bootsText = n === 1 ? "vienas batas" : `${n} batai`;
+      const applesText = m === 1 ? "vienas obuolys" : `${m} obuoliai`;
+      sceneEl.setAttribute(
+        "aria-label",
+        `Lentyna: ${bootsText}, ant kortelės numeris ${st.tag}. Apatinėje lentoje ${applesText}.`,
+      );
+    }
+
+    function paintFacts() {
+      const rows = [
+        [lab("tagGroup", "Skaičius ant bato"), st.tag],
+        [lab("bootsWord", "Batų"), st.boots],
+        [lab("applesWord", "Obuolių"), st.apples],
+      ];
+      factsEl.innerHTML = rows.map(([name, value]) =>
+        `<p style="margin:0"><span style="color:var(--ink-soft)">${name}:</span>
+          <b style="font-family:var(--font-head);font-size:1.15rem">${value}</b></p>`).join("");
+    }
+
+    function paintButtons() {
+      GROUPS.forEach((g) => {
+        const { min, max } = limits(g.id);
+        const value = st[g.id];
+        [[-1, min], [1, max]].forEach(([d, bound]) => {
+          const btn = buttonAt(g.id, d);
+          if (!btn) return;
+          const blocked = d < 0 ? value <= bound : value >= bound;
+          // Ne `disabled`, kad fokusas neprapultų (LL-32).
+          btn.setAttribute("aria-disabled", String(blocked));
+          btn.style.opacity = blocked ? ".55" : "1";
+        });
+      });
+    }
+
+    const paint = () => { paintScene(); paintFacts(); paintButtons(); };
+
+    function blockedNote(id) {
+      if (id === "tag") api.note(line("tagFull"));
+      else if (id === "boots") api.note(line("bootsFull"));
+      else api.note(line("applesFull"));
+    }
+
+    function step(id, d) {
+      const { min, max } = limits(id);
+      const next = st[id] + d;
+      if (next < min || next > max) {
+        blockedNote(id);
+        api.readout(`${GROUPS.find((g) => g.id === id).title}: ${st[id]}.`);
+        return;
+      }
+      st[id] = next;
+
+      /* Pažanga — tik pamacius ABI puses: kad numeris ant daikto lieka tas pats
+         (keitėsi numeris ARBA batų skaičius) IR kad prie krūvos skaičius
+         pasako kiekį. Būtent šie du kadrai yra tas pats ženklas dviejose
+         paskirtyse (LL-29: ne po pirmo žingsnio). */
+      if (id === "tag" || id === "boots") st.seenTag = true;
+      if (id === "apples") st.seenApples = true;
+
+      paint();
+
+      if (id === "tag") {
+        /* Svarbiausias momentas: numeris pasikeitė, o batų skaičius — ne.
+           Todėl didelis tekstas virš simuliacijos yra būtent įrodymas.
+           `readout` ir `speak` gauna TĄ PATĮ config sakinį: anksčiau
+           `readout` rodė „Batų: 1. Skaičius ant bato: 32“, o balsas sakė
+           „Batų skaičius nepakito“ — vaikas, kuris skaito, ir vaikas, kuris
+           klauso, sužinodavo skirtingus dalykus (LL-247). Skaičiai jau
+           parašyti po paveikslu (`#sd-facts`), tad jų ardyti nereikia. */
+        api.readout(line("tag"));
+        api.note(line("tagNote"));
+        tell("tag");
+      } else if (id === "boots") {
+        api.readout(line(d > 0 ? "bootsMore" : "bootsLess"));
+        api.note(line("bootsNote"));
+        tell(d > 0 ? "bootsMore" : "bootsLess");
+      } else {
+        api.readout(line(d > 0 ? "applesMore" : "applesLess"));
+        api.note(line("apples"));
+        tell(d > 0 ? "applesMore" : "applesLess");
+      }
+
+      if (st.seenTag && st.seenApples && !st.reported) {
+        st.reported = true;
+        api.note(line("win"));
+        api.progress({ correct: true });
+      }
+    }
+
+    function reset() {
+      st.tag = tagMin;
+      st.boots = 1;
+      st.apples = applesStart;
+      st.seenTag = false;
+      st.seenApples = false;
+      st.reported = false;
+      paint();
+      api.readout(line("start"));
+      api.note(line("startNote"));
+      tell("again");
+      const first = groupsEl.querySelector("[data-g]");
+      if (first) first.focus();
+    }
+
+    groupsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-g]");
+      if (btn) step(btn.dataset.g, Number(btn.dataset.d));
+    });
+    resetBtn.addEventListener("click", reset);
+
+    paint();
+    api.readout(line("start"));
+    api.note(line("startNote"));
+    tell("startNote");
+
+    return null;
+  },
+};
+
 export const SIMS = {
   "erdvines-figuros": erdvinesFiguros,
   "ilgis-ir-vienetas": ilgisIrVienetas,
@@ -1990,4 +2279,5 @@ export const SIMS = {
   "kruva-ir-buriai": kruvaIrBuriai,
   "tinklelio-adresas": tinklelioAdresas,
   "du-pozymiai-paieska": duPozymiaiPaieska,
+  "skaicius-ant-daikto": skaiciusAntDaikto,
 };

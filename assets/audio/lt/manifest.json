@@ -647,6 +647,10 @@
   "n": "n/350cd24a3f9c900f-fa8a7d99.mp3",
   "s": "s/350cd24a3f9c900f-2c8a649c.mp3"
  },
+ "Ant bato parašyta 31. Batas vienas.": {
+  "n": "n/3405cacc8d62f712-7e7f47ea.mp3",
+  "s": "s/3405cacc8d62f712-74984921.mp3"
+ },
  "Ant tvoros buvo aštuoni paukščiai. Trys nuskrido.": {
   "n": "n/8c8856dac70a0171-3223418e.mp3",
   "s": "s/8c8856dac70a0171-f879ede3.mp3"
@@ -899,6 +903,10 @@
   "n": "n/08d19221cb459bbe-7965ed7b.mp3",
   "s": "s/08d19221cb459bbe-ff15a8ae.mp3"
  },
+ "Bato numeris yra vardas. Jis nepasako, kiek batų yra.": {
+  "n": "n/78849de0e2d1739c-48fd0e3f.mp3",
+  "s": "s/78849de0e2d1739c-55f853be.mp3"
+ },
  "Bato viduje laikraštis.": {
   "n": "n/7a33888862cc6fb7-160f4b6a.mp3",
   "s": "s/7a33888862cc6fb7-0ffc8d3a.mp3"
@@ -910,6 +918,14 @@
  "Bato viduje įdėklas.": {
   "n": "n/372dae8e407479b4-5f729447.mp3",
   "s": "s/372dae8e407479b4-b66f9148.mp3"
+ },
+ "Batų daugiau. Ant kiekvieno tas pats numeris.": {
+  "n": "n/a9296573d0b74e46-1d66548c.mp3",
+  "s": "s/a9296573d0b74e46-2caff72c.mp3"
+ },
+ "Batų mažiau. Numeris ant bato liko tas pats.": {
+  "n": "n/cedf6a314efe178d-ff18828c.mp3",
+  "s": "s/cedf6a314efe178d-b921f527.mp3"
  },
  "Be antkelių": {
   "n": "n/98838ea222b126f1-5539ba23.mp3",
@@ -1063,9 +1079,17 @@
   "n": "n/12617fd356b73d7e-1ff3f32e.mp3",
   "s": "s/12617fd356b73d7e-0500193c.mp3"
  },
+ "Daugiau batų į lentyną netelpa.": {
+  "n": "n/5294e871fbb2c20c-c61319fd.mp3",
+  "s": "s/5294e871fbb2c20c-b3755086.mp3"
+ },
  "Daugiau netelpa. Lenta baigėsi.": {
   "n": "n/237847f39258af0d-d504f68b.mp3",
   "s": "s/237847f39258af0d-3622516b.mp3"
+ },
+ "Daugiau obuolių į pintinę netelpa.": {
+  "n": "n/619d414fffd033c4-8c4918f7.mp3",
+  "s": "s/619d414fffd033c4-4d989ade.mp3"
  },
  "Dauginasi": {
   "n": "n/8c995c4129c298f1-84d4eb00.mp3",
@@ -1138,6 +1162,10 @@
  "Didelis medis sunkesnis už mažą metalą.": {
   "n": "n/de3ba7a4c9091a43-65a82f35.mp3",
   "s": "s/de3ba7a4c9091a43-9eb8bf44.mp3"
+ },
+ "Didesnio numerio ant bato nėra. Pakeisk batų skaičių.": {
+  "n": "n/49e3aa14470268f8-11f96228.mp3",
+  "s": "s/49e3aa14470268f8-9727ea15.mp3"
  },
  "Diena 1": {
   "n": "n/0245796e0f0a4200-a3c3d241.mp3",
@@ -1779,6 +1807,10 @@
   "n": "n/f7523c580e0248c6-81d5ea90.mp3",
   "s": "s/f7523c580e0248c6-2ee7ff89.mp3"
  },
+ "Kartais skaičius yra vardas, kartais — kiekis.": {
+  "n": "n/2e9fff92d2376fe9-a8669a56.mp3",
+  "s": "s/2e9fff92d2376fe9-53d7b01f.mp3"
+ },
  "Karvė": {
   "n": "n/abd086294f9e82f3-fecb1c32.mp3",
   "s": "s/abd086294f9e82f3-ef17559d.mp3"
@@ -1870,6 +1902,10 @@
  "Keisk raidę arba skaičių. Paryškinamas kitas langelis.": {
   "n": "n/e153e7735138f3ef-f2dc71f9.mp3",
   "s": "s/e153e7735138f3ef-92e91068.mp3"
+ },
+ "Keli batai, o numeris ant jų tas pats.": {
+  "n": "n/95e1eee3bda5cf69-e43dacee.mp3",
+  "s": "s/95e1eee3bda5cf69-c407dbf5.mp3"
  },
  "Keli stiebai nuo žemės, todėl krūmas.": {
   "n": "n/9b337ffbd084d72a-1e96eb0b.mp3",
@@ -2395,6 +2431,10 @@
   "n": "n/37e359058b287d87-f99e1954.mp3",
   "s": "s/37e359058b287d87-900369f9.mp3"
  },
+ "Lentyna nesuderinta su skaičiais.": {
+  "n": "n/a0b3be016417c035-63d126ec.mp3",
+  "s": "s/a0b3be016417c035-b123a78b.mp3"
+ },
  "Lietus ėjo nuo ryto iki vakaro.": {
   "n": "n/619cc7bcf801173a-9f827ac7.mp3",
   "s": "s/619cc7bcf801173a-d4815391.mp3"
@@ -2691,6 +2731,10 @@
   "n": "n/b3abd75f78cd3c55-07448602.mp3",
   "s": "s/b3abd75f78cd3c55-5a01e15c.mp3"
  },
+ "Numeris ant bato pasikeitė. Batų skaičius nepakito.": {
+  "n": "n/ffb3da35463bb1d9-36d2c53b.mp3",
+  "s": "s/ffb3da35463bb1d9-acada59e.mp3"
+ },
  "Nė vienas nemoka visko. Kiekvienas moka ką nors.": {
   "n": "n/6cc3934585759eb0-a2c44787.mp3",
   "s": "s/6cc3934585759eb0-b0120c48.mp3"
@@ -2706,6 +2750,14 @@
  "Obuolio graužas": {
   "n": "n/5afaa56f46a60473-dabaa2b2.mp3",
   "s": "s/5afaa56f46a60473-ec9273e4.mp3"
+ },
+ "Obuolių daugiau ir užrašas didesnis.": {
+  "n": "n/e8956d265f6ca9f2-fa1ec7c4.mp3",
+  "s": "s/e8956d265f6ca9f2-f4b63153.mp3"
+ },
+ "Obuolių mažiau ir užrašas mažesnis.": {
+  "n": "n/f1ae69bedf856897-7fac75d0.mp3",
+  "s": "s/f1ae69bedf856897-9d6abe9c.mp3"
  },
  "Ona": {
   "n": "n/76ba276527159e50-d4cbe830.mp3",
@@ -2794,6 +2846,10 @@
  "Pagalvok ir pasakyk": {
   "n": "n/7d0a64f2091b33af-346fa946.mp3",
   "s": "s/7d0a64f2091b33af-7f4b6ce9.mp3"
+ },
+ "Pakeisk numerį ant bato. Pažiūrėk, kas pasikeis.": {
+  "n": "n/df2249abb0e781a7-de722be5.mp3",
+  "s": "s/df2249abb0e781a7-e7b2c421.mp3"
  },
  "Pakeisk petnešų ilgį.": {
   "n": "n/0a366828d6cd748e-4d206f84.mp3",
@@ -3266,6 +3322,10 @@
  "Pradedam iš naujo. Abu žodžiai vėl pilki.": {
   "n": "n/81b4359574255de4-19b224a9.mp3",
   "s": "s/81b4359574255de4-b18a8b54.mp3"
+ },
+ "Pradedam iš naujo. Ant bato vėl 31.": {
+  "n": "n/00cfd2a06a5ff458-fe8679da.mp3",
+  "s": "s/00cfd2a06a5ff458-0c6f9689.mp3"
  },
  "Pradedam iš naujo. Ciferblatas rodo 2 val. po pietų.": {
   "n": "n/cf50f1166eb90f2e-fe5271b3.mp3",
@@ -5318,6 +5378,10 @@
  "Č": {
   "n": "n/c1d393d141445243-9e2ee671.mp3",
   "s": "s/c1d393d141445243-3b8aa8f3.mp3"
+ },
+ "Čia skaičius pasako kiekį. Suskaičiuok obuolius.": {
+  "n": "n/a8f97670356d1337-8cbfb641.mp3",
+  "s": "s/a8f97670356d1337-d408b6e1.mp3"
  },
  "č": {
   "n": "n/391a70de1fdee94a-3ffff381.mp3",

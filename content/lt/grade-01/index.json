@@ -365,6 +365,14 @@
      "file": "grade-01/matematika/39-seka-pagal-taisykle.json",
      "minutes": 9,
      "sim": "seka-pagal-taisykle"
+    },
+    {
+     "id": "40-skaicius-vardas-ar-kiekis",
+     "title": "Skaičius ant daikto: vardas ir kiekis",
+     "subtitle": "Ant bato 31, o batas vienas. Prie obuolių 3 — trys obuoliai",
+     "file": "grade-01/matematika/40-skaicius-vardas-ar-kiekis.json",
+     "minutes": 9,
+     "sim": "skaicius-ant-daikto"
     }
    ]
   },

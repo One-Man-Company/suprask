@@ -1,0 +1,146 @@
+{
+  "id": "40-skaicius-vardas-ar-kiekis",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Skaičius ant daikto: vardas ir kiekis",
+  "subtitle": "Ant bato 31, o batas vienas. Prie obuolių 3 — trys obuoliai",
+  "minutes": 9,
+  "outcomes": [
+    "Skiriu, kada skaičius yra vardas, o kada — kiekis.",
+    "Paaiškinu, kodėl trys batai su numeriu 31 yra trys.",
+    "Suskaičiuoju daiktus ir pasakau, kiek jų yra."
+  ],
+  "concept": {
+    "title": "Skaičius ant vieno daikto",
+    "big_idea": "Skaičius ant daikto dažnai yra jo numeris, o ne kiekis. Taip yra su batu ir su namu. Numeris nepasako, kiek daiktų yra. Skaičius prie krūvos pasako kiekį: kiek obuolių yra.",
+    "steps": [
+      "Ant bato parašyta 31. Batas vis tiek vienas.",
+      "Pakeisk numerį į 45. Bato kortelė kita, o batas vienas.",
+      "Įdėk dar vieną batą. Batų du, o numeris ant jų tas pats.",
+      "Įdėk obuolį. Obuolių daugiau, ir užrašas didesnis."
+    ],
+    "example": "Ant bato parašyta 45. Tai bato numeris, o ne 45 batai."
+  },
+  "sim": {
+    "component": "skaicius-ant-daikto",
+    "config": {
+      "tagMin": 31,
+      "tagMax": 45,
+      "bootsMax": 3,
+      "applesStart": 2,
+      "applesMax": 5,
+      "labels": {
+        "tagGroup": "Skaičius ant bato",
+        "bootsGroup": "Batų skaičius",
+        "applesGroup": "Obuolių skaičius",
+        "less": "Vienu mažiau",
+        "more": "Vienu daugiau",
+        "again": "Iš naujo",
+        "bootsWord": "Batų",
+        "applesWord": "Obuolių"
+      },
+      "sentences": {
+        "start": "Ant bato parašyta 31. Batas vienas.",
+        "startNote": "Pakeisk numerį ant bato. Pažiūrėk, kas pasikeis.",
+        "tag": "Numeris ant bato pasikeitė. Batų skaičius nepakito.",
+        "tagNote": "Bato numeris yra vardas. Jis nepasako, kiek batų yra.",
+        "bootsMore": "Batų daugiau. Ant kiekvieno tas pats numeris.",
+        "bootsLess": "Batų mažiau. Numeris ant bato liko tas pats.",
+        "bootsNote": "Keli batai, o numeris ant jų tas pats.",
+        "applesMore": "Obuolių daugiau ir užrašas didesnis.",
+        "applesLess": "Obuolių mažiau ir užrašas mažesnis.",
+        "apples": "Čia skaičius pasako kiekį. Suskaičiuok obuolius.",
+        "tagFull": "Didesnio numerio ant bato nėra. Pakeisk batų skaičių.",
+        "bootsFull": "Daugiau batų į lentyną netelpa.",
+        "applesFull": "Daugiau obuolių į pintinę netelpa.",
+        "win": "Kartais skaičius yra vardas, kartais — kiekis.",
+        "again": "Pradedam iš naujo. Ant bato vėl 31.",
+        "broken": "Lentyna nesuderinta su skaičiais."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Simuliacijoje trys batai, ant kiekvieno parašyta 31. Kiek batų yra?",
+      "options": [
+        "Trys",
+        "31",
+        "Šeši"
+      ],
+      "answer": 0,
+      "hint": "Skaičius ant bato yra jo numeris. Batus suskaičiuok akimis.",
+      "why": "Batai skaičiuojami akimis: jų trys. 31 yra bato numeris."
+    },
+    {
+      "q": "Ant vienos dėžės parašyta 45. Kiek dėžių?",
+      "options": [
+        "45",
+        "Viena",
+        "Keturios"
+      ],
+      "answer": 1,
+      "hint": "Skaičių ant dėžės pavadink vardu. Dėžes skaičiuok akimis.",
+      "why": "Dėžė viena. 45 yra jos numeris, o ne dėžių kiekis."
+    },
+    {
+      "q": "Suskaičiuok obuolius pintinėje. Ką sako skaičius 4?",
+      "options": [
+        "Kiek jų yra",
+        "Kokie jie yra",
+        "Kur jie stovi"
+      ],
+      "answer": 0,
+      "hint": "Suskaičiuok obuolius pintinėje ir palygink su skaičiumi.",
+      "why": "Prie krūvos skaičius sutampa su daiktais: obuolių keturi."
+    },
+    {
+      "q": "Du batai, ant kiekvieno parašyta 31. Ar 31 pasako, kiek batų?",
+      "options": [
+        "Ne, tai bato numeris",
+        "Taip, tai 31 batas",
+        "Taip, tai 62 batai"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į simuliaciją: pridėk batą ir skaičius ant kortelės nepakito.",
+      "why": "Du batai turi tą patį numerį, todėl numeris neskaičiuoja batų."
+    },
+    {
+      "q": "Sąraše trys namai, jų numeriai 5, 7 ir 9. Kiek namų?",
+      "options": [
+        "Devyni",
+        "Trys",
+        "Penkiolika"
+      ],
+      "answer": 1,
+      "hint": "Numerius sudėti nereikia. Namus skaičiuok po vieną.",
+      "why": "Namai trys, o 5, 7 ir 9 yra jų numeriai.",
+      "optional": true
+    }
+  ],
+  "reflect": "Pasakyk du skaičius, kuriuos matai gatvėje. Kuris jų yra vardas?",
+  "teacher": {
+    "goal": "Suprasti, kad tas pats ženklas kartais yra daikto vardas (bato numeris, namo numeris), o kartais — kiekis. Modelis keičia tris dalykus atskirai: numerį ant kortelės, batų skaičių ir obuolių skaičių. Keičiant numerį ant kortelės batų nepadaugėja, o keičiant obuolius užrašas sutampa su pintine. Todėl skirtumą vaikas mato, o ne išveda iš taisyklės.",
+    "prompt": "Ant kiekvieno bato parašyta 31. Kodėl tada batų ne trisdešimt vienas?",
+    "offline": "Duokite vaikui du batus ar du batų paveikslėlius ir užrašykite ant kiekvieno 31. Paklauskite, kiek batų. Tada ant kortelės užrašykite 45 ir vėl paklauskite, kiek batų. Paskui padėkite tris obuolius ir paprašykite, kad vaikas pats parašytų, kiek jų yra. Pabaigoje suraskite lauke namo numerį ir buto numerį ir paklausykite, ką vaikas apie juos pasakys.",
+    "misconceptions": [
+      "„Jei ant daikto parašytas skaičius, jis pasako, kiek daiktų yra“ — trys batai su numeriu 31 modelyje lieka trys, o prie obuolių skaičius sutampa su pintine. Abu atvejai tame pačiame kadre, todėl vaikui nereikia atsiminti taisyklės.",
+      "„45 yra didesnis batas, todėl batų daugiau“ — 45 yra didesnio bato numeris. Batų skaičių rodo atskiras užrašas „Batų“, o ne numeris ant kortelės. Skaičius ant vieno daikto neskaičiuoja daiktų.",
+      "„Numerius reikia sudėti“ — du batai su numeriu 31 yra du batai, o ne 62. Modelis numerio nekeičia, kai vaikas prideda batą, todėl sudėti nėra ko.",
+      "„Obuolių skaičius yra obuolių vardas“ — prie krūvos skaičius keičiasi tik tada, kai pasikeičia patys obuoliai, todėl jis yra kiekis, o ne vardas."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Pažintis su duomenimis“: „Mokytojo padedami, mokiniai aiškinsis, kas yra duomenys, pateiks pavyzdžių. Įvardys kasdieninėje aplinkoje sutinkamus duomenis (pvz., batų numerius, drabužių dydžius, automobilių numerius, produktų kainas parduotuvėje ir pan.)“ (sources/pradinio-bp-rekomendacijos-2024.txt:22916–22923; ilgalaikio plano pavyzdys „su galima dalykų integracija 1–2 klasėms“, :22617).",
+    "NŠA (2024), ten pat, 1 klasės turinio aprašas: „Duomenys ir jų interpretavimas. Mokomasi perskaityti piktogramoje, stulpelinėje diagramoje pateikiamą informaciją, ja remtis atsakant į pagrindinį tyrimo klausimą“ (sources/pradinio-bp-rekomendacijos-2024.txt:40393–40394).",
+    "Matematikos bendroji programa (2022), „Duomenys ir tikimybės“, 1–2 klasė: kasdienėje aplinkoje sutinkamų duomenų įvardijimas ir skaičių, reiškiančių kiekį, atpažinimas.",
+    "research/wiki/curriculum/matematika-1-klase.md §6 — 1 klasei duomenų skyriuje saugi piktograma ir stulpelis; dažnių lentelė palikta 2 klasei, todėl čia neimama.",
+    "research/wiki/foundations/dydis-ir-skaicius.md §„Ką tai reiškia SUPRASK platformai“: „Skaičius ant objekto nėra modelis. Jei daiktas neša reikšmę, modelis turi turėti antrą, atskirą vaizdą tam, ką tas skaičius padaro.“ Todėl batų ir obuolių kiekis rodomas atskiru užrašu, o ne tik skaičiumi ant daikto.",
+    "Skirtumas nuo esamų modulių: 27-skaicius-ir-skaitmuo keičia skaitmenų VIETĄ dviženkliame skaičiuje (13 ir 31) ir tuo pačiu metu keičia kubelių kiekį; 14-pinigai sprendžia pinigo vertę; 23-piktograma-ir-stulpelis skaito jau sudarytą diagramą. Nė vienas neatskiria ženklo, kuris yra vardas, nuo ženklo, kuris yra kiekis."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (skaičius ant daikto gali būti vardas, o ne kiekis); piktograma, stulpelis ir kaina palikti moduliams 23 ir 14",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina tą pačią sąvoką naujose situacijose (dėžė su 45, pintinė su keturiais obuoliais, trys namai su numeriais), o ne atkartoja bato pavyzdį",
+    "3 žingsnis — pagalba laiku: kiekviena užduotis turi užuominą į modelį, o ne į atsakymą; yra praplėtimo užduotis su namų numeriais; jokių laikmačių ir gyvybių",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys įvardija, kas ekrane pasikeitė („Batų skaičius nepakito“), o ne vertina vaiką; pažanga žymima tik pamacius abi puses"
+  ]
+}

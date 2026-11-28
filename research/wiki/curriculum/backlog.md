@@ -1,7 +1,7 @@
 ---
 title: "1 klasės programos padengties eilė"
 tipas: padengtis
-atnaujinta: 2026-11-28
+atnaujinta: 2026-11-29
 saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curriculum/"
 ---
 
@@ -11,7 +11,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **47**
-- Modulių dabar: **92**
+- Modulių dabar: **93**
 - Padengta / iš dalies / nėra: **46 / 1 / 0**
 
 ## Ko dar nėra (prioritetas)

@@ -12,11 +12,11 @@
   ],
   "concept": {
     "title": "Pokalbis — tai eilė",
-    "big_idea": "Kai du žmonės kalba kartu, žodžiai susilieja ir nieko nesupranti. Kai kalba pakaitomis, tuos pačius žodžius supranti.",
+    "big_idea": "Kai kalba kartu, girdi abu balsus kaip vieną. Kai kalba pakaitomis, juos supranti.",
     "steps": [
       "Pasirink, kaip kalbės abu: pakaitomis arba kartu.",
       "Spausk „Paleisk“ ir klausykis juostos.",
-      "Kai kalba kartu, pažiūrėk, kas lieka iš žodžių.",
+      "Kai kalba kartu, paklausyk, ar atskiri, kas ką sako.",
       "Kai kalba pakaitomis, palauk, kol vienas baigs."
     ],
     "example": "Klasėje du vaikai atsakymą šaukia tuo pačiu metu. Mokytoja nesupranta nė vieno."
@@ -48,12 +48,19 @@
           "Duok man kamuolį."
         ]
       },
+      "together_audio": [
+        { "key": "Labas, Matas! · Labas, Ieva!", "parts": ["Labas, Matas!", "Labas, Ieva!"] },
+        { "key": "Ar nori žaisti? · Noriu žaisti!", "parts": ["Ar nori žaisti?", "Noriu žaisti!"] },
+        { "key": "Aš turiu kamuolį. · Duok man kamuolį.", "parts": ["Aš turiu kamuolį.", "Duok man kamuolį."] }
+      ],
       "sentences": {
         "start": "Spausk „Paleisk“ ir klausykis pokalbio.",
         "play": "Paleisk",
         "turns": "Vienas baigia, tada pradeda kitas.",
-        "together": "Abu kalba kartu. Žodžiai susilieja — nieko nesupranti.",
-        "done": "Perskaitei pokalbį pakaitomis. Žodžiai tapo suprantami.",
+        "together": "Abu kalba kartu. Girdi abu balsus iš karto.",
+        "afterTurns": "Išklausei pokalbį pakaitomis. Išbandyk ir „Kartu“.",
+        "afterTogether": "Išklausei, kaip skamba „Kartu“. Išbandyk ir „Pakaitomis“.",
+        "done": "Išgirdai abu būdus. Pakaitomis žodžius supratai, o kartu — ne.",
         "again": "Pokalbis grįžo į pradžią. Būdas liko toks, koks pasirinktas.",
         "reset": "Iš naujo"
       }
@@ -63,13 +70,13 @@
     {
       "q": "Pasakyk, ką girdi, kai abu kalba kartu.",
       "options": [
-        "Du žodžius iš eilės",
-        "Vieną susiliejusį ruožą",
+        "Du balsus, kuriuos atskiri",
+        "Vieną balsą, kurio neatskiri",
         "Tylą be garso"
       ],
       "answer": 1,
       "hint": "Paklausyk dar kartą. Ar gali atskirti, kas ką sako?",
-      "why": "Kai kalba abu, žodžiai susilieja ir nė vieno neatskiri."
+      "why": "Kai kalba abu, balsai girdimi kartu."
     },
     {
       "q": "Ieva pradeda pokalbį. Pasakyk, ką tuo metu daro Matas.",
@@ -101,19 +108,19 @@
         "Taip, jei klausimai trumpi"
       ],
       "answer": 1,
-      "hint": "Prisimink, kas atsitiko juostai, kai abu kalbėjo kartu.",
-      "why": "Pardavėja girdi du susiliejusius klausimus, kol vienas nebaigia.",
+      "hint": "Prisimink, kaip skambėjo juosta, kai abu kalbėjo kartu.",
+      "why": "Pardavėja girdi abu klausimus kartu.",
       "optional": true
     }
   ],
   "reflect": "Kai kalbiesi su draugu, ar palauki, kol jis baigia? Pasakyk pavyzdį.",
   "teacher": {
-    "goal": "Lietuvių kalbos A sritis (kalbėjimas, klausymasis ir sąveika), A.2.3 — 1 klasei pakanka I lygio (A.2.3.1: „stengiasi laikytis tam tikrų mandagaus bendravimo susitarimų“). Modelyje vaikas pats atranda, kad suprantamumą lemia kalbėjimo eilė, o ne žodžių kiekis, ir kad mandagus susitarimas „vienas baigia — kitas pradeda“ nėra taisyklė iš atminties, o sąlyga, be kurios pokalbio nesuprasti.",
+    "goal": "Lietuvių kalbos A sritis (kalbėjimas, klausymasis ir sąveika), A.2.3 — 1 klasei pakanka I lygio (A.2.3.1: „stengiasi laikytis tam tikrų mandagaus bendravimo susitarimų“). Modelyje vaikas GIRDI abi būsenas: režime „Kartu“ grojamas dvibalsis įrašas, kuriame abi replikos prasideda tą pačią akimirką, režime „Pakaitomis“ — po vieną repliką. Todėl jis pats atranda, kad suprantamumą lemia kalbėjimo eilė, o ne žodžių kiekis, ir kad mandagus susitarimas „vienas baigia — kitas pradeda“ yra sąlyga, be kurios pokalbio nesuprasti.",
     "prompt": "Kurį pokalbį tu supratai: kai kalbėjo abu, ar kai kalbėjote pakaitomis?",
     "offline": "Susodinkite du vaikus vienas priešais kitą. Abu iš karto pasako savo sakinį — klasė bando atpasakoti, ką girdėjo, ir nepavyksta. Paskui tas pačius sakinius jie pasako pakaitomis: vienas baigia, kitas pradeda. Paklauskite, kas pasikeitė, nors žodžiai buvo tie patys. Tada pasukite ratą: trečias vaikas turi palaukti, kol pirmas baigs, ir tik tada atsakyti.",
     "misconceptions": [
-      "„Kad tave suprastų, reikia kalbėti daugiau.“ Modelyje žodžių skaičius nekinta — ir pakaitomis, ir kartu jų tiek pat; keičiasi tik tai, ar kiekvienas žodis turi savo akimirką.",
-      "„Kai abu kalba, garsiau pasakytas žodis nuskamba.“ Modelis rodo, kad abu žodžiai susilieja į vieną ruožą — atskirti negalima nė vieno, nesvarbu, kaip garsiai.",
+      "„Kad tave suprastų, reikia kalbėti daugiau.“ Modelyje žodžių skaičius nekinta — ir pakaitomis, ir kartu jų tiek pat; keičiasi tik tai, ar kiekviena replika turi savo akimirką.",
+      "„Kai abu kalba, garsiau pasakytas žodis nuskamba.“ Modelis groja abu balsus tą pačią akimirką, ir jie lieka neatskiriami — nesvarbu, kaip garsiai.",
       "„Pokalbį tvarko tas, kuris pradeda.“ Pakeitus pradininką pokalbis pasikeičia tvarka, bet lieka suprantamas: tvarką laiko tai, kad niekas nekalba du kartu.",
       "„Palaukti — tai netekti savo minties.“ Veikloje be ekrano vaikas patiria, kad palaukęs jis atsako tiksliau, o ne pamiršta."
     ]
@@ -127,7 +134,7 @@
   "svietimas1": [
     "1 žingsnis — viena didelė idėja: pokalbį suprantamą daro eilė, o ne žodžių kiekis; klausymosi įgūdžiai ir žodynas lieka kitiems moduliams.",
     "2 žingsnis — užduotys perkelia taisyklę į parduotuvę ir klasę, o ne kartoja modulio sakinį (T2.2).",
-    "3 žingsnis — pagalba laiku: užuomina siūlo paklausyti dar kartą, o ne pasako atsakymą (T3.1); laikmačių ir galutinių klaidų nėra (T3.3), yra praplėtimo užduotis (T3.4).",
+    "3 žingsnis — pagalba laiku: užuomina siūlo paklausyti dar kartą, o ne pasako atsakymą (T3.1); laikmačių ir galutinių klaidų nėra (T3.3), yra praplėtimo užduotis (T3.4); žyma „atlikta“ atsiranda tik išgirdus ABU būdus, nes tik palyginimas parodo skirtumą (T3.5).",
     "5 žingsnis — grįžtamasis ryšys apie veiksmą, o ne apie vaiką (T5.1); veikla be ekrano atliekama be ekrano ir be interneto (T8.3)."
   ]
 }

@@ -195,9 +195,54 @@ def spoken_literals() -> set[str]:
     return texts
 
 
+def mix_declarations() -> list[dict]:
+    """Vienu metu tariamos poros, kurias deklaruoja pats modulis.
+
+    Kodėl tai modulio duomenys, o ne generatoriaus sąrašas: vaikas girdi porą
+    tik todėl, kad modelis „Kartu“ ją groja, o groti gali tik tas tekstas, kurio
+    raktą simuliacija žino. Todėl raktas ir dalys įvardijami **vienoje** vietoje
+    (`sim.config.together_audio`), iš kur juos ima ir generatorius, ir
+    simuliacija — kitu atveju abi pusės susidėtų raktą savo taisykle ir
+    išsiskirtų tyliai (vaikas girdėtų tylą arba paaiškinimą, o ne abu balsus).
+
+    Įrašo forma (modulio JSON):
+        "together_audio": [
+          { "key": "Labas, Matas! · Labas, Ieva!",
+            "parts": ["Labas, Matas!", "Labas, Ieva!"] }, … ]
+
+    `key` yra manifestinis raktas, kurį simuliacija perduoda `api.speak`; jo
+    tekstas vaikui nerodomas, bet jį perskaito vartai ir perklausos įrankis, tad
+    jis rašomas skaitomai (abi replikos su skyrikliu), o ne kaip `kartu-1`.
+    """
+    out: list[dict] = []
+    for path in sorted(CONTENT.glob("grade-*/**/*.json")):
+        if path.name == "index.json":
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        config = (data.get("sim") or {}).get("config") or {}
+        items = config.get("together_audio") if isinstance(config, dict) else None
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            key = str(item.get("key") or "").strip()
+            parts = [str(p).strip() for p in (item.get("parts") or []) if str(p).strip()]
+            if key and len(parts) >= 2:
+                out.append({"key": key, "parts": parts,
+                            "where": path.relative_to(ROOT).as_posix()})
+    return out
+
+
 def collect() -> list[str]:
     texts: set[str] = set(EXTRA)
     texts |= spoken_literals()
+    # Porų raktai taip pat privalo turėti įrašą: tai tekstai, kuriuos
+    # simuliacija perduoda `api.speak` (nors pats įrašas yra sumaišytas).
+    texts |= {item["key"] for item in mix_declarations()}
     keys = {"word", "syllables", "words", "sentences", "label"}
     for path in sorted(CONTENT.glob("grade-*/**/*.json")):
         if path.name == "index.json":
@@ -305,6 +350,42 @@ def piper_synth(text: str, tempo: float, out: pathlib.Path) -> bool:
         wav.unlink(missing_ok=True)
 
 
+def mix_parts(parts: list[pathlib.Path], out: pathlib.Path) -> bool:
+    """Sulieja kelių balsų įrašus į VIENĄ, kurioje abu kalba tuo pačiu metu.
+
+    Kodėl suliejimas, o ne grojimas dviejų failų: `assets/js/speech.js` turi
+    vieną `<audio>` elementą (LL-145), tad dvi replikos naršyklėje negroja niekada.
+    Modelio būsena „abu kalba kartu“ yra girdima tik tada, kai pats įrašas yra
+    dvibalsis (LL-225: klausomasis rezultatas privalo turėti savo garsą).
+
+    Replika pradedama TĄ PAČIĄ akimirką, o ne viena po kitos: būtent taip
+    pokalbis virsta neatskiriamu ruožu, ir būtent to vaikas negali atkartoti.
+    Kad dviejų balsų suma nesukirptų, kiekvienas temdomas −6 dB ir gale
+    uždedamas ribotuvas; be to sumaišytas įrašas tylesnis už vieną balsą, kaip
+    ir būna gyvenime.
+    """
+    if not parts or not all(p.exists() and p.stat().st_size > 800 for p in parts):
+        return False
+    try:
+        head = []
+        labels = ""
+        for i, p in enumerate(parts):
+            head += ["-i", str(p)]
+            labels += f"[{i}:a]volume=0.5,adelay=0|0[p{i}];"
+        labels += "".join(f"[p{i}]" for i in range(len(parts)))
+        filter_complex = f"{labels}amix=inputs={len(parts)}:duration=longest:normalize=0,alimiter=limit=0.95"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", *head,
+             "-filter_complex", filter_complex,
+             "-codec:a", "libmp3lame", "-b:a", "64k", "-ar", "22050", "-ac", "1", str(out)],
+            check=True,
+        )
+        return out.exists() and out.stat().st_size > 800
+    except Exception as exc:  # noqa: BLE001
+        print(f"  FAIL mišinys {out.name!r}: {exc}")
+        return False
+
+
 async def run(voice_key: str, only_missing: bool, prune: bool, workers: int = 4, engine: str = "piper") -> int:
     voice = VOICES[voice_key]
     rates = RATES_PIPER if engine == "piper" else RATES
@@ -327,12 +408,20 @@ async def run(voice_key: str, only_missing: bool, prune: bool, workers: int = 4,
         manifest.pop(stale, None)
 
     jobs = []
+    # Dvibalsių porų raktai generuojami NE balsu, o suliejami iš dalių — todėl
+    # įprastas TTS ciklas juos praleidžia. Anksčiau jis būtų perskaitęs raktą
+    # kaip sakinį („Labas, Matas! · Labas, Ieva!“), o suliejimo žingsnis, radęs
+    # jau esantį failą, praleistų darbą: vaikas „Kartu“ girdėtų vieną balsą,
+    # tariantį abi replikas iš eilės — būtent tai, ko modelis neturi rodyti.
+    mix_keys = {item["key"] for item in mix_declarations()}
     for text in texts:
         entry = manifest.setdefault(text, {})
         for variant, rate in rates.items():
             prev = entry.get(variant)
             dest = AUDIO / prev if prev else AUDIO / variant / f"{sha(text)}.mp3"
             entry[variant] = str(dest.relative_to(AUDIO))
+            if text in mix_keys:
+                continue
             if only_missing and dest.exists() and dest.stat().st_size > 800:
                 continue
             jobs.append((text, rate, dest))
@@ -365,6 +454,43 @@ async def run(voice_key: str, only_missing: bool, prune: bool, workers: int = 4,
                     failed += 1
 
         await asyncio.gather(*(one(t, r, d) for t, r, d in jobs))
+
+    # Dvibalsiai įrašai. Suliejama PO to, kai replikos jau sugeneruotos, ir
+    # PRIEŠ turinio maišo pervadinimą — tada ir mišinys gauna savo maišą tuo
+    # pačiu ciklu, ir vaikas negali gauti pasenusio dvibal sio failo iš CDN.
+    mixed_done = mixed_failed = 0
+    for item in mix_declarations():
+        entry = manifest.setdefault(item["key"], {})
+        for variant in rates:
+            part_paths = []
+            for part in item["parts"]:
+                rel = (manifest.get(part) or {}).get(variant)
+                if not rel:
+                    part_paths = []
+                    break
+                part_paths.append(AUDIO / rel)
+            dest_rel = entry.get(variant)
+            dest = AUDIO / dest_rel if dest_rel else AUDIO / variant / f"{sha(item['key'])}.mp3"
+            entry[variant] = str(dest.relative_to(AUDIO))
+            fresh = dest.exists() and dest.stat().st_size > 800
+            # Pasenęs mišinys — kai pasikeitė bent viena dalis, raktas lieka
+            # tas pats, tad `--only-missing` jo nepastebėtų ir vaikas girdėtų
+            # SENĄ repliką (tas pats defektas kaip LL-106 garso vardui). Todėl
+            # mišinys perliejamas, kai bent viena dalis naujesnė už jį.
+            if fresh and part_paths and all(p.exists() for p in part_paths):
+                fresh = dest.stat().st_mtime >= max(p.stat().st_mtime for p in part_paths)
+            if only_missing and fresh:
+                continue
+            if not part_paths:
+                print(f"  FAIL mišinys {item['key']!r}: trūksta replikos įrašo ({variant})")
+                mixed_failed += 1
+                continue
+            if mix_parts(part_paths, dest):
+                mixed_done += 1
+            else:
+                mixed_failed += 1
+    if mixed_done or mixed_failed:
+        print(f"Dvibalsiai įrašai: sugeneruota {mixed_done}, nepavyko {mixed_failed}")
 
     # Failo vardas turi TURINIO maišą: `n/<teksto-hash>-<turinio-hash>.mp3`.
     # Taip pasikeitus balsui ar tempui atsiranda naujas URL, ir nei naršyklė,

@@ -575,9 +575,9 @@
   "n": "n/81ae741b35c4365b-503b83eb.mp3",
   "s": "s/81ae741b35c4365b-3d371d79.mp3"
  },
- "Abu kalba kartu. Žodžiai susilieja — nieko nesupranti.": {
-  "n": "n/8c009d5703a0d4a0-f53998d7.mp3",
-  "s": "s/8c009d5703a0d4a0-59273182.mp3"
+ "Abu kalba kartu. Girdi abu balsus iš karto.": {
+  "n": "n/4e3d5858c09c8b77-f936ce42.mp3",
+  "s": "s/4e3d5858c09c8b77-46d8569b.mp3"
  },
  "Abu kartu": {
   "n": "n/33b9b9c23825b7b4-3ed6d89a.mp3",
@@ -723,6 +723,10 @@
   "n": "n/b5fd747f2a915b8e-c560c1ac.mp3",
   "s": "s/b5fd747f2a915b8e-27c4476d.mp3"
  },
+ "Ar nori žaisti? · Noriu žaisti!": {
+  "n": "n/b37f2fb4120180c9-14805eaa.mp3",
+  "s": "s/b37f2fb4120180c9-7faedec4.mp3"
+ },
  "Ar stiklinės kelias irgi baigsis gamtoje?": {
   "n": "n/1bb5ec81e8be2b76-8239b08a.mp3",
   "s": "s/1bb5ec81e8be2b76-ee6d5cf1.mp3"
@@ -842,6 +846,10 @@
  "Aš turiu kamuolį.": {
   "n": "n/fded94eb13337e2f-4cf2da68.mp3",
   "s": "s/fded94eb13337e2f-2007df24.mp3"
+ },
+ "Aš turiu kamuolį. · Duok man kamuolį.": {
+  "n": "n/dc33e2b523211170-026c1ea9.mp3",
+  "s": "s/dc33e2b523211170-860b0680.mp3"
  },
  "Aštuoni ir keturi yra dvylika.": {
   "n": "n/d72621a20deaef02-f2091c70.mp3",
@@ -1655,6 +1663,18 @@
   "n": "n/70bee4d3d244838c-5ee449a2.mp3",
   "s": "s/70bee4d3d244838c-921433ad.mp3"
  },
+ "Išgirdai abu būdus. Pakaitomis žodžius supratai, o kartu — ne.": {
+  "n": "n/e15be8824941b070-e497dde9.mp3",
+  "s": "s/e15be8824941b070-62b3565b.mp3"
+ },
+ "Išklausei pokalbį pakaitomis. Išbandyk ir „Kartu“.": {
+  "n": "n/3510a41f24bad0bc-7fcbe0bc.mp3",
+  "s": "s/3510a41f24bad0bc-7412e886.mp3"
+ },
+ "Išklausei, kaip skamba „Kartu“. Išbandyk ir „Pakaitomis“.": {
+  "n": "n/cd6b6fa533f06630-6b82f34b.mp3",
+  "s": "s/cd6b6fa533f06630-3e3cc79e.mp3"
+ },
  "Išmesiu": {
   "n": "n/fbb720fdb8de8edc-3605f717.mp3",
   "s": "s/fbb720fdb8de8edc-74ffc54e.mp3"
@@ -2314,6 +2334,10 @@
  "Labas, Matas!": {
   "n": "n/e50765060076e5dd-99e8b715.mp3",
   "s": "s/e50765060076e5dd-993c69cb.mp3"
+ },
+ "Labas, Matas! · Labas, Ieva!": {
+  "n": "n/c5c49cf546e4d141-59fbbaf3.mp3",
+  "s": "s/c5c49cf546e4d141-a1b7f83b.mp3"
  },
  "Laikraštis": {
   "n": "n/0436d858270a59e0-e363fb94.mp3",
@@ -3090,10 +3114,6 @@
  "Perkelk kubelį ir rask kitus užrašus.": {
   "n": "n/7e639dbefe9f2d6f-a4f2ba2e.mp3",
   "s": "s/7e639dbefe9f2d6f-8e77b5f8.mp3"
- },
- "Perskaitei pokalbį pakaitomis. Žodžiai tapo suprantami.": {
-  "n": "n/916cf04feb7e4d7c-ae12f4e2.mp3",
-  "s": "s/916cf04feb7e4d7c-3f4d64d5.mp3"
  },
  "Perskaityk žinutę ir paklausyk, ką mama sako.": {
   "n": "n/c4cb82d9e5ad01e9-84881477.mp3",

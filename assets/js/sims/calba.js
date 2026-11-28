@@ -3407,17 +3407,32 @@ const nezinomasZodis = {
    niekas nekalba du kartu: abi tvarkos pakaitomis lieka skaitomos, o abi
    tvarkos „kartu“ virsta tuo pačiu susiliejusiu ruožu.
 
+   KLausomasis kanalas (LL-225). Būsena „abu kalba kartu“ negroja dviejų
+   įrašų, nes `assets/js/speech.js` turi vieną `<audio>` elementą (LL-145).
+   Todėl kiekviena pora turi SAVO dvibalsį įrašą, kurį `scripts/generate_audio.py`
+   sulieja iš tų pačių replikų (raktas ir dalys — `sim.config.together_audio`,
+   vienas šaltinis abiem pusėms). Vaikas, paspaudęs „Paleisk“ režime „Kartu“,
+   girdi abi replikas TĄ PAČIĄ akimirką — ir negali atskirti, kas ką sako.
+
    Ko modelis nedaro: neklausia vaiko apie jo paties elgesį ir neteisia
    „gerai/blogai“ — vaikas pats girdi ir mato, kuris pokalbis
    suprantamas. Jokio laikmačio ir jokios galutinės klaidos: būdą galima
    perjungti be galo.
 
-   Pažanga žymima įveikus VISĄ juostą pakaitomis (LL-29), o ne po pirmo
-   žodžio; „Iš naujo“ grąžina būseną pagal DABARTINĮ pasirinkimą, o ne
-   praeitą (LL-17). Tekstai imami iš `sim.config` (LL-61), nes juos taria
-   ir rodo tas pats šaltinis. */
+   Pažanga žymima tik tada, kai vaikas išgirdo VISĄ juostą ABIEM būdais
+   (LL-29): vienas būdas be kito neįrodo skirtumo, o modulio branduolys yra
+   būtent palyginimas. „Iš naujo“ grąžina būseną pagal DABARTINĮ
+   pasirinkimą, o ne praeitą (LL-17). Tekstai imami iš `sim.config` (LL-61),
+   nes juos taria ir rodo tas pats šaltinis. */
 
 const PE_STYLE_ID = "cc-pokalbio-eile-style";
+
+/* Tempas, kuriuo grojama juosta. `speech.js` renkasi įrašo variantą pagal
+   `rate <= 0.85` (lėtas `s`), o `generate_audio.py` tempo laiko tas pats
+   šaltinis. 1 klasėje lėtas tempas yra akivaizdžiai aiškesnis, tad juosta
+   grojama `s` variantu — ir pauzė tarp replikų skaičiuojama būtent jam
+   (žr. `tick()`), kad niekas nebūtų nukerpama. */
+const TAPE_RATE = 0.8;
 
 const PE_CSS = `
 .pe-wrap { width: 100%; max-width: 34rem; margin: 0 auto; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
@@ -3487,14 +3502,32 @@ const pokalbioEile = {
     const nameOf = (w) => String((speakers[w] && speakers[w].name) || "").trim();
     const own = (w) => (Array.isArray(lines[w]) ? lines[w].map((t) => String(t ?? "").trim()).filter(Boolean) : []);
 
+    /* Dvibalsiai įrašai. Poros raktas ir dalys imami TIK iš `sim.config`
+       (`together_audio`) — tą patį sąrašą skaito `scripts/generate_audio.py`,
+       kuris iš dalių įrašų sulieja dvibalsį failą. Jei pora čia susidėtų pagal
+       savo taisyklę, o generatorius pagal kitą, `api.speak` prašytų teksto,
+       kurio manifeste nėra, ir vaikas „Kartu“ girdėtų tylą arba naršyklės
+       balsą — o vartai liktų žali. Todėl pora be įrašo yra KLAIDA modeliui, ne
+       tyli atsarginė išeitis (LL-03, LL-37). */
+    const together = (Array.isArray(config.together_audio) ? config.together_audio : [])
+      .map((it) => ({
+        key: String((it && it.key) || "").trim(),
+        parts: (Array.isArray(it && it.parts) ? it.parts : []).map((p) => String(p ?? "").trim()).filter(Boolean),
+      }))
+      .filter((it) => it.key && it.parts.length >= 2);
+
     /* Modelis neturi prasmės be dviejų kalbėtojų, po dvi replikas ir be
-       tekstų: kitaip juosta būtų tuščia, o mygtukai spaustų nieko (LL-03). */
+       tekstų: kitaip juosta būtų tuščia, o mygtukai spaustų nieko (LL-03).
+       Dvibalsių porų turi būti lygiai tiek, kiek porų bus juostoje — kitaip
+       viena akimirka liktų be garso. */
+    const pairCount = Math.min(own("a").length, own("b").length);
     const valid = IDS.every((w) => nameOf(w) && own(w).length >= 2)
+      && together.length >= pairCount
       && ["start", "together", "turns", "done", "again", "play", "reset"].every((k) => say(k))
       && Boolean(String(modes.turns ?? "").trim()) && Boolean(String(modes.together ?? "").trim());
 
     if (!valid) {
-      console.error("[pokalbio-eile] reikia dviejų kalbėtojų su dviem replikomis, „modes“ ir tekstų:", config);
+      console.error("[pokalbio-eile] reikia dviejų kalbėtojų su dviem replikomis, „together_audio“ porų, „modes“ ir tekstų:", config);
       stage.innerHTML = `<p class="error-box">Pokalbio duomenys nesuderinti.</p>`;
       controls.innerHTML = "";
       api.readout("Pokalbio duomenys nesuderinti.");
@@ -3504,25 +3537,29 @@ const pokalbioEile = {
 
     let mode = "pakaitomis";   // 1 parametras: kaip kalba abu
     let first = "a";           // 2 parametras: kas pradeda
-    let step = -1;             // kuri akimirka dabar skamba (pakaitomis)
+    let step = -1;             // kuri akimirka dabar skamba
     let playing = false;
     let reported = false;
+    const heard = new Set();   // kuriuos būdus vaikas jau išklausė iki galo
     const timers = [];
 
     /* Akimirkos — vienintelis modelio išvedimas. Abi tvarkos ima TĄ PATĮ
        keturių replikų pokalbį, todėl žodžių skaičius nepasikeičia: keičiasi
-       tik tai, ar dvi replikos turi tą pačią akimirką. */
+       tik tai, ar dvi replikos turi tą pačią akimirką. `key` yra dvibalsio
+       įrašo manifestinis raktas („kartu“ atveju) — vienintelis kelias, kuriuo
+       `api.speak` gali groti abu balsus. */
     function moments() {
-      const n = Math.min(own("a").length, own("b").length);
+      const n = pairCount;
       if (mode === "kartu") {
         return Array.from({ length: n }, (_, i) => ({
           both: true, who: ["a", "b"], texts: [own("a")[i], own("b")[i]],
+          key: (together[i] && together[i].key) || "",
         }));
       }
       const order = first === "a" ? ["a", "b"] : ["b", "a"];
       const out = [];
       for (let i = 0; i < n; i += 1) {
-        order.forEach((w) => out.push({ both: false, who: [w], texts: [own(w)[i]] }));
+        order.forEach((w) => out.push({ both: false, who: [w], texts: [own(w)[i]], key: "" }));
       }
       return out;
     }
@@ -3644,12 +3681,16 @@ const pokalbioEile = {
           const m = moments()[Number(b.dataset.slot)];
           if (!m) return;
           if (m.both) {
+            /* Įrodymas, o ne paaiškinimas: grojamas BŪTENT šios akimirkos
+               dvibalsis įrašas, kuriame abi replikos prasideda tą pačią
+               akimirką. Paaiškinimas lieka readout eilutėje (LL-247: skaitytojas
+               ir klausytojas gauna tą patį įvykį, o ne skirtingus tekstus). */
             api.readout(say("together"));
-            api.speak(say("together"));
+            api.speak(m.key, { rate: TAPE_RATE });
             return;
           }
           api.readout(`${nameOf(m.who[0])}: ${m.texts[0]}`);
-          api.speak(m.texts[0], { rate: .8 });
+          api.speak(m.texts[0], { rate: TAPE_RATE });
         });
       });
       markNow();
@@ -3665,47 +3706,63 @@ const pokalbioEile = {
       if (!playing) return;
       const list = moments();
       const m = list[step];
-      if (!m) { finish(list.length); return; }
-      api.readout(`${nameOf(m.who[0])}: ${m.texts[0]}`);
-      api.speak(m.texts[0], { rate: .8 });
-      const hold = Math.min(2800, 900 + m.texts[0].length * 55);
+      if (!m) { finish(); return; }
+      /* Kalbantysis įvardijamas TIK ten, kur jis vienas: dvibalsėje
+         akimirkoje „Ieva: Labas, Matas!“ būtų netiesa, o vaikas dar ir
+         perskaitytų repliką, kurios negirdi atskirai. Todėl „kartu“ eilutė
+         pasako, kas kalba, o ne ką kuris sako (LL-247). */
+      api.readout(m.both
+        ? `${m.who.map(nameOf).join(" ir ")} — ${String(modes.together || "").toLowerCase()}`
+        : `${nameOf(m.who[0])}: ${m.texts[0]}`);
+      const body = m.both ? m.texts.reduce((a, b) => (String(a).length >= String(b).length ? a : b)) : m.texts[0];
+      /* Grojamas BŪTENT tos akimirkos įrašas: „kartu“ — dvibalsis failas
+         (abu balsai prasideda tą pačią akimirką), „pakaitomis“ — vienos
+         replikos failas. Abu imami iš `sim.config` raktų, todėl kiekvienas
+         turi savo garso įrašą. */
+      api.speak(m.both ? m.key : body, { rate: TAPE_RATE });
+      /* Pauzė tarp akimirkų. `api.speak` negrąžina trukmės, todėl ji
+         įvertinama iš ILGIAUSIOS tame įraše esančios replikos ilgio (matuota:
+         1 klasės sakinys `n` tempu ≈ 0,19 s raidei). Anksčiau buvo
+         `900 + 55·raidžių` — dvigubai TRUMPIAU už patį įrašą, tad kiekviena
+         replika buvo nukerpama vidury žodžio, o vaikas girdėdavo tik pradžias
+         (dvibalsėje akimirkoje — net pustrečio karto trumpiau). Pauzė niekada
+         trumpesnė už įrašą, o ilgesnė — sąmoningai: tyla tarp replikų yra tai,
+         kas daro eilę girdimą. */
+      const hold = Math.min(7000, 400 + String(body).length * 280);
       timers.push(setTimeout(() => {
         if (!playing) return;
         step += 1;
-        if (step >= list.length) { finish(list.length); return; }
+        if (step >= list.length) { finish(); return; }
         paint();
         tick();
       }, hold));
     }
 
-    /* Tikslas pasiektas DABAR — įveikta visa juosta pakaitomis, o ne po
-       pirmo žodžio (§4, LL-29). */
-    function finish(count) {
+    /* Tikslas pasiektas TIK DABAR ir TIK tada, kai vaikas išgirdo ABU būdus
+       (LL-29, LL-17). Vienas būdas be kito dar neįrodo skirtumo — o skirtumas
+       ir yra modulio branduolys. Todėl „done“ sakoma, kai abi žymos juostoje
+       jau yra; kol trūksta vieno, sakoma, kurio dar reikia. */
+    function finish() {
       playing = false;
       step = -1;
+      if (mode === "kartu") heard.add("kartu"); else heard.add("pakaitomis");
       paint();
-      const text = say("done");
+      const both = heard.has("kartu") && heard.has("pakaitomis");
+      const text = both ? say("done") : say(mode === "kartu" ? "afterTogether" : "afterTurns");
       api.readout(text);
       api.note(text);
       api.speak(text);
-      if (!reported) {
+      if (both && !reported) {
         reported = true;
-        api.progress({ moments: count });
+        api.progress({ heard: [...heard].sort() });
       }
     }
 
     function play() {
       stop();
-      if (mode === "kartu") {
-        /* Garsas negali skambėti dviem balso takeliais, todėl modelis
-           neslepia: žodžių neperskaito, o pasako, kas atsitiko. */
-        const text = say("together");
-        api.readout(text);
-        api.note(text);
-        api.speak(text);
-        paint();
-        return;
-      }
+      /* Abu būdai grojami taip pat: akimirka po akimirkos. Režime „Kartu“
+         kiekviena akimirka yra DVIEJŲ balsų įrašas, režime „Pakaitomis“ —
+         vieno. Skirtumas vaikui girdimas, o ne paaiškinamas. */
       playing = true;
       step = 0;
       api.note("");

@@ -64,7 +64,7 @@
     {
      "id": "07-balsiai-ir-priebalsiai",
      "title": "Kas garsui užstoja kelią",
-     "subtitle": "Oras eina laisvai, o prie kliūties sustoja",
+     "subtitle": "Kelyje kliūtis: oras eina toliau, o kartais sustoja",
      "file": "grade-01/lietuviu-kalba/07-balsiai-ir-priebalsiai.json",
      "minutes": 10,
      "sim": "oro-kelias"

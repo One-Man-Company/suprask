@@ -1681,16 +1681,28 @@ const garsoJuosta = {
 /* Modelis turi VIENĄ kintamąjį (garso kliūtį burnoje) ir du
    NEPRIKLAOMUS požymius, iš kurių visas darbas ir kyla:
      `obstacle` — ar orui kelyje kas nors užstoja (lūpos, dantys, liežuvis);
-     `long`     — ar garsą galima tempti.
+     `long`     — ar garsą galima tempti;
+     `air`      — kas orui nutinka po kliūties: `free` (nieko nebuvo),
+                  `around` (kliūtis yra, bet oras eina toliau — m pro nosį,
+                  s pro plyšį), `blocked` (oras sustoja — k, t).
    Būtent todėl „m“ ir „s“ gali būti ilgi IR turėti kliūtį. Tai
    prieštaraujantis pavyzdys, be kurio modelis neįrodytų nieko (LL-28), o
    klaidinga nuostata „ką galiu tempti, tas balsis“ liktų nepaliesta.
+   Būsenų yra TRYS, ne dvi (LL-238): tekstas „Oras sustojo“ negali būti
+   tariamas garsui, kuris tęsiasi — kitaip vaikas apie tą patį „mmm“ girdi
+   du prieštaraujančius teiginius ir modelis įtvirtina netiesą „kliūtis
+   visada sustabdo orą“. Todėl `underEl`, `api.readout`, klaidų sąrašas ir
+   `api.speak` ima būseną iš `air`, o ne iš dvejetainės `obstacle === "none"`.
+   Krūvos lieka dvi: kliūtis yra arba ne — tai skirstymo požymis, o `air`
+   pasako, kas po kliūties nutinka orui.
    Ekrane kliūtis yra pertvara tarp oro langelių: laisvas kelias užpildo
-   visus šešis, kliūtis sustabdo pusėje. Prieš bandymą pertvara rodo „?“, o
-   ne savo padėtį — kitaip vaikas perskaitytų atsakymą prieš spėjimą
-   (LL-15). Po bandymo ji arba išnyksta (kelias laisvas), arba pastorėja
-   (kliūtis); tekstas po ja pasako, kuri kūno dalis užstoja kelią, todėl
-   forma nėra vienintelis informacijos nešėjas.
+   visus šešis, oras, einantis toliau, — penkis, o sustojęs — tris.
+   Prieš bandymą pertvara rodo „?“, o ne savo padėtį — kitaip vaikas
+   perskaitytų atsakymą prieš spėjimą (LL-15). Po bandymo ji arba išnyksta
+   (kelias laisvas), arba pastorėja (oras sustojo), arba virsta brūkšniuota
+   juosta (oras eina toliau kitu keliu); tekstas po ja pasako, kuri kūno
+   dalis užstoja kelią ir kur oras išeina, todėl forma nėra vienintelis
+   informacijos nešėjas.
    Pavieniai garsai sąmoningai NETARIAMI: sintezatorius „s“ perskaitytų
    kaip raidės vardą „es“ ir sukurtų būtent tą painiavą, kurią modelis
    griauna. Tariami tik sakiniai iš `sim.config.sentences`, o garsą taria
@@ -1713,12 +1725,19 @@ const oroKelias = {
     const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
     const PART_KEYS = ["lips", "teeth", "tongue"];
     const OBSTACLES = new Set(["none"].concat(PART_KEYS));
-    const REQUIRED = ["start", "pick", "test", "free", "blocked", "place", "wrong", "done"];
+    /* Trys oro būsenos (LL-238). `air` yra atskiras laukas, o ne išvedamas
+       iš `long`: ilgis pasako, ar garsą galima tempti, o `air` — kas nutinka
+       orui. Abu sutampa (m, s — ilgi ir oras eina toliau), bet juos sutapatinti
+       reikštų, kad modelis nebegalėtų turėti ilgo garso su kliūtimi. */
+    const AIR = new Set(["free", "around", "blocked"]);
+    const REQUIRED = ["start", "pick", "test", "free", "around", "blocked", "place", "wrong", "done"];
 
     const sounds = raw.map((s) => ({
       sound: String((s && s.sound) ?? "").trim(),
       obstacle: String((s && s.obstacle) ?? "").trim(),
       long: Boolean(s && s.long === true),
+      air: String((s && s.air) ?? "").trim(),
+      via: String((s && s.via) ?? "").trim(),
     }));
 
     let invalid = raw.length < 4;
@@ -1726,6 +1745,7 @@ const oroKelias = {
       if (!s || typeof s.sound !== "string" || !s.sound.trim()) invalid = true;
       if (!s || typeof s.obstacle !== "string" || !OBSTACLES.has(s.obstacle)) invalid = true;
       if (!s || typeof s.long !== "boolean") invalid = true;
+      if (!s || typeof s.air !== "string" || !AIR.has(s.air)) invalid = true;
     });
     const missing = REQUIRED.filter((k) => !String(S[k] ?? "").trim());
     if (!String(piles.free ?? "").trim()) missing.push("piles.free");
@@ -1818,10 +1838,13 @@ const oroKelias = {
       slots.forEach((c, i) => { c.style.background = i < n ? "var(--accent)" : "var(--line)"; });
     }
 
-    /* Trys pertvaros būsenos: „unknown“ — dar nebandyta (klausimas), „free“ —
-       kelias atviras (pertvara išnyksta), „blocked“ — kliūtis (pertvara
-       pastorėja). Spalva niekada nėra vienintelė žinia: po ja esantis tekstas
-       pasako tą patį žodžiais (standartas §4.4). */
+    /* Keturios pertvaros būsenos: „unknown“ — dar nebandyta (klausimas),
+       „free“ — kelias atviras (pertvara išnyksta), „around“ — kliūtis yra,
+       bet oras eina toliau (pertvara virsta brūkšniuota juosta),
+       „blocked“ — oras sustoja (pertvara pastorėja). Spalva niekada nėra
+       vienintelė žinia: po ja esantis tekstas pasako tą patį žodžiais
+       (standartas §4.4), o oro langelių skaičius trečią būseną skiria ir
+       forma. */
     function setGate(state) {
       gateEl.textContent = state === "unknown" ? "?" : "";
       gateEl.style.display = "block";
@@ -1833,6 +1856,11 @@ const oroKelias = {
         gateEl.style.height = "30px";
         gateEl.style.border = "0";
         gateEl.style.background = "var(--ink-soft)";
+      } else if (state === "around") {
+        gateEl.style.width = ".5rem";
+        gateEl.style.height = "30px";
+        gateEl.style.border = "0";
+        gateEl.style.background = "repeating-linear-gradient(to bottom, var(--ink-soft) 0 4px, transparent 4px 8px)";
       } else if (state === "free") {
         gateEl.style.width = "0";
         gateEl.style.height = "0";
@@ -1850,6 +1878,11 @@ const oroKelias = {
         gateEl.style.lineHeight = "20px";
       }
     }
+
+    /* Kiek oro langelių užpildo kiekviena būsena: laisvas kelias — visus,
+       oras, einantis toliau, — penkis (vienas lieka kitoje pusėje), o
+       sustojęs — tris (iki pertvaros ir ne toliau). */
+    const FILL = { free: OK_SLOTS, around: OK_SLOTS - 1, blocked: 3 };
 
     function tileMarkup(i, inBox) {
       const s = sounds[i];
@@ -1932,7 +1965,8 @@ const oroKelias = {
       if (testing) return;
       const s = sounds[picked];
       const free = s.obstacle === "none";
-      const target = free ? OK_SLOTS : 3;
+      const air = s.air;
+      const target = FILL[air];
 
       testing = true;
       setGate("unknown");
@@ -1946,18 +1980,27 @@ const oroKelias = {
         testing = false;
         if (timer) { clearTimeout(timer); timer = null; }
         fill(target);
-        setGate(free ? "free" : "blocked");
+        setGate(air === "free" ? "free" : air === "around" ? "around" : "blocked");
         tested.set(picked, free);
-        underEl.textContent = free
+        underEl.textContent = air === "free"
           ? "Oras ėjo iki galo — kelyje nieko nebuvo."
-          : `Oras sustojo: kelią užstoja ${parts[s.obstacle]}.`;
+          : air === "around"
+            ? `Oras ėjo toliau. Kelią užstoja ${parts[s.obstacle]}, bet oras eina ${s.via}.`
+            : `Oras sustojo: kelią užstoja ${parts[s.obstacle]}.`;
         const guess = guessed.get(picked);
         traceEl.textContent = guess
           ? `Tu spėjai: „${piles[guess]}“. Įvyko: „${piles[free ? "free" : "blocked"]}“.`
           : `Nespėjai. Įvyko: „${piles[free ? "free" : "blocked"]}“.`;
-        api.readout(free ? "Oras ėjo iki galo." : "Oras sustojo ties kliūtimi.");
+        api.readout(air === "free"
+          ? "Oras ėjo iki galo."
+          : air === "around"
+            ? `Oras ėjo toliau ${s.via}.`
+            : "Oras sustojo ties kliūtimi.");
         api.note("Dabar pasirink plytelę ir spausk krūvą, į kurią ją dedi.");
-        say(free ? "free" : "blocked");
+        /* Tariama būsena, o ne krūva: būtent „mmm“ atveju vaikas privalo
+           girdėti, kad oras ėjo toliau — kitaip balsas prieštarauja tekstui
+           (LL-238). */
+        say(air === "free" ? "free" : air === "around" ? "around" : "blocked");
       };
 
       if (reduced) { finish(); return; }
@@ -2012,9 +2055,9 @@ const oroKelias = {
         const facts = wrong.map((i) => {
           const s = sounds[i];
           if (!tested.has(i)) return `„${s.sound}“ — dar neišbandei`;
-          return s.obstacle === "none"
-            ? `„${s.sound}“ — bandyme kelias buvo laisvas`
-            : `„${s.sound}“ — bandyme oras sustojo, kelią užstoja ${parts[s.obstacle]}`;
+          if (s.air === "free") return `„${s.sound}“ — bandyme kelias buvo laisvas`;
+          if (s.air === "around") return `„${s.sound}“ — bandyme oras ėjo toliau ${s.via}`;
+          return `„${s.sound}“ — bandyme oras sustojo, kelią užstoja ${parts[s.obstacle]}`;
         });
         verdictEl.textContent = `${plural(wrong.length)} ne savo krūvoje. ${facts.join("; ")}.`;
         api.readout(`${plural(wrong.length)} ne savo krūvoje.`);
@@ -2029,15 +2072,26 @@ const oroKelias = {
          pavyzdžio nėra — sakoma tiesiai, o ne apsimetama įrodymu. */
       const longFree = sounds.filter((s) => s.obstacle === "none" && s.long).map((s) => s.sound);
       const longBlocked = sounds.filter((s) => s.obstacle !== "none" && s.long).map((s) => s.sound);
+      const around = sounds.filter((s) => s.air === "around").map((s) => s.sound);
+      const stops = sounds.filter((s) => s.air === "blocked").map((s) => s.sound);
       const names = (list) => list.map((x) => `„${x}“`).join(", ");
       verdictEl.textContent = "Tinka: kiekviena plytelė savo krūvoje.";
       if (longFree.length && longBlocked.length) {
-        api.note(`Abiejose krūvose yra garsų, kuriuos gali tempti: „${piles.free}“ — ${names(longFree)}, „${piles.blocked}“ — ${names(longBlocked)}. Todėl ilgis nepasako, kuriai krūvai garsas priklauso.`);
+        api.note(`Abiejose krūvose yra garsų, kuriuos gali tempti: „${piles.free}“ — ${names(longFree)}, „${piles.blocked}“ — ${names(longBlocked)}. Todėl ilgis nepasako, kuriai krūvai garsas priklauso.`
+          + (around.length && stops.length
+            ? ` O kliūtis ne visada sustabdo orą: ${names(around)} oras eina toliau, o ${names(stops)} sustoja.`
+            : ""));
         api.readout("Tinka. Abiejose krūvose yra ilgų garsų.");
       } else {
         console.warn("[oro-kelias] modelyje nėra prieštaraujančio pavyzdžio: ilgų garsų yra tik vienoje krūvoje", { longFree, longBlocked });
         api.note("Tinka: kiekviena plytelė savo krūvoje. Šioje užduotyje ilgi garsai yra tik vienoje krūvoje, todėl ilgis čia dar nieko neįrodo.");
         api.readout("Tinka. Visos plytelės savo krūvose.");
+      }
+      /* Trečios būsenos prieštaravimas: jei kliūtis visada sustabdytų orą,
+         modelis mokytų netiesą. Sakome, kad tokio pavyzdžio nėra, o ne
+         apsimetame, kad jis įrodytas (LL-37). */
+      if (!around.length) {
+        console.warn("[oro-kelias] modelyje nėra „oras eina toliau“ pavyzdžio: visi kliūties garsai sustabdo orą", { sounds });
       }
       if (!reported) {
         reported = true;

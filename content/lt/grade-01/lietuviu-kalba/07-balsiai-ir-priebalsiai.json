@@ -3,33 +3,33 @@
   "grade": 1,
   "strand": "lietuviu-kalba",
   "title": "Kas garsui užstoja kelią",
-  "subtitle": "Oras eina laisvai, o prie kliūties sustoja",
+  "subtitle": "Kelyje kliūtis: oras eina toliau, o kartais sustoja",
   "minutes": 10,
   "outcomes": [
-    "Skiriu garsus pagal tai, ar kelyje yra kliūtis.",
+    "Skiriu garsus pagal kliūtį ir pagal tai, ar oras sustoja.",
     "Paaiškinu, kad garso ilgis nepasako, ar kelyje yra kliūtis.",
     "Sugrupuoju girdimus garsus į dvi krūvas ir pasakau, kuo rėmiausi."
   ],
   "concept": {
     "title": "Kliūtis kelyje",
-    "big_idea": "Garsas eina oru. Kai kelyje nieko nėra, garsas skamba laisvai: aaa, ooo. Kai lūpos, dantys ar liežuvis pastoja kelią, garsas būna triukšmingas. Tada girdisi sss, mmm, k.",
+    "big_idea": "Garsas eina oru. Kai kelyje nieko nėra, oras eina laisvai: aaa, ooo. Kai lūpos, dantys ar liežuvis pastoja kelią, oras eina toliau. Tada girdisi mmm, sss. O k ir t orą visai sustabdo.",
     "steps": [
       "Pasirink garsą ir spausk „Tark ir pūsk“. Žiūrėk, ar oras nueina iki galo, ar sustoja.",
       "Padėk plytelę į krūvą. Paskui palygink: ar abiejose krūvose yra garsų, kuriuos gali tempti?",
-      "Klausykis savo balso: tempti galima ir „mmm“, nors lūpos užsidaro."
+      "Klausykis savo balso: „mmm“ tempiasi, nors lūpos užsidaro. Oras eina per nosį."
     ],
-    "example": "„aaa“ — burna atvira, oras eina laisvai. „sss“ — liežuvis prieina prie dantų, todėl girdisi šlamesys."
+    "example": "„aaa“ — burna atvira, oras eina laisvai. „sss“ — liežuvis prieina prie dantų, oras eina pro plyšį."
   },
   "sim": {
     "component": "oro-kelias",
     "config": {
       "sounds": [
-        { "sound": "a", "obstacle": "none", "long": true },
-        { "sound": "o", "obstacle": "none", "long": true },
-        { "sound": "m", "obstacle": "lips", "long": true },
-        { "sound": "s", "obstacle": "teeth", "long": true },
-        { "sound": "k", "obstacle": "tongue", "long": false },
-        { "sound": "t", "obstacle": "teeth", "long": false }
+        { "sound": "a", "obstacle": "none", "long": true, "air": "free" },
+        { "sound": "o", "obstacle": "none", "long": true, "air": "free" },
+        { "sound": "m", "obstacle": "lips", "long": true, "air": "around", "via": "pro nosį" },
+        { "sound": "s", "obstacle": "teeth", "long": true, "air": "around", "via": "pro plyšį" },
+        { "sound": "k", "obstacle": "tongue", "long": false, "air": "blocked" },
+        { "sound": "t", "obstacle": "teeth", "long": false, "air": "blocked" }
       ],
       "parts": {
         "lips": "lūpos",
@@ -45,6 +45,7 @@
         "pick": "Tark garsą balsu, o delnu jausk orą prie lūpų.",
         "test": "Laikyk garsą ir žiūrėk, ar oras nueis iki galo.",
         "free": "Oras nuėjo iki galo. Kelyje nieko nebuvo.",
+        "around": "Oras ėjo toliau, nors kelyje kliūtis. Jis eina kitu keliu.",
         "blocked": "Oras sustojo. Kelyje yra kliūtis.",
         "place": "Padėk plytelę į krūvą. Tada imk kitą.",
         "wrong": "Ši plytelė ne savo krūvoje. Pažiūrėk, ką rodė bandymas.",
@@ -61,8 +62,8 @@
         "Ne: „mmm“ iš viso negalima tempti"
       ],
       "answer": 1,
-      "hint": "Peržiūrėk bandymą: ar oras ėjo iki galo, kai sakei „mmm“?",
-      "why": "„mmm“ gali tempti, nors lūpos kelyje užsidaro."
+      "hint": "Peržiūrėk bandymą: ką oras veikė, kai sakei „mmm“?",
+      "why": "„mmm“ gali tempti, nors lūpos kelyje užsidaro. Oras išeina pro nosį."
     },
     {
       "q": "Kuris garsas eina laisvu keliu?",
@@ -70,6 +71,13 @@
       "answer": 2,
       "hint": "Rinkis garsą, kurį tariant burna lieka atvira.",
       "why": "Tariant „a“ burna atvira ir orui niekas neužstoja kelio."
+    },
+    {
+      "q": "Kuris garsas turi kliūtį, bet oras vis tiek eina toliau?",
+      "options": ["m", "k", "t"],
+      "answer": 0,
+      "hint": "Klausykis, ar garsas tęsiasi, ar nutrūksta iš karto.",
+      "why": "Tariant „m“ lūpos užsidaro, bet oras išeina pro nosį. Todėl „mmm“ tęsiasi."
     },
     {
       "q": "Kodėl garso „k“ negalima tempti?",
@@ -91,18 +99,19 @@
       ],
       "answer": 1,
       "hint": "Palygink, ką liežuvis veikia tariant kiekvieną garsą.",
-      "why": "Tariant „s“ liežuvį sustabdo dantys, o „a“ — niekas.",
+      "why": "Tariant „s“ liežuvis prieina prie dantų, o „a“ — niekas.",
       "optional": true
     }
   ],
   "reflect": "Kurį garsą gali tempti, bet jis vis tiek turi kliūtį? Pasakyk jį ir pasakyk, kas jam užstoja kelią.",
   "teacher": {
-    "goal": "Skirti balsius ir priebalsius be terminų (D.1.3.1 — slenkstinis šios pasiekimų šeimos lygis, „naudodamasis pagalbine medžiaga“). Vaikas garsus skirsto ne pagal tai, ar juos galima tempti, o pagal tai, ar orui burnoje yra kliūtis. Todėl m, s ir š patenka į „kliūties“ krūvą, nors juos tempti galima — būtent šis prieštaravimas ir yra modulio šerdis. Terminai „balsis“ ir „priebalsis“ palikti šiam blokui: programa prašo skirti garsus jų nevartojant, todėl ekrane krūvos vadinamos vaiko žodžiais.",
-    "prompt": "Kur oras sustoja, o kur nueina iki galo? Parodyk savo balsu ir delnu.",
-    "offline": "Duok vaikui rankinį veidrodėlį ir paprašyk pažiūrėti į savo burną: tariant „aaa“ liežuvis guli apačioje ir nieko neliečia, tariant „sss“ jis prieina prie viršutinių dantų, o tariant „mmm“ lūpos susispaudžia. Tegul sudėlioja raidžių korteles į dvi krūvas pagal tai, ką matė veidrodyje. Pabaigoje paklausk, ar „mmm“ galima tempti, ir kodėl jis vis tiek lieka kliūties krūvoje.",
+    "goal": "Skirti balsius ir priebalsius be terminų (D.1.3.1 — slenkstinis šios pasiekimų šeimos lygis, „naudodamasis pagalbine medžiaga“). Vaikas garsus skirsto ne pagal tai, ar juos galima tempti, o pagal tai, ar orui burnoje yra kliūtis. Todėl m, s ir š patenka į „kliūties“ krūvą, nors juos tempti galima — būtent šis prieštaravimas ir yra modulio šerdis. Antra priešprieša — ar oras po kliūties eina toliau (m pro nosį, s pro plyšį), ar sustoja (k, t): be jos modelis mokytų netiesą „kliūtis visada sustabdo orą“. Terminai „balsis“ ir „priebalsis“ palikti šiam blokui: programa prašo skirti garsus jų nevartojant, todėl ekrane krūvos vadinamos vaiko žodžiais.",
+    "prompt": "Kur oras sustoja, o kur eina toliau? Parodyk savo balsu ir delnu.",
+    "offline": "Duok vaikui rankinį veidrodėlį ir paprašyk pažiūrėti į savo burną: tariant „aaa“ liežuvis guli apačioje ir nieko neliečia, tariant „sss“ jis prieina prie viršutinių dantų, o tariant „mmm“ lūpos susispaudžia. Tegul sudėlioja raidžių korteles į dvi krūvas pagal tai, ką matė veidrodyje. Pabaigoje paklausk, ar „mmm“ galima tempti, ir kodėl jis vis tiek lieka kliūties krūvoje. Tada palikite delną prie lūpų ir palyginkite „mmm“ su „kkk“: kur oras eina toliau, o kur sustoja?",
     "misconceptions": [
       "„Ką galiu tempti, tas balsis.“ Netiesa: m, s, š ir n tęsiasi ilgai, bet kelyje yra kliūtis. Būtent todėl garso ilgis negali būti skirstymo požymis.",
       "„Jei lūpos užsidaro, garsas neina iš viso.“ Tariant m lūpos tikrai užsidaro, o oras išeina pro nosį — todėl garsas girdisi, nors kelias burnoje užtvertas.",
+      "„Kliūtis kelyje visada sustabdo orą.“ Netiesa: m ir s turi kliūtį, bet oras eina toliau — pro nosį arba pro plyšį. Orą sustabdo tik k ir t.",
       "Raidės vardas („es“, „ka“) yra ilgesnis už patį garsą, todėl vaikui atrodo, kad ilgesnis žodis reiškia ilgesnį garsą."
     ]
   },

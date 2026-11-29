@@ -37,6 +37,8 @@ from __future__ import annotations
 import functools
 import http.server
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -252,55 +254,50 @@ with tempfile.TemporaryDirectory() as tmp:
         httpd.server_close()
 
 # ---------------------------------------------------------------------------
-# 18. Tikras `pages.yml` žymės raštas: jis TURI palikti šalutinio poveikio
-#     importą be žymės. Tai ne zondo trūkumas, o matavimo įrodymas — su
-#     taisytu raštu šis lūkštis turi pulti, o ne praeiti tyliai.
+# 18. Tikras `pages.yml` žymėjimas: jis TURI pažymėti visas formas, tarp jų
+#     daugiaeilę, ir NEGALI žymėti komentaro. Nuo #635 žymėjimas nebe `sed`,
+#     o `scripts/js_imports.py --stamp` (vienas šaltinis su vartais), tad
+#     zondas tikrina **tą patį kelią**, kurį naudoja CI.
 # ---------------------------------------------------------------------------
 
 workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-check("18: pages.yml žymės raštas perskaitomas",
-      "find _site/assets/js" in workflow, "raštas yra workflow faile")
+check("18: pages.yml kviečia vieną žymėjimo šaltinį",
+      "scripts/js_imports.py --stamp" in workflow,
+      "python3 scripts/js_imports.py --stamp _site/assets/js --sha \"$SHA\"")
 
-if "find _site/assets/js" in workflow:
-    import subprocess
-    # Imama TIKRA eilutė iš workflow (su `\` tęsiniu), o ne perrašoma zonde:
-    # kitaip zondas tikrintų savo kopiją, o defektas „workflow raštas ir
-    # vartas nesutaria“ liktų nematomas (LL-38 šeima).
-    stamp_cmd = ""
-    lines = workflow.splitlines()
-    for i, line in enumerate(lines):
-        if "find _site/assets/js" in line:
-            parts = [line.strip().rstrip("\\").strip()]
-            j = i + 1
-            while j < len(lines) and lines[j].strip().startswith('"'):
-                parts.append(lines[j].strip().rstrip("\\").strip())
-                j += 1
-            stamp_cmd = " ".join(parts)
-            break
+if "scripts/js_imports.py --stamp" in workflow:
+    import js_imports as ji
+
     with tempfile.TemporaryDirectory() as tmp:
-        # Ta pati struktūra, kurią mato `pages.yml`: `_site/assets/js/*.js`.
-        # Be jos `find _site/assets/js` nieko nerastų ir lūkštis tirtų tuščią
-        # katalogą, t. y. praeitų dėl netinkamos priežasties (LL-37).
+        # Ta pati struktūra, kurią mato `pages.yml`: `_site/assets/js/*.js`,
+        # ir `scripts/` toje pačioje šaknyje (kviečiama repo šaknyje).
+        shutil.copytree(HERE, pathlib.Path(tmp) / "scripts",
+                        ignore=shutil.ignore_patterns("__pycache__"))
         jsdir = pathlib.Path(tmp) / "_site" / "assets" / "js"
         jsdir.mkdir(parents=True)
         js = jsdir / "e.js"
-        # Visos formos, kurios iki #632 krisdavo pro `sed` IR pro vartą.
         js.write_text(
             'import a from "./a.js";\n'
             'import "./bare.js";\n'
             "import './bare2.js';\n"
             'import{A} from"./nospace.js";\n'
-            'import("./dyn.js");\n',
+            'import(\n  "./dyn.js"\n);\n'
+            '// import { old } from "./old.js"\n',
             encoding="utf-8")
-        proc = subprocess.run(["bash", "-c", f"SHA={SHA}; {stamp_cmd}"],
-                              cwd=tmp, capture_output=True, text=True, check=False)
+        proc = subprocess.run(
+            [sys.executable, str(pathlib.Path(tmp) / "scripts" / "js_imports.py"),
+             "--stamp", str(jsdir), "--sha", SHA],
+            cwd=tmp, capture_output=True, text=True, check=False)
         text = js.read_text(encoding="utf-8")
-        got = cp.js_import_stamps(text) if HAS_FN else _missing()
-        check("19: šiandieninis raštas pažymi VISAS importo formas (5/5), "
-              "tarp jų šalutinio poveikio ir be tarpų",
-              got["total"] == 5 and not got["unstamped"],
+        got = cp.js_import_stamps(text)
+        check("19: žymėjimas pažymi VISAS importo formas (5/5), tarp jų "
+              "šalutinio poveikio ir be tarpų",
+              proc.returncode == 0 and got["total"] == 5 and not got["unstamped"],
               f"rc {proc.returncode}, stamped {len(got['stamped'])}/{got['total']}, "
-              f"unstamped {got['unstamped']}")
+              f"unstamped {got['unstamped']}, stderr {proc.stderr.strip()[:90]}")
+        check("20: komentaras su `import … from \"./old.js\"` NEPAŽYMIMAS",
+              "./old.js?v=" not in text,
+              [ln for ln in text.splitlines() if "old.js" in ln][0])
 
 # ---------------------------------------------------------------------------
 

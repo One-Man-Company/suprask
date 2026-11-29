@@ -136,13 +136,29 @@ def main() -> int:
         hit = [m for m in data.get("missing", []) if "nera-tokio.css" in m.get("ref", "")]
         case("K5 lūžęs href", rc == 1 and bool(hit) and hit[0]["file"] == "404.html", f"rc {rc}, radinys {hit[:1]}")
 
-        # K6 — dinaminis importas su šablonu: ne klaida, bet neišmatuota.
+        # K6 — dinaminis importas su **šablonu**: ne klaida, bet neišmatuota.
+        # Nuo #635 skirtumas griežtesnis: `import(`./speech.js`)` be `${…}` turi
+        # **visiškai literalų** kelią, todėl jis tikrinamas kaip paprastas
+        # importas (geriau išmatuota negu „neišmatuota“); `dynamic_template_refs`
+        # skaičiuoja tik tuos, kurių kelio surinkti neįmanoma.
         broken = tmp / "k6"
         shutil.copytree(site, broken)
         edit(broken / "assets" / "js" / "app.js", 'import("./speech.js")', "import(`./speech.js`)")
         rc, data = run(broken)
         case(
-            "K6 šabloninis importas",
+            "K6 literalus šabloninis importas → tikrinamas, ne „neišmatuota“",
+            rc == 0 and data.get("dynamic_template_refs") == 0,
+            f"rc {rc}, neišmatuota {data.get('dynamic_template_refs')}",
+        )
+
+        # K6a — `import(`./${n}.js`)`: kelio surinkti neįmanoma, tad turi būti
+        # pasakyta skaičiumi (LL-37), o ne nutylėta.
+        broken = tmp / "k6a"
+        shutil.copytree(site, broken)
+        edit(broken / "assets" / "js" / "app.js", 'import("./speech.js")', "import(`./${n}.js`)")
+        rc, data = run(broken)
+        case(
+            "K6a šabloninis importas su ${…} → rc 0, neišmatuota 1",
             rc == 0 and data.get("dynamic_template_refs") == 1,
             f"rc {rc}, neišmatuota {data.get('dynamic_template_refs')}",
         )

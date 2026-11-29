@@ -616,6 +616,12 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import js_imports  # noqa: E402  — vienas šaltinis, kas yra importas (LL-260)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "lt"
 GRADES = CONTENT / "grades.json"
@@ -2497,108 +2503,50 @@ CODE_REF = re.compile(r"assets/(?:css|js)/[^?#]+\.(?:css|js)$")
 CODE_LITERAL = re.compile(
     r"""(["'])((?:\./)?assets/(?:css|js)/[^"'?#\s]+\.(?:css|js))((?:\?v=[0-9a-f]{6,40})?)\1""")
 
-# Santykiniai **JS importai** — tai antra kodo nuorodų šeima, kurios aukščiau
+# Santykiniai **JS importai** — antra kodo nuorodų šeima, kurios aukščiau
 # esantys raštai nemato. `REF_ATTR` skaito HTML atributus, `CODE_LITERAL` —
 # scenarijaus literalą HTML puslapyje, o `assets/js/*.js` importai yra
 # trečias kelias: naršyklė juos įkelia (24 šiandien), `pages.yml` jiems deda
-# `?v=`, o `check_published.py` jų nelygino nė vienas.
+# `?v=`.
 #
-# Matuota 2026-11-29 (#632). `pages.yml` žymų `sed` ima tik `from '…'` ir
-# `import('…')` formas, o vartas (`leftover`) — `from`/`import(` su tarpu
-# prieš kabutę. Trys formos krenta pro abu:
-#   `import "./x.js"`        — šalutinio poveikio importas: `sed` jo nemato,
-#                              vartas jo nemato (nėra `from`, o `import` be
-#                              skliausto varto rašte netelpa į `import\(`);
-#   `import './x.js'`        — ta pati forma viengubose kabutėse;
-#   `import{A} from"./x.js"` — be tarpų: `from ` su tarpu `sed` nepagauna,
-#                              o vartas pagauna, tad būtų raudonas tik vartas
-#                              (netinkama kryptis: geriau žymėti negu stabdyti).
-# Pasekmė vaikui: tas failas iki ~10 min. imamas iš GitHub Pages tarpinės
-# atminties, o `_version_of()` vis tiek skelbia „versija <sha>“ — LL-233 ta
-# pati šeima, tik ne HTML nuorodoje, o importe.
-#
-# Raštas sąmoningai platus: kabutė (`"` arba `'`), kelias, **neprivaloma**
-# jau esanti žymė. `?v=` grupė atskirta, kad žymėtos nuorodos nebūtų
-# skaitomos kaip neženklintos (antraip kiekvienas geras importas būtų klaida).
-JS_IMPORT = re.compile(
-    r"""(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)"""
-    r"""(["'])((?:\./|\.\./)[^"']+\.m?js)(\?v=[0-9a-f]{6,40})?\1""")
+# Nuo #635 raštas **nebe kopija čia**: jis gyvena `scripts/js_imports.py`, ir
+# tas pats modulis daro ir žymėjimą (`pages.yml`), ir nuorodų patikrą
+# (`check_refs.py`). Matuota `probe_js_import_forms.py` (16 formų, trys
+# vartai): **šešios formos** buvo matomos skirtingai —
+# `import{a}from"./x.js"` ir `export*from"./x.js"` matė tik `pages.yml`;
+# daugiaeilės formos (`from` eilutės gale, kabutė kitoje) nematė nė vienas
+# žymėjimas; ``import(`./x.js`)`` į vardiklį nepateko, nors sėkmės eilutė
+# sakė „24/24“ (LL-233 / LL-259 / LL-37 tos pačios šeimos).
+JS_IMPORT = None  # raštas gyvena scripts/js_imports.py (LL-260); palikta, kad
+                  # seni zondai, ieškoję `cp.JS_IMPORT`, rastų ir neštuktų.
 
 
 def strip_js_comments(source: str) -> str:
-    """Pašalina `//` ir `/* … */` komentarus, nepaliesdamas eilučių.
+    """`js_imports.mask_comments()` — komentarai tarpais, ilgis nekinta.
 
-    Kodėl to reikia prieš skaitant importus. `JS_IMPORT` ieško `from "…"` ir
-    `import "…"` **tekste**, tad komentaras ar dokumentacijos eilutė su tokiu
-    pačiu raštu atrodytų kaip importas. Matuota 2026-11-29 su tikru repo
-    kodu: `// imported from "./old.js" in v1` duoda `unstamped ["./old.js"]`,
-    t. y. vartas būtų raudonas dėl komentaro — klaidingai raudonas vartas
-    moko jį apeiti (LL-38 atvirkštinė pusė). Būsena `assets/` šiandien tokio
-    komentaro neturi (`grep` → 0), todėl defektas latentinis, o ne matomas;
-    būtent tokie ir nutinka vėliau.
-
-    Kabutės saugomos (`"` `'` ir `` ` ``), kad komentaro ženklas eilutėje
-    (`"http://…"`) nebūtų palaikytas komentaro pradžia. Šabloninės eilutės
-    su `${…}` čia neskaidomos: importo specifikacijoje jų nebūna, o jei
-    atsirastų — `JS_IMPORT` jos vis tiek nepagaus.
+    Skirtumas nuo ankstesnės versijos, kuri komentarus **šalino**: pašalinus
+    pozicijos pasistumia, tad pagal radinio poziciją `?v=` atsidurtų kitame
+    importe, o eilučių numeriai pranešimuose — ne toje eilutėje (LL-21).
     """
-    out: list[str] = []
-    i, n = 0, len(source)
-    quote: str | None = None
-    while i < n:
-        ch = source[i]
-        nxt = source[i + 1] if i + 1 < n else ""
-        if quote:
-            out.append(ch)
-            if ch == "\\" and i + 1 < n:
-                out.append(nxt)
-                i += 2
-                continue
-            if ch == quote:
-                quote = None
-            i += 1
-            continue
-        if ch in "\"'`":
-            quote = ch
-            out.append(ch)
-            i += 1
-            continue
-        if ch == "/" and nxt == "/":
-            while i < n and source[i] != "\n":
-                i += 1
-            continue
-        if ch == "/" and nxt == "*":
-            i += 2
-            while i + 1 < n and not (source[i] == "*" and source[i + 1] == "/"):
-                i += 1
-            i += 2
-            continue
-        out.append(ch)
-        i += 1
-    return "".join(out)
+    return js_imports.mask_comments(source)
 
 
 def js_import_stamps(source: str) -> dict:
     """Kiekvieno santykinio JS importo žymė viename faile (LL-259).
 
-    Grąžina `stamped` (jau turi `?v=`), `unstamped` (neturi), `total` ir
-    `versions` (skirtingos rastos žymės). Žymė saugoma atskirai nuo kelio:
-    14 lūkštis tikrina, ar visi importai iš to paties commit'o, o kelias be
-    `?v=` yra tas, kurį vaikas atpažintų ekrane.
+    Grąžina `stamped` (jau turi `?v=`), `unstamped` (neturi), `total`,
+    `versions` (skirtingos rastos žymės) ir `unmeasured` (šabloniniai
+    importai, kurių pažymėti neįmanoma). Žymė saugoma atskirai nuo kelio:
+    `probe_js_import_stamps` tikrina, ar visi importai iš to paties commit'o,
+    o kelias be `?v=` yra tas, kurį vaikas atpažintų ekrane.
+
+    Skaičiuoja `js_imports.scan()` — vienas šaltinis visiems trims vartams
+    (`probe_js_import_forms.py` saugo, kad jie vėl neišsiskirtų).
     """
-    stamped: list[str] = []
-    unstamped: list[str] = []
-    versions: set[str] = set()
-    for match in JS_IMPORT.finditer(strip_js_comments(source)):
-        spec = match.group(2)
-        if match.group(3):
-            stamped.append(spec)
-            versions.add(match.group(3)[3:])
-        else:
-            unstamped.append(spec)
-    return {"stamped": stamped, "unstamped": unstamped,
-            "versions": sorted(versions),
-            "total": len(stamped) + len(unstamped)}
+    got = js_imports.scan(source)
+    return {"stamped": got["stamped"], "unstamped": got["unstamped"],
+            "versions": got["versions"], "total": got["total"],
+            "unmeasured": got["unmeasured"]}
 
 
 def js_import_versions_all() -> dict:
@@ -2620,6 +2568,7 @@ def js_import_versions_all() -> dict:
     unstamped: list[str] = []
     measured = True
     versions: set[str] = set()
+    unmeasured: list[str] = []
     for rel in paths:
         status, blob = fetch_answer(LIVE_ROOT + rel, attempts=1)
         if status != "ok" or blob is None:
@@ -2629,6 +2578,7 @@ def js_import_versions_all() -> dict:
         stamped += [f"{rel}: {p}" for p in got["stamped"]]
         unstamped += [f"{rel}: {p}" for p in got["unstamped"]]
         versions |= set(got["versions"])
+        unmeasured += [f"{rel}: {p}" for p in got.get("unmeasured", [])]
     return {
         "measured": measured,
         "stamped": stamped,
@@ -2636,6 +2586,11 @@ def js_import_versions_all() -> dict:
         "versions": sorted(versions),
         "refs": len(stamped) + len(unstamped),
         "files": len(paths),
+        # Šabloniniai importai (`import(`./${n}.js`)`): kelias surenkamas
+        # vykdymo metu, tad `?v=` jiems neįmanoma. Jie negali būti tyliai
+        # neišmesti, nei įskaityti į vardiklį (LL-37): „24/24“ turi reikšti
+        # „24 iš 24 pamatuotų“, o ne „24 iš 24, kuriuos pavyko perskaityti“.
+        "unmeasured": unmeasured,
     }
 
 
@@ -3296,7 +3251,7 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
     # `pages.yml` rašte), o defektas — tas pats kaip LL-233.
     js_stamps = js_import_versions_all() if live_bytes_ok else {
         "measured": False, "stamped": [], "unstamped": [], "versions": [],
-        "refs": 0, "files": 0,
+        "refs": 0, "files": 0, "unmeasured": [],
     }
 
     # Garsas: manifestas lyginamas aukščiau, bet failai — ne. Be šios dalies
@@ -3412,6 +3367,7 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
         "js_import_files": js_stamps["files"],
         "js_import_stamped": js_stamps["stamped"],
         "js_import_unstamped": js_stamps["unstamped"],
+        "js_import_unmeasured": js_stamps["unmeasured"],
         "js_import_measured": js_stamps["measured"],
         "live_version": shell["live_version"],
         "repo_version": shell["repo_version"],
@@ -3726,9 +3682,19 @@ def verdict(data: dict) -> dict:
         reasons.append(
             f"{len(js_unstamped)} JS importas be `?v=` "
             f"({', '.join(js_unstamped[:3])}) — naršyklė gali imti seną failą")
+    # Šabloniniai importai: `?v=` jiems neįmanoma, tad tai ne „trūksta žymės“,
+    # o **neišmatuota sritis**. Vardiklis „N/M“ be jų būtų tyli riba (LL-37):
+    # „24/24“ skaitytųsi kaip visa svetainė, nors vienas importas liko už
+    # matavimo. Pranešama kaip atskira priežastis, kurią taiso autorius
+    # (perrašyti į statinį importą), o ne publikavimas.
     elif (data.get("js_import_measured") is False
           and data.get("bytes_checked") and data.get("live_measured")):
         reasons.append("JS importų žymų patikra neįvyko")
+    js_unmeasured = data.get("js_import_unmeasured") or []
+    if js_unmeasured:
+        reasons.append(
+            f"{len(js_unmeasured)} šabloninis JS importas (neišmatuota, "
+            f"`?v=` neįmanoma): {', '.join(js_unmeasured[:3])}")
     if data.get("shell_unreachable"):
         reasons.append(f"{len(data['shell_unreachable'])} nepasiekiamas kodas")
     audio = data.get("audio") or {}
@@ -4194,6 +4160,13 @@ def main() -> int:
         print(f"JS IMPORTAS BE `?v=` — naršyklė gali imti seną failą "
               f"({len(data['js_import_unstamped'])}): "
               f"{', '.join(data['js_import_unstamped'][:6])}")
+    if data.get("js_import_unmeasured"):
+        # LL-37 / LL-261: šabloninis importas, kurio `?v=` neįmanoma pridėti.
+        # Spausdinama atskirai, nes tai **neišmatuota sritis**, o ne defektas,
+        # kurį taiso publikavimas — autorius turi perrašyti į statinį importą.
+        print(f"ŠABLONINIS JS IMPORTAS — `?v=` neįmanoma, liko už matavimo "
+              f"({len(data['js_import_unmeasured'])}): "
+              f"{', '.join(data['js_import_unmeasured'][:6])}")
     audio = data.get("audio") or {}
     if audio.get("total"):
         kind = "mėginys" if audio.get("sampled") else "visi"

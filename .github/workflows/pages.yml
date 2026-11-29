@@ -44,25 +44,24 @@ jobs:
           SHA="${GITHUB_SHA:0:8}"
           sed -i "s|href=\"./assets/css/main.css\"|href=\"./assets/css/main.css?v=$SHA\"|" _site/index.html
           sed -i "s|src=\"./assets/js/app.js\"|src=\"./assets/js/app.js?v=$SHA\"|" _site/index.html
-          # Kabutė sugriebiama kaip atskira grupė ir grąžinama ta pati (\2),
-          # todėl raštas tinka ir `from './x.js'`, ir `from "./x.js"`,
-          # ir `import('./x.js')`. Anksčiau buvo ieškoma tik dvigubų kabučių,
-          # todėl viengubos likdavo be žymos (LL-38: vartai nemato standarto).
-          #
-          # Nuo #632 (LL-259) raštas dengia **visas** importo formas, nes trys
-          # iš jų anksčiau krisdavo pro abu — pro šį `sed` ir pro `leftover`
-          # vartą, tad publikavimas likdavo žalias:
-          #   `import "./x.js"`        — šalutinio poveikio importas (nėra
-          #                              `from`, todėl pirmas raštas jo nematė,
-          #                              o vartas ieškojo `import(` su skliaustu);
-          #   `import './x.js'`        — ta pati forma viengubose kabutėse;
-          #   `import{A} from"./x.js"` — be tarpų (`from ` su tarpu nepagaudavo).
-          # Dabar imamas pats kabutėse esantis kelias: `"…"` arba `'…'`, kuris
-          # prasideda `./` ir baigiasi `.js`, ir **tik** tiems, kurie eina po
-          # `import`, `from` arba `import(`. Priešingu atveju `?v=` būtų
-          # prirašyta ir komentare, ir eilutėje, kuri nėra importas.
-          find _site/assets/js -name "*.js" -print0 | xargs -0 -r sed -i -E \
-            "s#((^|[^A-Za-z0-9_\$])(import|from)[[:space:]]*\(?[[:space:]]*)(['\"])(\./[^'\"]+\.js)\4#\1\4\5?v=$SHA\4#g"
+          # Santykiniai importai (`assets/js/*.js` → kitas `.js`) žymimi
+          # **vienu šaltiniu** — `scripts/js_imports.py`. Nuo #635 jis keičia
+          # du ankstesnius raštus (`sed` žymėjimą ir `leftover` `grep` vartą),
+          # kurie buvo to paties rašto kopijos ir išsiskyrė. Matuota
+          # `probe_js_import_forms.py` (16 formų × trys vartai):
+          #   `import{a}from"./x.js"`, `export*from"./x.js"`,
+          #   `export{a}from"./x.js"`  — galiojantis JS, kurio `check_refs.py`
+          #     nematė, tad importas į nieką likdavo nežymimas (baltas puslapis);
+          #   daugiaeilė `import { a } from` / eilutės gale — `sed` dirba
+          #     eilutėmis, tad žymė neatsirasdavo nė vienam;
+          #   komentaras `// imported from "./old.js"` — `sed` jį **pažymėdavo**
+          #     taip, lyg tai būtų kodas.
+          # `--stamp` yra ir žymėjimas, ir vartas: jei liko nepažymėtas
+          # importas arba yra šabloninis (``${…}``), kurio `?v=` neįmanoma
+          # pridėti, jis kerta rc 1. Todėl atskiras `leftover` `grep` pašalintas
+          # — du slenksčiai tame pačiame žingsnyje galėjo pasakyti du skirtingus
+          # dalykus (LL-261).
+          python3 scripts/js_imports.py --stamp _site/assets/js --sha "$SHA"
           # Kodo nuorodos, sudarytos SCENARIJUMI, o ne atributu. `404.html`
           # rašo `css.href = root + "assets/css/main.css"` — dviejų kietai
           # įrašytų `sed` raštų aukščiau jiems nepakliūna, `assets/js` vartas
@@ -74,21 +73,13 @@ jobs:
           # atributams, tad antras kartas žymės nebesudvigubina.
           find _site -maxdepth 1 -name "*.html" -print0 | xargs -0 -r sed -i -E \
             "s#(['\"])((\./)?assets/(css|js)/[^'\"?#[:space:]]+\.(css|js))\1#\1\2?v=$SHA\1#g"
-          # Vartai: jei bent vienas santykinis importas liko be žymos, publikavimas
-          # stabdomas. Kitaip deploy būtų žalias, o vaikas iki ~10 min. matytų seną
-          # JS — ir nė viena patikra to nepasakytų.
-          #
-          # Vartas skaito **tą pačią formų šeimą kaip `sed` aukščiau** (LL-259):
-          # trys formos anksčiau krisdavo pro abu — šalutinio poveikio
-          # `import "./x.js"`, ta pati forma viengubose kabutėse ir `from"./x.js"`
-          # be tarpų. Sąrašas sąmoningai ne siauresnis už `sed`, kad vartas
-          # nematytų mažiau, negu žymi žymėjimas.
-          leftover=$(grep -rnE "(import|from)[[:space:]]*\(?[[:space:]]*['\"\`]\./[^'\"\`]+\.js['\"\`]" _site/assets/js --include="*.js" || true)
-          if [ -n "$leftover" ]; then
-            echo "::error::Santykinis importas be ?v= — naršyklė ims seną failą:"
-            echo "$leftover"
-            exit 1
-          fi
+          # Vartai: importai jau patikrinti `js_imports.py --stamp` aukščiau —
+          # ta pati komanda, kuri žymi, kerta rc 1, jei liko nepažymėtas
+          # importas arba yra šabloninis (``${…}``), kurio `?v=` neįmanoma
+          # pridėti. Todėl `leftover` `grep` pašalintas: jis buvo **siauresnis**
+          # už žymėjimą ir platesnis negu reikia (matavo ir komentarus), tad
+          # du slenksčiai tame pačiame žingsnyje galėjo pasakyti du skirtingus
+          # dalykus (LL-260). Lieka vienas šaltinis: `scripts/js_imports.py`.
           # Vartai `index.html` KODO NUORODOMS. Du `sed` aukščiau yra kietai
           # įrašyti (`main.css`, `app.js`), o `assets/js` vartas aukščiau
           # skaito tik JS **importus**. Todėl trečia nuoroda (naujas stilius,

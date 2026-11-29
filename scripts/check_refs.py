@@ -42,21 +42,24 @@ import pathlib
 import re
 import sys
 
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import js_imports  # noqa: E402  — vienas šaltinis, kas yra importas (LL-260)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # `href="x"` ir `src='x'` — abi kabutės, nes HTML leidžia abi.
 MARKUP_REF = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']+)["']""")
-# `import a from "x"`, `import {a, b} from "x"`, `import "x"`, `export … from "x"`.
-# Kabutė imama kaip grupė, o ne rašoma dviem raštais: LL-38 šeima — vartai,
-# kurie atpažįsta vieną formą ir tyliai praleidžia kitą.
-STATIC_REF = re.compile(
-    r"""\b(?:import|export)\s+(?:[^"';\n]*?\bfrom\s*)?["']([^"']+)["']"""
-)
-DYNAMIC_REF = re.compile(r"""\bimport\s*\(\s*["']([^"']+)["']\s*\)""")
-# Dinaminis importas su šablonu (``import(`./x.js`)``) — ne klaida, bet
-# neišmatuota: toks taikinys surenkamas vykdymo metu. Skaičiuojamas atskirai,
-# kad aprėptis būtų pasakyta skaičiumi, o ne nutylėta (LL-37).
-DYNAMIC_TEMPLATE = re.compile(r"""\bimport\s*\(\s*`""")
+# Statiniai ir dinaminiai importai skaitomi **vienu** raštu iš `js_imports.py`,
+# o ne kopija čia. Matuota 2026-11-29 (#635, `probe_js_import_forms.py`):
+# šio failo senasis `STATIC_REF` nematė `import{a}from"./x.js"`,
+# `export*from"./x.js"` ir `export{a}from"./x.js"` — trys galiojančios JS
+# formos, kurias naršyklė įkelia, tad importas į nieką likdavo nežymimas
+# (LL-167 baltas puslapis), o deploy žalias. Rašto kopija išsiskyrė nuo
+# `check_published.py` ir nuo `pages.yml` — trys vartai, trys aibės (LL-260).
+# Dinaminis šablonas (``import(`./x.js`)``) — atskirai, nes jo taikinys
+# surenkamas vykdymo metu (skaičiuojamas, ne tikrinamas).
 CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""")
 
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.\-]*:")
@@ -104,37 +107,17 @@ def scan(root: pathlib.Path) -> tuple[list[dict], int, int]:
     checked = 0
     unmeasured = 0
 
-    files: list[tuple[pathlib.Path, re.Pattern]] = []
-    for html in root_html(root):
-        files.append((html, MARKUP_REF))
-    for js in sorted((root / "assets").rglob("*.js")):
-        files.append((js, STATIC_REF))
-        files.append((js, DYNAMIC_REF))
-        # Šabloninius importus skaičiuojame **kartą** per failą, ne per raštą:
-        # failas patenka į sąrašą du kartus (statinis + dinaminis), o dvigubas
-        # skaičius praneštų aprėptį, kurios nėra (LL-21).
-        try:
-            text = js.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        unmeasured += len(DYNAMIC_TEMPLATE.findall(text))
-    for css in sorted((root / "assets").rglob("*.css")):
-        files.append((css, CSS_URL))
+    def report(path: pathlib.Path, ref: str, why: str) -> None:
+        rel = str(path.relative_to(root))
+        missing.append({"file": rel, "line": 0, "ref": ref, "why": why})
 
-    for path, pattern in files:
+    for html in root_html(root):
         try:
-            text = path.read_text(encoding="utf-8")
-        except OSError as exc:  # sugadintas failas neturi tapti tylia žalia
-            missing.append(
-                {
-                    "file": str(path.relative_to(root)),
-                    "line": 0,
-                    "ref": "",
-                    "why": f"failo nepavyko perskaityti: {exc}",
-                }
-            )
+            text = html.read_text(encoding="utf-8")
+        except OSError as exc:
+            report(html, "", f"failo nepavyko perskaityti: {exc}")
             continue
-        for m in pattern.finditer(text):
+        for m in MARKUP_REF.finditer(text):
             raw = m.group(1)
             if not is_local(raw):
                 continue
@@ -142,17 +125,55 @@ def scan(root: pathlib.Path) -> tuple[list[dict], int, int]:
             if target is None:
                 continue
             checked += 1
-            base = root if target.startswith("/") else path.parent
-            resolved = (base / target.lstrip("/")).resolve()
-            if not resolved.exists():
+            base = root if target.startswith("/") else html.parent
+            if not (base / target.lstrip("/")).resolve().exists():
                 line = text.count("\n", 0, m.start()) + 1
                 missing.append(
-                    {
-                        "file": str(path.relative_to(root)),
-                        "line": line,
-                        "ref": raw,
-                        "why": "nėra tokio failo repo",
-                    }
+                    {"file": str(html.relative_to(root)), "line": line,
+                     "ref": raw, "why": "nėra tokio failo repo"}
+                )
+
+    for js in sorted((root / "assets").rglob("*.js")):
+        try:
+            text = js.read_text(encoding="utf-8")
+        except OSError as exc:
+            report(js, "", f"failo nepavyko perskaityti: {exc}")
+            continue
+        # Vienas šaltinis (`js_imports.find_imports`), ne rašto kopija: forma,
+        # kurios šis vartas nemato, importą į nieką praleistų tyliai (LL-167).
+        for item in js_imports.find_imports(text):
+            ref = item.path
+            if not is_local(ref):
+                continue
+            checked += 1
+            if not (js.parent / ref).resolve().exists():
+                line = text.count("\n", 0, item.start) + 1
+                missing.append(
+                    {"file": str(js.relative_to(root)), "line": line,
+                     "ref": ref, "why": "nėra tokio failo repo"}
+                )
+        unmeasured += len(js_imports.unmeasured_templates(text))
+
+    for css in sorted((root / "assets").rglob("*.css")):
+        try:
+            text = css.read_text(encoding="utf-8")
+        except OSError as exc:
+            report(css, "", f"failo nepavyko perskaityti: {exc}")
+            continue
+        for m in CSS_URL.finditer(text):
+            raw = m.group(1)
+            if not is_local(raw):
+                continue
+            target = rel_target(raw)
+            if target is None:
+                continue
+            checked += 1
+            base = root if target.startswith("/") else css.parent
+            if not (base / target.lstrip("/")).resolve().exists():
+                line = text.count("\n", 0, m.start()) + 1
+                missing.append(
+                    {"file": str(css.relative_to(root)), "line": line,
+                     "ref": raw, "why": "nėra tokio failo repo"}
                 )
     return missing, checked, unmeasured
 
@@ -164,17 +185,13 @@ def reachable_js(root: pathlib.Path) -> tuple[list[str], int]:
     for js in js_files:
         text = js.read_text(encoding="utf-8", errors="replace")
         deps: list[pathlib.Path] = []
-        for pattern in (STATIC_REF, DYNAMIC_REF):
-            for m in pattern.finditer(text):
-                raw = m.group(1)
-                if not is_local(raw):
-                    continue
-                target = rel_target(raw)
-                if target is None:
-                    continue
-                resolved = (js.parent / target).resolve()
-                if resolved.suffix == ".js":
-                    deps.append(resolved)
+        for item in js_imports.find_imports(text):
+            ref = item.path
+            if not is_local(ref):
+                continue
+            resolved = (js.parent / ref).resolve()
+            if resolved.suffix in {".js", ".mjs"}:
+                deps.append(resolved)
         graph[js.resolve()] = deps
 
     entries: list[pathlib.Path] = []

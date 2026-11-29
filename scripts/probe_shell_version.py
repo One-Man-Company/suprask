@@ -145,6 +145,11 @@ def site_from_repo(tmp: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path]:
         shutil.copy2(ROOT / name, site / name)
     for rel in ("assets/css", "assets/js"):
         shutil.copytree(ROOT / rel, site / rel, dirs_exist_ok=True)
+    # Nuo #635 `pages.yml` žymėjimas kviečia `scripts/js_imports.py` repo
+    # šaknyje, o ne `sed`. Be `scripts/` veidrodis duotų rc 2 („no such file“),
+    # t. y. zondas matuotų savo paties katalogo trūkumą, ne workflow elgseną.
+    shutil.copytree(HERE, tmp / "scripts", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
     return site, site
 
 

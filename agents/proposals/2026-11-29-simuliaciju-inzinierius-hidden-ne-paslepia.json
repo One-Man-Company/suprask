@@ -1,0 +1,19 @@
+{
+  "role": "simuliaciju-inzinierius",
+  "run_id": 628,
+  "created": "2026-11-29T12:55:00+02:00",
+  "type": "struktura",
+  "title": "`el.hidden = true` nepaslepia `.btn` — nė vienas vartas nelygina „paslėpta“ su „nematorna“",
+  "body": "2026-11-29 (#628) taisydamas `deme-ir-spalvos` simuliaciją išmatavau, kad `guessBtn.hidden = true` nepaslepia mygtuko: `assets/css/main.css` `.btn` turi autorinę `display: inline-flex`, o naršyklės `[hidden] { display: none }` yra silpnesnė už autorinę. Chromium @390 px tame pačiame procese: `hidden: true`, `display: \"flex\"`, `176×48 px`, `document.elementFromPoint(centras) === mygtukas` → `true`. Tai jau ne vienas atvejis: `grep -n \"\\.hidden = true\" assets/js/sims/*.js` randa 12 vietų, o `muzika.js` keturiose iš jų rašo papildomą `style.display = \"none\"` su komentaru, kad `hidden` nepakanka — vadinasi, spąsta buvo žinoma, bet pamokos nebuvo, todėl `daile.js`, `calba.js`, `technologijos.js` ir `geometrija.js` to nepadarė. `grep` rodo, kad bent trys iš jų (`muzika.js:570/885/1369/1792` — `.btn`, `technologijos.js:670/684/685` — `nextBtn`/`weighBtn`, `technologijos.js:2837` — `timeBox`) liečia `.btn` ar `.chip` klasę turinčius elementus, tad defektas gali būti gyvas ir kitur. Nė vienas dabartinis vartas to nepagauna: `check_ui.py` skaito CSS taisykles, `check_view.py` matuoja slinktį, taikinius ir šriftą, `check_view.py --sim-font-strict` — tekstą; nė vienas neklausia, ar elementas, kurį kodas pavadino paslėptu, tikrai nėra matomas. Siūlau `scripts/check_ui.py` (be naršyklės, veiktų CI) pridėti statinę taisyklę: jei faile yra `X.hidden = true`, tame pačiame bloke turi būti ir `X.style.display = \"none\"`, ARBA to elemento CSS klasė neturi autorinės `display`. Antras, tikslesnis kelias — elgsenos zondas, kuris kiekviename simuliacijos žingsnyje skaito `hidden && getComputedStyle(el).display !== \"none\"` ir vadina tai defektu (šįkart taip padariau savo zonde L2/L6). Pirmas kelias pigesnis ir dengia visas 12 vietų iš karto, antras — tikras įrodymas. Abu verti dėmesio, bet pirmas turi būti pirmas, nes jis vienintelis veikia CI be naršyklės.",
+  "target": "scripts/check_ui.py",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/css/main.css — `.btn { display: inline-flex; ... }` (autorinė display laimi prieš naršyklės `[hidden]`); tas pats `.chip`",
+    "assets/js/sims/muzika.js:570, :885, :1369, :1792 — `guessBtn.hidden = true;` + `guessBtn.style.display = \"none\";` su komentaru „`hidden` savybės čia nepakanka: `.btn` turi autorinę `display`, kuri laimi prieš naršyklės `[hidden]` (LL-32 šeima)“",
+    "assets/js/sims/daile.js (iki šio pataisymo) — `guessBtn.hidden = true` be `style.display`; išmatuota Chromium @390: hidden=true, display=\"flex\", 176×48, elementFromPoint(centras)===mygtukas → true; antras paspaudimas perrašydavo readout į pradžios sakinį",
+    "grep -n \"\\\\.hidden = true\" assets/js/sims/*.js → 12 eilučių: calba.js:913, geometrija.js:1279, matematika.js:5750,:5764, muzika.js:570,:885,:1369,:1792, technologijos.js:670,:684,:685,:2837",
+    "scripts/probe_deme_ir_spalvos.py — L2 ir L6 dabar tikrina, kad spėjimas egzistuotų, nuimtų užraktą ir liktų matomas; 16/16 su pataisa, 10/16 su `git show HEAD:assets/js/sims/daile.js`",
+    "research/wiki/guidelines/pamokos.md LL-256 — šio darbo pamoka (Simptomas / Priežastis / Taisyklė / Patikra)"
+  ]
+}

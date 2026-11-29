@@ -1479,6 +1479,18 @@
   "n": "n/eb0c1d2be67663a5-bb65b677.mp3",
   "s": "s/eb0c1d2be67663a5-83c58475.mp3"
  },
+ "Forma": {
+  "n": "n/735c9686fc9378a1-5005e9b0.mp3",
+  "s": "s/735c9686fc9378a1-1cea765a.mp3"
+ },
+ "Forma liko ta pati — keitėsi tik spalva.": {
+  "n": "n/6f9f55075e7168ab-36abe34c.mp3",
+  "s": "s/6f9f55075e7168ab-2a03b764.mp3"
+ },
+ "Forma nepakito nė vienu tašku.": {
+  "n": "n/14332e8e45a97b65-3d3875ec.mp3",
+  "s": "s/14332e8e45a97b65-3eb7634c.mp3"
+ },
  "Formą ledui davė indas, o ne vandens kiekis.": {
   "n": "n/23f2e36b0e17ffda-6f671bd4.mp3",
   "s": "s/23f2e36b0e17ffda-bdb49d4b.mp3"
@@ -1891,9 +1903,9 @@
   "n": "n/7e2bd7e24cd527c5-345323a6.mp3",
   "s": "s/7e2bd7e24cd527c5-e4d81404.mp3"
  },
- "Kas pasikeis: formos ar nuotaika? Pasakyk, tada keisk.": {
-  "n": "n/4d4a059e036dc52a-2292c4c0.mp3",
-  "s": "s/4d4a059e036dc52a-746b3262.mp3"
+ "Kas pasikeis: forma ar spalva? Pirma spėk.": {
+  "n": "n/dc690b990d5421f2-5813b9ff.mp3",
+  "s": "s/dc690b990d5421f2-c9b70530.mp3"
  },
  "Kas skaito?": {
   "n": "n/6eafab6b6c189196-153e66e3.mp3",
@@ -2959,6 +2971,14 @@
   "n": "n/e4ff17609ce48006-064c37ee.mp3",
   "s": "s/e4ff17609ce48006-c893f127.mp3"
  },
+ "Pasikeitė spalva, o forma liko ta pati.": {
+  "n": "n/bcdedb6de70e3d19-165fddfa.mp3",
+  "s": "s/bcdedb6de70e3d19-c53403e8.mp3"
+ },
+ "Pasikeitė tik užpildas.": {
+  "n": "n/34d8b4041ab57b09-ac014acd.mp3",
+  "s": "s/34d8b4041ab57b09-b304d244.mp3"
+ },
  "Pasirink bendruomenę.": {
   "n": "n/275639077a24abba-1c44dffa.mp3",
   "s": "s/275639077a24abba-a07b4bec.mp3"
@@ -3294,6 +3314,10 @@
  "Pirma spėk, tada rinkis požymį.": {
   "n": "n/7ab89026461727d3-52b88b3e.mp3",
   "s": "s/7ab89026461727d3-1efeab8b.mp3"
+ },
+ "Pirma spėk, tada rinkis spalvą.": {
+  "n": "n/de3c707866fea3a3-d69f003d.mp3",
+  "s": "s/de3c707866fea3a3-69837ea3.mp3"
  },
  "Pirma spėk. Tada dėk ant svarstyklių.": {
   "n": "n/99bab1d18f71938b-bf127f46.mp3",
@@ -3883,6 +3907,10 @@
   "n": "n/60be12bf25a6cd50-aa12c32f.mp3",
   "s": "s/60be12bf25a6cd50-d7ba154d.mp3"
  },
+ "Spalva": {
+  "n": "n/50f3285285efcd64-cf75ad7e.mp3",
+  "s": "s/50f3285285efcd64-24a4df05.mp3"
+ },
  "Spaudei silpnai. Linija tokia pati plati, tik šviesesnė.": {
   "n": "n/47aaa7daa88c2fa1-cf732379.mp3",
   "s": "s/47aaa7daa88c2fa1-449b0b3b.mp3"
@@ -3902,6 +3930,10 @@
  "Spausk paveikslėlį ir paklausyk žodžio.": {
   "n": "n/050db6f27be6c9b7-ccf54bb1.mp3",
   "s": "s/050db6f27be6c9b7-3887037c.mp3"
+ },
+ "Spausk spalvą ir žiūrėk į dėmę.": {
+  "n": "n/33f799258e142535-1766c874.mp3",
+  "s": "s/33f799258e142535-e101ab73.mp3"
  },
  "Spausk tarpą ten, kur žodis sustoja.": {
   "n": "n/aa0a9837eba9b964-68031d86.mp3",
@@ -4002,6 +4034,10 @@
  "Spėjimas įrašytas. Dabar rink veiksmą.": {
   "n": "n/98d838a1c27b5462-c718afd8.mp3",
   "s": "s/98d838a1c27b5462-6e97ead9.mp3"
+ },
+ "Spėjimas įrašytas. Dabar rinkis spalvą.": {
+  "n": "n/a6d56984dd85027c-a60e5b04.mp3",
+  "s": "s/a6d56984dd85027c-bef317b9.mp3"
  },
  "Spėjimas įrašytas. Dabar spausk Įjunk.": {
   "n": "n/67bcc2f9eb836018-737e9053.mp3",
@@ -4214,6 +4250,10 @@
  "Taip. Ieva yra Adomo mama.": {
   "n": "n/bf349a8354439b17-d5dda648.mp3",
   "s": "s/bf349a8354439b17-25ebd31d.mp3"
+ },
+ "Taip. Pasikeitė spalva, o forma liko ta pati.": {
+  "n": "n/c5c0beee3a81ed6d-0e8178f5.mp3",
+  "s": "s/c5c0beee3a81ed6d-6f97351b.mp3"
  },
  "Taip. Rūta yra Ievos mama, o Ieva — Adomo mama.": {
   "n": "n/13b346cfd92f5a39-680651f3.mp3",
@@ -5566,6 +5606,10 @@
  "Ši seka veda ne prie vėliavos. Viena komanda klaidinga.": {
   "n": "n/6d6f88831dc26d38-c2d34fc3.mp3",
   "s": "s/6d6f88831dc26d38-4fe26aa1.mp3"
+ },
+ "Ši spalva jau rodoma. Pasirink kitą.": {
+  "n": "n/0ac5419c940ae8eb-e8bb3a4b.mp3",
+  "s": "s/0ac5419c940ae8eb-9a12f643.mp3"
  },
  "Ši vieta skiriasi nuo taisyklės. Palygink su eilute viršuje.": {
   "n": "n/14cb40d0bab43293-365a001c.mp3",

@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-11-29T10:23:19",
+ "generated": "2026-11-29T12:50:04",
  "source_hash": "c7cf15d5f954aed6",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -16,7 +16,7 @@
   "partial": 1,
   "missing": 0
  },
- "modules_now": 93,
+ "modules_now": 94,
  "rows": [
   {
    "key": "26.2.3",

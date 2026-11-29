@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 624,
+  "created": "2026-11-29T09:34:00+02:00",
+  "type": "tema",
+  "title": "Kiek vienu daugiau: skirtumą rodo poros, o ne didesnis skaičius",
+  "body": "Programa 1 klasei trečią vieno veiksmo uždavinio tipą įvardija pažodžiui — „keliais vienetais yra mažiau“ (sources:774–780), ir tą patį kartoja metų pabaigos reikalavimas (matematika-1-klase.md:173). Platformoje šis tipas neturi nė vieno modelio: `28-uzdavinio-klausimas` sprendžia „kiek iš viso“ ir „koks likutis“ (viena ketvirta užduotis paliečia palyginimą, bet modelio mechanika ten lieka klausimo parinkimas), `16-lygybe-svarstykles` – lygybė, `23-piktograma-ir-stulpelis` – dviejų stulpelių aukščio palyginimas, o ne vienas prie vieno sudėliotų eilių skirtumas. Siūlau modelį, kuriame dvi eilės (šeši vaikai ir keturi kamuoliai) stovi atskirai ir skirtumo nesimato; vaikas spaudžia „Suskirstyk poromis“, poros susidaro po vieną, o du kamuoliai lieka be poros ir būtent jie suskaičiuojami. Klaidinga nuostata: „jei klausia, kiek daugiau, atsakymas yra didesnis skaičius (arba reikia sudėti abu)“ — modelis parodo, kad skirtumas yra ne 6 ir ne 10, o porų trūkumas. Antra dalis — ta pati pora su atvirkštiniu klausimu („kiek mažiau kamuolių negu vaikų“), kad vaikas matytų, jog abu klausimai rodo į tą patį skaičių, o ne į du skirtingus. Sąmoningai neimama „kiek kartų daugiau“ ir dviejų žingsnių uždaviniai — tai 2 klasė (sources:778–780).",
+  "target": "content/lt/grade-01/matematika/42-kiek-vienu-daugiau.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:774–780 — „Rekomenduojama susitelkti į tokių situacijų nagrinėjimą, kurių sprendimas susiveda į vieno kurio lygybių a + b = c, a – b = c komponento radimą. Pavyzdžiui, uždavinio sąlygoje gali būti prašoma sužinoti, kiek yra iš viso; koks bus likutis; keliais vienetais yra mažiau ir pan.“ Toliau tame pačiame sakinyje: dviejų žingsnių uždaviniai — 2 klasė",
+    "research/wiki/curriculum/matematika-1-klase.md:173 — 1-oKo metų pabaigos reikalavimas: „Sprendžia vieno veiksmo žodinį uždavinį (viso / likutis / „keliais mažiau“)“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521 — 1 kl. turinio aprašas: „Atliekami sudėties ir atimties veiksmai šimto ribose … Mokomasi lygybėse a + b = c, a – b = c nustatyti trūkstamą skaičių“",
+    "content/lt/grade-01/matematika/28-uzdavinio-klausimas.json:85 — vienintelė palyginimo užduotis („Liko 5 paukščiai, nuskrido 3. Kiek mažiau nuskrido negu liko?“), o sim.tasks/`klausimas-renka-veiksma` config turi tik `total/stay/fly` — modelis neveda porų, todėl skirtumo kaip porų trūkumo neparodo",
+    "Patikra, kad temos nėra (content/lt/grade-01/index.json, 93 moduliai): matematikoje 30 modulių, aukščiausias numeris `40`, `41` rezervuotas šios dienos pasiūlymui #68382, todėl `42` laisvas; `grep -rn „kiek daugiau\\|kiek mažiau\\|vienas prie vieno\\|poromis“ content/lt/grade-01/` → tik `28-uzdavinio-klausimas.json:85` (viena užduotis) ir `42-transporto-priemone-marsrutui.json` (teacher/goal tekstas apie darbą poromis, ne matematika)",
+    "Nepatikrinta šiame repo: teiginys, kad palyginimo („compare, difference unknown“) uždaviniai 6–7 m. vaikams yra sunkiausias iš trijų vieno veiksmo tipų, remiasi CGIA/CGI literatūra (Carpenter, Fennema, Franke), kurios vietinio šaltinio `research/wiki/` neturi — modelį grindžiu tik programos eilute ir matomumo argumentu (skirtumo nėra paveikslėlyje, jį reikia sudaryti)"
+  ]
+}

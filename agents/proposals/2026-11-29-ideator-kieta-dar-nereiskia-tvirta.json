@@ -1,0 +1,20 @@
+{
+  "role": "ideator",
+  "run_id": 624,
+  "created": "2026-11-29T09:48:00+02:00",
+  "type": "tema",
+  "title": "Kieta dar nereiškia tvirta: pirštas ir puodelis klausia skirtingai",
+  "body": "Technologijų programa 1–2 klasei prašo įvardyti konstrukcinių medžiagų fizines savybes pagal išorinius požymius ir vardija jas atskirai: „lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama“ (sources:9722–9728). Tai, kad „kieta“ ir „tvari“ yra du atskiri žodžiai, yra programos teiginys, o ne mano interpretacija — ir būtent šio skirtumo platformoje nemoko niekas: `02-medziagu-bandymas` bando plaukimą (medžiaga vs svoris), `03-lankstymas-ir-karpiniai` – sluoksnius ir skyles, `09-austinis-ir-megztas-audinys` – siūlų eigą. Siūlau modelį, kuriame tas pats darbas (tiltelis puodeliui) daromas iš keturių vienodo storio juostelių: popieriaus, kartono, medinės lentelės ir vaško kreidelės. Vaikas pirma paliečia kiekvieną juostelę ir spėja, kuri išlaikys — kreidelė juntama kieta, ji nesilanksto kaip popierius, todėl dauguma spės, kad laikys. Paskui spaudžia „Padėk puodelį“ ir mato, kad popierius įlinksta, kartonas kiek įlinksta, medis laiko, o kreidelė lūžta. Klaidinga nuostata: „kieta medžiaga yra tvirta“ — ji griūna ne paaiškinimu, o tuo pačiu bandymu, ir vaikas pats randa, kad pirštas ir puodelis klausia apie skirtingus dalykus. Sąmoningai neimama tankio, masės ir tempimo stiprumo kalbos: modelyje lieka vienas kintamasis (medžiaga) ir viena matoma pasekmė (ar išlaiko), o lūžimo priežastis lieka mokytojo bloke, nes 6–7 m. vaikui „trapumas“ yra nauja sąvoka.",
+  "target": "content/lt/grade-01/technologijos/12-kieta-dar-nereiškia-tvirta.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9722–9728 — „23.3.1. Konstrukcinės medžiagos aplink mus. Aptaria daiktus iš konstrukcinių medžiagų, įvardina jų savybes pagal išorinius požymius. Apibūdina konstrukcinių medžiagų (popieriaus, kartono ir kt.) fizines savybes (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.). Praktiškai panaudoja gamtines ir antrines žaliavas gaminant įvairius dirbinius.“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2103–2110 — ta pati 23.3.1 eilutė skyriuje „Technologijos, turinio sritys“ („fizinės savybės ir (lengva, sunki, minkšta, kieta, tvari, lengvai …)“), t. y. formuluotė kartojasi dviejose vietose, ne vienoje",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:63 — 23.3 lentelės eilutė 1–2 kl.: „daiktų medžiagiškumas, savybės (kieta, minkšta, plastiška, blizgi), popieriaus plastika (karpiniai, lankstiniai)“",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:145 — prioritetų lentelė siūlo „Medžiagų savybių rūšiavimas (kieta/minkšta, plaukianti/skęstanti)“, bet platformoje padaryta tik plaukianti/skęstanti dalis (`02-medziagu-bandymas`), o kieta/minkšta liko nepanaudota",
+    "content/lt/grade-01/technologijos/02-medziagu-bandymas.json:91,102 — `teacher.goal`: „Suprasti, kad daikto plaukimą lemia medžiaga, o ne svoris…“; `sources` mini „savybės (kieta, minkšta, plastiška, blizgi)“, bet sim `.config` turi tik kaladėles vandenyje — kietumo modelio nėra",
+    "Patikra, kad temos nėra: `grep -rn -i „kieta\\|tvirt\\|lūžt“ content/lt/grade-01/technologijos/*.json` → viena eilutė (`08-avalynes-dziovinimas.json:116`, `teacher.offline` pastaba apie kietą batą), 0 modelių; `agents/proposals/` → 0 failų šia tema; technologijose 8 moduliai (`01`–`03`, `06`–`10`), `11` rezervuotas šios dienos pasiūlymui #68380, todėl `12` laisvas",
+    "Programos nuoroda, kurioje kietumo bandymas minimas kaip priemonė, o ne atskira idėja: `sources/pradinio-bp-rekomendacijos-2024.txt:9736–9741` („Mokomasi atskirti daiktus ir medžiagas, iš kurių pagaminti daiktai. Mokomasi atpažinti ir įvardyti medžiagas: popierių, molį, medieną, stiklą, metalus, plastikus, gumą“) — modelio juostelės parinktos iš šio sąrašo, kad medžiagų pavadinimai būtų programos, o ne autoriniai"
+  ]
+}

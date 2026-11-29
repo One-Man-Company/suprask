@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 624,
+  "created": "2026-11-29T09:41:00+02:00",
+  "type": "tema",
+  "title": "Tas pats daiktas, trys veiksmai: garsą daro ranka, ne daiktas",
+  "body": "Programa 1–2 klasei eksperimentavimą garsais aprašo kaip keturis veiksmus — „mušimą, braukimą, pūtimą, kratymą“ (sources:13796–13797) — ir kaip būdą išgauti skirtingo pobūdžio garsus iš tų pačių parankinių daiktų (liniuotė, popierius, raktų ryšulys, tuščias buteliukas). Platformoje tai neturi nė vieno modelio: `01-garso-aukstis` keičia aukštį, `02-ritmas-ir-perkusija` – pulsą ir ritmą, `03-klausymasis` – atlikėjų sudėtį, `04-dermes-garsai` – gaidų eilę, `05-lopsine-marsas-sokis` – tempą. Nė viename kintamasis nėra **veiksmas su tuo pačiu daiktu**. Siūlau modelį, kuriame ekrane viena liniuotė (arba popieriaus lapas) ir trys mygtukai: mušti, braukti, pūsti. Daiktas nejuda, keičiasi tik veiksmas — ir garsas skiriasi. Klaidinga nuostata: „garsą lemia daiktas, todėl tas pats daiktas visada skamba taip pat“ — ji matoma, nes vaikas pirmiausia spėja, kad visi trys garsai bus vienodi. Sąmoningai neliečiama ketvirtoji garso savybė (tembras) ir garso savybių skaičiaus klausimas (`guidelines/klausimai.md:15`): modelyje kintamasis yra veiksmas, o ne savybė, ir terminas „tembras“ ekrane nevartojamas. Muzikos programos patarimas saugiai judėti ir garso išgavimo būdus išbandyti rankomis lieka `teacher.offline` veiklai su tikra liniuote.",
+  "target": "content/lt/grade-01/muzika/06-garso-isgavimas.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13796–13800 — „Eksperimentavimas garsais. Mokiniai skatinami išmėginti įvairius garso išgavimo būdus: mušimą, braukimą, pūtimą, kratymą. Jie skatinami ieškoti įvairių parankinių daiktų, kuriais galima išgauti skirtingo pobūdžio garsus (pvz., šlaminti popieriaus lapą; mušti ritmą akmenukais; skambinti prie stalo prispausta liniuote; skambinti raktų ryšuliu; skudučiuoti, pučiant orą į rašiklio kamštelį ar tuščią vandens buteliuką)“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:3438–3452 — ta pati formuluotė skyriuje „Muzikos kūryba (improvizavimas, komponavimas, aranžavimas)“ 1–2 klasei, su prierašu, kad eksperimentavimas garsais yra vienas iš trijų 1–2 kl. improvizavimo metodų",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:36–37 — „1-2 klasių mokiniams tinkamiausi“ metodai: eksperimentavimas garsais; „leidžia pažinti pagrindines keturias garso savybes“",
+    "content/lt/grade-01/muzika/01-garso-aukstis.json, 02-ritmas-ir-perkusija.json, 03-klausymasis.json, 04-dermes-garsai.json, 05-lopsine-marsas-sokis.json — penki muzikos moduliai; kintamieji: aukštis, pulsas/ritmas, atlikėjų sudėtis, gaidų eilė, tempas. Nė viename nėra veiksmo (mušti/braukti/pūsti) kaip kintamojo",
+    "Patikra, kad temos nėra: `grep -rn „išgav\\|mušim\\|braukim“ content/lt/grade-01/` → 0 modelių (žodis „muša“ yra tik `02-ritmas-ir-perkusija` ir `05-lopsine-marsas-sokis` tekstuose apie pulsą); `agents/proposals/` → 0 failų su šia tema; muzikoje 5 moduliai (`01`–`05`), numeris `06` laisvas",
+    "assets/js/sims/muzika.js — simuliacijose jau naudojamas `AudioContext` su `createOscillator` (eil. 97–110, 416–430, 828–840), todėl garso skirtumą galima sintetinti be išorinių resursų (AGENTS.md 3 taisyklė)"
+  ]
+}

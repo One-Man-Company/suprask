@@ -117,6 +117,45 @@ VAGUE_START = re.compile(r"^(tai|šis|ši|šie|šios|jis|ji|jie|jos|tas|ta|tie|t
 
 FORBIDDEN_OPTIONS = ("visi atsakymai", "visi variantai", "nei vienas", "viskas tinka", "jokio")
 
+# Klausimo signalai. Iki #52082 buvo vienas `re.search` su baltuoju sąrašu, kuriame
+# buvo kiek/kur/kaip/kodėl/kuo/kada/kas/ar — bet ne „ką“, „ko“, „kam“, „kokia“,
+# „kuris“. Todėl natūraliausias pirmokui klausimas („Ką darysi toliau?“) buvo
+# raudonas, o turinys buvo lenkiamas prie varto kodo (LL-40 atvirkštinė pusė:
+# vartas matuoja ne tai, ką vaikas skaito). Trys atskiri signalai, kiekvienas
+# turi savo neigiamą kontrolę `scripts/probe_klausiamasis.py`e:
+#   1) klausiamasis žodis sakinio pradžioje (lietuvių k. klausimas dažniausiai
+#      prasideda juo — „Ką…“, „Kokia…“, „Kuris…“, „Ar…“);
+#   2) klausiamasis žodis bet kur kamiene, jei sakinys baigiasi „?“;
+#   3) veiksmo liepiamoji forma („Pasakyk…“, „Sudėliok…“) — tai ne klausimas,
+#      bet užduotis vis tiek vienareikšmė.
+Q_START = re.compile(
+    r"^(kas|ko|kam|ką|kuo|kame|kuris|kuri|kurie|kurios|kurį|kurią|kurių|kuriuos|kurias|"
+    r"koks|kokia|kokie|kokios|kokį|kokią|kokių|kokius|kokias|kokiame|kokioje|kokiam|"
+    r"kur|kiek|kaip|kodėl|kada|kuomet|kelintas|kelinta|kelintą|kelinti|kelintos|"
+    r"iš\s+kur|į\s+ką|apie\s+ką|už\s+ką|su\s+kuo|dėl\s+ko|iš\s+ko|ar)\b",
+    re.I,
+)
+Q_ANY = re.compile(
+    r"\b(kas|ko|kam|ką|kuo|kame|kok\w*|kelint\w*|kur\w*|kiek\w*|kaip\w*|kodėl|kada|kuomet|"
+    r"iš\s+kur|į\s+ką|apie\s+ką|už\s+ką|su\s+kuo|dėl\s+ko|iš\s+ko|ar)\b",
+    re.I,
+)
+ACTION = re.compile(
+    r"\b(įdėk|pasakyk|parodyk|suskaičiuok|pridėk|atnešk|sudėliok|sugrupuok|pavadink|"
+    r"parašyk|pažymėk|surask|priskirk|palygink|apskaičiuok|paskaičiuok|pasirink|"
+    r"nuspalvink|apibrauk)\b",
+    re.I,
+)
+
+
+def has_question_signal(text: str) -> bool:
+    """Ar sakinyje yra klausimo arba veiksmo signalas (žr. `Q_START` pastabą)."""
+    if Q_START.search(text):
+        return True
+    if text.rstrip().endswith("?") and Q_ANY.search(text):
+        return True
+    return bool(ACTION.search(text))
+
 WORD_RE = re.compile(r"[A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž]+")
 
 
@@ -263,10 +302,7 @@ def check_module(path: pathlib.Path, out: list[dict]) -> None:
             out.append({"severity": "warn", "where": where, "issue": "trūksta skyrybos",
                         "detail": "klausimas be skyrybos ženklo", "text": q})
         cloze = q.rstrip().endswith(("…", "..."))
-        if q and not cloze and not re.search(r"\b(kiek\w*|kur\w*|kaip\w*|kodėl|kuo|kada|į\s+ką|apie\s+ką|"
-                               r"už\s+ką|su\s+kuo|iš\s+kur|įdėk|pasakyk|parodyk|suskaičiuok|"
-                               r"pridėk|atnešk|sudėliok|sugrupuok|pavadink|parašyk|pažymėk|surask|"
-                               r"priskirk|palygink|apskaičiuok|paskaičiuok|pasirink|nuspalvink|apibrauk|kas|ar)\b", q, re.I):
+        if q and not cloze and not has_question_signal(q):
             out.append({"severity": "warn", "where": where, "issue": "neaiškus klausimas",
                         "detail": "nėra klausiamojo/veiksmo žodžio", "text": q})
 

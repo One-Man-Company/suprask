@@ -21,6 +21,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "lt"
+GRADES = CONTENT / "grades.json"
 SIMS_DIR = ROOT / "assets" / "js" / "sims"
 
 # SIMS registre raktas gali būti parašytas dviem būdais:
@@ -39,6 +40,34 @@ def sim_keys() -> set[str]:
         keys |= set(KEY_FULL.findall(src))
         keys |= set(KEY_SHORT.findall(src))
     return keys
+
+
+def declared_grades() -> tuple[set[str], str]:
+    """Klasės, kurias `content/lt/grades.json` apskritai skelbia (ir klaida, jei neperskaityta).
+
+    Sąmoningai imamos ir `planned` klasės: tai, kad klasės turinys ruošiamas, yra
+    deklaracija, o ne pamirštas katalogas. Klaida yra katalogas, kurio sąraše
+    visai nėra — `app.js` rodo tik `status: live`, `pages.yml` vis tiek nukopijuoja
+    visą `content/`, tad tokie moduliai svetainėje yra, o vaikas jų nepasieks.
+    Iki #48400 šis įrankis tokią klasę atspausdindavo, bet `PROBLEMŲ: 0`.
+    """
+    try:
+        data = json.loads(GRADES.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        try:
+            where = GRADES.relative_to(ROOT)
+        except ValueError:
+            where = GRADES
+        return set(), f"{where}: {type(exc).__name__}: {exc}"
+    out: set[str] = set()
+    for entry in data.get("grades", []):
+        if not isinstance(entry, dict):
+            continue
+        try:
+            out.add(f"grade-{int(entry['grade']):02d}")
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out, ""
 
 
 def check_grade(grade_dir: pathlib.Path, keys: set[str]) -> dict:
@@ -127,6 +156,7 @@ def main() -> int:
     args = ap.parse_args()
 
     keys = sim_keys()
+    declared, grades_error = declared_grades()
     if args.grade:
         dirs = [CONTENT / f"grade-{args.grade:02d}"]
     else:
@@ -137,6 +167,21 @@ def main() -> int:
         return 2
 
     reports = [check_grade(d, keys) for d in dirs]
+    # Neskelbiama klasė (žr. `declared_grades()`): moduliai svetainėje yra, o
+    # vaikas jų nepasieks. Tai klaida, ne pastaba — kitaip PR su nauju
+    # `grade-XX/` katalogu praeina vartus ir tik po publikavimo paaiškėja, kad
+    # niekas jo nerodo (LL-10: statusas pagal defektą, o ne pagal tai, kad
+    # failai egzistuoja).
+    if grades_error:
+        print(f"KLAIDA: {grades_error}", file=sys.stderr)
+        return 2
+    for r in reports:
+        if r["grade"] not in declared and (r["entries"] or r["files"]):
+            r["problems"].append(
+                f"NESKELBIAMA KLASĖ: {r['grade']} turi {r['entries']} modulių, o "
+                f"content/lt/grades.json jos neskelbia — įrašyk klasę į `grades.json` "
+                f"arba nelaikyk katalogo `content/`"
+            )
     total_problems = sum(len(r["problems"]) for r in reports)
 
     if args.json:

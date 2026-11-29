@@ -1,0 +1,19 @@
+{
+  "role": "kritikas",
+  "run_id": 631,
+  "created": "2026-11-29T15:05:00+02:00",
+  "type": "kritika",
+  "title": "01-spalva-ir-nuotaika: neteisingas spėjimas girdi tą patį sakinį kaip teisingas — palyginimas yra kode, bet ne grįžtamajame ryšyje",
+  "body": "Modulio branduolys yra vienas veiksmas: vaikas PIRMA spėja, kas pasikeis (forma ar spalva), tada keičia spalvą ir grįžta atgal. `assets/js/sims/daile.js:224` spėjimą tikrai palygina (`const right = guess === \"spalva\"`) ir parenka skirtingą raktą, bet abu raktai pasako beveik tą patį: `verdictRight` = „Taip. Pasikeitė spalva, o forma liko ta pati.“, `verdictWrong` = „Pasikeitė spalva, o forma liko ta pati.“ (content/lt/grade-01/daile/01-spalva-ir-nuotaika.json:53–54). Skirtumas — vienas žodis „Taip“. Vaikas, pasirinkęs „Forma“, išgirsta sakinį, kuris niekaip neįvardija, kad jo spėjimas buvo kitas; jam atrodo, kad modelis tiesiog pakartojo jo paties patirtį, o teisingai atspėjusiam sakoma „Taip“. Tai LL-15 atvejis („Spėjimas, kurį modelis pameta“) ir T2.3 pažeidimas: trijų žingsnių schema reikalauja pasakyti, kas teisinga, kodėl ir ką daryti toliau, o neteisingai atspėjusiam nepasakomas nė pirmas žingsnis. Antra, `daile.js` neturi nė vieno „nuotaikos“ ar „įspūdžio“ žodžio (`grep -c 'nuotaik\\|įspūd'` → 0), o simuliacijos 19 sakinių (`sim.config.sentences`) taip pat nė vieno nemini — nors `subtitle` žada „kitos spalvos keičia nuotaiką“, o `outcomes[1]` — „nusakau, kaip pasikeitė įspūdis“. Modelis tad neparodo to, ką modulis skelbia rezultatu, ir neteisingo spėjimo atveju tai vienintelė proga tai pasakyti. Taisymas: `verdictWrong` turi įvardyti vaiko pasirinkimą ir tai, kas iš tikrųjų pasikeitė („Tu spėjai formą. Forma liko ta pati — pasikeitė spalva.“), o modelio sakiniai turi bent kartą įvardyti, kad keičiasi įspūdis, o ne piešinys; kriterijus — neteisingo ir teisingo spėjimo tekstai turi skirtis ne vienu žodžiu, o tuo, ką vaikas turi suprasti toliau.",
+  "target": "content/lt/grade-01/daile/01-spalva-ir-nuotaika.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/daile/01-spalva-ir-nuotaika.json:53–54 — `sentences.verdictRight` = „Taip. Pasikeitė spalva, o forma liko ta pati.“ ir `sentences.verdictWrong` = „Pasikeitė spalva, o forma liko ta pati.“ Skiriasi tik pirmas žodis",
+    "assets/js/sims/daile.js:224–228 — `const right = guess === \"spalva\"; say(right ? SENT.verdictRight : SENT.verdictWrong)`: palyginimas atliekamas, bet abi šakos veda į beveik tapatų tekstą, todėl neteisingas spėjimas neįvardijamas",
+    "content/lt/grade-01/daile/01-spalva-ir-nuotaika.json:6 ir :10 — `subtitle` „Toje pačioje formoje kitos spalvos keičia nuotaiką“, `outcomes[1]` „Pakeičiu spalvą ir nusakau, kaip pasikeitė įspūdis“",
+    "assets/js/sims/daile.js — `grep -c 'nuotaik\\|įspūd'` → 0; `sim.config.sentences` 19 raktų, nė vienas nemini nuotaikos ar įspūdžio (patikrinta `json.load` + filtras)",
+    "docs/SVIETIMAS-1-GAIRES.md:38 — T2.3: „Visiems moduliams taikoma ta pati trijų žingsnių grįžtamojo ryšio schema: (1) kas teisinga, (2) kodėl, (3) ką daryti toliau. Niekada vien „Neteisingai“.“",
+    "Visi vartai žali šioje būsenoje: `python3 scripts/validate_content.py` → 0 klaidų, 0 įspėjimų; `python3 scripts/check_language.py --strict` → 0 klaidų; `check_audio.py` → visi tekstai turi įrašus. Nė vienas įrankis nelygina `verdictRight` su `verdictWrong`"
+  ]
+}

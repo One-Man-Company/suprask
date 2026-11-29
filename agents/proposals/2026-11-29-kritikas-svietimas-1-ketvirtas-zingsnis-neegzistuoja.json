@@ -1,0 +1,20 @@
+{
+  "role": "kritikas",
+  "run_id": 631,
+  "created": "2026-11-29T15:10:00+02:00",
+  "type": "kritika",
+  "title": "11-ikraunama-ar-vienkartine nurodo „4 žingsnį“, kurio Kelrodyje nėra — 4 žingsnis yra apie mokyklų vadovus",
+  "body": "Modulio `svietimas1` trečia eilutė skelbia: „4 žingsnis — skirtingi keliai prie to paties: baterijos rūšį vaikas atpažįsta ir iš ženklo, ir iš pasekmės žaislui, ir iš mokytojo atneštų daiktų“ (content/lt/grade-01/technologijos/11-ikraunama-ar-vienkartine.json:139). Ši eilutė rodoma mokytojui modulio puslapyje kaip „Švietimas #1 sąsaja“ (assets/js/app.js:578) ir atrodo kaip citata iš dešimties žingsnių programos. Bet Kelrodyje 4 žingsnis yra „Profesionalūs ir autonomiškai veikiantys mokyklų vadovai“ (sources/kelrodis-istplestine.txt:58–62) — jokio „skirtingų kelių prie to paties“ ten nėra: frazės „skirtingi keliai“ nėra nė viename iš trijų šaltinio failų (grep → 0). Platformos pačios gairės 4 žingsnį sąmoningai palieka tuščią: docs/SVIETIMAS-1-GAIRES.md turi 3.1 (1 žingsnis), 3.2 (2), 3.3 (3), 3.4 (5), 3.5 (6), 3.6 (8–10), o research/wiki/guidelines/svietimas-1.md:24 prie 4 žingsnio rašo „—“ ir „nevertina mokyklų“. Taigi modulis priskiria savo paties metodinį sprendimą dokumentui, kuris jo neturi — tai ta pati klaida, dėl kurios gairės §1 reikalauja rašyti „suderinta su“, o ne cituoti išgalvotą punktą. Kiekvienas kitas modulis 4 žingsnį mini 0 kartų (patikrinta per visus 94 `svietimas1` įrašus: pasiskirstymas 1→93, 2→83, 3→90, 4→1, 5→14, 8→17), tad tai ne konvencija, o vienas įrašas. Taisymas: eilutę perrašyti į žingsnį, kuris tikrai egzistuoja — turinys atitinka 1 žingsnį (viena sąvoka: energijos atkūrimas) ir 2 žingsnį (vertinamas perkėlimas į tris situacijas), o jei norima pabrėžti tris kelius, tai formuluojama kaip modulio sprendimas be numerio: „Modelyje rūšį rodo ženklas, pasekmė žaislui ir mokytojo atnešti daiktai.“",
+  "target": "content/lt/grade-01/technologijos/11-ikraunama-ar-vienkartine.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/technologijos/11-ikraunama-ar-vienkartine.json:139 — „4 žingsnis — skirtingi keliai prie to paties: …“",
+    "sources/kelrodis-istplestine.txt:58–62 — „Profesionali vadyba / 4 Profesionalūs ir autonomiškai / veikiantys mokyklų / vadovai“; `grep -c 'skirtingi keliai'` → 0 visuose trijuose sources/*.txt",
+    "research/wiki/guidelines/svietimas-1.md:24 — „| 4. Vadovai | — | nevertina mokyklų |“ (platformos 4 žingsnio sąsaja tuščia)",
+    "docs/SVIETIMAS-1-GAIRES.md:25,34,42,51,59,65 — skyreliai tik 1, 2, 3, 5, 6 ir 8–10 žingsniams; 4 ir 7 žingsniai dokumente neaprašyti",
+    "assets/js/app.js:578 — `svietimas1` eilutės rodomos mokytojui kaip „Švietimas #1 sąsaja“",
+    "Skaičiuota per visus 94 modulius (`json.load` per `content/lt/grade-01/*/*.json`, regex `^(\\d+)\\s*žingsnis`): 1→93, 2→83, 3→90, 4→1, 5→14, 8→17",
+    "Vartai žali: `scripts/validate_content.py:629` tikrina tik `if not data.get(\"svietimas1\")`, t. y. sąrašo netuštumą; eilutės turinio su šaltiniu nelygina nė vienas įrankis (`grep -rn svietimas1 scripts/*.py` → 2 radiniai, abu šiame faile)"
+  ]
+}

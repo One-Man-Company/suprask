@@ -12,14 +12,16 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 
 - Programos pozicijų: **47**
 - Modulių dabar: **94**
-- Padengta / iš dalies / nėra: **46 / 1 / 0**
+- Padengta / iš dalies / nėra: **43 / 4 / 0**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
+| partial | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
-| covered | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
+| partial | Medžiagų savybės | D:medziagu-savybes | 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui | `1-klases-temų-žemėlapis.md:75` |
+| partial | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
 | covered | Garsas vs raidė | A:garsas-vs-raide | „Paaiškina, kuo raidė skiriasi nuo garso“ (D.1.1) | `1-klases-temų-žemėlapis.md:27` |
 | covered | Garsinė sandara | A:garsine-sandara | „Žino garsinę sandarą: balsius, priebalsius, dvibalsius“ (1 lentelė) | `1-klases-temų-žemėlapis.md:28` |
 | covered | Kalbos vartojimo tyrimas | A:kalbos-vartojimo-tyrimas | „Pagal pavyzdį atlieka nesudėtingus kalbos vartojimo tyrimus“ (D.5.2) | `1-klases-temų-žemėlapis.md:29` |
@@ -55,9 +57,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Garso savybės | D:garso-savybes | „Eksperimentavimas garsais leidžia pažinti keturias garso savybes: trukmę…“ | `1-klases-temų-žemėlapis.md:72` |
 | covered | Klausymasis | D:klausymasis | Žanrų ir atlikėjų pažinimas (1–2 kl.) | `1-klases-temų-žemėlapis.md:73` |
 | covered | Komandų seka | D:komandu-seka | „Sudaro ir vykdo komandų sekas, naudojasi žaidybinėmis programavimo priemonėmis“ (B3.3) | `1-klases-temų-žemėlapis.md:79` |
-| covered | Medžiagų savybės | D:medziagu-savybes | 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui | `1-klases-temų-žemėlapis.md:75` |
 | covered | Virtualumas | D:virtualumas | „Draugiško elgesio internete taisyklės“ („Aš ir virtualumas“) | `1-klases-temų-žemėlapis.md:80` |
-| covered | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
 | covered | dienos režimas, mityba | 26.1.2 | padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 2 | `pasaulio-pazinimas-1-klase.md:175` |
 | covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:172` |
 | covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:170` |

@@ -320,6 +320,69 @@ def _word_hits(word: str, blob: str) -> bool:
     return pattern.search(blob) is not None
 
 
+def topic_hits(topic: str, modules: list[tuple[str, str]]) -> dict:
+    """Temos žodžių sutapimas su kiekvienu moduliu — VIENA taisyklė abiem skaitytojams.
+
+    Kodėl atskira funkcija (#69707): tą patį klausimą „ar tema jau padengta?“
+    užduoda du skaitytojai — `coverage()` (žmogaus `min_topics` sąrašas
+    agento prompte) ir `scripts/curriculum_backlog.py::enrich()` (programos
+    pozicijos). Abu skaičiavo tuos pačius žodžių sutapimus savo kodu ir
+    skirtingai, todėl viena tema tame pačiame prompte turėjo DU atsakymus:
+    matuota 2026-11-29 (#636) „Garso savybės“ ir „Medžiagų savybės“ —
+    `min_topics` blokas sakė „iš dalies“, o programos blokas — „padengta“.
+
+    Trys skaičiai vienam moduliui:
+
+    - `text` — kiek temos žodžių rasta modulio TEKSTE (`title`, `subtitle`,
+      `strand`, `outcomes`),
+    - `id_only` — kiek jų rasta TIK failo varde (žmogaus duotas temos
+      pavadinimas, pvz. `30-dienos-rezimas-mityba`),
+    - `total` — `text + id_only`, t. y. kiekvienas temos žodis
+      suskaičiuojamas VIENĄ kartą.
+
+    `id_only` yra būtinas: modulis su kūrybiniu pavadinimu kitu atveju
+    atrodo nepadengtas („Vėliau keltis — trumpesni pusryčiai“ nevartoja
+    žodžių „dienos“, „režimas“). Bet jis skaičiuojamas atskirai, o ne
+    pridedamas prie `text` — buvęs `hit + id_hit` tą patį žodį, rastą ir
+    tekste, ir faile, skaičiavo DU kartus (LL-21 šeima: skaičius, kurio
+    niekas neperskaičiuoja). Todėl `02-medziagu-bandymas` temai „Medžiagų
+    savybės“ turėjo 2 sutapimus iš 2, nors temą atitinka vienu žodžiu.
+
+    Grąžina `{"words", "need", "rows"}`; `rows` rikiuota pagal įrodymo
+    stiprumą (daugiausia sutapimų, paskui daugiausia teksto, paskui id).
+    """
+    words = [w for w in _norm(topic).split() if len(w) >= 4] or _norm(topic).split()
+    need = max(1, -(-len(words) * 6 // 10))  # 60 %
+    rows: list[dict] = []
+    for mid, blob in modules:
+        key = _norm(mid)
+        text = sum(1 for w in words if _word_hits(w, blob))
+        id_only = sum(1 for w in words if _word_hits(w, key) and not _word_hits(w, blob))
+        if text + id_only:
+            rows.append({"id": mid, "text": text, "id_only": id_only,
+                         "total": text + id_only})
+    rows.sort(key=lambda r: (-r["total"], -r["text"], r["id"]))
+    return {"words": len(words), "need": need, "rows": rows}
+
+
+def topic_state(topic: str, modules: list[tuple[str, str]]) -> dict:
+    """`covered` / `partial` / `missing` vienai temai pagal `topic_hits`."""
+    hits = topic_hits(topic, modules)
+    need = hits["need"]
+    strong = [r for r in hits["rows"] if r["total"] >= need]
+    weak = [r for r in hits["rows"] if r["total"] < need]
+    return {
+        "topic": topic,
+        "covered": bool(strong),
+        "partial": bool(weak) and not strong,
+        "modules": [r["id"] for r in (strong + weak)][:4],
+        "matched": max((r["total"] for r in hits["rows"]), default=0),
+        "text_matched": max((r["text"] for r in hits["rows"]), default=0),
+        "words": hits["words"],
+        "need": need,
+    }
+
+
 def coverage(grade: int) -> list[dict]:
     """Ar minimalios temos jau turi bent vieną modulį.
 
@@ -327,46 +390,21 @@ def coverage(grade: int) -> list[dict]:
     parodyti, ko dar niekas nelietė, o ne pakeisti žmogaus sprendimą. Todėl
     atsakymas turi tris reikšmes, ne dvi:
 
-    - `covered` — tema pakankamai sutampa su moduliu (≥60 % temų žodžių),
+    - `covered` — tema pakankamai sutampa su moduliu (≥60 % temų žodžių,
+      kiekvienas skaičiuojamas kartą — tekste arba failo varde),
     - `partial` — modulis temą liečia, bet ne visus jos žodžius; tai DARBAS,
       ne padengta tema (anksčiau toks atvejis atrodė kaip „DAR NĖRA“, o agentas
       kūrė tai, kas jau buvo),
     - nei viena, nei kita — temos nelietė niekas.
 
-    Vienas žodis modulio tekste skaitomas kaip dalis tik tada, kai jis rastas
-    žodžio pradžioje (žr. `_word_matcher`).
+    Sąlyga gyvena `topic_hits()`/`topic_state()`, o ne čia: tą patį klausimą
+    užduoda `curriculum_backlog.enrich()`, todėl dvi kopijos duodavo du
+    atsakymus tame pačiame agente (žr. `topic_hits` docstring).
     """
     data = load()
     cell = data["grades"].get(str(int(grade)), {})
     modules = _module_texts(grade)
-    result = []
-    for topic in cell.get("min_topics", []):
-        words = [w for w in _norm(topic).split() if len(w) >= 4] or _norm(topic).split()
-        scored: list[tuple[int, int, str]] = []  # (id sutapimai, teksto sutapimai, modulio id)
-        for mid, blob in modules:
-            matched = sum(1 for w in words if _word_hits(w, blob))
-            if not matched:
-                continue
-            # Modulio id (failo vardas) yra žmogaus duotas temos pavadinimas, todėl
-            # jo sutapimas vertesnis už atsitiktinį žodį outcomes tekste:
-            # „Sudėtis ir atimtis“ pirmiausia turi rodyti 22-sudetis-per-desimti,
-            # o ne modulį, kurio aprašyme žodis „sudėti“ pavartotas vieną kartą.
-            id_hit = sum(1 for w in words if _word_hits(w, _norm(mid)))
-            scored.append((id_hit, matched, mid))
-        scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
-        need = max(1, -(-len(words) * 6 // 10))  # 60 %
-        strong = [mid for _, m, mid in scored if m >= need]
-        weak = [mid for _, m, mid in scored if m < need]
-        hits = strong + weak
-        result.append({
-            "topic": topic,
-            "covered": bool(strong),
-            "partial": bool(weak) and not strong,
-            "modules": hits[:4],
-            "matched": max((m for _, m, _ in scored), default=0),
-            "words": len(words),
-        })
-    return result
+    return [topic_state(topic, modules) for topic in cell.get("min_topics", [])]
 
 
 def ages() -> dict[int, str]:

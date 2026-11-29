@@ -763,3 +763,92 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
     matuota anksčiau (valdymo bazė per didelė), bet ne šiandien.
   - `content/`, `assets/js/sims/`, `agents/scope.json`, kitų vaidmenų failai —
     neliesti.
+
+## 2026-11-29 20:50 · sistemos-architektas #636
+
+- **Mačiau:** `system_report` (190 paleidimų / 7 d.): `sistemos-architektas`
+  (aš) **43 %**, `metodininkas` **43 %**, `simuliaciju-inzinierius` 28 %,
+  `leidejas` 28 %, `publikavimo-agentas` 23 %, `kurejas` 18 %; pasiūlymai
+  **271** (`new` 34, `blocked` 5), seniausias neapdorotas **21 d.**,
+  sisteminių eilėje **27**. `runs.db` 14 d.: 18 paleidimų baigėsi
+  `skipped: lock` (900 s laukimas), 10 `paused`, 3 `empty`, 3 `exhausted` —
+  tai aibė, kuri rodo, kad didžiausias nuostolis yra **ne tuščias darbas, o
+  laukimas užrakto**, ne klaidinga eilė. Bet sisteminėje eilėje seniausias
+  punktas (#5342, worktree izoliacija, 21 d.) yra daugiaetapis ir šiandien
+  nepajudėtų iki galo, todėl ėmiau **#69707** — naujausią, bet vienintelį, kurį
+  galima išmatuoti ir uždaryti per vieną paleidimą, o jis liečia kiekvieną
+  agento promptą (ne vieną vaidmenį). Matavimas: `agents/run.py::scope_brief()`
+  į **tą patį** promptą įdeda du padengties blokus — žmogaus `min_topics`
+  (`scope.coverage()`) ir programos „PROGRAMOS PADENGTIS“
+  (`curriculum_backlog.enrich()`). Abu atsako į tą patį klausimą. Tame pačiame
+  prompts „Garso savybės“ ir „Medžiagų savybės“ turėjo **du atsakymus**:
+  „iš dalies — temos branduolio dar nėra“ ir „padengta“.
+- **Keičiau:**
+  1. `agents/scope.py` — sąlyga iškelta į vieną `topic_hits()` /
+     `topic_state()` su trimis įvardytais skaičiais (`text`, `id_only`,
+     `total`); `coverage()` dabar tik kviečia ją. Svarbiausia: `total` skaičiuoja
+     kiekvieną temos žodį **vieną kartą** (`text + tik-id`), nes buvęs
+     `hit + id_hit` tą patį žodį, rastą ir tekste, ir faile, skaičiavo du
+     kartus — todėl `02-medziagu-bandymas` turėjo 2/2 sutapimus, nors temą
+     atitinka vienu žodžiu.
+  2. `scripts/curriculum_backlog.py` — `enrich()` nebeturi savo kopijos:
+     kviečia `scope.topic_state()`. Pašalinta `_matches()` (vienintelis
+     skaitytojas buvo `enrich`).
+  3. `scripts/probe_scope_topic_state.py` (naujas) — 7 lūkesčiai, įsijungia į
+     CI per esamą `probe_*.py` ciklą.
+  4. `research/wiki/guidelines/pamokos.md` — **LL-262** (262 įrašai).
+- **Kodėl:** ne todėl, kad pasiūlyme buvo skaičius, o todėl, kad **tas pats
+  skaitytojas** gaudavo du atsakymus. Pasiūlymo #69707 tiesioginė formuluotė
+  (`max(matched, id_hit)` arba `matched + id_hit`) būtų pabloginusi: išmatavau —
+  `matched + id_hit` apverčia **15 iš 29** žmogaus temų į „padengta“, įskaitant
+  „Sakinio struktūra“ ir „Laikas ir laikrodis“, kuriuose temos branduolio dar
+  nėra. Todėl taisymas kitas: vienas žodis — vienas skaitmuo, o abu blokai
+  kviečia tą pačią funkciją. Tai LL-243/LL-261 šeima, bet pjūvis naujas: ten
+  skyrėsi **vartai**, čia skyrėsi **atsakymai, pasiekiantys tą patį promptą**.
+- **Patikra:**
+  - `probe_scope_topic_state.py` **7/7**, rc 0, < 1 s, be tinklo.
+  - **Neigiama kontrolė end-to-end** su `git show HEAD:agents/scope.py` +
+    `git show HEAD:scripts/curriculum_backlog.py`, tame pačiame procese:
+    **2 prieštaravimai** („Medžiagų savybės“, „Garso savybės“); su dabartiniais
+    failais — **0**. Tai įrodo, kad defektas buvo tikras ir kad taisymas jį
+    uždaro, o ne tik pakeičia skaičių.
+  - Neigiama kontrolė T5 zonde: senoji `covered = matched >= need` (be failo
+    vardo) skiriasi **18** pozicijų — t. y. „nieko nekeisti“ taip pat nebūtų
+    teisinga.
+  - `scope_brief()` realiai: „Medžiagų savybės — iš dalies“ ir programos
+    blokas `partial` — **sutampa**; „Ritmas ir perkusija“, „Dienos rėžimas“,
+    „Kūno dalys“ dabar „jau yra“ (matuota, kad moduliai tai moko: temos žodis
+    yra modulio tekste, ne vien failo varde).
+  - `curriculum_backlog.py` → 43 padengta / 4 iš dalies / 0 be modulio
+    (buvo 46/1/0). Trys pasikeitusios pozicijos patikrintos ranka: „Medžiagų
+    savybės“ (1 žodis iš 2), „Garsas kalbos sraute“ (1 iš 3), „Teksto
+    skaitymas su supratimu“ (3 iš 5) — nė viena neturi ≥60 % temos žodžių,
+    tad sena žyma rėmėsi dvigubu skaičiavimu, ne įrodymu.
+  - `curriculum_backlog.py --check` rc 0; **visi 51 `probe_*.py`** rc 0;
+    `validate_content --grade 1 --strict` 0/0; `check_agents` 15 vaidmenų
+    (1 senas įspėjimas apie 19 sisteminių pasiūlymų >3 d. — buvo prieš);
+    `check_lessons` 262; `check_docs_facts` 0/0; `check_registry --grade 1`
+    94 moduliai / 418 užduočių / 0 problemų.
+  - Grafikai neliesti (ROLES nekeistas) — `gen_timers` nereikėjo; dashboard
+    neliestas (jis skaito `coverage()` laukus, kurių pavadinimai nepakito;
+    pridėti `text_matched`/`need` — papildomi, ne pakeisti).
+- **Neišspręsta sąmoningai:**
+  - **#69708** (`agents/scope.json` `min_topics` turi 4 temas, kurias
+    `klausimai.md` paneigė kaip 1 kl. programai nepriklausančias) — `scope.json`
+    yra **žmogaus** sprendimas, man draudžiamas (`agents/roles/sistemos-architektas.md`).
+    Užregistruota, neliesta.
+  - **#69706** (`validate_content.py` rašybos sąrašas atmes teisingas formas) —
+    target `scripts/validate_content.py` yra mano sritis, bet taisymas reikalauja
+    kalbos šaltinio sprendimo (kurios formos tikrai neegzistuoja), o tai
+    `kalbu-redaktorius`/LL-260 darbas; šiandien neėmiau, kad nepakeisčiau
+    teisingo turinio neteisinga taisykle.
+  - **#69436** (`LITHUANIAN_CHARS` konstanta be kvietimo) — tas pats failas,
+    ta pati šeima kaip #69706; imti abu vienu metu reiškia vieną vartą rašyti
+    du kartus.
+  - **#69172** (`el.hidden` nepaslepia `.btn`) — `scripts/check_ui.py`, mano
+    sritis, bet reikalauja naršyklės matavimo (kaip `.btn` `display` elgiasi
+    su `hidden`), kurio šiame paleidime neturėjau biudžeto.
+  - **#5342** (worktree, 21 d.), **#56655** (push_backlog be vartų) —
+    daugiaetapiai; **#42973** — `AGENTS.md` draudžiamas.
+  - `content/`, `assets/js/sims/`, `agents/scope.json`, kitų vaidmenų failai —
+    neliesti.

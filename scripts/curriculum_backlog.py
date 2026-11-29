@@ -242,39 +242,30 @@ def _module_blobs(grade: int) -> list[tuple[str, str]]:
     return scope._module_texts(grade)
 
 
-def _matches(topic: str, blob: str) -> int:
-    words = [w for w in scope._norm(topic).split() if len(w) >= 4] or scope._norm(topic).split()
-    return sum(1 for w in words if scope._word_hits(w, blob))
-
-
 def enrich(rows: list[dict], grade: int) -> list[dict]:
     """Prideda būseną: covered / partial / missing ir esamus modulius.
 
-    Lyginama ir su modulio TEKSTU, ir su jo ID (failo vardu). Be ID dalies
-    modulis su kūrybiniu pavadinimu atrodydavo nepadengtas: 53-asis modulis
-    `30-dienos-rezimas-mityba` vadinasi „Vėliau keltis — trumpesni pusryčiai",
-    o jo outcome'ai kalba apie kėlimąsi ir pusryčius — žodžių „dienos",
-    „režimas", „mityba" ten nėra, nors modulis būtent ta tema. `scope.coverage`
-    ID sutapimą skaičiuoja atskirai ir vertina jį daugiau, todėl darome taip pat.
+    Sąlyga NEra rašoma čia: ji gyvena `scope.topic_state()`, nes tą patį
+    klausimą užduoda ir agento prompto `min_topics` blokas
+    (`scope.coverage()`). Iki #69707 abu skaičiavo savo kodą — `enrich()`
+    dėliojo `hit + id_hit`, o `coverage()` sprendė tik iš `hit` — todėl
+    tame pačiame prompte „Medžiagų savybės“ ir „Garso savybės“ turėjo du
+    atsakymus (programos blokas „padengta“, žmogaus blokas „iš dalies“).
+    Skirtingi skaičiai tame pačiame agente yra ne du požiūriai, o klaida
+    (LL-21, LL-243).
+
+    Kodėl modulio ID svarbus: modulis su kūrybiniu pavadinimu atrodydavo
+    nepadengtas — `30-dienos-rezimas-mityba` vadinasi „Vėliau keltis —
+    trumpesni pusryčiai“, o jo outcome'ai kalba apie kėlimąsi ir pusryčius.
+    Todėl failo vardas skaitomas kaip papildomas įrodymas, bet ne vien jo
+    pakanka: `topic_state()` reikalauja bent vieno žodžio modulio tekste.
     """
     modules = _module_blobs(grade)
-    numbers: dict[str, int] = {}
     for r in rows:
-        words = [w for w in scope._norm(r["topic"]).split() if len(w) >= 4] or scope._norm(r["topic"]).split()
-        scored = []
-        for mid, blob in modules:
-            hit = _matches(r["topic"], blob)
-            id_hit = _matches(r["topic"], scope._norm(mid))
-            total = hit + id_hit
-            if total:
-                scored.append((id_hit, total, mid))
-        # ID sutapimas vertesnis už atsitiktinį žodį outcomes tekste.
-        scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
-        need = max(1, -(-len(words) * 6 // 10))  # 60 %
-        strong = [mid for _idh, m, mid in scored if m >= need]
-        weak = [mid for _idh, m, mid in scored if m < need]
-        r["modules"] = (strong + weak)[:4]
-        r["status"] = "covered" if strong else ("partial" if weak else "missing")
+        state = scope.topic_state(r["topic"], modules)
+        r["modules"] = state["modules"]
+        r["status"] = ("covered" if state["covered"]
+                       else "partial" if state["partial"] else "missing")
         # `target` suteikiamas TIK po sujungimo (build()), kad dvi eilutės
         # niekada negautų to paties failo numerio.
         r["target"] = ""

@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-11-29T12:50:04",
+ "generated": "2026-11-29T20:42:03",
  "source_hash": "c7cf15d5f954aed6",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -12,8 +12,8 @@
  },
  "curriculum_positions": 47,
  "counts": {
-  "covered": 46,
-  "partial": 1,
+  "covered": 43,
+  "partial": 4,
   "missing": 0
  },
  "modules_now": 94,
@@ -169,9 +169,9 @@
    "strand": "pasaulio-pazinimas",
    "modules": [
     "39-bendri-gyvu-organizmu-pozymiai",
-    "10-gyvunu-grupes",
-    "34-bendruomenes",
-    "36-grupavimas-pagal-pozymi"
+    "08-metu-laikai",
+    "01-susitarimas-ir-zaidimas",
+    "10-gyvunu-grupes"
    ],
    "status": "covered",
    "target": ""
@@ -190,9 +190,9 @@
    "strand": "pasaulio-pazinimas",
    "modules": [
     "16-vandens-busenos",
-    "24-kieta-vandens-forma",
     "02-medziagu-bandymas",
-    "09-augalo-gyvenimas"
+    "09-augalo-gyvenimas",
+    "20-kas-gyvas"
    ],
    "status": "covered",
    "target": ""
@@ -210,8 +210,8 @@
    "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:93",
    "strand": "pasaulio-pazinimas",
    "modules": [
-    "17-judejimas",
-    "20-kas-gyvas"
+    "20-kas-gyvas",
+    "17-judejimas"
    ],
    "status": "covered",
    "target": ""
@@ -229,12 +229,12 @@
    "source": "research/wiki/curriculum/lietuviu-kalba-1-klase.md:145",
    "modules": [
     "11-teksto-supratimas",
+    "02-skiemenu-jungimas",
     "12-zinute-skaitytojui",
-    "14-veikejas-pagal-teksta",
-    "02-skiemenu-jungimas"
+    "14-veikejas-pagal-teksta"
    ],
-   "status": "covered",
-   "target": ""
+   "status": "partial",
+   "target": "content/lt/grade-01/lietuviu-kalba/17-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json"
   },
   {
    "key": "A:garsas-kalbos-sraute",
@@ -249,12 +249,12 @@
    "strand": "lietuviu-kalba",
    "modules": [
     "01-garsas-ir-raide",
-    "04-dermes-garsai",
     "01-garso-aukstis",
-    "04-kaip-zmones-sveikinasi"
+    "04-kaip-zmones-sveikinasi",
+    "06-garso-trukme"
    ],
-   "status": "covered",
-   "target": ""
+   "status": "partial",
+   "target": "content/lt/grade-01/lietuviu-kalba/18-garsas-kalbos-sraute.json"
   },
   {
    "key": "A:garsas-vs-raide",
@@ -269,9 +269,9 @@
    "strand": "lietuviu-kalba",
    "modules": [
     "01-garsas-ir-raide",
+    "01-garso-aukstis",
     "02-erdvines-raides",
-    "04-dermes-garsai",
-    "01-garso-aukstis"
+    "06-garso-trukme"
    ],
    "status": "covered",
    "target": ""
@@ -340,8 +340,8 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:31",
    "strand": "lietuviu-kalba",
    "modules": [
-    "14-veikejas-pagal-teksta",
     "01-dovana-ir-noras",
+    "14-veikejas-pagal-teksta",
     "17-kryptys-ir-vieta"
    ],
    "status": "covered",
@@ -360,8 +360,8 @@
    "strand": "lietuviu-kalba",
    "modules": [
     "11-teksto-supratimas",
-    "03-sakinio-zodziai",
     "14-veikejas-pagal-teksta",
+    "03-sakinio-zodziai",
     "14-pinigai"
    ],
    "status": "covered",
@@ -380,9 +380,9 @@
    "strand": "matematika",
    "modules": [
     "04-skaiciu-tiese",
-    "19-simto-skaiciu-lentele",
-    "27-skaicius-ir-skaitmuo",
-    "30-skaiciavimas-atgal-per-desimti"
+    "05-desimtukas",
+    "10-garsine-sandara",
+    "13-akmenelis-popierius"
    ],
    "status": "covered",
    "target": ""
@@ -400,9 +400,9 @@
    "strand": "matematika",
    "modules": [
     "04-skaiciu-tiese",
-    "27-skaicius-ir-skaitmuo",
-    "19-simto-skaiciu-lentele",
-    "30-skaiciavimas-atgal-per-desimti"
+    "10-garsine-sandara",
+    "18-taskas-tiese-spindulys-atkarpa",
+    "19-simto-skaiciu-lentele"
    ],
    "status": "covered",
    "target": ""
@@ -419,8 +419,8 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:40",
    "strand": "matematika",
    "modules": [
-    "22-sudetis-per-desimti",
     "04-skaiciu-tiese",
+    "22-sudetis-per-desimti",
     "28-uzdavinio-klausimas"
    ],
    "status": "covered",
@@ -438,10 +438,10 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:41",
    "strand": "matematika",
    "modules": [
-    "22-sudetis-per-desimti",
-    "29-atimtis-per-desimti",
     "04-skaiciu-tiese",
-    "28-uzdavinio-klausimas"
+    "28-uzdavinio-klausimas",
+    "22-sudetis-per-desimti",
+    "29-atimtis-per-desimti"
    ],
    "status": "covered",
    "target": ""
@@ -584,9 +584,9 @@
    "strand": "matematika",
    "modules": [
     "08-metu-laikai",
+    "10-maisto-laikymas",
     "15-laikas",
-    "20-laikas-12-ir-24-val",
-    "10-maisto-laikymas"
+    "20-laikas-12-ir-24-val"
    ],
    "status": "covered",
    "target": ""
@@ -623,8 +623,8 @@
    "modules": [
     "22-medziai-krumai-zoles",
     "02-medziagu-bandymas",
-    "09-augalo-gyvenimas",
-    "41-augalo-dalys"
+    "08-metu-laikai",
+    "09-augalo-gyvenimas"
    ],
    "status": "covered",
    "target": ""
@@ -643,8 +643,8 @@
    "modules": [
     "41-augalo-dalys",
     "09-augalo-gyvenimas",
-    "18-kuprine-ir-kuno-dalys",
-    "20-kas-gyvas"
+    "20-kas-gyvas",
+    "22-medziai-krumai-zoles"
    ],
    "status": "covered",
    "target": ""
@@ -662,9 +662,9 @@
    "strand": "pasaulio-pazinimas",
    "modules": [
     "09-augalo-gyvenimas",
-    "41-augalo-dalys",
     "01-dovana-ir-noras",
-    "02-emociju-zodynas"
+    "02-emociju-zodynas",
+    "10-gyvunu-grupes"
    ],
    "status": "covered",
    "target": ""
@@ -806,13 +806,13 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:75",
    "strand": "technologijos",
    "modules": [
-    "02-medziagu-bandymas",
-    "22-medziai-krumai-zoles",
     "01-garso-aukstis",
-    "08-metu-laikai"
+    "02-medziagu-bandymas",
+    "08-metu-laikai",
+    "22-medziai-krumai-zoles"
    ],
-   "status": "covered",
-   "target": ""
+   "status": "partial",
+   "target": "content/lt/grade-01/technologijos/12-medziagu-savybes.json"
   },
   {
    "key": "D:drabuziu-prieziura",
@@ -879,8 +879,8 @@
    "strand": null,
    "modules": [
     "24-komandu-seka",
-    "39-seka-pagal-taisykle",
-    "07-desningumai"
+    "07-desningumai",
+    "39-seka-pagal-taisykle"
    ],
    "status": "covered",
    "target": ""

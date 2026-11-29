@@ -608,6 +608,7 @@ import json
 import os
 import pathlib
 import re
+import sqlite3
 import subprocess
 import sys
 import time
@@ -728,6 +729,14 @@ LOST_GRADES = pathlib.Path(os.environ.get("SUPRASK_LOST_GRADES")
 # matuojama tik vieno commit'o atžvilgiu — t. y. viena diena, o ne sutartis.
 PATH_ORDER = pathlib.Path(os.environ.get("SUPRASK_PATH_ORDER")
                           or (ROOT / "scripts" / "known_path_order.json"))
+# Paleidimų bazė (`agents/run.py` → `agents/db.py`). Skaitoma TIK tam, kad
+# `--accept-order --apply` pastaba turėtų paleidimo numerį be žmogaus
+# atminties (LL-236): kiekvienas agentas dirba **savo** paleidime, o šis
+# įrašas tame pačiame `runs.db` yra `status='running'`. Zondai nukreipia į
+# `None` arba į laikiną failą, kad rezultatas nepriklausytų nuo to, ar
+# šiuo metu tikrai kas nors veikia.
+RUN_DB = pathlib.Path(os.environ.get("SUPRASK_RUN_DB")
+                      or (ROOT / "agents" / "runs.db"))
 # Viršutinė riba, kiek `index.json` revizijų dar skaitoma. Tai **išteklių**
 # apsauga (kad vienas bėgimas nepradėtų trinti dešimčių tūkstančių blob'ų), o
 # ne matavimo riba: viršijus ją patikra grąžinama kaip **neįvykusi**
@@ -1714,6 +1723,42 @@ def accept_order(grade: int, apply: bool, run_id: int | None = None) -> dict:
                           encoding="utf-8")
     out["applied"] = True
     return out
+
+
+def current_run_id() -> int | None:
+    """Paleidimo numeris, kuriame šis procesas dirba — arba `None`.
+
+    Kodėl reikia (LL-236, LL-254). Iki šio pakeitimo `--run-id` pagalba
+    skelbė „paduoda `agents/run.py`“, bet `run.py` jo NIEKADA nepaduoda
+    (`grep -- '--run-id' agents/run.py` → nieko). Pasekmė: kiekvienas
+    agento bėgimas rašydavo pastabą **be numerio**, nors numeris buvo
+    žinomas — 2026-11-29 paleidimas #616 užfiksavo 93 žingsnius, o
+    `accepted_at` 01:29:59 patenka į #616 langą (00:44:37–01:51:43).
+    Proza buvo teisinga („be numerio rašoma data“), bet teiginys apie
+    šaltinį — ne, ir būtent tas teiginys žmogui sakė „numerį turi įrankis“.
+
+    Numeris imamas iš `runs.db` (`status='running'`) — tai tas pats
+    šaltinis, kurį `agents/run.py` pats įrašo. Sąmoningai NESPĖJAMA:
+    jei veikiančių eilučių yra 0 (rankinis bėgimas) arba daugiau nei 1
+    (pvz. lygiagretus paleidimas), grąžinama `None` ir pastaba rašoma
+    be numerio. Vienas `running` įrašas nėra „tikėtina, kad tas“ — jis
+    yra vienintelis įrašas, kuris gali būti šis procesas, o `--run-id`
+    visada turi pirmenybę.
+    """
+    if not RUN_DB.is_file():
+        return None
+    try:
+        conn = sqlite3.connect(f"file:{RUN_DB}?mode=ro", uri=True, timeout=10)
+        try:
+            rows = conn.execute(
+                "SELECT id FROM runs WHERE status='running' ORDER BY id DESC"
+            ).fetchall()
+        finally:
+            conn.close()
+    except sqlite3.Error:  # DB užrakinta/neperskaitoma — ne spėliojame
+        return None
+    ids = [int(r[0]) for r in rows if r and r[0] is not None]
+    return ids[0] if len(ids) == 1 else None
 
 
 def _coverage_note(before: int, after: int, added: int,
@@ -3628,7 +3673,9 @@ def main() -> int:
                          "`scripts/known_path_order.json`")
     ap.add_argument("--run-id", type=int, default=0,
                     help="paleidimo numeris, įrašomas į sekos failo pastabą "
-                         "(paduoda agents/run.py; be jo rašoma data be numerio)")
+                         "(be jo numeris imamas iš `agents/runs.db` "
+                         "`status='running'` įrašo; jei jo nėra arba jų "
+                         "keli — rašoma data be numerio)")
     ap.add_argument("--audio-full", action="store_true",
                     help="tikrinti visus garso įrašus (tai yra ir numatytasis režimas)")
     ap.add_argument("--audio-sample", type=int, default=0,
@@ -3644,7 +3691,7 @@ def main() -> int:
         return path_order_main(args.grade, args.json)
     if args.accept_order:
         return accept_order_main(args.grade, args.apply, args.json,
-                                 args.run_id or None)
+                                 args.run_id or current_run_id())
     if args.scope:
         return scope_main(args.json)
 

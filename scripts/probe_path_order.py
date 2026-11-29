@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import sqlite3
 import sys
 import tempfile
 
@@ -377,6 +378,74 @@ def main() -> int:
               f"turi {len(grown8)}" in note_no_run
               and f"seka aprėpė {len(base8[:6])}" in note_no_run,
               f"note={note_no_run[:90]!r}")
+
+        #    L3d — paleidimo numerio ŠALTINIS (LL-254). L3a įrodo, kad
+        #    perduotas numeris įrašomas; neįrodo, kad jį kas nors perduoda.
+        #    Iki šio pakeitimo `--run-id` pagalba skelbė „paduoda
+        #    agents/run.py“, o `run.py` jo niekada nepaduodavo: kiekviena
+        #    agento pastaba likdavo be numerio, nors numeris buvo žinomas
+        #    (`runs.db`, status='running'). Zondas kalba su TIKRA sqlite
+        #    baze laikname kataloge — tikrina, ką `current_run_id()` grąžina,
+        #    o ne ką ji galėtų grąžinti.
+        real_run_db = getattr(cp, "RUN_DB", None)
+        db_path = tmp / "runs.db"
+        #    Senas įrankis `current_run_id()` neturi — tai ir yra defektas,
+        #    tad zondas turi jį PRANEŠTI, o ne lūžti AttributeError (LL-36:
+        #    teiginys apie seną elgesį turi būti paleidžiamas ir švarus).
+        check("L3d įrankis turi `current_run_id()` — numerio šaltinį, ne vien CLI vartus",
+              callable(getattr(cp, "current_run_id", None)),
+              f"turi={callable(getattr(cp, 'current_run_id', None))}")
+        try:
+            def write_runs(statuses: list[str]) -> None:
+                db_path.unlink(missing_ok=True)
+                conn = sqlite3.connect(db_path)
+                conn.execute("CREATE TABLE runs (id INTEGER PRIMARY KEY "
+                             "AUTOINCREMENT, role TEXT NOT NULL, "
+                             "trigger TEXT NOT NULL DEFAULT 'manual', "
+                             "status TEXT NOT NULL DEFAULT 'running', "
+                             "started TEXT NOT NULL)")
+                for st in statuses:
+                    conn.execute("INSERT INTO runs (role, status, started) "
+                                 "VALUES ('zondas', ?, '2026-11-29T00:00:00')", (st,))
+                conn.commit()
+                conn.close()
+
+            cp.RUN_DB = db_path
+            write_runs(["published", "published", "running"])
+            get_run_id = getattr(cp, "current_run_id", None) or (lambda: "<nėra>")
+            one = get_run_id()
+            check("L3d vienas `running` įrašas → jo numeris (be žmogaus atminties)",
+                  one == 3, f"current_run_id()={one}")
+
+            write_runs(["published", "published"])
+            none_running = get_run_id()
+            check("L3d nė vieno `running` → None, o ne spėjamas skaičius",
+                  none_running is None, f"current_run_id()={none_running}")
+
+            write_runs(["running", "running"])
+            two = get_run_id()
+            check("L3d du `running` → None (nėra „tikėtina, kad tas“)",
+                  two is None, f"current_run_id()={two}")
+
+            cp.RUN_DB = tmp / "nera.db"
+            missing = get_run_id()
+            check("L3d nėra bazės → None, o ne lūžis",
+                  missing is None, f"current_run_id()={missing}")
+
+            #    Perdavus numerį ranka, jis turi pirmenybę prieš bazę:
+            #    `--run-id` yra žmogaus/įrankio teiginys, o bazė — tik
+            #    atspėjimas, kada tas pats procesas ėjo. Seka pirma
+            #    susiaurinama: po L3 ji jau aprėpia visus 8 ID, tad
+            #    `accept_order()` sąžiningai grąžintų „papildyti nereikia“
+            #    ir pastabos nerašytų (tai ne defektas, o ankstyva išeitis).
+            write_pin(pin, 1, base8[:6])
+            pinned_note = cp.accept_order(1, apply=True, run_id=616)
+            note_pinned = json.loads(pin.read_text(encoding="utf-8"))["grades"]["1"]["note"]
+            check("L3d ranka perduotas numeris turi pirmenybę prieš DB",
+                  pinned_note["applied"] is True and "#616" in note_pinned,
+                  f"note={note_pinned[:40]!r}")
+        finally:
+            cp.RUN_DB = real_run_db
 
         #    L4 — po užfiksavimo tas pats sukeitimas JAU raudonas. Tai ir yra
         #    uždarymas: anksčiau nematomas perstatymas tampa matomu.

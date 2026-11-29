@@ -3,7 +3,7 @@
   "grades": {
     "1": {
       "accepted_at": "2026-11-29T01:29:59+02:00",
-      "note": "Aprėptis išplėsta (2026-11-29): seka aprėpė 92 ID, o `path.json` turi 93; pridėta 1 ID, kurių tvarka anksčiau nebuvo matuojama (jų perstatymas nebuvo pastebimas). Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai patikrinta prieš įrašant.",
+      "note": "Aprėptis išplėsta #616 (2026-11-29): seka aprėpė 92 ID, o `path.json` turi 93; pridėta 1 ID, kurių tvarka anksčiau nebuvo matuojama (jų perstatymas nebuvo pastebimas). Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai patikrinta prieš įrašant.",
       "sequence": [
         "01-garsas-ir-raide",
         "02-skiemenu-jungimas",

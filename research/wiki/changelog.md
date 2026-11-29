@@ -2,6 +2,14 @@
 
 Kiekvienas žinių bazės pakeitimas — vienas įrašas. Naujausi viršuje. Formatas: data · failas · kas pasikeitė · kodėl.
 
+## 2026-11-29 — Kūrimas #619: `04-dermes-garsai` paaiškinimas be daugybos + vartas, kuris to nebeleidžia
+
+- **`content/lt/grade-01/muzika/04-dermes-garsai.json`** — 3 užduoties `why` buvo „Trys gaidos duoda 3 × 2 × 1, tai yra šešias eiles.“, o `hint` — „Pirmą gaidą renkiesi iš trijų, antrą — iš dviejų.“ Dabar: `why` = „Pirmoji gali būti sol, mi ir re. Kiekviena pirmoji duoda dar dvi eiles. Viso šešios.“, `hint` = „Kiekviena gaida gali būti pirma. Kiek eilių tada lieka?“ Sandauga nebuvo modelio savybė — modelis eiles skaičiuoja kaip RASTAS (`muzika.js:1264`), tad paaiškinimas išvardija tą patį, ką vaikas padarė. Ribą formuluoja `research/wiki/curriculum/matematika-1-klase.md:70–75` („jokia daugybos užduotis 1 klasės turinyje neturi atsirasti, net ‚lengva‘ forma“).
+- **`scripts/probe_daugyba_klases_riba.py`** — naujas vartas (5 lūkesčiai): eina per visus 93 1 klasės modulius ir ieško daugybos ženklo (`×`, `·`, `*` tarp skaičių) bei žodžių „daugyba/sandauga“ **vaikui skaitomuose** laukuose (`teacher.*` ir `sources` lieka suaugusiajam). Neigiama kontrolė: `git show HEAD:…04-dermes-garsai.json` → 1 problema, būtent `tasks[3].why`; teigiama kontrolė: „du kartus“ ir „tarp daugybės garsų“ nelaikomi daugyba (LL-18).
+- **`guidelines/pamokos.md`** — LL-251 „Paaiškinimas, kuris įrodo vyresnės klasės veiksmu“.
+- **Šaltinis:** NŠA „Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos“ (2024), `:752–755` ir `:786–789` (2 klasė • daugybos ir dalybos pradžia); muzikos kūrybos sąlyga `:3526–3536` (tema lieka teisėta).
+- **Poveikis platformai:** modulių skaičius nekinta (93), garso įrašai nekinta (2 878) — `hint`/`why` rodomi tekstu (`app.js:653`), ne tariami. Patikra: `validate_content.py --grade 1 --strict` 0/0 · `check_language.py --grade 1 --strict` 0/0 · `check_audio.py` 2 878/2 878 · `probe_dermes_garsai.py` 35/35 · `probe_daugyba_klases_riba.py` 5/5 · `check_view.py --module 04-dermes-garsai --viewports desktop,phone,small` → `problems []`, slinktis 0, 5/5 užduotys.
+
 ## 2026-11-28 — Kūrimas #613: naujas modulis „Pagalba prasideda nuo saugios vietos“ — pirma saugi vieta, tik tada pagalba
 
 - **`grades/01` (pasaulio pažinimas)** — naujas modulis `43-pagalba-prasideda-nuo-saugios-vietos` (9 min., 5 užduotys, 1 `optional`): vaikas iš eilės spaudžia tris žingsnius (saugi vieta, suaugęs, 112), o modelis sprendžia **tvarką**, ne numerio atmintį. Išsprendžia tai, ko iki šiol nedengė nė vienas modulis: 26.1.1 projekto „Mano elgesys ištikus nelaimei“ klausimą „kur kreiptis pagalbos ištikus nelaimei“ pirmosios pagalbos rekomendacijos pirmu žingsniu laiko saugumo patikrą (NŠA 2024, :14958–14966, :22545–22550).

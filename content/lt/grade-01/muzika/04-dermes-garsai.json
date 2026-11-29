@@ -79,8 +79,8 @@
         "Devynias"
       ],
       "answer": 1,
-      "hint": "Pirmą gaidą renkiesi iš trijų, antrą — iš dviejų.",
-      "why": "Trys gaidos duoda 3 × 2 × 1, tai yra šešias eiles."
+      "hint": "Kiekviena gaida gali būti pirma. Kiek eilių tada lieka?",
+      "why": "Pirmoji gali būti sol, mi ir re. Kiekviena pirmoji duoda dar dvi eiles. Viso šešios."
     },
     {
       "q": "Juosta raudona, geltona, žalia. Ar atvirkščia eilė — ta pati juosta?",

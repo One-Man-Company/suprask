@@ -1867,14 +1867,10 @@ const svarstyklesLygybe = {
       label: "Kiek kubelių?",
       type: "number",
       submitLabel: "Atsakyti",
+      // Tuščią lauką atmeta pats helperis (LL-252): jis nekvies `onValue` ir
+      // pasakys šitą sakinį, todėl simuliacija nebeturi savo apsaugos.
+      emptyNote: "Įrašyk skaičių, pavyzdžiui 3.",
       onValue: (value) => {
-        // Tuščias laukas NĖRA spėjimas 0: `Number("")` yra 0, todėl be šios
-        // eilutės tuščias paspaudimas taptų sąmoningu spėjimu (LL-110 šeima).
-        if (!String(value || "").trim()) {
-          api.readout(PROMPT);
-          api.note("Įrašyk skaičių, pavyzdžiui 3.");
-          return;
-        }
         const n = Number(String(value).replace(/[^0-9]/g, ""));
         if (!Number.isFinite(n)) {
           api.note("Įrašyk skaičių, pavyzdžiui 3.");
@@ -2372,10 +2368,13 @@ const pinigineIrKaina = {
 
     // Alternatyva balsui: vaikas gali įrašyti spėjimą, jei kalba negarsiai,
     // klasėje tylu arba mikrofonas nepasiekiamas. Žr. pamoką LL-11.
+    // Tuščią lauką atmeta pats helperis (LL-252), o `n <= 0` čia yra modelio
+    // taisyklė: spėjimas „0 monetų“ šiame modelyje neturi prasmės.
     const askBox = api.ask({
       label: "Kiek monetų ir banknotų?",
       type: "number",
       submitLabel: "Atsakyti",
+      emptyNote: "Įrašyk skaičių, pavyzdžiui 2.",
       onValue: (value) => {
         const n = Number(String(value).replace(/[^0-9]/g, ""));
         if (!Number.isFinite(n) || n <= 0) {

@@ -105,8 +105,18 @@ export function makeSimApi({ speak, readout, note, moduleId, onProgress, control
      * privalo turėti ir įrašymo galimybę: tylioje klasėje, be mikrofono ar
      * nedrįstant garsiai kalbėti vaikas turi galėti atsakyti raštu.
      * Grąžina { input, remove }.
+     *
+     * Tuščia įvestis NĖRA reikšmė (LL-252, pasiūlymas #60243). Anksčiau
+     * `onValue` gaudavo `""`, o `Number("")` yra `0` — todėl simuliacija,
+     * kuri ima skaičių, negalėjo atskirti „vaikas neatsakė“ nuo „vaikas
+     * atsakė 0“. Kiekviena tokia simuliacija turėjo saugotis pati, o
+     * nepasaugojusi (16-lygybe-svarstykles, 14-pinigai) tyliai registruodavo
+     * sąmoningą spėjimą, kurio vaikas nepadarė. Taisyklė gyvena vienoje
+     * vietoje: helperis `onValue` tuščiai įvesčiai NEKVIEČIA, o paaiškina
+     * lauke ir grąžina į jį fokusą — užraktas niekada nėra tylus (LL-04,
+     * LL-32).
      */
-    ask({ label = "Atsakymas", type = "number", submitLabel = "Gerai", onValue } = {}) {
+    ask({ label = "Atsakymas", type = "number", submitLabel = "Gerai", emptyNote, onValue } = {}) {
       if (!controls) return { input: null, remove() {} };
       const wrap = document.createElement("div");
       wrap.className = "sim-ask";
@@ -118,7 +128,39 @@ export function makeSimApi({ speak, readout, note, moduleId, onProgress, control
       controls.appendChild(wrap);
       const input = wrap.querySelector("input");
       const button = wrap.querySelector("button");
-      const send = () => { if (typeof onValue === "function") onValue(input.value.trim()); };
+
+      /* Paaiškinimas (`api.note`) yra paprastas `<p>` be `aria-live`, tad
+         ekrano skaitytuvas jo nepaskelbtų pats. Todėl jis pririšamas prie
+         lauko kaip `aria-describedby`: kai fokusas grįžta į lauką, skaitytuvas
+         perskaito ir tai, ko trūksta, o ne tik etiketę. */
+      if (note && note.id) input.setAttribute("aria-describedby", note.id);
+
+      /* Paaiškinimas — `api.note` kanalas, ne `readout`: readout yra
+         simuliacijos išvada, o čia dar nieko neįvyko. Sakinys trumpas, nes
+         jį skaito 6–7 m. vaikas, ir jis sako, KĄ daryti, o ne ką vaikas
+         padarė blogai (T5.1). */
+      const emptyMessage = () => {
+        if (typeof emptyNote === "string" && emptyNote.trim()) return emptyNote;
+        return type === "number"
+          ? "Įrašyk skaičių, pavyzdžiui 3."
+          : "Laukas tuščias. Įrašyk atsakymą.";
+      };
+
+      /* Skaičiaus laukas be nė vieno skaitmens (`""`, `"-"`, `" "`, `"abc"`)
+         yra ta pati būsena kaip tuščias laukas: `Number("")` ir
+         `Number("-".replace(/[^0-9]/g,""))` abu duoda `0`, tad be šios
+         patikros „neatsakiau“ virsta sąmoningu atsakymu `0` (LL-252). */
+      const answered = (value) => (type === "number" ? /[0-9]/.test(value) : value.length > 0);
+
+      const send = () => {
+        const value = input.value.trim();
+        if (!answered(value)) {
+          if (note) note.textContent = emptyMessage();
+          input.focus({ preventScroll: true });
+          return;
+        }
+        if (typeof onValue === "function") onValue(value);
+      };
       button.addEventListener("click", send);
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); send(); } });
       return { input, remove: () => wrap.remove() };

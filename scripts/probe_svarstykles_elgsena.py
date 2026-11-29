@@ -84,7 +84,42 @@ def main() -> int:
                                               "els => els.map(e => Math.round(e.getBoundingClientRect().height))")
             check(f"{tag} spėjimo mygtukai ≥48 px", sizes and min(sizes) >= 48, json.dumps(sizes))
 
-            # 2. Dėti be spėjimo negalima, bet paaiškinama ir nukreipiama.
+            # 2a. Tuščias atsakymo laukas NĖRA spėjimas 0 (LL-252, #60243):
+            # taisyklė gyvena `registry.js`, bet jos poveikį vaikas mato tik
+            # čia — todėl tikrinama tikrame puslapyje, o ne kode.
+            page.fill("#sim-ask-16-lygybe-svarstykles", "")
+            page.click("#sim-ask-16-lygybe-svarstykles + button")
+            page.wait_for_timeout(150)
+            ask_note = page.inner_text("#sim-note").strip()
+            tools_after = page.eval_on_selector("#sv-tools", "el => getComputedStyle(el).display")
+            dots_after = page.eval_on_selector_all("#sv-svg circle[fill='var(--accent)']", "els => els.length")
+            focused_after = page.evaluate("() => document.activeElement && document.activeElement.id || ''")
+            check(f"{tag} tuščias laukas neatrakina dėjimo", tools_after == "none" and dots_after == 0,
+                  f"tools={tools_after} dots={dots_after}")
+            check(f"{tag} tuščias laukas paaiškinamas", "Įrašyk" in ask_note, ask_note)
+            check(f"{tag} tuščias laukas grąžina fokusą į lauką",
+                  focused_after == "sim-ask-16-lygybe-svarstykles", focused_after)
+
+            # Nulis yra teisėtas spėjimas. Tikrinama šviežioje būsenoje, nes
+            # sugedęs helperis po tuščio paspaudimo lauką paslepia ir `fill`
+            # nebeturi ko gauti — o tai jau kitas lūksnis.
+            page.reload()
+            page.wait_for_selector("#sim-ask-16-lygybe-svarstykles", timeout=15000)
+            page.wait_for_timeout(300)
+            page.fill("#sim-ask-16-lygybe-svarstykles", "0")
+            page.click("#sim-ask-16-lygybe-svarstykles + button")
+            page.wait_for_timeout(200)
+            zero_tools = page.eval_on_selector("#sv-tools", "el => getComputedStyle(el).display")
+            check(f"{tag} „0“ yra teisėtas spėjimas ir atrakina dėjimą", zero_tools != "none", zero_tools)
+
+            # Šviežia būsena tolesniems lūkesčiams: spėjimas vėl neprašytas.
+            # `page.goto` su tuo pačiu adresu ir `#hash` dokumento neperkrauna
+            # (tik pakeičia fragmentą), tad simuliacijos būsena liktų atrakinta.
+            page.reload()
+            page.wait_for_selector("#sim-stage [role=group]", timeout=15000)
+            page.wait_for_timeout(400)
+
+            # 2b. Dėti be spėjimo negalima, bet paaiškinama ir nukreipiama.
             tools_display = page.eval_on_selector("#sv-tools", "el => getComputedStyle(el).display")
             check(f"{tag} dėjimo valdikliai paslėpti, kol nėra spėjimo", tools_display == "none", tools_display)
             page.eval_on_selector("#sv-wrap", "el => el.focus()")

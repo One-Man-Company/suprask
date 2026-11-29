@@ -81,9 +81,23 @@ def check() -> list[str]:
     if not re.search(r"if \(compared \|\| guess === null[^{]*\) return", block):
         problems.append("T3: `guessResult()` nepaiso `compared`/`guess` — sakinys kartosis")
 
-    # T4: tuščias laukas nėra spėjimas 0 (`Number("") === 0`).
-    if not re.search(r"if \(!String\(value \|\| \"\"\)\.trim\(\)\)", block):
-        problems.append("T4: tuščias skaičiaus laukas priimamas kaip spėjimas 0")
+    # T4: tuščias laukas nėra spėjimas 0 (`Number("") === 0`). Taisyklė nuo
+    # #620 gyvena VIENOJE vietoje — `registry.js` `ask()` helperyje (LL-252,
+    # pasiūlymas #60243), tad simuliacija savo apsaugos nebeturi ir neturi
+    # turėti: dviguba apsauga reikštų, kad helperis vis dar perduoda tuščią
+    # eilutę, o simuliacijos ją gaudo po fakto.
+    registry = (ROOT / "assets" / "js" / "registry.js").read_text(encoding="utf-8")
+    reg_ask = registry.split("ask({")[-1] if "ask({ label" in registry else registry
+    if not re.search(r"const value = input\.value\.trim\(\)", reg_ask):
+        problems.append("T4: `registry.js` `ask()` nepaįma įvesties į kintamąjį — tuščios patikros nėra")
+    if not re.search(r"if \(!answered\(value\)\)", reg_ask):
+        problems.append("T4: `registry.js` `ask()` nekvietimo neblokuoja tuščiai įvesčiai (LL-252)")
+    if not re.search(r"const answered = \(value\) =>", reg_ask) or "/[0-9]/" not in reg_ask:
+        problems.append("T4: `registry.js` `ask()` skaičiaus lauke neieško skaitmens — „-“ virsta 0")
+    if not re.search(r"return;\s*\}\s*if \(typeof onValue === \"function\"\)", reg_ask):
+        problems.append("T4: `registry.js` `ask()` kviečia `onValue` ir tuščiai įvesčiai")
+    if "String(value || \"\")" in block:
+        problems.append("T4: simuliacija tebėra savo apsaugą — taisyklė turi gyventi helperyje")
 
     # T5: modulis teigia spėjimą — sąlyga ir toliau turi būti jo svietimas1.
     import json

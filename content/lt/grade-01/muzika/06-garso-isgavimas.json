@@ -1,0 +1,137 @@
+{
+  "id": "06-garso-isgavimas",
+  "grade": 1,
+  "strand": "muzika",
+  "title": "Tas pats daiktas, trys veiksmai",
+  "subtitle": "Liniuotė ta pati, o garsas vis kitas",
+  "minutes": 10,
+  "outcomes": [
+    "Išgaunu skirtingus garsus iš to paties daikto.",
+    "Pasakau, kuris veiksmas padarė garsą.",
+    "Paaiškinu, kodėl daiktas garsą daro ne vienas."
+  ],
+  "concept": {
+    "title": "Daiktas ir veiksmas",
+    "big_idea": "Ta pati liniuotė skamba vis kitaip: mušk, brauk ar pūsk. Garsą daro veiksmas, o ne vien daiktas.",
+    "steps": [
+      "Pasakyk, ar trys garsai bus vienodi.",
+      "Paspausk mušti, braukti ir pūsti.",
+      "Klausyk, kas keičiasi: daiktas ar veiksmas.",
+      "Palygink garsus ir pasakyk, kas juos skiria."
+    ],
+    "example": "Būgnas mušamas skamba kitaip, negu braukiamas."
+  },
+  "sim": {
+    "component": "garso-isgavimas",
+    "config": {
+      "object": "Liniuotė",
+      "actions": [
+        {
+          "id": "musti",
+          "label": "Mušti",
+          "glyph": "✊",
+          "aria": "Mušk liniuotę"
+        },
+        {
+          "id": "braukti",
+          "label": "Braukti",
+          "glyph": "↔",
+          "aria": "Brauk pirštu per liniuotę"
+        },
+        {
+          "id": "pusti",
+          "label": "Pūsti",
+          "glyph": "💨",
+          "aria": "Pūsk į liniuotės galą"
+        }
+      ],
+      "sentences": {
+        "ask": "Tas pats daiktas, trys veiksmai. Ar garsas bus vienodas?",
+        "start": "Pirma pasakyk savo spėjimą, tada spausk veiksmus.",
+        "guessSame": "Tu spėjai, kad garsas bus toks pat.",
+        "guessOther": "Tu spėjai, kad garsas bus kitas.",
+        "locked": "Pirma pasakyk, ką manai, tada spausk veiksmą.",
+        "musti": "Trumpas stuktelėjimas.",
+        "braukti": "Ilgas šnypštimas.",
+        "pusti": "Tylus ūžimas.",
+        "again": "Dar vienas veiksmas — palygink garsus.",
+        "done": "Daiktas tas pats, o garsas vis kitas.",
+        "compareSame": "Tu spėjai, kad garsas bus toks pat. Išgirdai tris skirtingus garsus.",
+        "compareOther": "Tu spėjai teisingai. Išgirdai tris skirtingus garsus.",
+        "nosound": "Garsas išjungtas. Įjunk garsą viršuje.",
+        "nosupport": "Šiame įrenginyje garso groti nepavyko."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Tą pačią liniuotę muši ir brauki. Kas skiria tuos garsus?",
+      "options": [
+        "Liniuotės ilgis",
+        "Veiksmas su liniuote",
+        "Kambario dydis"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, kas pasikeitė: daiktas ar tai, ką su juo darei.",
+      "why": "Liniuotė ta pati, o veiksmas kitas, todėl ir garsas kitas."
+    },
+    {
+      "q": "Vytautas braukė nagu per šukas. Kurį modelio veiksmą jis atliko?",
+      "options": [
+        "Mušti",
+        "Braukti",
+        "Pūsti"
+      ],
+      "answer": 1,
+      "hint": "Palygink, ar nagas slinko šukų paviršiumi, ar tik trinktelėjo.",
+      "why": "Nagas slinko paviršiumi, todėl tai buvo braukimas."
+    },
+    {
+      "q": "Vaikas turi tik popieriaus lapą. Kiek skirtingų garsų jis gali išgauti?",
+      "options": [
+        "Kelis, nes veiksmų yra keli",
+        "Vieną, nes daiktas vienas",
+        "Nė vieno, popierius netinka"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, kiek būdų bandei su liniuote.",
+      "why": "Vienas daiktas su skirtingais veiksmais duoda skirtingus garsus."
+    },
+    {
+      "q": "Kodėl ta pati liniuotė kartą skambėjo, o kitą kartą šnypštė?",
+      "options": [
+        "Nes ji buvo šalta",
+        "Nes kambarys buvo didelis",
+        "Nes ją mušė, o paskui braukė"
+      ],
+      "answer": 2,
+      "hint": "Palygink, ką ranka darė abiem atvejais.",
+      "why": "Skirtingi veiksmai davė skirtingą garsą iš to paties daikto.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kurį veiksmą su liniuote norėtum išbandyti namie? Ką juo gali išgauti?",
+  "teacher": {
+    "goal": "Parodyti, kad garsas priklauso ir nuo veiksmo, ne vien nuo daikto: viena liniuotė, trys veiksmai (mušti, braukti, pūsti) — trys skirtingi garsai. Modelyje daiktas fiksuotas, kinta vienas dydis, todėl vaikas gali pasakyti, kas padarė skirtumą, o ne spėlioti iš paveikslo.",
+    "prompt": "Kodėl ta pati liniuotė kartais skamba, o kartais tik tyliai šnypščia?",
+    "offline": "Duokite vaikui medinę liniuotę, popieriaus lapą ir tuščią buteliuką. Tegul išbando keturis veiksmus: mušti, braukti, pūsti, kratyti. Po kiekvieno veiksmo paklauskite, ar daiktas pasikeitė. Tada duokite kitą daiktą ir paprašykite rasti bent du veiksmus, kurie duoda skirtingą garsą. Pabaigoje vaikas parodo klasei savo mėgstamiausią veiksmą, o kiti atspėja, kuris tai veiksmas.",
+    "misconceptions": [
+      "„Garsą lemia daiktas, todėl tas pats daiktas visada skamba taip pat.“ Modelyje daiktas nekinta, o veiksmas keičiasi — ir garsas keičiasi kartu.",
+      "„Jei garsas kitas, tai ir daiktas kitas.“ Ekrane liniuotė ta pati, keičiasi tik žymė, rodanti, kur ir kaip ji liečiama.",
+      "„Pūtimas ne išgauna garsą, o tik pučia orą.“ Pūsdamas į buteliuką vaikas girdi tylų ūžimą: garsą daro judantis oras.",
+      "„Kuo stipriau spaudi, tuo daiktas kitas.“ Stiprumas keičia garsumą, o ne veiksmą; šiame modelyje garsumą laikome pastoviu, kad liktų vienas kintamasis."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Muzikos kūryba, 1–2 klasė: „Eksperimentavimas garsais. Mokiniai skatinami išmėginti įvairius garso išgavimo būdus: mušimą, braukimą, pūtimą, kratymą. Jie skatinami ieškoti įvairių parankinių daiktų, kuriais galima išgauti skirtingo pobūdžio garsus (pvz., šlaminti popieriaus lapą; mušti ritmą akmenukais; skambinti prie stalo prispausta liniuote; skambinti raktų ryšuliu; skudučiuoti, pučiant orą į rašiklio kamštelį ar tuščią vandens buteliuką)“ (failas sources/pradinio-bp-rekomendacijos-2024.txt, 13796–13800 eil.).",
+    "NŠA. Tos pačios rekomendacijos, skyrius „Muzikos kūryba (improvizavimas, komponavimas, aranžavimas)“, 1–2 klasė: eksperimentavimas garsais įvardytas kaip vienas iš trijų šio amžiaus improvizavimo metodų (3438–3452 eil.).",
+    "Muzikos bendroji programa (2022), pasiekimų sritis B (Muzikos kūryba): 1–2 klasėje mokinys improvizuoja garsais ir parankiniais daiktais, ieško skirtingų garso išgavimo būdų.",
+    "Ladefoged, P., & Johnson, K. (2014). A Course in Phonetics (7th ed.). Cengage Learning — garso pobūdis priklauso nuo to, kaip šaltinis sužadinamas (smūgis, trintis, oro srautas), o ne vien nuo medžiagos. Šis fizinis pagrindas paaiškina, kodėl vienas daiktas duoda kelis garsus."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena nauja sąvoka (garso išgavimo būdas), o garso aukštis, garsumas ir trukmė lieka žinomi dydžiai ir modelyje nekeičiami.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo atpažinti veiksmą naujoje situacijoje (šukos, popieriaus lapas, ta pati liniuotė kitu metu), o ne pakartoti modulio sakinį.",
+    "3 žingsnis — pagalba laiku: vaikas pirmiausia spėja, spėjimas įrašomas ir palyginamas, kiekviena klaida turi užuominą, o pažanga žymima tik išbandžius visus tris veiksnius.",
+    "P2 / T3.4 / T5.5: veiksmas prieš paaiškinimą (pirma spaudi ir klausai, tada skaitai), praplėtimo užduotis apie popieriaus lapą, 52 px taikiniai ir kiekvienas veiksmas žymimas ir paveikslu, ir žodžiu, ne vien spalva."
+  ]
+}

@@ -647,6 +647,14 @@
           "file": "grade-01/muzika/05-lopsine-marsas-sokis.json",
           "minutes": 10,
           "sim": "melodija-ir-tempas"
+        },
+        {
+          "id": "06-garso-isgavimas",
+          "title": "Tas pats daiktas, trys veiksmai",
+          "subtitle": "Liniuotė ta pati, o garsas vis kitas",
+          "file": "grade-01/muzika/06-garso-isgavimas.json",
+          "minutes": 10,
+          "sim": "garso-isgavimas"
         }
       ]
     },

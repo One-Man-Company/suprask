@@ -2,6 +2,18 @@
 
 Kiekvienas žinių bazės pakeitimas — vienas įrašas. Naujausi viršuje. Formatas: data · failas · kas pasikeitė · kodėl.
 
+## 2026-11-30 (00:55) — Modulis #640: `06-garso-isgavimas` — tas pats daiktas, trys veiksmai
+
+- **Naujas modulis** `content/lt/grade-01/muzika/06-garso-isgavimas.json` (pasiūlymas #68640, tema/normal). 4 užduotys (4-a `optional`, atsakymai 1/1/0/2), 4 `concept.steps`, 4 šaltiniai, 4 Švietimo #1 sąsajos, `teacher` su veikla be ekrano ir 4 nuostatomis. Trukmė 10 min.
+- **Klaidinga nuostata, kurią modelis parodo paveikslu:** „garsą lemia daiktas, todėl tas pats daiktas visada skamba taip pat“. Ekrane viena liniuotė ir trys veiksmai (mušti, braukti, pūsti); daiktas nejuda ir neperpiešiamas, keičiasi tik veiksmo žymė — o garsas vis kitas. Vaikas pirmiausia spėja („skambės taip pat“ / „skambės kitaip“), tada spaudžia visus tris veiksmus; palyginimas įvardija jo spėjimą.
+- **Simuliacija** `garso-isgavimas` (`assets/js/sims/muzika.js`, +362 eil., pirmas `art.js` importas muzikoje): liniuotė — `art.plank` + `art.stroke` brūkšneliai, veiksmo žymė — `art.stroke` (LL-13), visi sakiniai iš `sim.config.sentences` (LL-42), trys garsai sintetinami `AudioContext` (smūgis su skambesiu, ilgas šnypštimas, tylus ūžimas), triukšmo buferis — vienas visai sesijai. `api.progress` — tik po visų trijų veiksmų (LL-29).
+- **Naujas elgsenos zondas** `scripts/probe_garso_isgavimas.py` — 12 lūkesčių, rc 0: užraktas be spėjimo, spėjimo atšaukimas, `simDone` trys būsenos, daikto tapatumas (`<rect>` nepasikeitė), sąrašo eilutės, baigiamoji išvada, „Iš naujo“, taikiniai ≥ 48 px @360, 0 konsolės klaidų, ir atskira sesija su **išjungtu garsu**.
+- **Nauja pamoka LL-265** — „Sėkmės sakinys, kuris teigia patirtį, kurios kanalas neperdavė“: `heard` skaičiavo paspaudimus, ne garsus, todėl išjungus garsą modelis vis tiek skelbė „Išgirdai tris skirtingus garsus“ ir žymėjo pažangą. Dabar `audible` kaupia tik nuskambėjusius veiksmus, o be jų baigiamoji išvada nesakoma ir `api.progress` nekviečiamas. `check_lessons.py` → 265.
+- **Registracija ir skaičiai:** `index.json` (muzika 6), `path.json` (97 žingsnių, modulis į pabaigą — jau užfiksuotų ID tvarka nepajudėta), `grades.json` (`modules: 97`), `scripts/known_path_order.json` (`--accept-order --apply --run-id 640`, 96 → 97 ID). `check_docs_facts.py` → 0 klaidų: README (pajėgumo sakinys, muzikos eilutė, būsenos eilutė, garso sakinys), `docs/ARCHITEKTURA.md`, `research/wiki/grades/01/index.md`, `research/wiki/grades/README.md`.
+- **Garsas:** 1517 tekstai / 3034 įrašai / 3034 mp3 (Piper).
+- **Eilė:** `python3 scripts/curriculum_backlog.py` pergeneruotas (47 pozicijų, padengta 44, iš dalies 3, be modulio 0, `modules_now` 97).
+- **Vartai.** `validate_content --grade 1 --strict` 0/0 · `check_language --grade 1 --strict` 0/0 (riba 10 ž.) · `check_registry --grade 1` 97/431/97/97, našlaičiai 0 · `check_audio` 1517 tekstai / 3034 įrašai · `check_art` 10 failų art.js · `check_ui` 0/0 · `check_refs` 27/27 · `check_docs_facts` 0/0 · `check_lessons` 265 · `check_published --path-order` 97 žingsnių, nepajudėta · `check_view --module 06-garso-isgavimas` desktop/phone/small + `--sim-font-strict` + `--text-scale 200` + `tiny 320` → problemos 0 · `check_svg_fit` perteklius 0,0 px · `probe_garso_isgavimas` 12/12 · `probe_path_order` 37/37.
+
 ## 2026-11-29 (23:50) — Modulis #638: `41-kiekis-ir-skaitavimo-tvarka` — paskutinis skaičius yra kiekis
 
 - **Naujas modulis** `content/lt/grade-01/matematika/41-kiekis-ir-skaitavimo-tvarka.json` (pasiūlymas #68382, tema/normal). 5 užduotys (4-a `optional`, atsakymai 0/2/1/0/2), 4 `concept.steps`, 6 šaltiniai, 5 Švietimo #1 sąsajos, `teacher` su veikla be ekrano ir 4 nuostatomis.

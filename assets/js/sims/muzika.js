@@ -12,6 +12,8 @@
  * veikia ir visiškai be garso.
  */
 
+import { art } from "./art.js";
+
 /* ---------- garsas ---------- */
 const AC = window.AudioContext || window.webkitAudioContext;
 
@@ -1882,11 +1884,415 @@ const melodijosTempas = {
   },
 };
 
+/* ---------- tas pats daiktas, trys veiksmai ---------- */
+
+/**
+ * Modelis: EKRANE YRA VIENAS DAIKTAS (liniuotė) ir trys veiksmai — mušti,
+ * braukti, pūsti. Daiktas nejuda ir nekeičiamas: keičiasi tik tai, KĄ su juo
+ * darai, o garsas vis kitas. Todėl griūna nuostata „garsą lemia daiktas,
+ * todėl tas pats daiktas visada skamba taip pat“ (klaidinga nuostata iš
+ * `agents/proposals/2026-11-29-ideator-garso-isgavimas.json`; programa
+ * `sources/pradinio-bp-rekomendacijos-2024.txt:13796–13800`).
+ *
+ * Kodėl vienas daiktas, o ne trys: jei kartu keistųsi ir daiktas, ir
+ * veiksmas, vaikas negalėtų pasakyti, kas padarė skirtumą (LL „du
+ * kintamieji viename modelyje“). Todėl daiktas fiksuotas, kaip
+ * `01-garso-aukstis` fiksavo garsumą.
+ *
+ * Kodėl scena, o ne schema: čia vaikas turi atpažinti daiktą (liniuotę) ir
+ * pamatyti, KUR jis liečiamas, todėl piešiama `art.js` dalimis
+ * (`art.plank` — medinė lenta su rievėmis, `art.stroke` — brūkšneliai ir
+ * veiksmo žymė), o ne savo stačiakampiais (LL-13). Veiksmo žymė keičiasi,
+ * pati liniuotė — ne.
+ *
+ * Kodėl be tembro termino: modelyje kintamasis yra VEIKSMAS, o ne garso
+ * savybė. Pavadinimai „trumpas stuktelėjimas“, „ilgas šnypštimas“,
+ * „tylus ūžimas“ aprašo, ką vaikas girdi, ir nevartoja vyresnės klasės
+ * sąvokos (LL-23, `guidelines/klausimai.md` — garso savybių skaičius).
+ *
+ * Kodėl pėdsakas rodomas ir žodžiu: garso įrašas sintetinamas
+ * `AudioContext`, bet kiekvienas veiksmas turi ir savo žymę scenoje bei
+ * eilutę sąraše, todėl modelis veikia ir išjungus garsą (T5.5).
+ */
+
+const DEFAULT_GI_ACTIONS = [
+  { id: "musti", label: "Mušti", glyph: "✊", aria: "Mušk liniuotę" },
+  { id: "braukti", label: "Braukti", glyph: "↔", aria: "Brauk pirštu per liniuotę" },
+  { id: "pusti", label: "Pūsti", glyph: "💨", aria: "Pūsk į liniuotės kraštą" },
+];
+
+const garsoIsgavimas = {
+  mount({ stage, controls, api, config }) {
+    const ACTIONS = Array.isArray(config.actions) && config.actions.length >= 2
+      ? config.actions.slice(0, 4)
+      : DEFAULT_GI_ACTIONS;
+    const SENT = config.sentences || {};
+    const OBJECT = typeof config.object === "string" ? config.object.trim() : "";
+    /* Proza — tik iš `config.sentences`, nieko kietai kode (LL-42). */
+    const line = (key) => (typeof SENT[key] === "string" ? SENT[key].trim() : "");
+
+    let guess = "";          // "same" | "other"
+    let unlocked = false;
+    let reported = false;
+    let ctx = null;
+    let noise = null;
+    const live = new Set();
+    const heard = new Set();
+    /* `audible` — veiksmai, kurių garsas TIKRAI nuskambėjo. Atskiras nuo
+       `heard`, nes sąrašas pildomas ir tada, kai garsas išjungtas (tada
+       modelis parodo, kas būtų girdima, ir tai pasako žodžiu). Baigiamoji
+       išvada remiasi būtent `audible`, ne `heard`. */
+    const audible = new Set();
+
+    /* Scena. Liniuotė statoma `art.plank` (medinė lenta su rievėmis),
+       brūkšneliai ir veiksmo žymė — `art.stroke`. Pati liniuotė nekinta:
+       keičiasi tik žymė virš jos, todėl vaikas mato, kad daiktas tas pats.
+       Koordinatės: `plank` x,y yra apatinis kairys kampas, tad lenta
+       užima y 94–120, o brūkšneliai rašomi ant jos viršaus. */
+    function scene(actionId) {
+      let ticks = "";
+      for (let i = 0; i < 13; i += 1) {
+        const x = 40 + i * 19;
+        ticks += `M${x} 99 V${i % 2 ? 105 : 111} `;
+      }
+      let mark = "";
+      if (actionId === "musti") {
+        /* Smūgio žvaigždė PRILIEČIA liniuotę (lentos viršus y = 94): vaikas
+           mato, KUR daiktas liečiamas, o ne tik kad kažkas įvyko. Aštuoni
+           spinduliai — smūgio ženklas, ne saulė, nes jis stovi virš lentos. */
+        const cx = 176;
+        const cy = 74;
+        const rays = Array.from({ length: 8 }, (_, i) => {
+          const a = (i * 45 * Math.PI) / 180;
+          const r1 = 9;
+          const r2 = i === 2 ? 20 : 17;  /* trečias spindulys (žemyn) ilgesnis — jis liečia lentą */
+          return `M${(cx + Math.cos(a) * r1).toFixed(1)} ${(cy + Math.sin(a) * r1).toFixed(1)}`
+            + ` L${(cx + Math.cos(a) * r2).toFixed(1)} ${(cy + Math.sin(a) * r2).toFixed(1)}`;
+        }).join(" ");
+        mark = art.stroke(rays, 4.5, "#c8503f");
+      } else if (actionId === "braukti") {
+        /* Braukimo kryptis: punktyrinė linija EINA PER PAČIĄ liniuotę
+           (y 104 yra ant lentos, kuri užima 94–120), o rodyklė rodo, kuria
+           kryptimi slenka pirštas. Daiktas nejuda — juda pirštas. */
+        mark = art.stroke("M46 104 H262", 5, "#2f5d8a", { dash: "15 10" })
+          + art.stroke("M248 92 L266 104 L248 116", 5, "#2f5d8a");
+      } else if (actionId === "pusti") {
+        /* Oro srovė: trys bangelės, kurios SUSTOJA prie liniuotės kairiojo
+           galo (lenta prasideda x = 30). Jos rodo kryptį, o ne daikto
+           judėjimą — oras eina į daiktą, daiktas lieka vietoje. */
+        mark = art.stroke("M2 100 C10 96 18 104 26 100", 4, "#2f8a6b")
+          + art.stroke("M2 108 C10 104 18 112 26 108", 4, "#2f8a6b", { opacity: 0.75 })
+          + art.stroke("M2 116 C10 112 18 120 26 116", 4, "#2f8a6b", { opacity: 0.55 });
+      }
+      /* Be `max-height`: su juo SVG buvo centruojamas su juostomis šonuose
+         (`preserveAspectRatio`), todėl scena atrodė mažesnė, negu jai skirta
+         vieta. Plotis 100 %, aukštis iš viewBox santykio. */
+      return `<svg viewBox="0 0 320 132" role="presentation" focusable="false"
+        style="display:block;width:100%;height:auto">
+        ${art.plank(30, 120, 260, 26)}
+        ${art.stroke(ticks, 2.2, "#8a6239", { opacity: 0.72 })}
+        ${mark}
+      </svg>`;
+    }
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:32rem;margin:0 auto;min-width:0">
+        <p id="gi-what" style="margin:0;font-size:16px;font-weight:800;text-align:center;line-height:1.25"></p>
+        <div id="gi-scene" role="img" aria-label="" style="min-width:0"></div>
+        <ul id="gi-heard" style="display:grid;gap:.25rem;margin:0;padding:0;list-style:none;min-width:0"></ul>
+      </div>`;
+
+    const whatEl = stage.querySelector("#gi-what");
+    const sceneEl = stage.querySelector("#gi-scene");
+    const listEl = stage.querySelector("#gi-heard");
+
+    whatEl.textContent = OBJECT;
+
+    /* Sąrašo eilutės kuriamos VIENĄ kartą ir tik papildomos tekstu: perrinkus
+       sąrašą kiekvieno veiksmo metu, ekrano skaitytuvas paskelbtų viską iš
+       naujo (LL-14 šeima — gyvas tekstas, keičiamas kiekvieną kartą). */
+    const rows = new Map();
+    ACTIONS.forEach((a) => {
+      const li = document.createElement("li");
+      li.style.cssText = "display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem;"
+        + "font-size:16px;line-height:1.3;min-width:0";
+      const name = document.createElement("span");
+      name.style.fontWeight = "800";
+      name.textContent = `${a.label}:`;
+      const desc = document.createElement("span");
+      desc.style.cssText = "color:var(--ink-soft);min-width:0";
+      desc.textContent = "—";
+      li.appendChild(name);
+      li.appendChild(desc);
+      listEl.appendChild(li);
+      rows.set(a.id, desc);
+    });
+
+    controls.innerHTML = `
+      <div role="group" id="gi-guess" aria-label="Tavo spėjimas"
+           style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%">
+        <button type="button" class="btn secondary" data-g="same" aria-pressed="false"
+                style="min-height:52px;min-width:0;flex:1 1 8rem;padding:.35rem .5rem;line-height:1.15">Skambės taip pat</button>
+        <button type="button" class="btn secondary" data-g="other" aria-pressed="false"
+                style="min-height:52px;min-width:0;flex:1 1 8rem;padding:.35rem .5rem;line-height:1.15">Skambės kitaip</button>
+      </div>
+      <div id="gi-actions" style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%"></div>
+      <button type="button" class="btn ghost" id="gi-reset" style="min-height:48px;min-width:0">Iš naujo</button>`;
+
+    const guessGroup = controls.querySelector("#gi-guess");
+    const guessBtns = [...guessGroup.querySelectorAll("[data-g]")];
+    const actionWrap = controls.querySelector("#gi-actions");
+    const resetBtn = controls.querySelector("#gi-reset");
+
+    /* Veiksmo mygtukai statomi iš `config.actions`, tad naujas veiksmas
+       pridedamas turinyje, ne kode. Kol vaikas nepasakė spėjimo, jie
+       `aria-disabled` — bet PASPAUDUS paaiškinama, o ne tylima (LL-04). */
+    const actionBtns = ACTIONS.map((a) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      btn.dataset.a = a.id;
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("aria-label", a.aria);
+      btn.style.cssText = "min-height:52px;min-width:0;flex:1 1 7rem;padding:.35rem .5rem;line-height:1.15";
+      btn.innerHTML = `<span aria-hidden="true">${a.glyph}</span><span>${a.label}</span>`;
+      btn.addEventListener("click", () => act(a.id));
+      actionWrap.appendChild(btn);
+      return btn;
+    });
+
+    const speak = (key) => {
+      const t = line(key);
+      if (t) api.speak(t);
+    };
+
+    function paintScene(actionId) {
+      const a = ACTIONS.find((x) => x.id === actionId) || null;
+      sceneEl.innerHTML = scene(a ? a.id : "");
+      sceneEl.setAttribute("aria-label", a ? `${OBJECT}. ${a.aria}.` : OBJECT);
+    }
+
+    function ensureCtx() {
+      if (ctx) return ctx;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+
+    /* Triukšmo buferis kuriamas vieną kartą: be jo kiekvienas veiksmas
+       generuotų milijoną atsitiktinių skaičių vėl, o telefonas strigtų. */
+    function noiseBuf(c) {
+      if (noise && noise.sampleRate === c.sampleRate) return noise;
+      const len = Math.floor(c.sampleRate * 1);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i += 1) data[i] = Math.random() * 2 - 1;
+      noise = buf;
+      return buf;
+    }
+
+    function track(node) {
+      live.add(node);
+      node.onended = () => {
+        live.delete(node);
+        try { node.disconnect(); } catch { /* jau atjungta */ }
+      };
+    }
+
+    /* Trys skirtingi garsai iš TO PATIES daikto. Skirtumas girdimas, ne
+       parašytas: mušti — trumpas smūgis su skambesiu, braukti — ilgas
+       šnypštimas, pūsti — tylus orinis ūžimas. */
+    function blast(id) {
+      /* Garsumas tikrinamas PIRMIAU, nei kuriamas `AudioContext`: išjungus
+         garsą kontekstas negali likti „pakibęs“ kaip nebaigtas kūrinys. */
+      if (!soundEnabled()) return false;
+      const c = ensureCtx();
+      if (!c) return false;
+      if (c.state === "suspended" && typeof c.resume === "function") c.resume().catch(() => {});
+      const t0 = c.currentTime + 0.03;
+      try {
+        if (id === "musti") {
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(760, t0);
+          osc.frequency.exponentialRampToValueAtTime(520, t0 + 0.18);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+          osc.connect(g);
+          g.connect(c.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.26);
+          track(osc);
+
+          const src = c.createBufferSource();
+          src.buffer = noiseBuf(c);
+          const bp = c.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 2600;
+          bp.Q.value = 1.2;
+          const g2 = c.createGain();
+          g2.gain.setValueAtTime(0.0001, t0);
+          g2.gain.exponentialRampToValueAtTime(0.28, t0 + 0.004);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+          src.connect(bp);
+          bp.connect(g2);
+          g2.connect(c.destination);
+          src.start(t0, 0, 0.09);
+          track(src);
+        } else if (id === "braukti") {
+          const src = c.createBufferSource();
+          src.buffer = noiseBuf(c);
+          const bp = c.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.value = 2.6;
+          bp.frequency.setValueAtTime(900, t0);
+          bp.frequency.linearRampToValueAtTime(1700, t0 + 0.3);
+          bp.frequency.linearRampToValueAtTime(1000, t0 + 0.62);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.05);
+          g.gain.setValueAtTime(0.16, t0 + 0.55);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.68);
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(c.destination);
+          src.start(t0, 0, 0.7);
+          track(src);
+        } else {
+          const src = c.createBufferSource();
+          src.buffer = noiseBuf(c);
+          const lp = c.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.Q.value = 5.5;
+          lp.frequency.setValueAtTime(520, t0);
+          lp.frequency.linearRampToValueAtTime(760, t0 + 0.35);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.13, t0 + 0.18);
+          g.gain.setValueAtTime(0.11, t0 + 0.72);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.95);
+          src.connect(lp);
+          lp.connect(g);
+          g.connect(c.destination);
+          src.start(t0, 0, 1);
+          track(src);
+        }
+      } catch {
+        return false;
+      }
+      return true;
+    }
+
+    function finish() {
+      /* Sąžiningumas (LL-265): išvada „Išgirdai tris skirtingus garsus“ sakoma
+         tik tada, kai visi trys garsai TIKRAI nuskambėjo. `heard` skaičiuoja
+         paspaudimus, `audible` — girdėtus garsus; jei garsas išjungtas, sąrašas
+         pilnas, o patirties nebuvo. Tada modelis sako, kad garsas išjungtas
+         (arba prašo pakartoti, jei dalis nuskambėjo), ir pažangos nežymi:
+         tikslo nebuvo pasiekta. */
+      if (heard.size < ACTIONS.length) return;
+      if (audible.size < ACTIONS.length) {
+        api.readout(line(audible.size ? "again" : "nosound"));
+        api.note(line("again"));
+        speak(audible.size ? "again" : "nosound");
+        return;
+      }
+      api.readout(line("done"));
+      api.note(guess === "same" ? line("compareSame") : line("compareOther"));
+      speak("done");
+      /* Pažanga žymima tik tada, kai VISI veiksmai išbandyti su tuo pačiu
+         daiktu — ne po pirmo paspaudimo (LL-29). */
+      if (!reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function act(id) {
+      const a = ACTIONS.find((x) => x.id === id);
+      if (!a) return;
+      if (!unlocked) {
+        api.note(line("locked"));
+        speak("locked");
+        guessBtns[0].focus();
+        return;
+      }
+      paintScene(id);
+      const played = blast(id);
+      if (played) audible.add(id);
+      heard.add(id);
+      rows.get(id).textContent = line(id) || "—";
+      api.readout(`${a.label}. ${line(id)}`.trim());
+      api.speak(a.label);
+      if (!played) {
+        api.note(AC ? line("nosound") : line("nosupport"));
+      } else if (heard.size < ACTIONS.length) {
+        api.note(line("again"));
+      }
+      if (heard.size >= ACTIONS.length) finish();
+    }
+
+    function reset() {
+      heard.clear();
+      audible.clear();
+      reported = false;
+      guess = "";
+      unlocked = false;
+      rows.forEach((desc) => { desc.textContent = "—"; });
+      actionBtns.forEach((b) => b.setAttribute("aria-disabled", "true"));
+      guessBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      paintScene("");
+      api.readout(line("ask"));
+      api.note(line("start"));
+      speak("ask");
+    }
+
+    guessBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        guess = btn.dataset.g;
+        unlocked = true;
+        guessBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        actionBtns.forEach((b) => b.removeAttribute("aria-disabled"));
+        api.readout(guess === "same" ? line("guessSame") : line("guessOther"));
+        api.note(line("start"));
+        speak(guess === "same" ? "guessSame" : "guessOther");
+        actionBtns[0].focus();
+      });
+    });
+
+    resetBtn.addEventListener("click", reset);
+
+    guessGroup.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = guessBtns.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      guessBtns[(i + (e.key === "ArrowRight" ? 1 : -1) + guessBtns.length) % guessBtns.length].focus();
+    });
+
+    paintScene("");
+    api.readout(line("ask"));
+    api.note(line("start"));
+    speak("ask");
+
+    return () => {
+      live.forEach((node) => { try { node.stop(); } catch { /* jau sustabdytas */ } });
+      live.clear();
+      if (ctx && typeof ctx.close === "function") { try { ctx.close(); } catch { /* jau uždarytas */ } }
+      ctx = null;
+      noise = null;
+    };
+  },
+};
+
 export const SIMS = {
   "garso-aukstis": garsoAukstis,
   "ritmas-ir-pulsas": ritmasIrPulsas,
   "melodija-ir-pritarimas": klausymas,
   "dermes-garsai": dermesGarsai,
   "melodija-ir-tempas": melodijosTempas,
+  "garso-isgavimas": garsoIsgavimas,
 };
 

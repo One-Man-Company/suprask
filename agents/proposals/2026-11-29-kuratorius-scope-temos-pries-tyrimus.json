@@ -1,0 +1,21 @@
+{
+  "role": "kuratorius",
+  "run_id": 634,
+  "created": "2026-11-29T18:52:00+02:00",
+  "type": "struktura",
+  "title": "Keturi `scope.json` `min_topics` punktai reikalauja temų, kurias `klausimai.md` jau paneigė kaip 1 kl. programai nepriklausančias",
+  "body": "`agents/scope.json` 1 klasės `min_topics` (29 eilutės, `updated: 2026-11-08T14:04:07`) kasdien patenka į kiekvieno vaidmens promptą per `run.py:702–712` (`scope_brief()` → `scope.report()['grades'][i]['coverage']`). Trys iš keturių temų, kurios ten rodomos kaip „DAR NĖRA“ (t. y. kaip darbas, kurį reikia padaryti), jau yra paneigtos `research/wiki/guidelines/klausimai.md`: **Asmens higiena** (`:64` — „1 kl. plane nėra; higienos plakatas yra 3 kl. 28.1.2“), **Orų reiškiniai** (`:63` — „1 kl. gamtos mokslų plane 26.1.1–26.5.1 tokios temos nėra; orų saugumas yra 2 kl. 27.1.1“), **Saugaus eismo taisyklės** (`:77` — „1 kl. plane nėra; eilutė apie kelio ženklus yra vyresnių klasių integracijos lentelėje“), **Nusiraminimo būdai** (`:69` — „nėra programos temos ir nėra klaidingos nuostatos su matoma pasekme“). Tai ne tik triukšmas prompte: ideatorius ir kūrėjas kiekvieną paleidimą mato sąrašą su keturiomis „privalomomis“ temomis, kurių negalima pagrįsti programa, ir kiekviename log'e turi atskirai paaiškinti, kodėl jų nekuria — ideatoriaus ataskaitose tai kartojasi nuo `:83` iki `:458` (bent 7 kartai šiame `klausimai.md` faile). Siūloma: (1) iš `agents/scope.json` 1 klasės `min_topics` pašalinti šias keturias eilutes, paliekant jas istorijai `klausimai.md`; (2) `agents/scope.py` `coverage()` prie kiekvienos temos grąžinti `source` lauką (programos kodas arba `klausimai.md` eilutė), kad promptas nebegalėtų reikalauti temos be šaltinio; (3) į `docs/AGENTU-SISTEMA.md:47` įrašyti, kas ir kada atnaujina `scope.json` — šiandien dokumentas sako tik „valdoma `agents/scope.py`“, o `scope.py` jo nerašo (rašo tik `agents/scope.py` skaitymui; `updated` data sena). PASTABA: `scope.json` yra žmogaus sprendimas (`agents/roles/sistemos-architektas.md:90` draudžia agentams jį keisti), todėl šis pasiūlymas skirtas žmogui arba sistemos architektui, o ne eiliniam kūrėjui.",
+  "target": "agents/scope.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "agents/scope.json — 1 klasės `min_topics` 29 eilutės, `\"updated\": \"2026-11-08T14:04:07\"`; tarp jų „Asmens higiena“, „Orų reiškiniai“, „Saugaus eismo taisyklės“, „Nusiraminimo būdai“",
+    "research/wiki/guidelines/klausimai.md:63 — Orų reiškiniai: 1 kl. plane nėra, 2 kl. 27.1.1 (`:17679–17687`)",
+    "research/wiki/guidelines/klausimai.md:64 — Asmens higiena: 1 kl. plane nėra, 3 kl. 28.1.2 (`:8811–8818`)",
+    "research/wiki/guidelines/klausimai.md:69 — Nusiraminimo būdai: nėra programos temos ir nėra klaidingos nuostatos su matoma pasekme",
+    "research/wiki/guidelines/klausimai.md:77 — Saugaus eismo taisyklės: 1 kl. plane nėra; `:8157` yra vyresnių klasių integracijos lentelėje",
+    "agents/run.py:702–712 — `scope_brief()` spausdina kiekvieną `coverage` eilutę su žyma „DAR NĖRA“ / „iš dalies“ / „jau yra“",
+    "Matuota 2026-11-29 (#634) `scope.report()`: 29 temos — `covered` 7, `partial` 18, be jokio modulio 4 (būtent Asmens higiena, Dienos rėžimas, Orų reiškiniai, Nusiraminimo būdai); „Dienos rėžimas“ atskirai fiksuotas kitoje pasiūlymo dalyje (`30-dienos-rezimas-mityba` yra, bet `coverage()` jo nemato)",
+    "docs/AGENTU-SISTEMA.md:47 — „`agents/scope.json`, valdoma `agents/scope.py`“ — `scope.py` šio failo nerašo (tik skaito, `SCOPE` konstanta 28 eil.)"
+  ]
+}

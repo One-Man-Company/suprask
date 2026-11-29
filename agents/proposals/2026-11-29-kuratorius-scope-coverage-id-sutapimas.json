@@ -1,0 +1,18 @@
+{
+  "role": "kuratorius",
+  "run_id": 634,
+  "created": "2026-11-29T18:45:00+02:00",
+  "type": "struktura",
+  "title": "coverage() skaičiuoja id sutapimą, o sprendimą priima iš teksto — trys temos rodomos „DAR NĖRA“, nors moduliai yra",
+  "body": "`agents/scope.py` `coverage()` apskaičiuoja du skaičius tam pačiam moduliui: `matched` (`:347`) — kiek temos žodžių rasta `title`/`subtitle`/`strand`/`outcomes` tekste, ir `id_hit` (`:354`) — kiek jų rasta failo varde. Tačiau `covered`/`partial` sprendžiama tik iš `matched` (`:358–359`), o `id_hit` naudojamas vien rikiavimui (`:355`, komentaras `:350–353` aiškiai sako, kad failo vardas yra „žmogaus duotas temos pavadinimas, todėl jo sutapimas vertesnis“). Pasekmė matuojama šiandien: „Dienos rėžimas“ — `matched` 0, `id_hit` 2 (`30-dienos-rezimas-mityba`); „Kūno dalys“ — 1 ir 2 (`18-kuprine-ir-kuno-dalys`); „Ritmas ir perkusija“ — 1 ir 2 (`02-ritmas-ir-perkusija`). Visos trys rodomos kasdieniame agentų prompte (`run.py:704`) kaip darbas, kurio nereikia. Tai ne kosmetika: promptas yra vienintelė vieta, iš kurios kūrėjas ir ideatorius ima temą, o žyma „DAR NĖRA“ prie padengtos temos gali grąžinti modulį, kuris jau yra (LL-18 atvirkštinė pusė — darbas, kuris jau padarytas). Siūloma: `strong`/`weak` skaičiuoti pagal `max(matched, id_hit)` arba pagal `matched + id_hit`, o `report()` lauke `coverage` pateikti abu skaičius, kad žmogus matytų, kodėl tema laikyta nepadengta. Vartas: neigiama kontrolė su dabartiniu kodu privalo rodyti šias tris temas kaip nepadengtas, o su pataisa — kaip padengtas, ir `check_docs_facts.py` neturi keistis (jis skaičiuoja modulius, ne temas).",
+  "target": "agents/scope.py",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "agents/scope.py:347 — `matched = sum(1 for w in words if _word_hits(w, blob))`, kur `blob` (agents/scope.py:_module_texts) = title + subtitle + strand + outcomes",
+    "agents/scope.py:354–359 — `id_hit` skaičiuojamas, įrašomas į `scored` rikiavimui, o `strong`/`weak` imami iš `m`, t. y. `matched`",
+    "Matuota 2026-11-29 (#634): „Dienos rėžimas“ blob=0, id=2 (30-dienos-rezimas-mityba); „Kūno dalys“ blob=1, id=2 (18-kuprine-ir-kuno-dalys); „Ritmas ir perkusija“ blob=1, id=2 (02-ritmas-ir-perkusija)",
+    "agents/run.py:702–712 — `scope_brief()` spausdina `c['topic']` su žyma „DAR NĖRA“ / „iš dalies“, tad klaidinga klasifikacija patenka į kiekvieno vaidmens promptą",
+    "research/wiki/guidelines/klausimai.md:405, :462 — ta pati šeima jau aprašyta: skaičiuoklė lygina bendrus žodžius, ne dalyką"
+  ]
+}

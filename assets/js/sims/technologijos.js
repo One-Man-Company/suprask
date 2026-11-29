@@ -2867,6 +2867,533 @@ const maistoLaikymas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Baterija: įkraunama ar vienkartinė (23.4.1, 23.4.2)                  */
+/*                                                                     */
+/* Ką sako programa. 23.4.1 prašo nuolatinės srovės šaltinių sąrašo —    */
+/* „elementas, elementų baterija, akumuliatorius“, o 23.4.2 — mokėti     */
+/* „naudoti įkroviklį“. Abu punktai telpa į vieną modelį: baterijos      */
+/* RŪŠIS yra vienintelė svirtis, o KROVIMAS — vienintelis veiksmas.      */
+/*                                                                     */
+/* Klaidinga nuostata, kurią modelis laužia: „visas baterijas galima     */
+/* įkrauti, jei tik paliksi ilgiau“. Todėl krovimą galima kartoti be     */
+/* galo: įkraunama prisipildo iš pirmo karto, vienkartinė lieka tuščia   */
+/* ir po antro, ir po trečio bandymo. Pasekmė matoma tame pačiame        */
+/* kadre — žaislas arba važiuoja, arba stovi, — o ne paaiškinama tekstu.  */
+/*                                                                     */
+/* LL-18 (klaidingas variantas, kuris gyvenime teisingas): „Pakeisk      */
+/* nauja“ NĖRA klaida — nauja baterija tikrai suka žaislą, ir modelis    */
+/* to klaida nevadina. Jis tik pasako, kad senąją buvo galima įkrauti.    */
+/*                                                                     */
+/* LL-17 (sėkmės sąlyga skaitoma iš dabarties): abi rūšys turi būti      */
+/* išbandytos šiame apsilankyme, todėl vėliavėlės `everCharged` /        */
+/* `everReplaced` yra „kada nors pabandė“, o „Iš naujo“ jas išvalo.      */
+/*                                                                     */
+/* Saugumas. Modelis NERODO, kaip vienkartinė baterija kaista ar         */
+/* išbėga: jis rodo tik tai, kad kroviklis jos nepildo. Tikrovėje        */
+/* vienkartinės baterijos į kroviklį dėti negalima — ji gali įkaisti ir   */
+/* išbėgti, — todėl ši taisyklė pasakyta modulio tekste ir mokytojo      */
+/* bloke, o ne palikta vaikui atrasti bandymu namuose.                   */
+/* ------------------------------------------------------------------ */
+
+const BKT_STYLE_ID = "cc-baterija-style";
+
+/* Scena 320 × 132 vienetų. Tai ne estetika: tokio pločio scena 360 px
+   ekrane piešiama beveik 1:1, todėl ir krovimo ženklas, ir ratukai lieka
+   matomi nesusispaudę (LL-06). Panelės dedamos VIENA PO KITOS: dvi
+   scenos šalia telefone subyrėtų į taškus. */
+const BKT_VIEW = "0 0 320 132";
+
+/* Bendri skaičiai VISAI scenai. Juos rašau vienoje vietoje, nes kiekviena
+   figūra turi liesti tą pačią liniją: lenta yra 122…130, todėl ir
+   kroviklis, ir kištukas, ir mašinėlės ratai remiasi į 122. Anksčiau
+   kištukas kabėjo ore, o `solidBox` šešėlis išlindo pro rėmą — abu
+   defektai buvo matomi tik pamatavus, ne pažiūrėjus į kodą (LL-13). */
+const BKT_GROUND = 122;      // lento viršus: ant jo stato visi daiktai
+const BKT_TRAY_W = 92;       // kroviklio lovelio plotis
+const BKT_TRAY_N = 22;       // priekinio veido aukštis
+const BKT_TRAY_DX = 10;      // gylio poslinkis į dešinę
+const BKT_TRAY_DY = 13;      // gylio poslinkis į viršų
+
+const BKT_CSS = `
+.bkt-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.bkt-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+.bkt-panel {
+  min-width: 0;
+  margin: 0;
+  padding: .25rem .3rem .3rem;
+  border: 3px solid transparent;
+  border-radius: var(--r-s);
+  background: color-mix(in srgb, var(--sky) 7%, var(--paper-2));
+}
+.bkt-panel.is-on { border-color: var(--accent); }
+.bkt-panel svg { display: block; width: 100%; height: auto; }
+.bkt-panel figcaption {
+  margin-top: .1rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.bkt-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem .4rem;
+  margin: .3rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+}
+.bkt-segs { display: inline-flex; gap: .18rem; }
+.bkt-seg {
+  display: block;
+  width: 1.5rem;
+  height: .8rem;
+  box-sizing: border-box;
+  border: 2px solid var(--ink-soft);
+  border-radius: 3px;
+}
+.bkt-seg.is-on { background: var(--ink); border-color: var(--ink); }
+.bkt-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .45rem; width: 100%; }
+.bkt-src {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: .3rem .3rem .35rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bkt-src.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.bkt-src:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bkt-src svg { display: block; width: 100%; max-width: 68px; height: auto; }
+.bkt-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.bkt-actions .btn { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .bkt-panel { transition: none; } }
+`;
+
+const BKT_INK = "#3d4650";
+const BKT_SOFT = "#8a8f96";
+
+/* Krovimo ženklas — apskritimas su rodykle. Tai FORMA, o ne spalva: todėl
+   jį mato ir nespalvotas ekranas, ir vaikas, kuris dar neskaito. Jis
+   dedamas VIRŠ baterijos korpuso, o ne ant jo: ten piktogramoje nėra nė
+   vieno elemento, tad ženklas neuždengia to, ką žymi (LL-24). */
+function bktRing(cx, cy, r) {
+  const f = (v) => v.toFixed(1);
+  return `<g class="bkt-ring">
+    <path d="M${f(cx + r * 0.36)} ${f(cy - r * 0.92)}
+             A ${f(r)} ${f(r)} 0 1 0 ${f(cx + r * 0.84)} ${f(cy + r * 0.54)}"
+          fill="none" stroke="${BKT_INK}" stroke-width="${f(r * 0.44)}" stroke-linecap="round"/>
+    <path d="M${f(cx - r * 0.16)} ${f(cy - r * 1.1)} L${f(cx + r * 0.58)} ${f(cy - r * 0.78)}
+             L${f(cx - r * 0.04)} ${f(cy - r * 0.42)} Z" fill="${BKT_INK}"/>
+  </g>`;
+}
+
+/* Baterija. Pats korpusas 40 vienetų piktogramoje užima x+7…x+31 ir
+   y+12…y+28, gnybtas — iki x+35; tai reiškia, kad ženklas TELPA virš
+   korpuso, o gnybtas lieka matomas. `x, y` — piktogramos lauko kairys
+   viršutinis kampas, `s` — mastelis.
+
+   Ženklas dedamas TIK ant įkraunamos: vienkartinė jo neturi, ir būtent
+   tai yra tikroji gyvenimo taisyklė, o ne modelio išmonė. `bktCellIn`
+   leidžia nurodyti, kur tiksliai turi atsiremti korpusas. */
+function bktCell(kind, x, y, s) {
+  const r = 4.4 * s;
+  const mark = kind === "kraunama"
+    ? bktRing(x + 19 * s, y + 12 * s - r * 1.15, r)
+    : "";
+  return `<g class="bkt-cell">${art.pictogram("baterija", x, y, s)}${mark}</g>`;
+}
+
+/* Baterija, kurios korpuso APAČIA remiasi į nurodytą `baseline`, o korpuso
+   centras — į `centerX`.
+
+   Skaičiai imti iš `art.pictogram("baterija")` geometrijos, o ne iš akies:
+   korpuso stačiakampis yra `x+7 … x+31`, `y+12 … y+28`, todėl korpuso
+   centras yra `x+19`, o apačia — `y+28` (gnybtas `x+31…x+35` lieka
+   dešinėje ir į centravimą nesiskaito). */
+function bktCellAt(kind, centerX, baseline, s) {
+  return bktCell(kind, centerX - 19 * s, baseline - 28 * s, s);
+}
+
+/* Lovelis. Piešiamas RANKA, o ne `art.solidBox`, nes `solidBox` braižo
+   šešėlį 7 px žemiau priekinio veido su 8 px spinduliu — jis išlįsdavo pro
+   scenos apačią, o lenta likdavo „permatoma“. Čia kiekviena briauna turi
+   savo skaičių, todėl lovelio apačia tiksliai remiasi į `BKT_GROUND`.
+
+   Grįžta ir griovelio `y`, kad bateriją būtų galima įstatyti į jį, o ne
+   pastatyti ant viršaus. */
+function bktTray(x) {
+  const top = BKT_GROUND - BKT_TRAY_N;              // 100
+  const backY = top - BKT_TRAY_DY;                  // 87 — galinė briauna
+  const x2 = x + BKT_TRAY_W;
+  const front = `${x},${top} ${x + BKT_TRAY_DX},${backY} `
+    + `${x2 + BKT_TRAY_DX},${backY} ${x2},${top}`;
+  const side = `${x2},${top} ${x2 + BKT_TRAY_DX},${backY} `
+    + `${x2 + BKT_TRAY_DX},${backY + BKT_TRAY_N} ${x2},${BKT_GROUND}`;
+  const grooveY = backY + 8;                        // 95
+  return {
+    html: `<g class="bkt-tray">
+      <polygon points="${side}" fill="#9aa4ae" stroke="#4a5a63" stroke-width="2.4"
+               stroke-linejoin="round"/>
+      <polygon points="${front}" fill="#c3ccd2" stroke="#4a5a63" stroke-width="2.4"
+               stroke-linejoin="round"/>
+      <path d="M${x + 20} ${grooveY} H${x + BKT_TRAY_W - 20}"
+            stroke="#2a3238" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    </g>`,
+    grooveY,
+    centerX: x + BKT_TRAY_W / 2,
+  };
+}
+
+/* Kroviklio laidas ir kištukas. Be jų lovelis atrodytų kaip dar viena
+   baterijų dėžė, o ne prietaisas, kuris ima elektrą iš rozetės (23.4.2).
+   Kištukas stovi ANT lentos (`BKT_GROUND`), o laidas eina į lovelį. */
+function bktCable(x) {
+  const plug = `${art.stroke(`M${x + 16} ${BKT_GROUND - 12} C ${x + 46} ${BKT_GROUND - 4} `
+    + `${x + 64} ${BKT_GROUND - 20} ${x + 78} ${BKT_GROUND - 26}`, 4.4, "#5b6673")}
+    <rect x="${x}" y="${BKT_GROUND - 12}" width="16" height="12" rx="3"
+          fill="#8a8f96" stroke="#4a5a63" stroke-width="2.4"/>
+    <path d="M${x + 3} ${BKT_GROUND - 4} V${BKT_GROUND - 11}" stroke="#4a5a63"
+          stroke-width="2" stroke-linecap="round"/>`;
+  return `<g class="bkt-cable">${plug}</g>`;
+}
+
+/* Važiavimo ženklas: trys brūkšniai už mašinėlės. Judesys, o ne spalva —
+   todėl „važiuoja“ mato ir tas, kas nemato spalvų (standartas §4.4).
+   Grupė turi klasę `bkt-trail`, kad zondas tikrintų judesį STRUKTŪRA, o ne
+   spalvos kodu (LL-40). */
+function bktTrail(backX) {
+  const stripes = [[24, 96], [18, 107], [13, 118]];
+  const lines = stripes.map(([len, y]) =>
+    art.stroke(`M${backX} ${y} H${backX - len}`, 3.4, BKT_SOFT, { opacity: ".95" })
+  ).join("");
+  return `<g class="bkt-trail">${lines}</g>`;
+}
+
+/* Žaislas: mašinėlė ir ŠALIA jos baterijų dėžė su dviem laidais į variklį.
+   Dėžė piešiama TA PAČIA `bktTray` forma kaip kroviklis — tai sąmoninga:
+   vaikas turi lyginti BATERIJAS, o ne dėžutes, todėl dėžutės forma negali
+   duoti atsakymo užuominos (LL-13).
+
+   Pirmoji versija bateriją statė ant mašinos stogo esančios įdubos, bet
+   pamatavus paaiškėjo, kad korpusas kyšo virš stogo ir tik 1,5 px yra
+   įduboje — atrodė padėtas ant mašinos, o ne joje. Atskira dėžė su laidais
+   yra ir tiesa (taip sujungti dauguma judančių žaislų), ir matoma.
+
+   `kind` null reiškia, kad dėžė tuščia. */
+function bktToy(kind, runs) {
+  const s = 1.75;
+  /* Dėžė KAIRĖJE, mašinėlė DEŠINĖJE. Taip yra todėl, kad mašinėlė
+     važiuodama juda į dešinę, o jos judesio brūkšniai lieka už jos
+     kairės — pirmoje versijoje mašinėlė stovėjo prie pat kairiojo
+     rėmo ir trys brūkšniai nusidriekė už scenos ribos (x = −13). */
+  const boxX = 24;
+  const carX = 150 + (runs ? 9 : 0);
+  const carY = BKT_GROUND - 32.4 * s;   // ratai remiasi į lentą
+  const tray = bktTray(boxX);
+
+  /* Laidai eina nuo dėžės galinės briaunos iki mašinėlės priekio. Du, o ne
+     vienas: vienas laidas reikštų pertrauktą grandinę, apie kurią jau
+     kalbėjo 01-elektros-grandine. */
+  const wireFrom = boxX + BKT_TRAY_W + BKT_TRAY_DX;
+  const wireTo = carX + 10;
+  const wires = `<g class="bkt-wires">
+    ${art.stroke(`M${wireFrom} ${BKT_GROUND - 18} C ${wireFrom + 14} ${BKT_GROUND - 14} `
+      + `${wireTo - 8} ${BKT_GROUND - 12} ${wireTo} ${BKT_GROUND - 8}`, 3.6, "#5b6673")}
+    ${art.stroke(`M${wireFrom} ${BKT_GROUND - 10} C ${wireFrom + 14} ${BKT_GROUND - 8} `
+      + `${wireTo - 8} ${BKT_GROUND - 6} ${wireTo} ${BKT_GROUND - 3}`, 3.6, "#5b6673")}
+  </g>`;
+
+  return `<g class="bkt-toy">
+    ${runs ? bktTrail(carX + 2) : ""}
+    ${art.pictogram("masinele", carX, carY, s)}
+    ${wires}
+    ${tray.html}
+    ${kind ? bktCellAt(kind, tray.centerX, tray.grooveY + 2, 1.15) : ""}
+  </g>`;
+}
+
+/* Atsisakymo ženklas. Brėžiamas ŠALIA lovelio, o ne ant baterijos: kitaip
+   jis uždengtų būtent tą daiktą, apie kurį kalba, ir vaikas nebegalėtų
+   patikrinti, kad baterija tikrai neturi krovimo ženklo (LL-24). Tai forma
+   su brūkšniu, o ne raudona spalva (standartas §4.4). */
+function bktRefusal(cx) {
+  return `<g class="bkt-refusal">
+    <circle cx="${cx}" cy="${BKT_GROUND - 42}" r="16" fill="#ffffff" fill-opacity=".95"
+            stroke="${BKT_INK}" stroke-width="3"/>
+    ${art.stroke(`M${cx - 11} ${BKT_GROUND - 53} L${cx + 11} ${BKT_GROUND - 31}`, 4.6, BKT_INK)}
+  </g>`;
+}
+
+function ensureBktStyle() {
+  if (document.getElementById(BKT_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = BKT_STYLE_ID;
+  style.textContent = BKT_CSS;
+  document.head.appendChild(style);
+}
+
+const baterija = {
+  mount({ stage, controls, api, config }) {
+    ensureBktStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`.
+       Simuliacijoje nėra nė vieno sakinio, kurio nebūtų JSON faile: kitaip
+       sąvoka galėtų likti modelyje po to, kai ją išima iš modulio teksto
+       (LL-34), o garso įrašas nebeatitiktų to, ką vaikas mato. */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const C = config.captions || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const cap = (key, fallback) => (typeof C[key] === "string" ? C[key] : fallback);
+
+    /* `full` yra ne „kiek energijos“, o „ar prisipildė“: baterija arba
+       tuščia, arba pilna. Tarpinė reikšmė kviestų antrą sąvoką („kiek
+       pakanka žaislui“) ir atimtų dėmesį nuo rūšies. */
+    const st = {
+      kind: "kraunama",
+      full: false,
+      where: "kroviklis",     // "kroviklis" | "zaisle"
+      tries: 0,               // kiek kartų spausta „Įkrauk“ su šia baterija
+      everCharged: false,     // įkraunama kada nors prisipildė
+      everReplaced: false,    // vienkartinė kada nors pakeista nauja
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `
+      <div class="bkt-wrap">
+        <div class="bkt-panels">
+          <figure class="bkt-panel" id="bkt-charger">
+            <svg viewBox="${BKT_VIEW}" role="img" aria-label=""></svg>
+            <figcaption>${cap("kroviklis", "Kroviklis")}</figcaption>
+          </figure>
+          <figure class="bkt-panel" id="bkt-toy">
+            <svg viewBox="${BKT_VIEW}" role="img" aria-label=""></svg>
+            <figcaption>${cap("zaisle", "Žaislas")}</figcaption>
+          </figure>
+        </div>
+        <p class="bkt-state">
+          <span class="bkt-segs" id="bkt-segs" aria-hidden="true"></span>
+          <span id="bkt-state-text"></span>
+        </p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div class="bkt-pick" role="group" aria-label="${L.group || "Baterijos rūšis"}">
+        <button type="button" class="bkt-src" id="bkt-src-kraunama" aria-pressed="true">
+          <svg viewBox="0 0 40 44" aria-hidden="true" focusable="false">${bktCell("kraunama", 0, 8, 0.95)}</svg>
+          <span>${label("kraunama", "Įkraunama")}</span>
+        </button>
+        <button type="button" class="bkt-src" id="bkt-src-vienkartine" aria-pressed="false">
+          <svg viewBox="0 0 40 44" aria-hidden="true" focusable="false">${bktCell("vienkartine", 0, 8, 0.95)}</svg>
+          <span>${label("vienkartine", "Vienkartinė")}</span>
+        </button>
+      </div>
+      <div class="bkt-actions">
+        <button type="button" class="btn" id="bkt-charge">${label("charge", "Įkrauk")}</button>
+        <button type="button" class="btn secondary" id="bkt-replace">${label("replace", "Pakeisk nauja")}</button>
+        <button type="button" class="btn ghost" id="bkt-reset">${label("reset", "Iš naujo")}</button>
+      </div>`;
+
+    const chargerPanel = stage.querySelector("#bkt-charger");
+    const toyPanel = stage.querySelector("#bkt-toy");
+    const chargerSvg = chargerPanel.querySelector("svg");
+    const toySvg = toyPanel.querySelector("svg");
+    const segs = stage.querySelector("#bkt-segs");
+    const stateText = stage.querySelector("#bkt-state-text");
+    const srcK = controls.querySelector("#bkt-src-kraunama");
+    const srcV = controls.querySelector("#bkt-src-vienkartine");
+    const chargeBtn = controls.querySelector("#bkt-charge");
+    const replaceBtn = controls.querySelector("#bkt-replace");
+    const resetBtn = controls.querySelector("#bkt-reset");
+
+    const kindName = (kind) => (kind === "kraunama"
+      ? label("kraunama", "Įkraunama").toLowerCase()
+      : label("vienkartine", "Vienkartinė").toLowerCase());
+
+    function paintScene() {
+      const inCharger = st.where === "kroviklis";
+      const refused = st.kind === "vienkartine" && inCharger && st.tries > 0;
+      const trayX = 132;
+
+      /* Kroviklis: lovelis, laidas su kištuku ir — jei reikia — baterija
+         griovelyje bei atsisakymo ženklas šalia. */
+      const tray = bktTray(trayX);
+      chargerSvg.innerHTML = `${art.plank(4, 130, 312, 8)}
+        ${bktCable(60)}
+        ${tray.html}
+        ${inCharger ? bktCellAt(st.kind, tray.centerX, tray.grooveY + 2, 1.15) : ""}
+        ${refused ? bktRefusal(trayX + BKT_TRAY_W + 44) : ""}`;
+
+      /* Žaislas: mašinėlė su skyriumi. Baterija rodoma tik tada, kai ji
+         tikrai ten įdėta. */
+      toySvg.innerHTML = `${art.plank(4, 130, 312, 8)}
+        ${bktToy(inCharger ? null : st.kind, !inCharger && st.full)}`;
+
+      const fullSay = st.full ? "pilna" : "tuščia";
+      /* `aria-label` — ne dekoracija: scena yra `role="img"`, todėl ekrano
+         skaitytuvas perskaito būtent šį sakinį, o ne SVG turinį. Jis
+         aprašo TAI, KĄ MATO AKIS, įskaitant žaislo būseną. */
+      chargerSvg.setAttribute("aria-label", inCharger
+        ? `Kroviklis. Jame ${kindName(st.kind)} baterija, ji ${fullSay}.`
+          + (refused ? " Kroviklis jos nepildo." : "")
+        : "Kroviklis tuščias, laidas nejungtas.");
+      toySvg.setAttribute("aria-label", inCharger
+        ? "Žaislas stovi, jo baterijų skyrius tuščias."
+        : `Žaislas. Skyriuje ${kindName(st.kind)} baterija, ji ${fullSay}. `
+          + (st.full ? "Žaislas važiuoja." : "Žaislas stovi."));
+
+      chargerPanel.classList.toggle("is-on", inCharger);
+      toyPanel.classList.toggle("is-on", !inCharger);
+    }
+
+    function paint() {
+      segs.innerHTML = [0, 1, 2]
+        .map(() => `<span class="bkt-seg${st.full ? " is-on" : ""}"></span>`)
+        .join("");
+      stateText.textContent = st.full
+        ? label("full", "Baterija pilna")
+        : label("empty", "Baterija tuščia");
+
+      [["kraunama", srcK], ["vienkartine", srcV]].forEach(([kind, btn]) => {
+        const on = st.kind === kind;
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+
+      paintScene();
+    }
+
+    /* Balsas tik tada, kai sakinys pasikeitė: kitaip tas pats tekstas būtų
+       skaitomas po kiekvieno piešimo ir vaikas negirdėtų naujo žodžio
+       (LL-14). */
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey) {
+      api.readout(text);
+      say(text);
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    /* Pažanga — tik kai išbandytos ABI rūšys. Vienas bandymas dar neparodo
+       skirtumo, nes nėra su kuo lyginti (LL-29). */
+    function checkProgress() {
+      if (!st.everCharged || !st.everReplaced || st.reported) return;
+      st.reported = true;
+      show(line("abi"), "abi");
+      api.progress({ correct: true });
+    }
+
+    function select(kind) {
+      st.kind = kind;
+      st.full = false;
+      st.where = "kroviklis";
+      st.tries = 0;
+      st.said = "";
+      paint();
+      const key = kind === "kraunama" ? "pasirinkta-kraunama" : "pasirinkta-vienkartine";
+      show(line(key), key);
+      chargeBtn.focus();
+    }
+
+    function charge() {
+      if (st.kind === "kraunama") {
+        if (st.full) {
+          show(line("jau-pilna"), "jau-pilna");
+          return;
+        }
+        st.tries += 1;
+        st.full = true;
+        st.where = "zaisle";
+        st.everCharged = true;
+        paint();
+        show(line("ikrauta"), "ikrauta");
+        checkProgress();
+        return;
+      }
+
+      st.tries += 1;
+      st.full = false;
+      st.where = "kroviklis";
+      paint();
+      /* Antras bandymas turi SAVO sakinį: jei tekstas kartotųsi, vaikui
+         atrodytų, kad nieko neįvyko, nors jis bandė dar kartą. */
+      const key = st.tries === 1 ? "nepilne" : "dar-karta";
+      show(line(key), key);
+      replaceBtn.focus();
+    }
+
+    function replace() {
+      st.full = true;
+      st.where = "zaisle";
+      st.tries = 0;
+      if (st.kind === "vienkartine") st.everReplaced = true;
+      paint();
+      /* Įkraunamai baterijai „Pakeisk nauja“ irgi veikia — ir tai NĖRA
+         klaida (LL-18). Skiriasi tik paaiškinimas, o ne pasekmė. */
+      const key = st.kind === "vienkartine" ? "pakeista" : "pakeista-kraunama";
+      show(line(key), key);
+      checkProgress();
+    }
+
+    function reset() {
+      st.kind = "kraunama";
+      st.full = false;
+      st.where = "kroviklis";
+      st.tries = 0;
+      st.everCharged = false;
+      st.everReplaced = false;
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      srcK.focus();
+    }
+
+    srcK.addEventListener("click", () => select("kraunama"));
+    srcV.addEventListener("click", () => select("vienkartine"));
+    chargeBtn.addEventListener("click", charge);
+    replaceBtn.addEventListener("click", replace);
+    resetBtn.addEventListener("click", reset);
+
+    paint();
+    show(line("pradzia"), "pradzia");
+
+    return null;
+  },
+};
+
 export const SIMS = {
   "elektros-grandine": elektrosGrandine,
   "medziagu-bandymas": medziaguBandymas,
@@ -2876,4 +3403,5 @@ export const SIMS = {
   "valdiklis": valdiklis,
   "audinys": audinys,
   "maisto-laikymas": maistoLaikymas,
+  "baterija": baterija,
 };

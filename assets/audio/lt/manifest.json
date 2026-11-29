@@ -543,6 +543,10 @@
   "n": "n/5f9e15d6684f6fff-e790a83e.mp3",
   "s": "s/5f9e15d6684f6fff-10151ce4.mp3"
  },
+ "Abi baterijos išbandytos. Viena prisipildo, kita — ne.": {
+  "n": "n/2648cf720cc07b81-2da87a31.mp3",
+  "s": "s/2648cf720cc07b81-05a5ecfd.mp3"
+ },
  "Abi dėžutės vienodo dydžio, o masė skirtinga.": {
   "n": "n/551ca17eb02a9efe-8dee55bf.mp3",
   "s": "s/551ca17eb02a9efe-0fdde3d6.mp3"
@@ -910,6 +914,18 @@
  "Batas jau sausas. Forma nebegrįš.": {
   "n": "n/08d19221cb459bbe-7965ed7b.mp3",
   "s": "s/08d19221cb459bbe-ff15a8ae.mp3"
+ },
+ "Baterija jau pilna. Žaislas važiuoja toliau.": {
+  "n": "n/59d9937cee50b393-33b8ed7e.mp3",
+  "s": "s/59d9937cee50b393-0a343d80.mp3"
+ },
+ "Baterija liko tuščia. Kroviklis jos nepildo.": {
+  "n": "n/3cb3066548346d47-5dba2701.mp3",
+  "s": "s/3cb3066548346d47-3f1d3f37.mp3"
+ },
+ "Baterija prisipildė. Žaislas važiuoja.": {
+  "n": "n/6fd231eb29cff421-a77a3476.mp3",
+  "s": "s/6fd231eb29cff421-a8027daa.mp3"
  },
  "Bato numeris yra vardas. Jis nepasako, kiek batų yra.": {
   "n": "n/78849de0e2d1739c-48fd0e3f.mp3",
@@ -1627,6 +1643,10 @@
   "n": "n/10a19b6e1d0e9bf9-127d9958.mp3",
   "s": "s/10a19b6e1d0e9bf9-f8fa9603.mp3"
  },
+ "Ir vėl tuščia. Laukimas šios baterijos nepakeis.": {
+  "n": "n/7e90aeec72ad95c3-ae62d12b.mp3",
+  "s": "s/7e90aeec72ad95c3-46f81793.mp3"
+ },
  "Iš ko atsirado mediena?": {
   "n": "n/29efeb067f4832ad-32ddf477.mp3",
   "s": "s/29efeb067f4832ad-4b434683.mp3"
@@ -2163,6 +2183,10 @@
   "n": "n/00f8e1822fbf1cb9-16d802ec.mp3",
   "s": "s/00f8e1822fbf1cb9-ca015f6e.mp3"
  },
+ "Kroviklyje tuščia baterija. Paspausk „Įkrauk“.": {
+  "n": "n/1afc9773fec63f58-9c55f3a3.mp3",
+  "s": "s/1afc9773fec63f58-ac352ad1.mp3"
+ },
  "Krūva nesuderinta su būriais.": {
   "n": "n/b777877186bb09b6-37ab7c1e.mp3",
   "s": "s/b777877186bb09b6-7e079c1d.mp3"
@@ -2670,6 +2694,14 @@
  "Naudosiu dar": {
   "n": "n/6fff13367b0e28e1-fa0b75b5.mp3",
   "s": "s/6fff13367b0e28e1-3e71feb8.mp3"
+ },
+ "Nauja baterija jau pilna. Žaislas važiuoja.": {
+  "n": "n/971c420d0e944dba-c5485d08.mp3",
+  "s": "s/971c420d0e944dba-7f30fe2e.mp3"
+ },
+ "Nauja baterija pilna. Bet šitą buvo galima įkrauti.": {
+  "n": "n/de6ac78a2265bfee-315feca6.mp3",
+  "s": "s/de6ac78a2265bfee-637d43f7.mp3"
  },
  "Nauja eilė. Klausyk, kaip skamba.": {
   "n": "n/954ad19d5145d151-ba17ea57.mp3",
@@ -3350,6 +3382,10 @@
  "Pradedam iš naujo. Ant bato vėl 31.": {
   "n": "n/00cfd2a06a5ff458-fe8679da.mp3",
   "s": "s/00cfd2a06a5ff458-0c6f9689.mp3"
+ },
+ "Pradedam iš naujo. Baterija vėl tuščia.": {
+  "n": "n/9b9c45f83be2b11e-86ff7fa1.mp3",
+  "s": "s/9b9c45f83be2b11e-1a932418.mp3"
  },
  "Pradedam iš naujo. Ciferblatas rodo 2 val. po pietų.": {
   "n": "n/cf50f1166eb90f2e-fe5271b3.mp3",
@@ -5494,6 +5530,14 @@
  "Šešios sąvaržėlės": {
   "n": "n/0b02554737373e75-76eaee8e.mp3",
   "s": "s/0b02554737373e75-734a0814.mp3"
+ },
+ "Ši baterija krovimo ženklo neturi. Vis tiek pabandyk.": {
+  "n": "n/de46694b61235ec1-352e4e87.mp3",
+  "s": "s/de46694b61235ec1-3c2b3210.mp3"
+ },
+ "Ši baterija turi krovimo ženklą. Kroviklis ją pildys.": {
+  "n": "n/226f8540016bea3b-3abab8eb.mp3",
+  "s": "s/226f8540016bea3b-1b3c954d.mp3"
  },
  "Ši dalis yra po žeme. Paspausk „Pažiūrėti po žeme“.": {
   "n": "n/229df03c3e43ac93-11e48d73.mp3",

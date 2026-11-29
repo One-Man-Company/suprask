@@ -1,835 +1,843 @@
 {
- "grade": 1,
- "age": "6–7 metai",
- "note": "Pirmoji klasė. Mokomasi skaityti, rašyti ir skaičiuoti iki 100, pažinti pasaulį ir susitarti su kitais.",
- "strands": [
-  {
-   "id": "lietuviu-kalba",
-   "grade": 1,
-   "title": "Lietuvių kalba",
-   "emoji": "🔤",
-   "intro": "Nuo garso prie raidės, nuo raidės prie žodžio, nuo žodžio prie sakinio.",
-   "modules": [
+  "grade": 1,
+  "age": "6–7 metai",
+  "note": "Pirmoji klasė. Mokomasi skaityti, rašyti ir skaičiuoti iki 100, pažinti pasaulį ir susitarti su kitais.",
+  "strands": [
     {
-     "id": "01-garsas-ir-raide",
-     "title": "Garsas ir raidė",
-     "subtitle": "Kuo skiriasi tai, ką girdime, nuo to, ką matome",
-     "file": "grade-01/lietuviu-kalba/01-garsas-ir-raide.json",
-     "minutes": 8,
-     "sim": "garso-raides"
+      "id": "lietuviu-kalba",
+      "grade": 1,
+      "title": "Lietuvių kalba",
+      "emoji": "🔤",
+      "intro": "Nuo garso prie raidės, nuo raidės prie žodžio, nuo žodžio prie sakinio.",
+      "modules": [
+        {
+          "id": "01-garsas-ir-raide",
+          "title": "Garsas ir raidė",
+          "subtitle": "Kuo skiriasi tai, ką girdime, nuo to, ką matome",
+          "file": "grade-01/lietuviu-kalba/01-garsas-ir-raide.json",
+          "minutes": 8,
+          "sim": "garso-raides"
+        },
+        {
+          "id": "02-skiemenu-jungimas",
+          "title": "Skiemenų jungimas",
+          "subtitle": "Kaip du skiemenys tampa žodžiu",
+          "file": "grade-01/lietuviu-kalba/02-skiemenu-jungimas.json",
+          "minutes": 8,
+          "sim": "skiemenu-jungimas"
+        },
+        {
+          "id": "03-sakinio-zodziai",
+          "title": "Kas? Ką veikia?",
+          "subtitle": "Sakinio žodį randi pagal klausimą",
+          "file": "grade-01/lietuviu-kalba/03-sakinio-zodziai.json",
+          "minutes": 10,
+          "sim": "sakinio-zodziai",
+          "renamed_from": [
+            "03-sakinio-tvarka"
+          ]
+        },
+        {
+          "id": "04-kaip-zmones-sveikinasi",
+          "title": "Kaip žmonės sveikinasi",
+          "subtitle": "Iš vieno karto negalime spręsti apie visus",
+          "file": "grade-01/lietuviu-kalba/04-kaip-zmones-sveikinasi.json",
+          "minutes": 9,
+          "sim": "kaip-zmones-sveikinasi"
+        },
+        {
+          "id": "05-plakatas-ir-informacija",
+          "title": "Plakatas: kur ieškoti atsakymo",
+          "subtitle": "Atsakymo ieškok ir užraše, ir piešinyje",
+          "file": "grade-01/lietuviu-kalba/05-plakatas-ir-informacija.json",
+          "minutes": 9,
+          "sim": "plakatas-ir-informacija"
+        },
+        {
+          "id": "06-garso-trukme",
+          "title": "Garsas, kurį gali tempti",
+          "subtitle": "Kodėl sss tęsiasi, o k sustoja po pirmo garso",
+          "file": "grade-01/lietuviu-kalba/06-garso-trukme.json",
+          "minutes": 9,
+          "sim": "garso-juosta"
+        },
+        {
+          "id": "07-balsiai-ir-priebalsiai",
+          "title": "Kas garsui užstoja kelią",
+          "subtitle": "Kelyje kliūtis: oras eina toliau, o kartais sustoja",
+          "file": "grade-01/lietuviu-kalba/07-balsiai-ir-priebalsiai.json",
+          "minutes": 10,
+          "sim": "oro-kelias"
+        },
+        {
+          "id": "10-garsine-sandara",
+          "title": "Du balsiai, vienas balsas",
+          "subtitle": "Sau-lė turi du skiemenis, nors balsių poroje du ženklai",
+          "file": "grade-01/lietuviu-kalba/10-garsine-sandara.json",
+          "minutes": 10,
+          "sim": "dvibalsiu-takas"
+        },
+        {
+          "id": "11-teksto-supratimas",
+          "title": "Atsakymas: kuriame sakinyje?",
+          "subtitle": "Klausimas pasako, kuriame sakinyje ieškoti atsakymo",
+          "file": "grade-01/lietuviu-kalba/11-teksto-supratimas.json",
+          "minutes": 10,
+          "sim": "teksto-klausimas"
+        },
+        {
+          "id": "12-zinute-skaitytojui",
+          "title": "Žinutė, kurią skaitytojas supranta",
+          "subtitle": "Skaitytojas žino tik tai, kas parašyta žinutėje",
+          "file": "grade-01/lietuviu-kalba/12-zinute-skaitytojui.json",
+          "minutes": 9,
+          "sim": "zinute-skaitytojui"
+        },
+        {
+          "id": "13-pasakojimo-vidurys",
+          "title": "Pasakojimo vidurys: kas nutiko tarp?",
+          "subtitle": "Be vidurinio įvykio pabaiga nepaaiškinama",
+          "file": "grade-01/lietuviu-kalba/13-pasakojimo-vidurys.json",
+          "minutes": 9,
+          "sim": "pasakojimo-vidurys"
+        },
+        {
+          "id": "14-veikejas-pagal-teksta",
+          "title": "Koks veikėjas? Ką sako sakinys",
+          "subtitle": "Apibūdinimą pasako sakinys, o ne paveikslėlis",
+          "file": "grade-01/lietuviu-kalba/14-veikejas-pagal-teksta.json",
+          "minutes": 9,
+          "sim": "veikejas-pagal-teksta"
+        },
+        {
+          "id": "15-nezinomas-zodis",
+          "title": "Nežinomas žodis: kuri pagalba padeda?",
+          "subtitle": "Du pilki žodžiai, trys pagalbos — kiekvienam žodžiui sava",
+          "file": "grade-01/lietuviu-kalba/15-nezinomas-zodis.json",
+          "minutes": 9,
+          "sim": "nezinomas-zodis"
+        },
+        {
+          "id": "16-pokalbio-eile",
+          "title": "Kol vienas kalba, kitas laukia",
+          "subtitle": "Tie patys žodžiai suprantami tik kalbant pakaitomis",
+          "file": "grade-01/lietuviu-kalba/16-pokalbio-eile.json",
+          "minutes": 9,
+          "sim": "pokalbio-eile"
+        }
+      ]
     },
     {
-     "id": "02-skiemenu-jungimas",
-     "title": "Skiemenų jungimas",
-     "subtitle": "Kaip du skiemenys tampa žodžiu",
-     "file": "grade-01/lietuviu-kalba/02-skiemenu-jungimas.json",
-     "minutes": 8,
-     "sim": "skiemenu-jungimas"
+      "id": "matematika",
+      "grade": 1,
+      "title": "Matematika",
+      "emoji": "🔢",
+      "intro": "Skaičius, figūra ir dėsningumas — trys būdai aprašyti pasaulį.",
+      "modules": [
+        {
+          "id": "04-skaiciu-tiese",
+          "title": "Skaičių tiesė",
+          "subtitle": "Sudėti ir atimti reiškia judėti tiese",
+          "file": "grade-01/matematika/04-skaiciu-tiese.json",
+          "minutes": 9,
+          "sim": "skaiciu-tiese"
+        },
+        {
+          "id": "05-desimtukas",
+          "title": "Dešimtukas",
+          "subtitle": "Kodėl dešimt yra patogus skaičius",
+          "file": "grade-01/matematika/05-desimtukas.json",
+          "minutes": 8,
+          "sim": "desimtukas"
+        },
+        {
+          "id": "06-figuros",
+          "title": "Figūros aplink mus",
+          "subtitle": "Forma lieka ta pati, kad ir kaip ją pasuktum",
+          "file": "grade-01/matematika/06-figuros.json",
+          "minutes": 9,
+          "sim": "figuros"
+        },
+        {
+          "id": "07-desningumai",
+          "title": "Dėsningumai",
+          "subtitle": "Seka, kurią gali numatyti",
+          "file": "grade-01/matematika/07-desningumai.json",
+          "minutes": 9,
+          "sim": "desningumai"
+        },
+        {
+          "id": "14-pinigai",
+          "title": "Pinigai: vertė yra skaičius",
+          "subtitle": "Svarbu monetos vertė, o ne kiek monetų turi",
+          "file": "grade-01/matematika/14-pinigai.json",
+          "minutes": 9,
+          "sim": "pinigine-ir-kaina"
+        },
+        {
+          "id": "15-laikas",
+          "title": "Laikas: vienas ratas, vienas žingsnis",
+          "subtitle": "Kodėl valandas rodo trumpoji rodyklė",
+          "file": "grade-01/matematika/15-laikas.json",
+          "minutes": 9,
+          "sim": "laikrodis-sujungtos-rodykles"
+        },
+        {
+          "id": "16-lygybe-svarstykles",
+          "title": "Lygybė: abi pusės sveria tiek pat",
+          "subtitle": "Ženklas sako, kad abiejose pusėse tiek pat",
+          "file": "grade-01/matematika/16-lygybe-svarstykles.json",
+          "minutes": 9,
+          "sim": "svarstykles-lygybe"
+        },
+        {
+          "id": "17-kryptys-ir-vieta",
+          "title": "Kryptys: kairė priklauso nuo žiūrovo",
+          "subtitle": "Ta pati pusė atsiduria kitoje vietoje, kai žiūri į tave",
+          "file": "grade-01/matematika/17-kryptys-ir-vieta.json",
+          "minutes": 9,
+          "sim": "vabaliukas-ir-kryptys"
+        },
+        {
+          "id": "18-taskas-tiese-spindulys-atkarpa",
+          "title": "Taškas, tiesė, spindulys, atkarpa",
+          "subtitle": "Skiriasi ne ilgiu, o galų skaičiumi",
+          "file": "grade-01/matematika/18-taskas-tiese-spindulys-atkarpa.json",
+          "minutes": 9,
+          "sim": "taskas-tiese-spindulys-atkarpa"
+        },
+        {
+          "id": "19-simto-skaiciu-lentele",
+          "title": "Šimto lentelė: žemyn — dešimčia daugiau",
+          "subtitle": "Dešinėn skaičius didėja vienu, žemyn — dešimčia",
+          "file": "grade-01/matematika/19-simto-skaiciu-lentele.json",
+          "minutes": 9,
+          "sim": "simto-lentele"
+        },
+        {
+          "id": "20-laikas-12-ir-24-val",
+          "title": "Laikas: 2 val. ir 14:00 — tas pats laikas",
+          "subtitle": "Ta pati rodyklė turi du vardus: 2:00 ir 14:00",
+          "file": "grade-01/matematika/20-laikas-12-ir-24-val.json",
+          "minutes": 9,
+          "sim": "laikrodis-du-vardai"
+        },
+        {
+          "id": "21-erdvines-figuros",
+          "title": "Erdvinės figūros",
+          "subtitle": "Vienas kūgis: iš priekio trikampis, iš viršaus apskritimas",
+          "file": "grade-01/matematika/21-erdvines-figuros.json",
+          "minutes": 9,
+          "sim": "erdvines-figuros"
+        },
+        {
+          "id": "22-sudetis-per-desimti",
+          "title": "Sudėtis per dešimtį",
+          "subtitle": "Pirma papildyk dešimtuką, paskui pridėk, kas liko",
+          "file": "grade-01/matematika/22-sudetis-per-desimti.json",
+          "minutes": 9,
+          "sim": "sudetis-per-desimti"
+        },
+        {
+          "id": "23-piktograma-ir-stulpelis",
+          "title": "Piktograma ir stulpelis",
+          "subtitle": "Aukštas stulpelis rodo daug daiktų, o ne didelius daiktus",
+          "file": "grade-01/matematika/23-piktograma-ir-stulpelis.json",
+          "minutes": 9,
+          "sim": "piktograma-ir-stulpelis"
+        },
+        {
+          "id": "24-komandu-seka",
+          "title": "Komandų seka: viena klaida nuveda ne ten",
+          "subtitle": "Kiekviena komanda pradeda ten, kur baigėsi ankstesnė",
+          "file": "grade-01/matematika/24-komandu-seka.json",
+          "minutes": 9,
+          "sim": "komandu-seka"
+        },
+        {
+          "id": "35-logines-operacijos-ir-arba-ne",
+          "title": "Kortelė pasako, kada degs lempa",
+          "subtitle": "Trys kortelės, ta pati pora jungiklių, kita lempos būsena",
+          "file": "grade-01/matematika/35-logines-operacijos-ir-arba-ne.json",
+          "minutes": 9,
+          "sim": "taisykle-ir-lempa"
+        },
+        {
+          "id": "25-ilgis-ir-vienetas",
+          "title": "Ilgis: tas pats daiktas, kitas skaičius",
+          "subtitle": "Skaičius priklauso nuo vieneto, kuriuo matuoji",
+          "file": "grade-01/matematika/25-ilgis-ir-vienetas.json",
+          "minutes": 9,
+          "sim": "ilgis-ir-vienetas"
+        },
+        {
+          "id": "26-mase-ir-kilogramas",
+          "title": "Masė: vienodo dydžio dėžutės",
+          "subtitle": "Vienodo dydžio dėžutės sveria skirtingai — masę parodo svarstyklės",
+          "file": "grade-01/matematika/26-mase-ir-kilogramas.json",
+          "minutes": 9,
+          "sim": "dezute-ir-kilogramas"
+        },
+        {
+          "id": "27-skaicius-ir-skaitmuo",
+          "title": "Skaičius ir skaitmuo: 13 ir 31",
+          "subtitle": "Tie patys skaitmenys — skirtingi skaičiai: 13 ir 31",
+          "file": "grade-01/matematika/27-skaicius-ir-skaitmuo.json",
+          "minutes": 9,
+          "sim": "skaicius-ir-skaitmuo"
+        },
+        {
+          "id": "28-uzdavinio-klausimas",
+          "title": "Uždavinys: klausimas pasako, ką daryti",
+          "subtitle": "Tas pats paveikslėlis, trys klausimai — trys skirtingi veiksmai",
+          "file": "grade-01/matematika/28-uzdavinio-klausimas.json",
+          "minutes": 10,
+          "sim": "klausimas-renka-veiksma"
+        },
+        {
+          "id": "29-atimtis-per-desimti",
+          "title": "Atimtis per dešimtį: imk iš dešimtuko",
+          "subtitle": "Kai laisvų neužtenka, dalis imama iš dešimtuko",
+          "file": "grade-01/matematika/29-atimtis-per-desimti.json",
+          "minutes": 9,
+          "sim": "desimtukas-ir-atimtis"
+        },
+        {
+          "id": "30-skaiciavimas-atgal-per-desimti",
+          "title": "Po 30 eina 29, o ne 20",
+          "subtitle": "Skaičiuojant atgal dešimtis mažėja, o vienetai pradeda nuo devynių",
+          "file": "grade-01/matematika/30-skaiciavimas-atgal-per-desimti.json",
+          "minutes": 9,
+          "sim": "skaiciavimas-per-desimti"
+        },
+        {
+          "id": "32-transformacijos-konstravimas",
+          "title": "Pasisukimas pagal laikrodžio rodyklę",
+          "subtitle": "Pagal rodyklę viršus eina į dešinę, prieš rodyklę — į kairę",
+          "file": "grade-01/matematika/32-transformacijos-konstravimas.json",
+          "minutes": 9,
+          "sim": "sukamas-ratas"
+        },
+        {
+          "id": "33-trukstamas-demuo",
+          "title": "Tas pats 18, keli užrašai",
+          "subtitle": "Perkeli kubelį — keičiasi skaičiai, suma lieka",
+          "file": "grade-01/matematika/33-trukstamas-demuo.json",
+          "minutes": 9,
+          "sim": "du-remeliai-demuo"
+        },
+        {
+          "id": "34-dvizenklis-plius-dvizenklis",
+          "title": "Dviženklis plius dviženklis",
+          "subtitle": "Dešimtys prie dešimčių, vienetai prie vienetų",
+          "file": "grade-01/matematika/34-dvizenklis-plius-dvizenklis.json",
+          "minutes": 9,
+          "sim": "dvi-juostos"
+        },
+        {
+          "id": "36-grupavimas-pagal-pozymi",
+          "title": "Ta pati krūva, kitas požymis",
+          "subtitle": "Viena krūva — trys būriai: grupę pasako klausimas, o ne daiktas",
+          "file": "grade-01/matematika/36-grupavimas-pagal-pozymi.json",
+          "minutes": 9,
+          "sim": "kruva-ir-buriai"
+        },
+        {
+          "id": "37-tinklelio-adresas",
+          "title": "Tinklelio adresas: du ženklai",
+          "subtitle": "Raidė viena rodo stulpelį, skaičius vienas — eilutę",
+          "file": "grade-01/matematika/37-tinklelio-adresas.json",
+          "minutes": 9,
+          "sim": "tinklelio-adresas"
+        },
+        {
+          "id": "38-du-pozymiai-paieska",
+          "title": "Du požymiai iš karto",
+          "subtitle": "Raudona ir didelė kartu — lieka tik vienas daiktas",
+          "file": "grade-01/matematika/38-du-pozymiai-paieska.json",
+          "minutes": 9,
+          "sim": "du-pozymiai-paieska"
+        },
+        {
+          "id": "39-seka-pagal-taisykle",
+          "title": "Seka pagal taisyklę: sudėk ją visur",
+          "subtitle": "Taisyklė galioja kiekvienoje grupėje, ne tik pirmoje",
+          "file": "grade-01/matematika/39-seka-pagal-taisykle.json",
+          "minutes": 9,
+          "sim": "seka-pagal-taisykle"
+        },
+        {
+          "id": "40-skaicius-vardas-ar-kiekis",
+          "title": "Skaičius ant daikto: vardas ir kiekis",
+          "subtitle": "Ant bato 31, o batas vienas. Prie obuolių 3 — trys obuoliai",
+          "file": "grade-01/matematika/40-skaicius-vardas-ar-kiekis.json",
+          "minutes": 9,
+          "sim": "skaicius-ant-daikto"
+        }
+      ]
     },
     {
-     "id": "03-sakinio-zodziai",
-     "title": "Kas? Ką veikia?",
-     "subtitle": "Sakinio žodį randi pagal klausimą",
-     "file": "grade-01/lietuviu-kalba/03-sakinio-zodziai.json",
-     "minutes": 10,
-     "sim": "sakinio-zodziai",
-     "renamed_from": [
-      "03-sakinio-tvarka"
-     ]
+      "id": "pasaulio-pazinimas",
+      "grade": 1,
+      "title": "Pasaulio pažinimas",
+      "emoji": "🌍",
+      "intro": "Gamta, metų laikai ir gyvybė — stebėk, lygink, klausk „kodėl?“",
+      "modules": [
+        {
+          "id": "08-metu-laikai",
+          "title": "Metų laikai",
+          "subtitle": "Kodėl keičiasi medžiai, oras ir gyvūnai",
+          "file": "grade-01/pasaulio-pazinimas/08-metu-laikai.json",
+          "minutes": 9,
+          "sim": "metu-laikai"
+        },
+        {
+          "id": "09-augalo-gyvenimas",
+          "title": "Augalo gyvenimas",
+          "subtitle": "Ko augalui reikia, kad jis augtų",
+          "file": "grade-01/pasaulio-pazinimas/09-augalo-gyvenimas.json",
+          "minutes": 9,
+          "sim": "augalo-gyvenimas"
+        },
+        {
+          "id": "10-gyvunu-grupes",
+          "title": "Kas gyvena tvarte?",
+          "subtitle": "Naminis ar laukinis — tai parodo maistas, o ne vieta",
+          "file": "grade-01/pasaulio-pazinimas/10-gyvunu-grupes.json",
+          "minutes": 9,
+          "sim": "gyvunu-grupes"
+        },
+        {
+          "id": "16-vandens-busenos",
+          "title": "Kur dingsta vanduo",
+          "subtitle": "Vanduo neišnyksta — jis keičia savo formą",
+          "file": "grade-01/pasaulio-pazinimas/16-vandens-busenos.json",
+          "minutes": 9,
+          "sim": "vandens-busenos"
+        },
+        {
+          "id": "17-judejimas",
+          "title": "Nuožulnioji plokštuma: kas lemia greitį",
+          "subtitle": "Greitį keičia plokštumos aukštis, o ne rutulio svoris",
+          "file": "grade-01/pasaulio-pazinimas/17-judejimas.json",
+          "minutes": 9,
+          "sim": "nuozulnioji-plokstuma"
+        },
+        {
+          "id": "18-kuprine-ir-kuno-dalys",
+          "title": "Kuprinė: tas pats svoris, kita vieta",
+          "subtitle": "Svoris toks pat, o spaudžia vis kitur",
+          "file": "grade-01/pasaulio-pazinimas/18-kuprine-ir-kuno-dalys.json",
+          "minutes": 9,
+          "sim": "kuprine-ir-svoris"
+        },
+        {
+          "id": "19-dumai-ir-isejimas",
+          "title": "Dūmai: žemai ir lauk, o ne slėptis",
+          "subtitle": "Dūmai pirmiausia prisipildo viršaus, todėl kelias lauk eina prie grindų",
+          "file": "grade-01/pasaulio-pazinimas/19-dumai-ir-isejimas.json",
+          "minutes": 9,
+          "sim": "dumai-ir-isejimas"
+        },
+        {
+          "id": "20-kas-gyvas",
+          "title": "Kas gyvas: auga ir reaguoja, ne tik juda",
+          "subtitle": "Gyvybę rodo pokytis: augalas auga, o kamuoliukas tik rieda",
+          "file": "grade-01/pasaulio-pazinimas/20-kas-gyvas.json",
+          "minutes": 9,
+          "sim": "kas-gyvas"
+        },
+        {
+          "id": "21-kas-sukure-dailka",
+          "title": "Kas sukūrė šį daiktą: kelias iki gamtos",
+          "subtitle": "Popierius prasideda miške, o stiklinė — smėlyje",
+          "file": "grade-01/pasaulio-pazinimas/21-kas-sukure-dailka.json",
+          "minutes": 9,
+          "sim": "daikto-grandine"
+        },
+        {
+          "id": "22-medziai-krumai-zoles",
+          "title": "Medžiai, krūmai, žolės: grupę rodo stiebas",
+          "subtitle": "Aukštis klaidina: grupę pasako stiebas",
+          "file": "grade-01/pasaulio-pazinimas/22-medziai-krumai-zoles.json",
+          "minutes": 9,
+          "sim": "augalu-grupes"
+        },
+        {
+          "id": "41-augalo-dalys",
+          "title": "Augalo dalys: vieta, o ne išvaizda",
+          "subtitle": "Morkos šaknis stora, ąžuolo — plona. Abi yra šaknys.",
+          "file": "grade-01/pasaulio-pazinimas/41-augalo-dalys.json",
+          "minutes": 9,
+          "sim": "augalo-dalys"
+        },
+        {
+          "id": "23-ismestas-daiktas-nedingsta",
+          "title": "Išmestas daiktas nedingsta",
+          "subtitle": "Jis atsiduria krūvoje, kuri auga prieš akis",
+          "file": "grade-01/pasaulio-pazinimas/23-ismestas-daiktas-nedingsta.json",
+          "minutes": 9,
+          "sim": "ismesto-daikto-kelias"
+        },
+        {
+          "id": "35-gamtos-istekliai-tarsa-tausojimas",
+          "title": "Kas lieka pievoje po metų",
+          "subtitle": "Lapas suyra, o butelis ir stiklinė lieka",
+          "file": "grade-01/pasaulio-pazinimas/35-gamtos-istekliai-tarsa-tausojimas.json",
+          "minutes": 9,
+          "sim": "kas-lieka-pievoje"
+        },
+        {
+          "id": "24-kieta-vandens-forma",
+          "title": "Vienas vanduo, trys formos",
+          "subtitle": "Ledas, snaigė ir šerkšnas — tas pats vanduo",
+          "file": "grade-01/pasaulio-pazinimas/24-kieta-vandens-forma.json",
+          "minutes": 9,
+          "sim": "ledo-formos"
+        },
+        {
+          "id": "25-traumu-prevencija",
+          "title": "Trauma turi priežastį",
+          "subtitle": "Pašalink priežastį — įvykis nebeįvyksta",
+          "file": "grade-01/pasaulio-pazinimas/25-traumu-prevencija.json",
+          "minutes": 9,
+          "sim": "traumos-priezastis"
+        },
+        {
+          "id": "38-traumu-prevencija",
+          "title": "Apsauga dengia tik savo vietą",
+          "subtitle": "Antkeliai ant blauzdos kelio nebedengia",
+          "file": "grade-01/pasaulio-pazinimas/38-traumu-prevencija.json",
+          "minutes": 9,
+          "sim": "traumos-apsauga"
+        },
+        {
+          "id": "30-dienos-rezimas-mityba",
+          "title": "Vėliau keltis — trumpesni pusryčiai",
+          "subtitle": "Tas pats išėjimas, vėlesnis kėlimasis atima pusryčių laiką",
+          "file": "grade-01/pasaulio-pazinimas/30-dienos-rezimas-mityba.json",
+          "minutes": 9,
+          "sim": "dienos-juosta"
+        },
+        {
+          "id": "34-bendruomenes",
+          "title": "Kas priklauso bendruomenei?",
+          "subtitle": "Bendruomenę sieja bendras reikalas, o ne vienodumas",
+          "file": "grade-01/pasaulio-pazinimas/34-bendruomenes.json",
+          "minutes": 9,
+          "sim": "bendruomenes"
+        },
+        {
+          "id": "36-zmoniu-ivairove",
+          "title": "Kiekvienas moka ką nors",
+          "subtitle": "Skirtingi vaikai moka skirtingus darbus",
+          "file": "grade-01/pasaulio-pazinimas/36-zmoniu-ivairove.json",
+          "minutes": 9,
+          "sim": "zmoniu-ivairove"
+        },
+        {
+          "id": "37-energijos-reikia-visiems",
+          "title": "Kiekvienas turi savo energijos šaltinį",
+          "subtitle": "Saulė augalui, maistas vaikui, baterija mašinėlei",
+          "file": "grade-01/pasaulio-pazinimas/37-energijos-reikia-visiems.json",
+          "minutes": 9,
+          "sim": "energijos-saltiniai"
+        },
+        {
+          "id": "33-stebejimas",
+          "title": "Ką pastebėjau kieme?",
+          "subtitle": "Stebėjimas — tai įrašai, kuriuos gali palyginti",
+          "file": "grade-01/pasaulio-pazinimas/33-stebejimas.json",
+          "minutes": 9,
+          "sim": "stebejimo-zurnalas"
+        },
+        {
+          "id": "39-bendri-gyvu-organizmu-pozymiai",
+          "title": "Tie patys penki ženklai",
+          "subtitle": "Gėlė ir katė turi visus penkis, robotas — vieną",
+          "file": "grade-01/pasaulio-pazinimas/39-bendri-gyvu-organizmu-pozymiai.json",
+          "minutes": 9,
+          "sim": "gyvybes-zenklai"
+        },
+        {
+          "id": "40-as-ir-mano-seima",
+          "title": "Kas kam giminė?",
+          "subtitle": "Močiutė atpažįstama iš ryšio, o ne iš žilų plaukų",
+          "file": "grade-01/pasaulio-pazinimas/40-as-ir-mano-seima.json",
+          "minutes": 9,
+          "sim": "gimines-grandine"
+        },
+        {
+          "id": "42-transporto-priemone-marsrutui",
+          "title": "Transporto priemonė maršrutui",
+          "subtitle": "Per kiemą pėsčiomis, per upę valtimi",
+          "file": "grade-01/pasaulio-pazinimas/42-transporto-priemone-marsrutui.json",
+          "minutes": 10,
+          "sim": "transporto-priemone-marsrutui"
+        },
+        {
+          "id": "43-pagalba-prasideda-nuo-saugios-vietos",
+          "title": "Pagalba prasideda nuo saugios vietos",
+          "subtitle": "Pirma nueik toliau nuo stiklo, tada kviesk suaugusį",
+          "file": "grade-01/pasaulio-pazinimas/43-pagalba-prasideda-nuo-saugios-vietos.json",
+          "minutes": 9,
+          "sim": "pagalbos-tvarka"
+        }
+      ]
     },
     {
-     "id": "04-kaip-zmones-sveikinasi",
-     "title": "Kaip žmonės sveikinasi",
-     "subtitle": "Iš vieno karto negalime spręsti apie visus",
-     "file": "grade-01/lietuviu-kalba/04-kaip-zmones-sveikinasi.json",
-     "minutes": 9,
-     "sim": "kaip-zmones-sveikinasi"
+      "id": "muzika",
+      "grade": 1,
+      "title": "Muzika",
+      "emoji": "🎵",
+      "intro": "Garsas turi savybes: klausykis, keisk ir palygink.",
+      "modules": [
+        {
+          "id": "01-garso-aukstis",
+          "title": "Aukštas garsas ne visada garsus",
+          "subtitle": "Aukštis ir garsumas — dvi skirtingos savybės",
+          "file": "grade-01/muzika/01-garso-aukstis.json",
+          "minutes": 9,
+          "sim": "garso-aukstis"
+        },
+        {
+          "id": "02-ritmas-ir-perkusija",
+          "title": "Ritmas: plojimai ant tolygaus pulso",
+          "subtitle": "Pulsas teka tolygiai, o ritmą kuria kortelės",
+          "file": "grade-01/muzika/02-ritmas-ir-perkusija.json",
+          "minutes": 10,
+          "sim": "ritmas-ir-pulsas"
+        },
+        {
+          "id": "03-klausymasis",
+          "title": "Ta pati melodija, kitas atlikėjas",
+          "subtitle": "Melodija lieka ta pati, nors balsų vis daugėja",
+          "file": "grade-01/muzika/03-klausymasis.json",
+          "minutes": 9,
+          "sim": "melodija-ir-pritarimas"
+        },
+        {
+          "id": "04-dermes-garsai",
+          "title": "Trys gaidos, šešios eilės",
+          "subtitle": "Tos pačios gaidos, kita eilė — kita melodija",
+          "file": "grade-01/muzika/04-dermes-garsai.json",
+          "minutes": 10,
+          "sim": "dermes-garsai"
+        },
+        {
+          "id": "05-lopsine-marsas-sokis",
+          "title": "Lopšinė, maršas ar šokis",
+          "subtitle": "Tą pačią melodiją tempas daro lopšine, maršu ar šokiu",
+          "file": "grade-01/muzika/05-lopsine-marsas-sokis.json",
+          "minutes": 10,
+          "sim": "melodija-ir-tempas"
+        }
+      ]
     },
     {
-     "id": "05-plakatas-ir-informacija",
-     "title": "Plakatas: kur ieškoti atsakymo",
-     "subtitle": "Atsakymo ieškok ir užraše, ir piešinyje",
-     "file": "grade-01/lietuviu-kalba/05-plakatas-ir-informacija.json",
-     "minutes": 9,
-     "sim": "plakatas-ir-informacija"
+      "id": "zaidimu-teorija",
+      "grade": 1,
+      "title": "Sąžiningumas ir žaidimai",
+      "emoji": "🤝",
+      "intro": "Kaip dalintis, kaip susitarti ir kodėl kartais laimi abu.",
+      "modules": [
+        {
+          "id": "11-saziningas-dalijimasis",
+          "title": "Sąžiningas dalijimasis",
+          "subtitle": "Kas yra „po lygiai“",
+          "file": "grade-01/zaidimu-teorija/11-saziningas-dalijimasis.json",
+          "minutes": 10,
+          "sim": "saziningas-dalijimasis"
+        },
+        {
+          "id": "12-bendradarbiavimo-tiltas",
+          "title": "Tiltas: kai dirbame kartu",
+          "subtitle": "Kai vienas negali, o dviese — gali",
+          "file": "grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json",
+          "minutes": 10,
+          "sim": "bendradarbiavimo-tiltas"
+        },
+        {
+          "id": "13-akmenelis-popierius",
+          "title": "Akmenėlis, žirklės, popierius",
+          "subtitle": "Kodėl negalima tiksliai numatyti",
+          "file": "grade-01/zaidimu-teorija/13-akmenelis-popierius.json",
+          "minutes": 10,
+          "sim": "akmenelis-popierius"
+        }
+      ]
     },
     {
-     "id": "06-garso-trukme",
-     "title": "Garsas, kurį gali tempti",
-     "subtitle": "Kodėl sss tęsiasi, o k sustoja po pirmo garso",
-     "file": "grade-01/lietuviu-kalba/06-garso-trukme.json",
-     "minutes": 9,
-     "sim": "garso-juosta"
+      "id": "technologijos",
+      "grade": 1,
+      "title": "Technologijos",
+      "emoji": "🔌",
+      "intro": "Kaip daiktai veikia: išbandyk rankomis ir suprask, kodėl.",
+      "modules": [
+        {
+          "id": "01-elektros-grandine",
+          "title": "Elektra: kelias turi būti vientisas",
+          "subtitle": "Kodėl su vienu laidu lemputė nešviečia",
+          "file": "grade-01/technologijos/01-elektros-grandine.json",
+          "minutes": 9,
+          "sim": "elektros-grandine"
+        },
+        {
+          "id": "02-medziagu-bandymas",
+          "title": "Medžiagos: tinkamumą parodo bandymas",
+          "subtitle": "Lengva kaladėlė skęsta, o sunki plaukia",
+          "file": "grade-01/technologijos/02-medziagu-bandymas.json",
+          "minutes": 9,
+          "sim": "medziagu-bandymas"
+        },
+        {
+          "id": "03-lankstymas-ir-karpiniai",
+          "title": "Vienas kirpimas — kelios skylės",
+          "subtitle": "Perlenktas lapas turi kelis sluoksnius",
+          "file": "grade-01/technologijos/03-lankstymas-ir-karpiniai.json",
+          "minutes": 9,
+          "sim": "lankstymas-ir-karpiniai"
+        },
+        {
+          "id": "06-drabuziu-prieziura",
+          "title": "Balti skalbsis atskirai nuo spalvotų",
+          "subtitle": "Kodėl balti marškiniai parausta, kai skalbi juos su raudona suknele",
+          "file": "grade-01/technologijos/06-drabuziu-prieziura.json",
+          "minutes": 9,
+          "sim": "drabuziu-prieziura"
+        },
+        {
+          "id": "08-avalynes-dziovinimas",
+          "title": "Batas išdžius toks, koks džiūsta",
+          "subtitle": "Formą užfiksuoja džiūvimas, o ne šlapia pradžia",
+          "file": "grade-01/technologijos/08-avalynes-dziovinimas.json",
+          "minutes": 9,
+          "sim": "batas"
+        },
+        {
+          "id": "07-elektronika",
+          "title": "Mygtukas grįžta, jungiklis lieka",
+          "subtitle": "Padėtis laiko šviesą, o ne pirštas",
+          "file": "grade-01/technologijos/07-elektronika.json",
+          "minutes": 9,
+          "sim": "valdiklis"
+        },
+        {
+          "id": "09-austinis-ir-megztas-audinys",
+          "title": "Kodėl kojinė pabyra, o džinsai ne",
+          "subtitle": "Megzto audinio kilputė bėga, austo – tik siūlas išslysta",
+          "file": "grade-01/technologijos/09-austinis-ir-megztas-audinys.json",
+          "minutes": 9,
+          "sim": "audinys"
+        },
+        {
+          "id": "10-maisto-laikymas",
+          "title": "Maistas: vieta sprendžia, ne tik laikas",
+          "subtitle": "Tas pats sūris keturiose vietose per tas pačias dienas",
+          "file": "grade-01/technologijos/10-maisto-laikymas.json",
+          "minutes": 9,
+          "sim": "maisto-laikymas"
+        },
+        {
+          "id": "11-ikraunama-ar-vienkartine",
+          "title": "Baterija: įkraunama ar vienkartinė",
+          "subtitle": "Viena prisipildo, kita lieka tuščia",
+          "file": "grade-01/technologijos/11-ikraunama-ar-vienkartine.json",
+          "minutes": 9,
+          "sim": "baterija"
+        }
+      ]
     },
     {
-     "id": "07-balsiai-ir-priebalsiai",
-     "title": "Kas garsui užstoja kelią",
-     "subtitle": "Kelyje kliūtis: oras eina toliau, o kartais sustoja",
-     "file": "grade-01/lietuviu-kalba/07-balsiai-ir-priebalsiai.json",
-     "minutes": 10,
-     "sim": "oro-kelias"
+      "id": "gyvenimo-igudziai",
+      "grade": 1,
+      "title": "Gyvenimo įgūdžiai",
+      "emoji": "💛",
+      "intro": "Jausmai ir santykiai: nuo savęs prie kito.",
+      "modules": [
+        {
+          "id": "01-dovana-ir-noras",
+          "title": "Dovana: kodėl vienas džiaugiasi, kitas ne",
+          "subtitle": "Tas pats daiktas gali nuliūdinti, jei jo nenorėjai",
+          "file": "grade-01/gyvenimo-igudziai/01-dovana-ir-noras.json",
+          "minutes": 9,
+          "sim": "dovana-ir-noras"
+        },
+        {
+          "id": "02-emociju-zodynas",
+          "title": "Jausmas turi savo vardą",
+          "subtitle": "Ta pati situacija, o jausmai skirtingi: žodį pasako pats vaikas",
+          "file": "grade-01/gyvenimo-igudziai/02-emociju-zodynas.json",
+          "minutes": 9,
+          "sim": "jausmo-vardas"
+        }
+      ]
     },
     {
-     "id": "10-garsine-sandara",
-     "title": "Du balsiai, vienas balsas",
-     "subtitle": "Sau-lė turi du skiemenis, nors balsių poroje du ženklai",
-     "file": "grade-01/lietuviu-kalba/10-garsine-sandara.json",
-     "minutes": 10,
-     "sim": "dvibalsiu-takas"
+      "id": "dorinis-ugdymas",
+      "grade": 1,
+      "title": "Dorinis ugdymas",
+      "emoji": "🕊️",
+      "intro": "Susitarimai ir rūpestis kitu: ką reiškia gyventi ir dirbti kartu.",
+      "modules": [
+        {
+          "id": "01-susitarimas-ir-zaidimas",
+          "title": "Kai vienas nustoja, nukenčia visi",
+          "subtitle": "Bendras darbas baigiamas tik tada, kai padeda visi",
+          "file": "grade-01/dorinis-ugdymas/01-susitarimas-ir-zaidimas.json",
+          "minutes": 9,
+          "sim": "susitarimo-bokstas"
+        },
+        {
+          "id": "02-virtualumas",
+          "title": "Ekranas žmogaus nepaslepia",
+          "subtitle": "Per ekraną žodis pasiekia žmogų taip pat, kaip gyvai",
+          "file": "grade-01/dorinis-ugdymas/02-virtualumas.json",
+          "minutes": 9,
+          "sim": "zodis-per-ekrana"
+        }
+      ]
     },
     {
-     "id": "11-teksto-supratimas",
-     "title": "Atsakymas: kuriame sakinyje?",
-     "subtitle": "Klausimas pasako, kuriame sakinyje ieškoti atsakymo",
-     "file": "grade-01/lietuviu-kalba/11-teksto-supratimas.json",
-     "minutes": 10,
-     "sim": "teksto-klausimas"
-    },
-    {
-     "id": "12-zinute-skaitytojui",
-     "title": "Žinutė, kurią skaitytojas supranta",
-     "subtitle": "Skaitytojas žino tik tai, kas parašyta žinutėje",
-     "file": "grade-01/lietuviu-kalba/12-zinute-skaitytojui.json",
-     "minutes": 9,
-     "sim": "zinute-skaitytojui"
-    },
-    {
-     "id": "13-pasakojimo-vidurys",
-     "title": "Pasakojimo vidurys: kas nutiko tarp?",
-     "subtitle": "Be vidurinio įvykio pabaiga nepaaiškinama",
-     "file": "grade-01/lietuviu-kalba/13-pasakojimo-vidurys.json",
-     "minutes": 9,
-     "sim": "pasakojimo-vidurys"
-    },
-    {
-     "id": "14-veikejas-pagal-teksta",
-     "title": "Koks veikėjas? Ką sako sakinys",
-     "subtitle": "Apibūdinimą pasako sakinys, o ne paveikslėlis",
-     "file": "grade-01/lietuviu-kalba/14-veikejas-pagal-teksta.json",
-     "minutes": 9,
-     "sim": "veikejas-pagal-teksta"
-    },
-    {
-     "id": "15-nezinomas-zodis",
-     "title": "Nežinomas žodis: kuri pagalba padeda?",
-     "subtitle": "Du pilki žodžiai, trys pagalbos — kiekvienam žodžiui sava",
-     "file": "grade-01/lietuviu-kalba/15-nezinomas-zodis.json",
-     "minutes": 9,
-     "sim": "nezinomas-zodis"
-    },
-    {
-     "id": "16-pokalbio-eile",
-     "title": "Kol vienas kalba, kitas laukia",
-     "subtitle": "Tie patys žodžiai suprantami tik kalbant pakaitomis",
-     "file": "grade-01/lietuviu-kalba/16-pokalbio-eile.json",
-     "minutes": 9,
-     "sim": "pokalbio-eile"
+      "id": "daile",
+      "grade": 1,
+      "title": "Dailė",
+      "emoji": "🎨",
+      "intro": "Forma, spalva ir nuotaika: žiūrėk, keisk, palygink.",
+      "modules": [
+        {
+          "id": "01-spalva-ir-nuotaika",
+          "title": "Dailė: ta pati forma, kita spalva",
+          "subtitle": "Toje pačioje formoje kitos spalvos keičia nuotaiką",
+          "file": "grade-01/daile/01-spalva-ir-nuotaika.json",
+          "minutes": 9,
+          "sim": "deme-ir-spalvos"
+        },
+        {
+          "id": "02-erdvines-raides",
+          "title": "Dailė: raidė iš dalių",
+          "subtitle": "Raidę keičia dalis, o puošyba keičia tik išvaizdą",
+          "file": "grade-01/daile/02-erdvines-raides.json",
+          "minutes": 9,
+          "sim": "raide-is-daliu"
+        },
+        {
+          "id": "03-piesimo-priemones",
+          "title": "Dailė: ta pati linija, trys priemonės",
+          "subtitle": "Storį lemia priemonė, o spaudimas keičia tik tamsumą",
+          "file": "grade-01/daile/03-piesimo-priemones.json",
+          "minutes": 9,
+          "sim": "linijos-storis"
+        },
+        {
+          "id": "04-deme-ir-fonas",
+          "title": "Dailė: ta pati dėmė, trys lapai",
+          "subtitle": "Dėmės kraštas matosi tik ten, kur spalva skiriasi",
+          "file": "grade-01/daile/04-deme-ir-fonas.json",
+          "minutes": 9,
+          "sim": "deme-ir-fonas"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "matematika",
-   "grade": 1,
-   "title": "Matematika",
-   "emoji": "🔢",
-   "intro": "Skaičius, figūra ir dėsningumas — trys būdai aprašyti pasaulį.",
-   "modules": [
-    {
-     "id": "04-skaiciu-tiese",
-     "title": "Skaičių tiesė",
-     "subtitle": "Sudėti ir atimti reiškia judėti tiese",
-     "file": "grade-01/matematika/04-skaiciu-tiese.json",
-     "minutes": 9,
-     "sim": "skaiciu-tiese"
-    },
-    {
-     "id": "05-desimtukas",
-     "title": "Dešimtukas",
-     "subtitle": "Kodėl dešimt yra patogus skaičius",
-     "file": "grade-01/matematika/05-desimtukas.json",
-     "minutes": 8,
-     "sim": "desimtukas"
-    },
-    {
-     "id": "06-figuros",
-     "title": "Figūros aplink mus",
-     "subtitle": "Forma lieka ta pati, kad ir kaip ją pasuktum",
-     "file": "grade-01/matematika/06-figuros.json",
-     "minutes": 9,
-     "sim": "figuros"
-    },
-    {
-     "id": "07-desningumai",
-     "title": "Dėsningumai",
-     "subtitle": "Seka, kurią gali numatyti",
-     "file": "grade-01/matematika/07-desningumai.json",
-     "minutes": 9,
-     "sim": "desningumai"
-    },
-    {
-     "id": "14-pinigai",
-     "title": "Pinigai: vertė yra skaičius",
-     "subtitle": "Svarbu monetos vertė, o ne kiek monetų turi",
-     "file": "grade-01/matematika/14-pinigai.json",
-     "minutes": 9,
-     "sim": "pinigine-ir-kaina"
-    },
-    {
-     "id": "15-laikas",
-     "title": "Laikas: vienas ratas, vienas žingsnis",
-     "subtitle": "Kodėl valandas rodo trumpoji rodyklė",
-     "file": "grade-01/matematika/15-laikas.json",
-     "minutes": 9,
-     "sim": "laikrodis-sujungtos-rodykles"
-    },
-    {
-     "id": "16-lygybe-svarstykles",
-     "title": "Lygybė: abi pusės sveria tiek pat",
-     "subtitle": "Ženklas sako, kad abiejose pusėse tiek pat",
-     "file": "grade-01/matematika/16-lygybe-svarstykles.json",
-     "minutes": 9,
-     "sim": "svarstykles-lygybe"
-    },
-    {
-     "id": "17-kryptys-ir-vieta",
-     "title": "Kryptys: kairė priklauso nuo žiūrovo",
-     "subtitle": "Ta pati pusė atsiduria kitoje vietoje, kai žiūri į tave",
-     "file": "grade-01/matematika/17-kryptys-ir-vieta.json",
-     "minutes": 9,
-     "sim": "vabaliukas-ir-kryptys"
-    },
-    {
-     "id": "18-taskas-tiese-spindulys-atkarpa",
-     "title": "Taškas, tiesė, spindulys, atkarpa",
-     "subtitle": "Skiriasi ne ilgiu, o galų skaičiumi",
-     "file": "grade-01/matematika/18-taskas-tiese-spindulys-atkarpa.json",
-     "minutes": 9,
-     "sim": "taskas-tiese-spindulys-atkarpa"
-    },
-    {
-     "id": "19-simto-skaiciu-lentele",
-     "title": "Šimto lentelė: žemyn — dešimčia daugiau",
-     "subtitle": "Dešinėn skaičius didėja vienu, žemyn — dešimčia",
-     "file": "grade-01/matematika/19-simto-skaiciu-lentele.json",
-     "minutes": 9,
-     "sim": "simto-lentele"
-    },
-    {
-     "id": "20-laikas-12-ir-24-val",
-     "title": "Laikas: 2 val. ir 14:00 — tas pats laikas",
-     "subtitle": "Ta pati rodyklė turi du vardus: 2:00 ir 14:00",
-     "file": "grade-01/matematika/20-laikas-12-ir-24-val.json",
-     "minutes": 9,
-     "sim": "laikrodis-du-vardai"
-    },
-    {
-     "id": "21-erdvines-figuros",
-     "title": "Erdvinės figūros",
-     "subtitle": "Vienas kūgis: iš priekio trikampis, iš viršaus apskritimas",
-     "file": "grade-01/matematika/21-erdvines-figuros.json",
-     "minutes": 9,
-     "sim": "erdvines-figuros"
-    },
-    {
-     "id": "22-sudetis-per-desimti",
-     "title": "Sudėtis per dešimtį",
-     "subtitle": "Pirma papildyk dešimtuką, paskui pridėk, kas liko",
-     "file": "grade-01/matematika/22-sudetis-per-desimti.json",
-     "minutes": 9,
-     "sim": "sudetis-per-desimti"
-    },
-    {
-     "id": "23-piktograma-ir-stulpelis",
-     "title": "Piktograma ir stulpelis",
-     "subtitle": "Aukštas stulpelis rodo daug daiktų, o ne didelius daiktus",
-     "file": "grade-01/matematika/23-piktograma-ir-stulpelis.json",
-     "minutes": 9,
-     "sim": "piktograma-ir-stulpelis"
-    },
-    {
-     "id": "24-komandu-seka",
-     "title": "Komandų seka: viena klaida nuveda ne ten",
-     "subtitle": "Kiekviena komanda pradeda ten, kur baigėsi ankstesnė",
-     "file": "grade-01/matematika/24-komandu-seka.json",
-     "minutes": 9,
-     "sim": "komandu-seka"
-    },
-    {
-     "id": "35-logines-operacijos-ir-arba-ne",
-     "title": "Kortelė pasako, kada degs lempa",
-     "subtitle": "Trys kortelės, ta pati pora jungiklių, kita lempos būsena",
-     "file": "grade-01/matematika/35-logines-operacijos-ir-arba-ne.json",
-     "minutes": 9,
-     "sim": "taisykle-ir-lempa"
-    },
-    {
-     "id": "25-ilgis-ir-vienetas",
-     "title": "Ilgis: tas pats daiktas, kitas skaičius",
-     "subtitle": "Skaičius priklauso nuo vieneto, kuriuo matuoji",
-     "file": "grade-01/matematika/25-ilgis-ir-vienetas.json",
-     "minutes": 9,
-     "sim": "ilgis-ir-vienetas"
-    },
-    {
-     "id": "26-mase-ir-kilogramas",
-     "title": "Masė: vienodo dydžio dėžutės",
-     "subtitle": "Vienodo dydžio dėžutės sveria skirtingai — masę parodo svarstyklės",
-     "file": "grade-01/matematika/26-mase-ir-kilogramas.json",
-     "minutes": 9,
-     "sim": "dezute-ir-kilogramas"
-    },
-    {
-     "id": "27-skaicius-ir-skaitmuo",
-     "title": "Skaičius ir skaitmuo: 13 ir 31",
-     "subtitle": "Tie patys skaitmenys — skirtingi skaičiai: 13 ir 31",
-     "file": "grade-01/matematika/27-skaicius-ir-skaitmuo.json",
-     "minutes": 9,
-     "sim": "skaicius-ir-skaitmuo"
-    },
-    {
-     "id": "28-uzdavinio-klausimas",
-     "title": "Uždavinys: klausimas pasako, ką daryti",
-     "subtitle": "Tas pats paveikslėlis, trys klausimai — trys skirtingi veiksmai",
-     "file": "grade-01/matematika/28-uzdavinio-klausimas.json",
-     "minutes": 10,
-     "sim": "klausimas-renka-veiksma"
-    },
-    {
-     "id": "29-atimtis-per-desimti",
-     "title": "Atimtis per dešimtį: imk iš dešimtuko",
-     "subtitle": "Kai laisvų neužtenka, dalis imama iš dešimtuko",
-     "file": "grade-01/matematika/29-atimtis-per-desimti.json",
-     "minutes": 9,
-     "sim": "desimtukas-ir-atimtis"
-    },
-    {
-     "id": "30-skaiciavimas-atgal-per-desimti",
-     "title": "Po 30 eina 29, o ne 20",
-     "subtitle": "Skaičiuojant atgal dešimtis mažėja, o vienetai pradeda nuo devynių",
-     "file": "grade-01/matematika/30-skaiciavimas-atgal-per-desimti.json",
-     "minutes": 9,
-     "sim": "skaiciavimas-per-desimti"
-    },
-    {
-     "id": "32-transformacijos-konstravimas",
-     "title": "Pasisukimas pagal laikrodžio rodyklę",
-     "subtitle": "Pagal rodyklę viršus eina į dešinę, prieš rodyklę — į kairę",
-     "file": "grade-01/matematika/32-transformacijos-konstravimas.json",
-     "minutes": 9,
-     "sim": "sukamas-ratas"
-    },
-    {
-     "id": "33-trukstamas-demuo",
-     "title": "Tas pats 18, keli užrašai",
-     "subtitle": "Perkeli kubelį — keičiasi skaičiai, suma lieka",
-     "file": "grade-01/matematika/33-trukstamas-demuo.json",
-     "minutes": 9,
-     "sim": "du-remeliai-demuo"
-    },
-    {
-     "id": "34-dvizenklis-plius-dvizenklis",
-     "title": "Dviženklis plius dviženklis",
-     "subtitle": "Dešimtys prie dešimčių, vienetai prie vienetų",
-     "file": "grade-01/matematika/34-dvizenklis-plius-dvizenklis.json",
-     "minutes": 9,
-     "sim": "dvi-juostos"
-    },
-    {
-     "id": "36-grupavimas-pagal-pozymi",
-     "title": "Ta pati krūva, kitas požymis",
-     "subtitle": "Viena krūva — trys būriai: grupę pasako klausimas, o ne daiktas",
-     "file": "grade-01/matematika/36-grupavimas-pagal-pozymi.json",
-     "minutes": 9,
-     "sim": "kruva-ir-buriai"
-    },
-    {
-     "id": "37-tinklelio-adresas",
-     "title": "Tinklelio adresas: du ženklai",
-     "subtitle": "Raidė viena rodo stulpelį, skaičius vienas — eilutę",
-     "file": "grade-01/matematika/37-tinklelio-adresas.json",
-     "minutes": 9,
-     "sim": "tinklelio-adresas"
-    },
-    {
-     "id": "38-du-pozymiai-paieska",
-     "title": "Du požymiai iš karto",
-     "subtitle": "Raudona ir didelė kartu — lieka tik vienas daiktas",
-     "file": "grade-01/matematika/38-du-pozymiai-paieska.json",
-     "minutes": 9,
-     "sim": "du-pozymiai-paieska"
-    },
-    {
-     "id": "39-seka-pagal-taisykle",
-     "title": "Seka pagal taisyklę: sudėk ją visur",
-     "subtitle": "Taisyklė galioja kiekvienoje grupėje, ne tik pirmoje",
-     "file": "grade-01/matematika/39-seka-pagal-taisykle.json",
-     "minutes": 9,
-     "sim": "seka-pagal-taisykle"
-    },
-    {
-     "id": "40-skaicius-vardas-ar-kiekis",
-     "title": "Skaičius ant daikto: vardas ir kiekis",
-     "subtitle": "Ant bato 31, o batas vienas. Prie obuolių 3 — trys obuoliai",
-     "file": "grade-01/matematika/40-skaicius-vardas-ar-kiekis.json",
-     "minutes": 9,
-     "sim": "skaicius-ant-daikto"
-    }
-   ]
-  },
-  {
-   "id": "pasaulio-pazinimas",
-   "grade": 1,
-   "title": "Pasaulio pažinimas",
-   "emoji": "🌍",
-   "intro": "Gamta, metų laikai ir gyvybė — stebėk, lygink, klausk „kodėl?“",
-   "modules": [
-    {
-     "id": "08-metu-laikai",
-     "title": "Metų laikai",
-     "subtitle": "Kodėl keičiasi medžiai, oras ir gyvūnai",
-     "file": "grade-01/pasaulio-pazinimas/08-metu-laikai.json",
-     "minutes": 9,
-     "sim": "metu-laikai"
-    },
-    {
-     "id": "09-augalo-gyvenimas",
-     "title": "Augalo gyvenimas",
-     "subtitle": "Ko augalui reikia, kad jis augtų",
-     "file": "grade-01/pasaulio-pazinimas/09-augalo-gyvenimas.json",
-     "minutes": 9,
-     "sim": "augalo-gyvenimas"
-    },
-    {
-     "id": "10-gyvunu-grupes",
-     "title": "Kas gyvena tvarte?",
-     "subtitle": "Naminis ar laukinis — tai parodo maistas, o ne vieta",
-     "file": "grade-01/pasaulio-pazinimas/10-gyvunu-grupes.json",
-     "minutes": 9,
-     "sim": "gyvunu-grupes"
-    },
-    {
-     "id": "16-vandens-busenos",
-     "title": "Kur dingsta vanduo",
-     "subtitle": "Vanduo neišnyksta — jis keičia savo formą",
-     "file": "grade-01/pasaulio-pazinimas/16-vandens-busenos.json",
-     "minutes": 9,
-     "sim": "vandens-busenos"
-    },
-    {
-     "id": "17-judejimas",
-     "title": "Nuožulnioji plokštuma: kas lemia greitį",
-     "subtitle": "Greitį keičia plokštumos aukštis, o ne rutulio svoris",
-     "file": "grade-01/pasaulio-pazinimas/17-judejimas.json",
-     "minutes": 9,
-     "sim": "nuozulnioji-plokstuma"
-    },
-    {
-     "id": "18-kuprine-ir-kuno-dalys",
-     "title": "Kuprinė: tas pats svoris, kita vieta",
-     "subtitle": "Svoris toks pat, o spaudžia vis kitur",
-     "file": "grade-01/pasaulio-pazinimas/18-kuprine-ir-kuno-dalys.json",
-     "minutes": 9,
-     "sim": "kuprine-ir-svoris"
-    },
-    {
-     "id": "19-dumai-ir-isejimas",
-     "title": "Dūmai: žemai ir lauk, o ne slėptis",
-     "subtitle": "Dūmai pirmiausia prisipildo viršaus, todėl kelias lauk eina prie grindų",
-     "file": "grade-01/pasaulio-pazinimas/19-dumai-ir-isejimas.json",
-     "minutes": 9,
-     "sim": "dumai-ir-isejimas"
-    },
-    {
-     "id": "20-kas-gyvas",
-     "title": "Kas gyvas: auga ir reaguoja, ne tik juda",
-     "subtitle": "Gyvybę rodo pokytis: augalas auga, o kamuoliukas tik rieda",
-     "file": "grade-01/pasaulio-pazinimas/20-kas-gyvas.json",
-     "minutes": 9,
-     "sim": "kas-gyvas"
-    },
-    {
-     "id": "21-kas-sukure-dailka",
-     "title": "Kas sukūrė šį daiktą: kelias iki gamtos",
-     "subtitle": "Popierius prasideda miške, o stiklinė — smėlyje",
-     "file": "grade-01/pasaulio-pazinimas/21-kas-sukure-dailka.json",
-     "minutes": 9,
-     "sim": "daikto-grandine"
-    },
-    {
-     "id": "22-medziai-krumai-zoles",
-     "title": "Medžiai, krūmai, žolės: grupę rodo stiebas",
-     "subtitle": "Aukštis klaidina: grupę pasako stiebas",
-     "file": "grade-01/pasaulio-pazinimas/22-medziai-krumai-zoles.json",
-     "minutes": 9,
-     "sim": "augalu-grupes"
-    },
-    {
-     "id": "41-augalo-dalys",
-     "title": "Augalo dalys: vieta, o ne išvaizda",
-     "subtitle": "Morkos šaknis stora, ąžuolo — plona. Abi yra šaknys.",
-     "file": "grade-01/pasaulio-pazinimas/41-augalo-dalys.json",
-     "minutes": 9,
-     "sim": "augalo-dalys"
-    },
-    {
-     "id": "23-ismestas-daiktas-nedingsta",
-     "title": "Išmestas daiktas nedingsta",
-     "subtitle": "Jis atsiduria krūvoje, kuri auga prieš akis",
-     "file": "grade-01/pasaulio-pazinimas/23-ismestas-daiktas-nedingsta.json",
-     "minutes": 9,
-     "sim": "ismesto-daikto-kelias"
-    },
-    {
-     "id": "35-gamtos-istekliai-tarsa-tausojimas",
-     "title": "Kas lieka pievoje po metų",
-     "subtitle": "Lapas suyra, o butelis ir stiklinė lieka",
-     "file": "grade-01/pasaulio-pazinimas/35-gamtos-istekliai-tarsa-tausojimas.json",
-     "minutes": 9,
-     "sim": "kas-lieka-pievoje"
-    },
-    {
-     "id": "24-kieta-vandens-forma",
-     "title": "Vienas vanduo, trys formos",
-     "subtitle": "Ledas, snaigė ir šerkšnas — tas pats vanduo",
-     "file": "grade-01/pasaulio-pazinimas/24-kieta-vandens-forma.json",
-     "minutes": 9,
-     "sim": "ledo-formos"
-    },
-    {
-     "id": "25-traumu-prevencija",
-     "title": "Trauma turi priežastį",
-     "subtitle": "Pašalink priežastį — įvykis nebeįvyksta",
-     "file": "grade-01/pasaulio-pazinimas/25-traumu-prevencija.json",
-     "minutes": 9,
-     "sim": "traumos-priezastis"
-    },
-    {
-     "id": "38-traumu-prevencija",
-     "title": "Apsauga dengia tik savo vietą",
-     "subtitle": "Antkeliai ant blauzdos kelio nebedengia",
-     "file": "grade-01/pasaulio-pazinimas/38-traumu-prevencija.json",
-     "minutes": 9,
-     "sim": "traumos-apsauga"
-    },
-    {
-     "id": "30-dienos-rezimas-mityba",
-     "title": "Vėliau keltis — trumpesni pusryčiai",
-     "subtitle": "Tas pats išėjimas, vėlesnis kėlimasis atima pusryčių laiką",
-     "file": "grade-01/pasaulio-pazinimas/30-dienos-rezimas-mityba.json",
-     "minutes": 9,
-     "sim": "dienos-juosta"
-    },
-    {
-     "id": "34-bendruomenes",
-     "title": "Kas priklauso bendruomenei?",
-     "subtitle": "Bendruomenę sieja bendras reikalas, o ne vienodumas",
-     "file": "grade-01/pasaulio-pazinimas/34-bendruomenes.json",
-     "minutes": 9,
-     "sim": "bendruomenes"
-    },
-    {
-     "id": "36-zmoniu-ivairove",
-     "title": "Kiekvienas moka ką nors",
-     "subtitle": "Skirtingi vaikai moka skirtingus darbus",
-     "file": "grade-01/pasaulio-pazinimas/36-zmoniu-ivairove.json",
-     "minutes": 9,
-     "sim": "zmoniu-ivairove"
-    },
-    {
-     "id": "37-energijos-reikia-visiems",
-     "title": "Kiekvienas turi savo energijos šaltinį",
-     "subtitle": "Saulė augalui, maistas vaikui, baterija mašinėlei",
-     "file": "grade-01/pasaulio-pazinimas/37-energijos-reikia-visiems.json",
-     "minutes": 9,
-     "sim": "energijos-saltiniai"
-    },
-    {
-     "id": "33-stebejimas",
-     "title": "Ką pastebėjau kieme?",
-     "subtitle": "Stebėjimas — tai įrašai, kuriuos gali palyginti",
-     "file": "grade-01/pasaulio-pazinimas/33-stebejimas.json",
-     "minutes": 9,
-     "sim": "stebejimo-zurnalas"
-    },
-    {
-     "id": "39-bendri-gyvu-organizmu-pozymiai",
-     "title": "Tie patys penki ženklai",
-     "subtitle": "Gėlė ir katė turi visus penkis, robotas — vieną",
-     "file": "grade-01/pasaulio-pazinimas/39-bendri-gyvu-organizmu-pozymiai.json",
-     "minutes": 9,
-     "sim": "gyvybes-zenklai"
-    },
-    {
-     "id": "40-as-ir-mano-seima",
-     "title": "Kas kam giminė?",
-     "subtitle": "Močiutė atpažįstama iš ryšio, o ne iš žilų plaukų",
-     "file": "grade-01/pasaulio-pazinimas/40-as-ir-mano-seima.json",
-     "minutes": 9,
-     "sim": "gimines-grandine"
-    },
-    {
-     "id": "42-transporto-priemone-marsrutui",
-     "title": "Transporto priemonė maršrutui",
-     "subtitle": "Per kiemą pėsčiomis, per upę valtimi",
-     "file": "grade-01/pasaulio-pazinimas/42-transporto-priemone-marsrutui.json",
-     "minutes": 10,
-     "sim": "transporto-priemone-marsrutui"
-    },
-    {
-     "id": "43-pagalba-prasideda-nuo-saugios-vietos",
-     "title": "Pagalba prasideda nuo saugios vietos",
-     "subtitle": "Pirma nueik toliau nuo stiklo, tada kviesk suaugusį",
-     "file": "grade-01/pasaulio-pazinimas/43-pagalba-prasideda-nuo-saugios-vietos.json",
-     "minutes": 9,
-     "sim": "pagalbos-tvarka"
-    }
-   ]
-  },
-  {
-   "id": "muzika",
-   "grade": 1,
-   "title": "Muzika",
-   "emoji": "🎵",
-   "intro": "Garsas turi savybes: klausykis, keisk ir palygink.",
-   "modules": [
-    {
-     "id": "01-garso-aukstis",
-     "title": "Aukštas garsas ne visada garsus",
-     "subtitle": "Aukštis ir garsumas — dvi skirtingos savybės",
-     "file": "grade-01/muzika/01-garso-aukstis.json",
-     "minutes": 9,
-     "sim": "garso-aukstis"
-    },
-    {
-     "id": "02-ritmas-ir-perkusija",
-     "title": "Ritmas: plojimai ant tolygaus pulso",
-     "subtitle": "Pulsas teka tolygiai, o ritmą kuria kortelės",
-     "file": "grade-01/muzika/02-ritmas-ir-perkusija.json",
-     "minutes": 10,
-     "sim": "ritmas-ir-pulsas"
-    },
-    {
-     "id": "03-klausymasis",
-     "title": "Ta pati melodija, kitas atlikėjas",
-     "subtitle": "Melodija lieka ta pati, nors balsų vis daugėja",
-     "file": "grade-01/muzika/03-klausymasis.json",
-     "minutes": 9,
-     "sim": "melodija-ir-pritarimas"
-    },
-    {
-     "id": "04-dermes-garsai",
-     "title": "Trys gaidos, šešios eilės",
-     "subtitle": "Tos pačios gaidos, kita eilė — kita melodija",
-     "file": "grade-01/muzika/04-dermes-garsai.json",
-     "minutes": 10,
-     "sim": "dermes-garsai"
-    },
-    {
-     "id": "05-lopsine-marsas-sokis",
-     "title": "Lopšinė, maršas ar šokis",
-     "subtitle": "Tą pačią melodiją tempas daro lopšine, maršu ar šokiu",
-     "file": "grade-01/muzika/05-lopsine-marsas-sokis.json",
-     "minutes": 10,
-     "sim": "melodija-ir-tempas"
-    }
-   ]
-  },
-  {
-   "id": "zaidimu-teorija",
-   "grade": 1,
-   "title": "Sąžiningumas ir žaidimai",
-   "emoji": "🤝",
-   "intro": "Kaip dalintis, kaip susitarti ir kodėl kartais laimi abu.",
-   "modules": [
-    {
-     "id": "11-saziningas-dalijimasis",
-     "title": "Sąžiningas dalijimasis",
-     "subtitle": "Kas yra „po lygiai“",
-     "file": "grade-01/zaidimu-teorija/11-saziningas-dalijimasis.json",
-     "minutes": 10,
-     "sim": "saziningas-dalijimasis"
-    },
-    {
-     "id": "12-bendradarbiavimo-tiltas",
-     "title": "Tiltas: kai dirbame kartu",
-     "subtitle": "Kai vienas negali, o dviese — gali",
-     "file": "grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json",
-     "minutes": 10,
-     "sim": "bendradarbiavimo-tiltas"
-    },
-    {
-     "id": "13-akmenelis-popierius",
-     "title": "Akmenėlis, žirklės, popierius",
-     "subtitle": "Kodėl negalima tiksliai numatyti",
-     "file": "grade-01/zaidimu-teorija/13-akmenelis-popierius.json",
-     "minutes": 10,
-     "sim": "akmenelis-popierius"
-    }
-   ]
-  },
-  {
-   "id": "technologijos",
-   "grade": 1,
-   "title": "Technologijos",
-   "emoji": "🔌",
-   "intro": "Kaip daiktai veikia: išbandyk rankomis ir suprask, kodėl.",
-   "modules": [
-    {
-     "id": "01-elektros-grandine",
-     "title": "Elektra: kelias turi būti vientisas",
-     "subtitle": "Kodėl su vienu laidu lemputė nešviečia",
-     "file": "grade-01/technologijos/01-elektros-grandine.json",
-     "minutes": 9,
-     "sim": "elektros-grandine"
-    },
-    {
-     "id": "02-medziagu-bandymas",
-     "title": "Medžiagos: tinkamumą parodo bandymas",
-     "subtitle": "Lengva kaladėlė skęsta, o sunki plaukia",
-     "file": "grade-01/technologijos/02-medziagu-bandymas.json",
-     "minutes": 9,
-     "sim": "medziagu-bandymas"
-    },
-    {
-     "id": "03-lankstymas-ir-karpiniai",
-     "title": "Vienas kirpimas — kelios skylės",
-     "subtitle": "Perlenktas lapas turi kelis sluoksnius",
-     "file": "grade-01/technologijos/03-lankstymas-ir-karpiniai.json",
-     "minutes": 9,
-     "sim": "lankstymas-ir-karpiniai"
-    },
-    {
-     "id": "06-drabuziu-prieziura",
-     "title": "Balti skalbsis atskirai nuo spalvotų",
-     "subtitle": "Kodėl balti marškiniai parausta, kai skalbi juos su raudona suknele",
-     "file": "grade-01/technologijos/06-drabuziu-prieziura.json",
-     "minutes": 9,
-     "sim": "drabuziu-prieziura"
-    },
-    {
-     "id": "08-avalynes-dziovinimas",
-     "title": "Batas išdžius toks, koks džiūsta",
-     "subtitle": "Formą užfiksuoja džiūvimas, o ne šlapia pradžia",
-     "file": "grade-01/technologijos/08-avalynes-dziovinimas.json",
-     "minutes": 9,
-     "sim": "batas"
-    },
-    {
-     "id": "07-elektronika",
-     "title": "Mygtukas grįžta, jungiklis lieka",
-     "subtitle": "Padėtis laiko šviesą, o ne pirštas",
-     "file": "grade-01/technologijos/07-elektronika.json",
-     "minutes": 9,
-     "sim": "valdiklis"
-    },
-    {
-     "id": "09-austinis-ir-megztas-audinys",
-     "title": "Kodėl kojinė pabyra, o džinsai ne",
-     "subtitle": "Megzto audinio kilputė bėga, austo – tik siūlas išslysta",
-     "file": "grade-01/technologijos/09-austinis-ir-megztas-audinys.json",
-     "minutes": 9,
-     "sim": "audinys"
-    },
-    {
-     "id": "10-maisto-laikymas",
-     "title": "Maistas: vieta sprendžia, ne tik laikas",
-     "subtitle": "Tas pats sūris keturiose vietose per tas pačias dienas",
-     "file": "grade-01/technologijos/10-maisto-laikymas.json",
-     "minutes": 9,
-     "sim": "maisto-laikymas"
-    }
-   ]
-  },
-  {
-   "id": "gyvenimo-igudziai",
-   "grade": 1,
-   "title": "Gyvenimo įgūdžiai",
-   "emoji": "💛",
-   "intro": "Jausmai ir santykiai: nuo savęs prie kito.",
-   "modules": [
-    {
-     "id": "01-dovana-ir-noras",
-     "title": "Dovana: kodėl vienas džiaugiasi, kitas ne",
-     "subtitle": "Tas pats daiktas gali nuliūdinti, jei jo nenorėjai",
-     "file": "grade-01/gyvenimo-igudziai/01-dovana-ir-noras.json",
-     "minutes": 9,
-     "sim": "dovana-ir-noras"
-    },
-    {
-     "id": "02-emociju-zodynas",
-     "title": "Jausmas turi savo vardą",
-     "subtitle": "Ta pati situacija, o jausmai skirtingi: žodį pasako pats vaikas",
-     "file": "grade-01/gyvenimo-igudziai/02-emociju-zodynas.json",
-     "minutes": 9,
-     "sim": "jausmo-vardas"
-    }
-   ]
-  },
-  {
-   "id": "dorinis-ugdymas",
-   "grade": 1,
-   "title": "Dorinis ugdymas",
-   "emoji": "🕊️",
-   "intro": "Susitarimai ir rūpestis kitu: ką reiškia gyventi ir dirbti kartu.",
-   "modules": [
-    {
-      "id": "01-susitarimas-ir-zaidimas",
-      "title": "Kai vienas nustoja, nukenčia visi",
-      "subtitle": "Bendras darbas baigiamas tik tada, kai padeda visi",
-      "file": "grade-01/dorinis-ugdymas/01-susitarimas-ir-zaidimas.json",
-      "minutes": 9,
-      "sim": "susitarimo-bokstas"
-    },
-    {
-      "id": "02-virtualumas",
-      "title": "Ekranas žmogaus nepaslepia",
-      "subtitle": "Per ekraną žodis pasiekia žmogų taip pat, kaip gyvai",
-      "file": "grade-01/dorinis-ugdymas/02-virtualumas.json",
-      "minutes": 9,
-      "sim": "zodis-per-ekrana"
-    }
-   ]
-  },
-  {
-   "id": "daile",
-   "grade": 1,
-   "title": "Dailė",
-   "emoji": "🎨",
-   "intro": "Forma, spalva ir nuotaika: žiūrėk, keisk, palygink.",
-   "modules": [
-    {
-      "id": "01-spalva-ir-nuotaika",
-      "title": "Dailė: ta pati forma, kita spalva",
-      "subtitle": "Toje pačioje formoje kitos spalvos keičia nuotaiką",
-      "file": "grade-01/daile/01-spalva-ir-nuotaika.json",
-      "minutes": 9,
-      "sim": "deme-ir-spalvos"
-    },
-    {
-      "id": "02-erdvines-raides",
-      "title": "Dailė: raidė iš dalių",
-      "subtitle": "Raidę keičia dalis, o puošyba keičia tik išvaizdą",
-      "file": "grade-01/daile/02-erdvines-raides.json",
-      "minutes": 9,
-      "sim": "raide-is-daliu"
-    },
-    {
-      "id": "03-piesimo-priemones",
-      "title": "Dailė: ta pati linija, trys priemonės",
-      "subtitle": "Storį lemia priemonė, o spaudimas keičia tik tamsumą",
-      "file": "grade-01/daile/03-piesimo-priemones.json",
-      "minutes": 9,
-      "sim": "linijos-storis"
-    },
-    {
-      "id": "04-deme-ir-fonas",
-      "title": "Dailė: ta pati dėmė, trys lapai",
-      "subtitle": "Dėmės kraštas matosi tik ten, kur spalva skiriasi",
-      "file": "grade-01/daile/04-deme-ir-fonas.json",
-      "minutes": 9,
-      "sim": "deme-ir-fonas"
-    }
-   ]
-  }
- ]
+  ]
 }

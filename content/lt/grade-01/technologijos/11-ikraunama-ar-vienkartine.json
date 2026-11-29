@@ -1,0 +1,141 @@
+{
+  "id": "11-ikraunama-ar-vienkartine",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Baterija: įkraunama ar vienkartinė",
+  "subtitle": "Viena prisipildo, kita lieka tuščia",
+  "minutes": 9,
+  "outcomes": [
+    "Skiriu įkraunamą bateriją nuo vienkartinės pagal krovimo ženklą.",
+    "Parodau, kad kroviklis pildo ne kiekvieną bateriją.",
+    "Pasakau, ką daryti, kai vienkartinė išsenka."
+  ],
+  "concept": {
+    "title": "Kodėl viena prisipildo?",
+    "big_idea": "Abi baterijos vienodos formos ir suka tą patį žaislą. Krovimo ženklą turinčią bateriją kroviklis pripildo. Be ženklo ji liks tuščia, kad ir kiek lauktum.",
+    "steps": [
+      "Įdėk bateriją į kroviklį ir pažiūrėk į ženklą.",
+      "Paspausk „Įkrauk“ ir pažiūrėk, ar žaislas pajudėjo.",
+      "Pakeisk baterijos rūšį ir bandyk dar kartą.",
+      "Sugretink abi baterijas tame pačiame kadre."
+    ],
+    "example": "Pultelis ir žaislas maitinami baterijomis. Bet ne kiekvienam jų reikia naujos."
+  },
+  "sim": {
+    "component": "baterija",
+    "config": {
+      "captions": {
+        "kroviklis": "Kroviklis",
+        "zaisle": "Žaislas"
+      },
+      "labels": {
+        "group": "Baterijos rūšis",
+        "kraunama": "Įkraunama",
+        "vienkartine": "Vienkartinė",
+        "charge": "Įkrauk",
+        "replace": "Pakeisk nauja",
+        "reset": "Iš naujo",
+        "full": "Baterija pilna",
+        "empty": "Baterija tuščia"
+      },
+      "sentences": {
+        "pradzia": "Kroviklyje tuščia baterija. Paspausk „Įkrauk“.",
+        "pasirinkta-kraunama": "Ši baterija turi krovimo ženklą. Kroviklis ją pildys.",
+        "pasirinkta-vienkartine": "Ši baterija krovimo ženklo neturi. Vis tiek pabandyk.",
+        "ikrauta": "Baterija prisipildė. Žaislas važiuoja.",
+        "jau-pilna": "Baterija jau pilna. Žaislas važiuoja toliau.",
+        "nepilne": "Baterija liko tuščia. Kroviklis jos nepildo.",
+        "dar-karta": "Ir vėl tuščia. Laukimas šios baterijos nepakeis.",
+        "pakeista": "Nauja baterija jau pilna. Žaislas važiuoja.",
+        "pakeista-kraunama": "Nauja baterija pilna. Bet šitą buvo galima įkrauti.",
+        "is-naujo": "Pradedam iš naujo. Baterija vėl tuščia.",
+        "abi": "Abi baterijos išbandytos. Viena prisipildo, kita — ne."
+      },
+      "notes": {
+        "pradzia": "Kroviklyje tuščia baterija. Paspausk „Įkrauk“.",
+        "pasirinkta-kraunama": "Šis ženklas reiškia, kad baterija sukaupia elektrą iš naujo.",
+        "pasirinkta-vienkartine": "Kai ši išsenka, kito kelio nėra — reikės naujos.",
+        "ikrauta": "Kroviklis perdavė elektrą, o žaislas ją vėl naudoja.",
+        "jau-pilna": "Kartoti nereikia — baterija jau turi energijos.",
+        "nepilne": "Vienkartinė baterija elektros atgal nepriima. Dėk ją dešinėn.",
+        "dar-karta": "Kad ir kiek kartų spaustum, ji liks tuščia. Reikia naujos.",
+        "pakeista": "Nauja baterija jau pilna, todėl žaislas važiuoja be krovimo.",
+        "pakeista-kraunama": "Nauja baterija irgi pilna. Bet šitą buvo galima įkrauti — taip taupome.",
+        "is-naujo": "Rink bateriją ir spausk „Įkrauk“.",
+        "abi": "Abi baterijos išbandytos: viena prisipildo, kita — ne."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Baterija prisipildė po vieno krovimo ir žaislas važiavo. Kokia tai baterija?",
+      "options": [
+        "Vienkartinė, tik didelė",
+        "Įkraunama, turinti krovimo ženklą",
+        "Sugedusi, nes prisipildė per greitai"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk, ką modelis parodė prisipildęs.",
+      "why": "Kroviklis pildo tik tas baterijas, kurios turi krovimo ženklą."
+    },
+    {
+      "q": "Vienkartinę bateriją palikai kroviklyje per naktį. Kas ryte?",
+      "options": [
+        "Baterija liko tuščia",
+        "Baterija bus pilna",
+        "Baterija taps įkraunama"
+      ],
+      "answer": 0,
+      "hint": "Modelio žaislas po antro bandymo nepajudėjo. Kodėl?",
+      "why": "Laukimas nepakeičia baterijos rūšies: kroviklis vienkartinės nepildo."
+    },
+    {
+      "q": "Žaislas sustojo, o jo dėžėje vienkartinė baterija. Ką daryti?",
+      "options": [
+        "Dėti į kroviklį ir laukti",
+        "Pakeisti nauja tos pačios rūšies baterija",
+        "Kratyti žaislą, kol vėl važiuos"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, ką modelis siūlė, kai baterija liko tuščia.",
+      "why": "Vienkartinė energijos atgal negauna, todėl vienintelis kelias — nauja."
+    },
+    {
+      "q": "Nauja baterija jau pilna, todėl žaislas važiuoja iškart. Ar pakeitimas buvo klaida?",
+      "options": [
+        "Taip, reikėjo pirma įkrauti",
+        "Ne, tai veikiantis sprendimas",
+        "Taip, baterija visada turi būti tuščia"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk, ar žaislas tikrai juda po pakeitimo.",
+      "why": "Pakeitimas veikia — tik įkraunamą bateriją buvo galima išsaugoti.",
+      "optional": true
+    }
+  ],
+  "reflect": "Ką namuose įkrauni, o ką keiti nauju?",
+  "teacher": {
+    "goal": "Suprasti, kad baterijos skiriasi ne dydžiu, o tuo, ar jų energiją galima atkurti. Modelyje abi baterijos vienodo dydžio ir suka tą patį žaislą — keičiasi vienintelis dalykas: krovimo ženklas ir tai, ar kroviklis pripildo. Tai antras žingsnis po 01-elektros-grandine (ten kelias turi būti vientisas) ir 07-elektronika (ten jungiklis lieka, mygtukas grįžta): dabar vaikas sutinka šaltinį, kuris pats energijos nesukuria, o tik kaupia.",
+    "prompt": "Kodėl viena baterija prisipildo, o kita ne?",
+    "offline": "Atneškite dvi baterijas — vieną su krovimo ženklu (akumuliatorių), kitą be jo, — ir nedidelį žaislą su baterijų dėže. Vaikas pirmiausia apžiūri abi ir randa ženklą: apvalią rodyklę. Tada abi bando paeiliui tame pačiame žaisle. Klausimas: „Kurią galima pilti iš naujo?“ Ant lapo vaikas piešia dvi baterijas: prie vienos — rodyklės ženklas, prie kitos — kryžius. Saugumas: baterijos neliečiamos liežuviu, vienkartinės niekada nedaromos į kroviklį, o baigus darbą rankos nusiplaunamos.",
+    "misconceptions": [
+      "„Visas baterijas galima įkrauti, jei tik paliksi ilgiau“ — modelis leidžia spausti „Įkrauk“ kiek nori kartų, o vienkartinė vis tiek lieka tuščia. Tai pats svarbiausias šio modulio klaidingas įsitikinimas, nes jis atsiranda iš panašios išvaizdos.",
+      "„Jei baterija neprisipildė, kroviklis sugedęs“ — kroviklis veikia: jis pildo tas, kurios turi ženklą. Bandymas su kita baterija tai parodo tą pačią akimirką.",
+      "„Baterijos dydis pasako, ar ji įkraunama“ — modelyje abi baterijos vienodo dydžio ir toje pačioje vietoje. Dydis nieko nesako, ženklas — sako.",
+      "„Pakeisti nauja yra klaida“ — gyvenime tai veikia ir kartais būtina. Modelis pakeitimo klaida nevadina; jis tik parodo, kad įkraunamą būtų galima naudoti dar kartą.",
+      "„Krovimas trunka ilgai, todėl nieko neįvyko“ — modelyje laiko nėra sąmoningai: vienas veiksmas iškart parodo pasekmę. Tai padeda atskirti laukimą nuo rūšies."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.4.1: nuolatinės elektros srovės šaltiniai — elementas, elementų baterija, akumuliatorius.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.4.2: elektros prietaisų saugi eksploatacija, kaip tinkamai įjungti ir išjungti prietaisą, naudoti įkroviklį.",
+    "Vosniadou, S., & Brewer, W. F. (1992). Mental models of the earth: A study of conceptual change in childhood. Cognitive Psychology, 24(4), 535–585. https://doi.org/10.1016/0010-0285(92)90018-W",
+    "Chinn, C. A., & Brewer, W. F. (1993). The role of anomalous data in knowledge acquisition: A theoretical framework and implications for science instruction. Review of Educational Research, 63(1), 1–49. https://doi.org/10.3102/00346543063001001",
+    "Tytler, R. (2000). A comparison of year 1 and year 6 students' conceptions of evaporation and condensation. International Journal of Science Education, 22(5), 447–467. https://doi.org/10.1080/09500690050013337"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (energijos atkūrimas), kurią vaikas atranda rankomis. Saugaus baterijų tvarkymo taisyklės paliktos mokytojo veiklai, o ne modeliui.",
+    "3 žingsnis — pagalba laiku: kiekviena užduotis turi užuominą, nukreipiančią į modelį, o ne į atsakymą; klaidingas variantas niekada nevadinamas klaida, ir nėra nei laikmačio, nei ėjimų limito.",
+    "4 žingsnis — skirtingi keliai prie to paties: baterijos rūšį vaikas atpažįsta ir iš ženklo, ir iš pasekmės žaislui, ir iš mokytojo atneštų daiktų."
+  ]
+}

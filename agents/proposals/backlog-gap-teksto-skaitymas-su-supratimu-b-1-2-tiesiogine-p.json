@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-11-29T20:52:28",
+  "type": "tema",
+  "title": "gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p — Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme)",
+  "body": "1 klasės programos pozicija gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p — Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme). Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, apie kurį būtų klausiama Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 11-teksto-supratimas, 02-skiemenu-jungimas, 12-zinute-skaitytojui. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/lietuviu-kalba/17-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/lietuviu-kalba-1-klase.md:145 — programos pozicija gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
+    "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
+  ]
+}

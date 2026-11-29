@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-11-29T20:52:28",
+  "type": "tema",
+  "title": "A:garsas-kalbos-sraute — Garsas kalbos sraute",
+  "body": "1 klasės programos pozicija A:garsas-kalbos-sraute — Garsas kalbos sraute. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 01-garsas-ir-raide, 01-garso-aukstis, 04-kaip-zmones-sveikinasi. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/lietuviu-kalba/18-garsas-kalbos-sraute.json",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/1-klases-temų-žemėlapis.md:26 — programos pozicija A:garsas-kalbos-sraute",
+    "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
+  ]
+}

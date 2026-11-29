@@ -1,0 +1,156 @@
+{
+  "id": "41-kiekis-ir-skaitavimo-tvarka",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Paskutinis skaičius yra kiekis",
+  "subtitle": "Perskaičiuok nuo kito galo — kamuoliukų tiek pat",
+  "minutes": 9,
+  "outcomes": [
+    "Suskaičiuoju kamuoliukus ir pasakau, kiek jų yra.",
+    "Paaiškinu, kodėl nuo kito galo gaunamas tas pats kiekis.",
+    "Pasakau, kuris skaičius skaičiuojant yra kiekis."
+  ],
+  "concept": {
+    "title": "Skaičiavimas turi tvarką",
+    "big_idea": "Kamuoliukus galima skaičiuoti iš kairės ir iš dešinės. Paskutinis ištartas skaičius visada pasako kiekį. Tvarka keičiasi, o kiekis ne.",
+    "steps": [
+      "Paliesk kamuoliuką, kuris pažymėtas punktyru. Skaičiuok balsu.",
+      "Skaičiuok tolyn nuo jo. Kiekvienas kamuoliukas gauna numerį.",
+      "Baigęs pažiūrėk į paskutinį skaičių. Tai kiekis.",
+      "Spėk ir perskaičiuok iš kito galo. Skaičius bus tas pats."
+    ],
+    "example": "Eilėje penki kamuoliukai. Skaičiuoji iš kairės ir paskutinis skaičius — penki. Iš dešinės paskutinis irgi penki."
+  },
+  "sim": {
+    "component": "kiekis-ir-tvarka",
+    "config": {
+      "start": 5,
+      "max": 8,
+      "labels": {
+        "balls": "Kamuoliukai eilėje",
+        "lastNumber": "Paskutinis skaičius",
+        "marks": "Numerį turi",
+        "guessGroup": "Spėk, kiek bus iš kitos pusės",
+        "more": "Daugiau",
+        "same": "Tiek pat",
+        "fewer": "Mažiau",
+        "remove": "Nuimk vieną",
+        "reset": "Iš naujo",
+        "dirLeft": "Skaičiuojam iš kairės",
+        "dirRight": "Skaičiuojam iš dešinės",
+        "ball": "Kamuoliukas",
+        "counted": "jau turi numerį",
+        "nextBall": "sekantis",
+        "guessRecord": "Tavo spėjimas",
+        "counting": "Suskaičiuota",
+        "of": "iš"
+      },
+      "sentences": {
+        "start": "Eilėje kamuoliukai. Paliesk tą, kuris pažymėtas punktyru.",
+        "already": "Šis kamuoliukas jau turi numerį.",
+        "notNext": "Skaičiuok iš eilės. Sekantis kamuoliukas pažymėtas punktyru.",
+        "firstDone": "Paskutinis skaičius yra kiekis. Tiek kamuoliukų ir yra.",
+        "guessEarly": "Pirma suskaičiuok visus kamuoliukus iš kairės.",
+        "guessAsk": "Pirma spėk, kiek bus skaičiuojant iš kitos pusės.",
+        "guessTaken": "Spėjimas įrašytas. Dabar skaičiuok iš dešinės.",
+        "compareSame": "Tu spėjai tiek pat. Gavosi tas pats skaičius.",
+        "compareMore": "Tu spėjai daugiau. Gavosi tas pats skaičius.",
+        "compareFewer": "Tu spėjai mažiau. Gavosi tas pats skaičius.",
+        "removeAsk": "Nuimk vieną kamuoliuką ir suskaičiuok likusius.",
+        "thirdDone": "Buvo daugiau, liko vienu mažiau. Kiekis keičiasi su kamuoliukais.",
+        "win": "Skaičiuoti galima įvairiai. Kiekis priklauso nuo kamuoliukų.",
+        "again": "Pradedam iš naujo. Kamuoliukai vėl eilėje.",
+        "broken": "Scena nesuderinta su kamuoliukais.",
+        "guessSet": "Spėjimas jau įrašytas. Skaičiuok kamuoliukus.",
+        "removeEarly": "Pirma perskaičiuok eilę nuo galo iki galo, tada nuimk kamuoliuką.",
+        "removed": "Vieno kamuoliuko eilėje nebėra. Skaičiuok likusius.",
+        "removeAgain": "Vienas kamuoliukas jau nuimtas. Skaičiuok likusius."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Simuliacijoje kamuoliukus suskaičiavai iš kairės. Paskutinis skaičius — penki. Kiek kamuoliukų eilėje?",
+      "options": [
+        "Penki",
+        "Vienas",
+        "Dešimt"
+      ],
+      "answer": 0,
+      "hint": "Skaičiuok kamuoliukus po vieną ir pažiūrėk, koks skaičius buvo paskutinis.",
+      "why": "Paskutinis ištartas skaičius pasako kiekį, todėl kamuoliukų penki."
+    },
+    {
+      "q": "Tuos pačius kamuoliukus skaičiuoji iš dešinės. Koks bus paskutinis skaičius?",
+      "options": [
+        "Septyni",
+        "Vienas",
+        "Tas pats — penki"
+      ],
+      "answer": 2,
+      "hint": "Skaičiuojami tie patys kamuoliukai. Keičiasi tik pradžios galas.",
+      "why": "Nuo kito galo numeriai atsiranda kita tvarka, o kiekis nesikeičia."
+    },
+    {
+      "q": "Vieną kamuoliuką nuėmei ir likusius suskaičiavai. Paskutinis skaičius — keturi. Kiek kamuoliukų liko?",
+      "options": [
+        "Trys",
+        "Keturi",
+        "Penki"
+      ],
+      "answer": 1,
+      "hint": "Skaičiuok tuos kamuoliukus, kurie dar guli eilėje.",
+      "why": "Paskutinis skaičius vėl yra kiekis, todėl liko keturi kamuoliukai."
+    },
+    {
+      "q": "Du vaikai skaičiuoja tą pačią eilę. Vienas pradeda iš kairės, kitas iš dešinės. Ką jie gaus?",
+      "options": [
+        "Abu tą patį kiekį",
+        "Kas pradeda iš dešinės — daugiau",
+        "Kas pradeda iš kairės — mažiau"
+      ],
+      "answer": 0,
+      "hint": "Abu vaikai skaičiuoja tuos pačius kamuoliukus, tik kita tvarka.",
+      "why": "Tvarka keičiasi. Kamuoliukai tie patys, todėl abu pasako tą patį kiekį."
+    },
+    {
+      "q": "Buvo penki kamuoliukai. Vieną nuėmei, o paskui padėjai atgal į eilę. Kiek kamuoliukų dabar?",
+      "options": [
+        "Keturi",
+        "Šeši",
+        "Vėl penki"
+      ],
+      "answer": 2,
+      "hint": "Padėtas kamuoliukas vėl guli eilėje. Skaičiuok visą eilę iš naujo.",
+      "why": "Grąžinus kamuoliuką eilė vėl tokia pati. Todėl ir kiekis toks pat.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip skaičiuotum dvidešimt kamuoliukų? Nuo kurio galo pradėtum?",
+  "teacher": {
+    "goal": "Suprasti, kad skaičiavimo tvarka yra susitarimas, o kiekis — ne: paskutinis ištartas skaičius pasako, kiek daiktų yra, ir jis nesikeičia, kad ir nuo kurio galo pradedi. Modelis turi tris ciklus: skaičiavimą iš kairės, vaiko spėjimą ir skaičiavimą iš dešinės, o paskui vieno kamuoliuko nuėmimą. Kiekvienas kamuoliukas gauna savo numerį ir lieka pažymėtas, todėl vaikas mato, kad numerį turi tiek kamuoliukų, kiek jų yra eilėje, o ne tiek, kiek kartų jis palietė.",
+    "prompt": "Kodėl pradėjus iš kito galo kamuoliukų nepadaugėja?",
+    "offline": "Padėkite ant stalo penkis daiktus viena eile. Paprašykite vaiko suskaičiuoti iš kairės ir pasakyti paskutinį skaičių. Tada paprašykite spėti, kiek bus skaičiuojant iš dešinės, ir perskaičiuoti. Nuimkite vieną daiktą ir vėl paprašykite suskaičiuoti. Pabaigoje paklauskite, kas pasikeitė ir kas liko tas pats.",
+    "misconceptions": [
+      "„Pradėjęs iš kito galo suskaičiuosiu daugiau“ — modelis numerius priskiria iš kitos pusės, o paskutinis skaičius lieka tas pats. Kiekis priklauso nuo daiktų, ne nuo pradžios galo.",
+      "„Kiekis yra tai, kiek kartų paspaudžiau“ — kamuoliukas, paliestas antrą kartą, savo numerio negauna, o numerį turi tiek kamuoliukų, kiek jų yra eilėje. Todėl paspaudimų skaičius ir kiekis gali išsiskirti.",
+      "„Nuėmus daiktą kiekis sumažėja per pusę“ — nuėmus vieną kamuoliuką paskutinis skaičius sumažėja lygiai vienu, nes eilė sutrumpėja vienu daiktu.",
+      "„Skaičiuoti galima tik iš kairės“ — kryptis yra susitarimas. Modelis leidžia abi puses, o vaikas mato, kad pasikeičia tik numerių tvarka."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), matematikos programa 1 klasei: „Skaičiai nuo 0 iki 100. Mokomasi skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus, susieti objektų skaičių su skaičiumi“, sources/pradinio-bp-rekomendacijos-2024.txt:33739–33740.",
+    "NŠA (2024), ten pat, 1 klasės turinio aprašas: „Skaičiai nuo 0 iki 100. Pasitelkiant įvairius praktinius modelius mokomasi skaičius perskaityti, užrašyti skaitmenimis“, sources/pradinio-bp-rekomendacijos-2024.txt:39544–39545.",
+    "NŠA (2024), ten pat, 1 klasės metų plano pirmoji tema „Skaičiai nuo 0 iki 100“ (12 + 3 val.), sources/pradinio-bp-rekomendacijos-2024.txt:17218–17223 — skaičiavimas yra savarankiška pirmos klasės tema, ne sudėties priedas.",
+    "NŠA (2024), ten pat: „rekomenduojama nuolat naudoti kelis tuos pačius mokytojo pasirinktus praktinius ir vaizdinius modelius (pvz. rankų pirštus, pagaliukus, kvadratėlius …)“, sources/pradinio-bp-rekomendacijos-2024.txt:61 eilutė research/wiki/curriculum/matematika-1-klase.md — todėl kiekis rodomas konkrečia daiktų eile, ne skaitmenų lentele.",
+    "research/wiki/curriculum/matematika-1-klase.md:39 — „Susieja objektų skaičių su skaičiumi (kiekis ↔ skaitmuo)“; :168 — metų pabaigos reikalavimas „Skaičiuoja iki 100 pirmyn ir atgal nuo bet kurio skaičiaus“.",
+    "Skirtumas nuo esamų modulių: 04-skaiciu-tiese juda skaičių tiese ir rodo skaičių vietą, 30-skaiciavimas-atgal-per-desimti mažina per dešimtį tiesėje, 27-skaicius-ir-skaitmuo keičia skaitmenų vietą dviženkliame skaičiuje, 40-skaicius-vardas-ar-kiekis skiria daikto numerį nuo kiekio. Nė viename vaikas neskaičiuoja realios daiktų eilės ir nelygina paskutinio skaičiaus su kamuoliukų, kurie turi numerį, skaičiumi."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (paskutinis skaičius yra kiekis, o tvarka kiekio nekeičia). Skaičius iki 100, skaičių lentelė ir sudėtis palikti kitiems moduliams.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina tą pačią taisyklę naujose situacijose (skaičiavimas iš dešinės, nuimtas kamuoliukas, du vaikai, grąžintas kamuoliukas), o ne kartoja penkių kamuoliukų pavyzdį.",
+    "3 žingsnis — pagalba laiku: užuomina nukreipia į veiksmą modelyje (perskaičiuok, pažiūrėk į paskutinį skaičių), o ne į atsakymą; spėjimas įrašomas ir palyginamas su rezultatu; jokių laikmačių ir gyvybių.",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys įvardija, kas ekrane pasikeitė („Gavosi tas pats skaičius“), o ne vertina vaiką; pažanga žymima tik po trečio suskaičiavimo.",
+    "P2 — veiksmas prieš paaiškinimą: vaikas pirma skaičiuoja ir spėja, o sakinys apie kiekį pasakomas po to, kai jau turi savo duomenis."
+  ]
+}

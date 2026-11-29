@@ -381,6 +381,14 @@
           "file": "grade-01/matematika/40-skaicius-vardas-ar-kiekis.json",
           "minutes": 9,
           "sim": "skaicius-ant-daikto"
+        },
+        {
+          "id": "41-kiekis-ir-skaitavimo-tvarka",
+          "title": "Paskutinis skaičius yra kiekis",
+          "subtitle": "Perskaičiuok nuo kito galo — kamuoliukų tiek pat",
+          "file": "grade-01/matematika/41-kiekis-ir-skaitavimo-tvarka.json",
+          "minutes": 9,
+          "sim": "kiekis-ir-tvarka"
         }
       ]
     },

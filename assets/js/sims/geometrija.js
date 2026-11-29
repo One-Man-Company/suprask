@@ -2272,6 +2272,368 @@ const skaiciusAntDaikto = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 8. Kiekis ir skaičiavimo tvarka (1 klasė, matematika)               */
+/*                                                                    */
+/* Viena sąvoka: PASKUTINIS ištartas skaičius yra kiekis, o skaičia-   */
+/* vimo tvarka — susitarimas, kuris kiekio nekeičia. Programa 1 klasei */
+/* tuos du dalykus įvardija vienu sakiniu („skaičiuoti pirmyn ir atgal */
+/* … susieti objektų skaičių su skaičiumi“, sources:33739), o kituose  */
+/* moduliuose vaikas tik juda skaičių tiese — realios daiktų eilės     */
+/* neskaičiuoja nė vienas.                                            */
+/*                                                                    */
+/* Modelis turi tris ciklus, ir kiekvienas jų ką nors paneigia:        */
+/*   1) skaičiavimas iš kairės — kamuoliukas, paliestas antrą kartą,   */
+/*      savo numerio negauna, todėl „kiekis = paspaudimų skaičius“     */
+/*      griūna tame pačiame kadre (žymių eilėje tiek, kiek kamuoliukų); */
+/*   2) vaiko SPĖJIMAS ir skaičiavimas iš dešinės — numerių tvarka     */
+/*      apsiverčia, o paskutinis skaičius lieka tas pats;               */
+/*   3) vieno kamuoliuko nuėmimas — kiekis mažėja lygiai vienu, tad    */
+/*      paskutinis skaičius tikrai seka daiktus, o ne tvarką.          */
+/*                                                                    */
+/* Klaidinga nuostata, kurią modelis parodo PAVEIKSLU, o ne tekstu:    */
+/* „jei pradėsiu iš kito galo ar perskaičiuosiu, daiktų bus daugiau“.  */
+/*                                                                    */
+/* Sąmoningai: viena spalva visiems kamuoliukams (spalva nebūtų antras */
+/* kintamasis, o šiame modelyje kintamasis yra TIK tvarka), jokio      */
+/* pridėjimo mygtuko ir jokio dešimtuko (05-desimtukas jau moko kiekį  */
+/* atpažinti akimis).                                                 */
+/*                                                                    */
+/* `api.progress` — tik po trečio suskaičiavimo (LL-29, LL-17):        */
+/* pirmas ir antras ėjimas turi savo grįžtamąjį ryšį, bet ne pažangos  */
+/* įrašo. Jei modelis turi kelis žingsnius, pažanga žymima įveikus     */
+/* paskutinį (docs/KURINIO-STANDARTAS.md §4).                          */
+/*                                                                    */
+/* Visi sakiniai imami iš `sim.config.sentences` (LL-42): kode nėra    */
+/* nė vieno vaikui girdimo sakinio, kurio nematytų check_audio.py.     */
+/* Scena surenkama iš `art.js` dalies `art.ball` (LL-13) — rutulys su   */
+/* šviesos atspindžiu ir šešėliu, o ne plokščias apskritimas.          */
+/* ------------------------------------------------------------------ */
+const KIT_BALL = "#f2cf94";
+const KIT_EDGE = "#a9793f";
+
+const kiekisIrTvarka = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const L = config.labels || {};
+    /* Proza — tik iš `config.sentences` (LL-42). */
+    const line = (key) => (typeof S[key] === "string" ? S[key].trim() : "");
+    const lab = (key, fallback) => {
+      const v = typeof L[key] === "string" ? L[key].trim() : "";
+      return v || fallback || "";
+    };
+
+    const start = Math.round(Number(config.start) || 5);
+    const limit = Math.max(1, Math.min(8, Math.round(Number(config.max) || 8)));
+    /* Kamuoliukų eilė turi tilpti į 360 px pločio ekraną be slinkties:
+       48 px taikinys × 5 + 4 tarpai po 8 px = 272 px, o simuliacijai
+       telefonu lieka ~301 px. Todėl pradinė eilė ne didesnė kaip 5 —
+       ne dėl pedagogikos, o todėl, kad mažesnis taikinys pažeistų
+       standarto §4.6 (48 px). Skaičius imamas iš config, riba — `max`. */
+    if (!Number.isInteger(start) || start < 2 || start > Math.min(5, limit)) {
+      console.error("kiekis-ir-tvarka: netinkamas kamuoliukų skaičius", { start, limit });
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken")}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return null;
+    }
+
+    const TOTAL = start;
+    const state = {
+      dir: "left",       // iš kurios pusės skaičiuojama
+      balls: TOTAL,      // kiek kamuoliukų dabar eilėje
+      marks: new Array(TOTAL).fill(0),  // kiekvieno kamuoliuko numeris (0 — dar neturi)
+      count: 0,          // kiek kamuoliukų jau turi numerį šiame ėjime
+      step: "first",     // first | guess | second | remove-ready | third | done
+      guess: "",         // more | same | fewer
+      reported: false,
+      lastSaid: "",
+    };
+
+    stage.innerHTML = `
+      <div id="kt-wrap" style="width:100%;max-width:26rem;margin:0 auto;box-sizing:border-box;text-align:center">
+        <p id="kt-dir" style="margin:0 0 .35rem;font-size:17px;font-weight:800;line-height:1.25"></p>
+        <div id="kt-row" role="group" aria-label="${lab("balls", "Kamuoliukai eilėje")}"
+             style="display:flex;justify-content:center;align-items:flex-end;gap:8px;flex-wrap:nowrap"></div>
+        <div style="display:flex;justify-content:center;gap:.9rem;margin:.6rem 0 0;flex-wrap:wrap">
+          <div style="min-width:0">
+            <span id="kt-last" style="display:block;font-family:var(--font-head);font-weight:900;font-size:22px;line-height:1.1">–</span>
+            <span style="display:block;font-size:15px;line-height:1.2;color:var(--ink-soft)">${lab("lastNumber", "Paskutinis skaičius")}</span>
+          </div>
+          <div style="min-width:0">
+            <span id="kt-marks" style="display:block;font-family:var(--font-head);font-weight:900;font-size:22px;line-height:1.1">0</span>
+            <span style="display:block;font-size:15px;line-height:1.2;color:var(--ink-soft)">${lab("marks", "Žymės")}</span>
+          </div>
+        </div>
+        <p id="kt-guess" style="margin:.45rem 0 0;font-size:16px;line-height:1.3;color:var(--ink-soft)"></p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" id="kt-guess-group" aria-label="${lab("guessGroup", "Spėk, kiek bus iš kitos pusės")}"
+           style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%">
+        <button type="button" class="btn secondary" data-g="more" aria-pressed="false"
+                style="min-height:52px;min-width:0;flex:1 1 6rem;padding:.35rem .4rem;line-height:1.15">${lab("more", "Daugiau")}</button>
+        <button type="button" class="btn secondary" data-g="same" aria-pressed="false"
+                style="min-height:52px;min-width:0;flex:1 1 6rem;padding:.35rem .4rem;line-height:1.15">${lab("same", "Tiek pat")}</button>
+        <button type="button" class="btn secondary" data-g="fewer" aria-pressed="false"
+                style="min-height:52px;min-width:0;flex:1 1 6rem;padding:.35rem .4rem;line-height:1.15">${lab("fewer", "Mažiau")}</button>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%">
+        <button type="button" class="btn" id="kt-remove" style="min-height:48px;min-width:0;flex:1 1 9rem">${lab("remove", "Nuimk vieną")}</button>
+        <button type="button" class="btn ghost" id="kt-reset" style="min-height:48px;min-width:0;flex:1 1 6rem">${lab("reset", "Iš naujo")}</button>
+      </div>`;
+
+    const rowEl = stage.querySelector("#kt-row");
+    const dirEl = stage.querySelector("#kt-dir");
+    const lastEl = stage.querySelector("#kt-last");
+    const marksEl = stage.querySelector("#kt-marks");
+    const guessEl = stage.querySelector("#kt-guess");
+    const guessGroup = controls.querySelector("#kt-guess-group");
+    const guessBtns = [...guessGroup.querySelectorAll("[data-g]")];
+    const removeBtn = controls.querySelector("#kt-remove");
+    const resetBtn = controls.querySelector("#kt-reset");
+
+    /* Kamuoliukai statomi VIENĄ kartą ir daugiau niekada neperpiešiami:
+       jei juos perrinktume po kiekvieno palietimo, naršyklė numestų fokusą
+       nuo paspausto kamuoliuko (LL-32), o vaikas nematytų, kur stovi.
+       Būsena keičiama vietoje — numeris, aria-label ir kontūras. */
+    const items = [];
+    for (let i = 0; i < TOTAL; i += 1) {
+      const item = document.createElement("div");
+      item.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0";
+      const num = document.createElement("span");
+      num.style.cssText = "display:block;min-height:22px;font-size:17px;font-weight:900;line-height:22px;"
+        + "font-variant-numeric:tabular-nums";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.at = String(i);
+      btn.style.cssText = "width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;"
+        + "background:none;border-radius:50%;cursor:pointer;outline-offset:3px;box-sizing:border-box";
+      btn.innerHTML = `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"`
+        + ` style="display:block">${art.ball(24, 25, 18, KIT_BALL, KIT_EDGE)}</svg>`;
+      btn.addEventListener("click", () => tap(i));
+      item.appendChild(num);
+      item.appendChild(btn);
+      rowEl.appendChild(item);
+      items.push({ item, num, btn });
+    }
+
+    const tell = (key) => {
+      const t = line(key);
+      if (!t || state.lastSaid === key) return;
+      state.lastSaid = key;
+      api.speak(t);
+    };
+
+    /* Skaičiavimo tvarka: iš kairės — 0,1,2…, iš dešinės — priešingai.
+       `nextIndex()` grąžinamas iš tos pačios būsenos, kuri nupiešta
+       ekrane (LL-17), o ne iš atskiro „kur buvau“ kintamojo. */
+    function nextIndex() {
+      if (state.count >= state.balls) return -1;
+      return state.dir === "left" ? state.count : state.balls - 1 - state.count;
+    }
+
+    function doneCount() {
+      return state.marks.filter((m) => m > 0).length;
+    }
+
+    function paint() {
+      const next = nextIndex();
+      items.forEach((it, i) => {
+        const shown = i < state.balls;
+        it.item.style.display = shown ? "flex" : "none";
+        if (!shown) return;
+        const mark = state.marks[i];
+        it.num.textContent = mark ? String(mark) : "";
+        it.btn.style.boxShadow = mark
+          ? "inset 0 0 0 3px color-mix(in srgb, var(--sky) 55%, transparent)"
+          : "none";
+        it.btn.style.outline = i === next ? "3px dashed var(--sky)" : "none";
+        const parts = [`${lab("ball", "Kamuoliukas")} ${i + 1}`];
+        if (mark) parts.push(`${lab("counted", "jau turi numerį")} ${mark}`);
+        else if (i === next) parts.push(lab("nextBall", "sekantis"));
+        it.btn.setAttribute("aria-label", parts.join(", "));
+      });
+      dirEl.textContent = state.dir === "left"
+        ? lab("dirLeft", "Skaičiuojam iš kairės")
+        : lab("dirRight", "Skaičiuojam iš dešinės");
+      lastEl.textContent = state.count ? String(state.count) : "–";
+      marksEl.textContent = String(doneCount());
+      const guessLabel = lab("guessRecord", "Tavo spėjimas");
+      guessEl.textContent = state.guess
+        ? `${guessLabel}: ${lab(state.guess, "")}`
+        : "";
+      guessBtns.forEach((b) => {
+        const on = state.guess === b.dataset.g;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      /* Nuėmimo mygtukas NĖRA užrakinamas (`aria-disabled`): paspaudimas
+         neleistinu metu visada atsako sakiniu, o ne tyli (LL-04). Užrakinimas
+         čia dar ir pakenktų — ekrano skaitytuvas paskelbtų „negalima“, nors
+         paaiškinimas yra būtent tai, ko vaikui reikia. */
+      removeBtn.style.opacity = "1";
+      api.readout(readoutText());
+    }
+
+    /* Didysis tekstas — iš tos pačios būsenos kaip paveikslas (LL-33):
+       jis visada pasako, kiek kamuoliukų turi numerį DABAR, o baigus ėjimą —
+       ką pasakė paskutinis skaičius. Skaičių pora („3 / 5“) sąmoningai
+       nerašoma: 6–7 m. vaikui brūkšnelis tarp dviejų skaičių nieko nesako,
+       o žodis „iš“ pasako, kad skaičiuojama tos pačios eilės viduje. */
+    function readoutText() {
+      if (state.step === "guess") return line("firstDone");
+      if (state.step === "remove-ready") return compareText();
+      if (state.step === "done") return line("thirdDone");
+      /* Trečias ėjimas prasideda nuo `count === 0` — tada sakoma, kas
+         pasikeitė (kamuoliukas nuimtas), o ne prašoma jo nuimti dar kartą.
+         Tai ne kosmetika: readout yra didžiausias tekstas virš scenos, ir
+         jame likęs jau įvykdytas nurodymas siųstų vaiką atgal (LL-173). */
+      if (state.step === "third" && state.count === 0) return line("removed");
+      if (!state.count) {
+        return state.dir === "left" ? lab("dirLeft", "") : lab("dirRight", "");
+      }
+      return `${lab("counting", "Suskaičiuota")} ${state.count} ${lab("of", "iš")} ${state.balls}`;
+    }
+
+    function compareText() {
+      if (state.guess === "more") return line("compareMore");
+      if (state.guess === "fewer") return line("compareFewer");
+      return line("compareSame");
+    }
+
+    function tap(i) {
+      if (state.step === "guess") {
+        /* Skaičiuoti dar negalima — bet užraktas NIEKADA nėra tylus (LL-04). */
+        api.note(line("guessAsk"));
+        tell("guessAsk");
+        return;
+      }
+      if (state.step === "done") {
+        api.note(line("win"));
+        tell("win");
+        return;
+      }
+      if (state.marks[i]) {
+        /* Antras palietimas numerio neduoda: kiekis nėra paspaudimų skaičius. */
+        api.note(line("already"));
+        tell("already");
+        return;
+      }
+      if (i !== nextIndex()) {
+        api.note(line("notNext"));
+        tell("notNext");
+        return;
+      }
+      state.count += 1;
+      state.marks[i] = state.count;
+      if (state.count === state.balls) {
+        finishPass();
+      } else {
+        api.note("");
+      }
+      paint();
+    }
+
+    function finishPass() {
+      if (state.step === "first") {
+        state.step = "guess";
+        api.note(line("guessAsk"));
+        tell("firstDone");
+      } else if (state.step === "second") {
+        state.step = "remove-ready";
+        api.note(line("removeAsk"));
+        tell(state.guess === "more" ? "compareMore" : state.guess === "fewer" ? "compareFewer" : "compareSame");
+      } else if (state.step === "third") {
+        state.step = "done";
+        api.note(line("win"));
+        tell("win");
+        if (!state.reported) {
+          state.reported = true;
+          api.progress({ correct: true });
+        }
+      }
+    }
+
+    function chooseGuess(key) {
+      if (state.step === "done") {
+        api.note(line("win"));
+        tell("win");
+        return;
+      }
+      if (state.step === "first") {
+        api.note(line("guessEarly"));
+        tell("guessEarly");
+        return;
+      }
+      if (state.step !== "guess") {
+        api.note(line("guessSet"));
+        tell("guessSet");
+        return;
+      }
+      state.guess = key;
+      state.step = "second";
+      state.dir = "right";
+      state.marks = new Array(TOTAL).fill(0);
+      state.count = 0;
+      api.note(line("guessTaken"));
+      tell("guessTaken");
+      paint();
+    }
+
+    function removeOne() {
+      if (state.step === "third" || state.step === "done") {
+        /* Vienas kamuoliukas jau nuimtas — antras nuėmimas pakeistų uždavinį,
+           todėl mygtukas nebeveikia, bet NIEKADA ne tyliai (LL-04). */
+        api.note(line("removeAgain"));
+        tell("removeAgain");
+        return;
+      }
+      if (state.step !== "remove-ready") {
+        api.note(line("removeEarly"));
+        tell("removeEarly");
+        return;
+      }
+      state.balls -= 1;
+      state.marks = new Array(TOTAL).fill(0);
+      state.count = 0;
+      state.step = "third";
+      api.note(line("removed"));
+      tell("removed");
+      paint();
+      /* Fokusas po paslėpto kamuoliuko perkeliamas į pirmą matomą —
+         kitaip jis lieka ant `display:none` elemento ir dingsta (LL-32). */
+      const first = items.find((it) => it.item.style.display !== "none");
+      if (first) first.btn.focus();
+    }
+
+    function reset() {
+      state.dir = "left";
+      state.balls = TOTAL;
+      state.marks = new Array(TOTAL).fill(0);
+      state.count = 0;
+      state.step = "first";
+      state.guess = "";
+      state.reported = false;
+      state.lastSaid = "";
+      api.note(line("again"));
+      tell("again");
+      paint();
+      const first = items[0];
+      if (first) first.btn.focus();
+    }
+
+    guessBtns.forEach((b) => b.addEventListener("click", () => chooseGuess(b.dataset.g)));
+    removeBtn.addEventListener("click", removeOne);
+    resetBtn.addEventListener("click", reset);
+
+    api.note(line("start"));
+    tell("start");
+    paint();
+
+    return null;
+  },
+};
+
 export const SIMS = {
   "erdvines-figuros": erdvinesFiguros,
   "ilgis-ir-vienetas": ilgisIrVienetas,
@@ -2280,4 +2642,5 @@ export const SIMS = {
   "tinklelio-adresas": tinklelioAdresas,
   "du-pozymiai-paieska": duPozymiaiPaieska,
   "skaicius-ant-daikto": skaiciusAntDaikto,
+  "kiekis-ir-tvarka": kiekisIrTvarka,
 };

@@ -1015,6 +1015,10 @@
   "n": "n/68eeeae1e0ded5fd-1d9bca3b.mp3",
   "s": "s/68eeeae1e0ded5fd-f2ea65f5.mp3"
  },
+ "Buvo daugiau, liko vienu mažiau. Kiekis keičiasi su kamuoliukais.": {
+  "n": "n/aa3a216857e4bd23-39cc0137.mp3",
+  "s": "s/aa3a216857e4bd23-93d9fd02.mp3"
+ },
  "C": {
   "n": "n/6b23c0d5f35d1b11-9538f709.mp3",
   "s": "s/6b23c0d5f35d1b11-e0b4666c.mp3"
@@ -1462,6 +1466,10 @@
  "Eilė apsukta. Pradžia tapo pabaiga.": {
   "n": "n/5d1fb59e7aa51f52-3fb20593.mp3",
   "s": "s/5d1fb59e7aa51f52-2b5a3fcd.mp3"
+ },
+ "Eilėje kamuoliukai. Paliesk tą, kuris pažymėtas punktyru.": {
+  "n": "n/2e68de896d26306c-f712d3b7.mp3",
+  "s": "s/2e68de896d26306c-2719b459.mp3"
  },
  "Emilis": {
   "n": "n/4ea1ed702de88fab-80b74c72.mp3",
@@ -2823,6 +2831,10 @@
   "n": "n/684afa92aff21e34-78526203.mp3",
   "s": "s/684afa92aff21e34-aceadbf2.mp3"
  },
+ "Nuimk vieną kamuoliuką ir suskaičiuok likusius.": {
+  "n": "n/957d639db5b31178-a1e65294.mp3",
+  "s": "s/957d639db5b31178-4fcc9276.mp3"
+ },
  "Nuimta.": {
   "n": "n/95da47e524770627-0b0b3783.mp3",
   "s": "s/95da47e524770627-549c9118.mp3"
@@ -3103,6 +3115,10 @@
   "n": "n/6dd56d43ae2f7628-98b9c451.mp3",
   "s": "s/6dd56d43ae2f7628-9b7ab55a.mp3"
  },
+ "Paskutinis skaičius yra kiekis. Tiek kamuoliukų ir yra.": {
+  "n": "n/40e9501bec834fc7-b3fe94a1.mp3",
+  "s": "s/40e9501bec834fc7-07cee4e0.mp3"
+ },
  "Paspausk dalies pavadinimą — modelis parodys, kur ji yra.": {
   "n": "n/5bb6d3f120a6dc4b-62fdf8df.mp3",
   "s": "s/5bb6d3f120a6dc4b-1b256021.mp3"
@@ -3315,6 +3331,10 @@
   "n": "n/290261f561bf6ff0-b65dffa2.mp3",
   "s": "s/290261f561bf6ff0-3269216f.mp3"
  },
+ "Pirma perskaičiuok eilę nuo galo iki galo, tada nuimk kamuoliuką.": {
+  "n": "n/5e71915eb02f9fa0-4bc04a85.mp3",
+  "s": "s/5e71915eb02f9fa0-65ece44f.mp3"
+ },
  "Pirma saugi vieta, tada pagalba. Ši tvarka gelbsti.": {
   "n": "n/c35a94fc9db4addc-c493ddf4.mp3",
   "s": "s/c35a94fc9db4addc-d230a620.mp3"
@@ -3334,6 +3354,10 @@
  "Pirma spėk, kas bus su lempa.": {
   "n": "n/46c14106da1cf7fc-9a4a7a54.mp3",
   "s": "s/46c14106da1cf7fc-4b2feedc.mp3"
+ },
+ "Pirma spėk, kiek bus skaičiuojant iš kitos pusės.": {
+  "n": "n/f02359da9ba5cad9-161a5665.mp3",
+  "s": "s/f02359da9ba5cad9-df4fba9e.mp3"
  },
  "Pirma spėk, tada atleisk.": {
   "n": "n/caea72e7630ffe19-43c476cb.mp3",
@@ -3374,6 +3398,10 @@
  "Pirma sudėk visus gyvūnus. Tada „Žiema“ parodys, kas pasikeis.": {
   "n": "n/cc284e4b29ed01a8-d4c4c59d.mp3",
   "s": "s/cc284e4b29ed01a8-b67b2009.mp3"
+ },
+ "Pirma suskaičiuok visus kamuoliukus iš kairės.": {
+  "n": "n/b74647df03a6f69c-6e01870c.mp3",
+  "s": "s/b74647df03a6f69c-f254c9a4.mp3"
  },
  "Pirma sustabdyk, tada keisk.": {
   "n": "n/8d98eca84da1aa3c-a1e1f182.mp3",
@@ -3458,6 +3486,10 @@
  "Pradedam iš naujo. Jungiklis ir mygtukas atstatyti.": {
   "n": "n/70c17bc3ee2bf61b-7cabab04.mp3",
   "s": "s/70c17bc3ee2bf61b-b06085e8.mp3"
+ },
+ "Pradedam iš naujo. Kamuoliukai vėl eilėje.": {
+  "n": "n/b53fded267e25ee6-141a9196.mp3",
+  "s": "s/b53fded267e25ee6-74e9a9c2.mp3"
  },
  "Pradedam iš naujo. Keturi drabužiai.": {
   "n": "n/cc017c89b47faa17-33997a1b.mp3",
@@ -3835,6 +3867,10 @@
   "n": "n/8d3988b81979654c-726b894d.mp3",
   "s": "s/8d3988b81979654c-43b7f4bb.mp3"
  },
+ "Scena nesuderinta su kamuoliukais.": {
+  "n": "n/c68f2376e9a49daa-dc8f0b49.mp3",
+  "s": "s/c68f2376e9a49daa-1c8d8bee.mp3"
+ },
  "Scena nesuderinta su keliais.": {
   "n": "n/f170f431cbb9294a-e4fdf390.mp3",
   "s": "s/f170f431cbb9294a-4f5dff8f.mp3"
@@ -3886,6 +3922,14 @@
  "Skaityk kartu": {
   "n": "n/b6c14d77fa5c0a82-984de7a3.mp3",
   "s": "s/b6c14d77fa5c0a82-20e4c44b.mp3"
+ },
+ "Skaičiuok iš eilės. Sekantis kamuoliukas pažymėtas punktyru.": {
+  "n": "n/645c2fd748bd0168-7d2edebc.mp3",
+  "s": "s/645c2fd748bd0168-fd02dd61.mp3"
+ },
+ "Skaičiuoti galima įvairiai. Kiekis priklauso nuo kamuoliukų.": {
+  "n": "n/b5220a910210a679-6fe21870.mp3",
+  "s": "s/b5220a910210a679-1bed4639.mp3"
  },
  "Skaičius grįžo. Lenta nepakito.": {
   "n": "n/6e2894ddcd7406bc-6f234281.mp3",
@@ -4051,6 +4095,10 @@
   "n": "n/c924af7a26420fdd-1794695f.mp3",
   "s": "s/c924af7a26420fdd-18fc410b.mp3"
  },
+ "Spėjimas jau įrašytas. Skaičiuok kamuoliukus.": {
+  "n": "n/0ced1ad1a5365d28-b1a1cdba.mp3",
+  "s": "s/0ced1ad1a5365d28-c1e51605.mp3"
+ },
  "Spėjimas užrašytas. Dabar keisk aukštį.": {
   "n": "n/700bd3e769105a0e-7b28c95f.mp3",
   "s": "s/700bd3e769105a0e-0f93c70f.mp3"
@@ -4078,6 +4126,10 @@
  "Spėjimas įrašytas. Dabar rinkis spalvą.": {
   "n": "n/a6d56984dd85027c-a60e5b04.mp3",
   "s": "s/a6d56984dd85027c-bef317b9.mp3"
+ },
+ "Spėjimas įrašytas. Dabar skaičiuok iš dešinės.": {
+  "n": "n/5f943f1299b5b693-b6b090de.mp3",
+  "s": "s/5f943f1299b5b693-f5b5d7f0.mp3"
  },
  "Spėjimas įrašytas. Dabar spausk Įjunk.": {
   "n": "n/67bcc2f9eb836018-737e9053.mp3",
@@ -4659,9 +4711,21 @@
   "n": "n/043eb145d38c5ca8-fc1c499c.mp3",
   "s": "s/043eb145d38c5ca8-e5e26ac3.mp3"
  },
+ "Tu spėjai daugiau. Gavosi tas pats skaičius.": {
+  "n": "n/643aa4d3a401841d-0c5db8af.mp3",
+  "s": "s/643aa4d3a401841d-2213d6e7.mp3"
+ },
  "Tu spėjai kitaip. Masę parodė svarstyklės, ne dydis.": {
   "n": "n/2f42f4c14351d2c7-db99a444.mp3",
   "s": "s/2f42f4c14351d2c7-cdb6ea05.mp3"
+ },
+ "Tu spėjai mažiau. Gavosi tas pats skaičius.": {
+  "n": "n/206a9c9d4fc08ea9-f9fca331.mp3",
+  "s": "s/206a9c9d4fc08ea9-e61c2c8d.mp3"
+ },
+ "Tu spėjai tiek pat. Gavosi tas pats skaičius.": {
+  "n": "n/261c966d70de7c8d-dca8b9a5.mp3",
+  "s": "s/261c966d70de7c8d-fbe048ce.mp3"
  },
  "Tu spėjai, kad jie bus atskirai.": {
   "n": "n/4afd928afd9299c6-b79e5b81.mp3",
@@ -4903,6 +4967,10 @@
   "n": "n/330d940dd22db73f-8d103bf3.mp3",
   "s": "s/330d940dd22db73f-bd8be029.mp3"
  },
+ "Vienas kamuoliukas jau nuimtas. Skaičiuok likusius.": {
+  "n": "n/c03339f934f8a1fe-08d0708c.mp3",
+  "s": "s/c03339f934f8a1fe-b83a6462.mp3"
+ },
  "Vienas kirpimas per visus sluoksnius.": {
   "n": "n/740cf9068941efc6-27296a7d.mp3",
   "s": "s/740cf9068941efc6-1f5f2793.mp3"
@@ -4934,6 +5002,10 @@
  "Vienetai nesuderinti su lenta.": {
   "n": "n/003868e611555a1e-a0b8966d.mp3",
   "s": "s/003868e611555a1e-47869961.mp3"
+ },
+ "Vieno kamuoliuko eilėje nebėra. Skaičiuok likusius.": {
+  "n": "n/67e4d0469276c3b4-9b724c52.mp3",
+  "s": "s/67e4d0469276c3b4-a19467bc.mp3"
  },
  "Viršutinis laidas yra. Apatinio nėra, todėl kelias neužsidaro.": {
   "n": "n/4523bd23cb838fb1-fe805551.mp3",
@@ -5722,6 +5794,10 @@
  "Šioje vietoje žodis nesustoja. Skaičiuok, kiek skiemenų girdi.": {
   "n": "n/030eef6ef6dfa717-f45bee2e.mp3",
   "s": "s/030eef6ef6dfa717-6e3fb15c.mp3"
+ },
+ "Šis kamuoliukas jau turi numerį.": {
+  "n": "n/cd1ff1efc238df1b-778ec704.mp3",
+  "s": "s/cd1ff1efc238df1b-00c5c403.mp3"
  },
  "Šis langelis tuščias.": {
   "n": "n/1bdad69c0b55ae7f-eedac404.mp3",

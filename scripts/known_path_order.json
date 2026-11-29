@@ -2,8 +2,8 @@
   "note": "Užfiksuota 1 klasės ėjimo tvarka: tai, ką vaikas jau mato svetainėje. Naujus modulius pridėk į `path.json` pabaigą (arba sąmoningai įterpk į vidurį); jei tvarka keičiama sąmoningai, atnaujink šį failą tame pačiame commit'e — kitaip `check_published.py` praneš „SEKOS TVARKA PAJUDĖTA“. Aprėptis (ar seka apima VISUS `path.json` ID, ne tik tuos, kurie buvo užfiksavimo metu) tikrinama kiekvieną bėgimą: trūkstami ID rodomi kaip `path_unpinned`, o užfiksuojami `--accept-order --apply` (be `--apply` — tik sausa eiga).",
   "grades": {
     "1": {
-      "accepted_at": "2026-11-29T11:30:00+02:00",
-      "note": "Aprėptis papildyta #627 (2026-11-29): naujas modulis `11-ikraunama-ar-vienkartine` įterptas sąmoningai iškart po `10-maisto-laikymas`, nes jis pratęsia technologijų šaltinio temą (23.4.1→23.4.2). Jau užfiksuotų ID santykinė tvarka NEPAJUDĖTA — tai patikrinta prieš įrašant, o ne po.",
+      "accepted_at": "2026-11-29T21:58:14+02:00",
+      "note": "Aprėptis papildyta #637 (2026-11-29): naujas modulis `17-kalbos-srautas` įterptas sąmoningai iškart po `16-pokalbio-eile`, nes jis užbaigia tą pačią lietuvių kalbos D.1.1 srautų grupę (garsas žodyje → garsas kalbos sraute). Jau užfiksuotų ID santykinė tvarka NEPAJUDĖTA — tai patikrinta prieš įrašant, o ne po.",
       "sequence": [
         "01-garsas-ir-raide",
         "02-skiemenu-jungimas",
@@ -21,6 +21,7 @@
         "12-zinute-skaitytojui",
         "15-nezinomas-zodis",
         "16-pokalbio-eile",
+        "17-kalbos-srautas",
         "05-desimtukas",
         "22-sudetis-per-desimti",
         "29-atimtis-per-desimti",

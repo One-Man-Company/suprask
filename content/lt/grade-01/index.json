@@ -124,6 +124,14 @@
           "file": "grade-01/lietuviu-kalba/16-pokalbio-eile.json",
           "minutes": 9,
           "sim": "pokalbio-eile"
+        },
+        {
+          "id": "17-kalbos-srautas",
+          "title": "Kalba be tarpų: kur baigiasi žodis",
+          "subtitle": "Kalbėdami tarpų nedarome, o žodį atpažįstame iš prasmės",
+          "file": "grade-01/lietuviu-kalba/17-kalbos-srautas.json",
+          "minutes": 9,
+          "sim": "kalbos-srautas"
         }
       ]
     },

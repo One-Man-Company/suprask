@@ -687,6 +687,10 @@
   "n": "n/b362d42387b8961b-9efeff40.mp3",
   "s": "s/b362d42387b8961b-d22fb11c.mp3"
  },
+ "Antroji dalis nėra žodis.": {
+  "n": "n/d4acd563a28731b9-131b8534.mp3",
+  "s": "s/d4acd563a28731b9-70e27f26.mp3"
+ },
  "Apatinis laidas yra. Viršutinio nėra, todėl kelias neužsidaro.": {
   "n": "n/fde3a3fddc606794-934e1f91.mp3",
   "s": "s/fde3a3fddc606794-7918621f.mp3"
@@ -1351,6 +1355,10 @@
   "n": "n/b164dccb050b9e75-a6272ebe.mp3",
   "s": "s/b164dccb050b9e75-56255e7e.mp3"
  },
+ "Dvi dalys yra žodžiai.": {
+  "n": "n/b71261dab17b8962-d8b1056b.mp3",
+  "s": "s/b71261dab17b8962-a3f65111.mp3"
+ },
  "Dvi dešimtys ir aštuoni vienetai. Nauja dešimtis nesusidaro. Viso dvidešimt aštuoni.": {
   "n": "n/0e7fd04576e2aa71-b5534ce5.mp3",
   "s": "s/0e7fd04576e2aa71-1ed84c7a.mp3"
@@ -1567,6 +1575,10 @@
   "n": "n/109b484d4ee35b71-c1d6cdb6.mp3",
   "s": "s/109b484d4ee35b71-18ef90ba.mp3"
  },
+ "Girdi tą patį srautą. Pasikeitė tik tai, ką pavadinai žodžiu.": {
+  "n": "n/19d1eea1a206a851-0640e233.mp3",
+  "s": "s/19d1eea1a206a851-e0c8001a.mp3"
+ },
  "Grandinė čia nenueina.": {
   "n": "n/ec096faf23873b85-8c8770cb.mp3",
   "s": "s/ec096faf23873b85-b1414db0.mp3"
@@ -1778,6 +1790,10 @@
  "Juosta sustojo. Garsas nesitęsia.": {
   "n": "n/9a1c8bec3db4ece2-7521b047.mp3",
   "s": "s/9a1c8bec3db4ece2-f2ce3ec4.mp3"
+ },
+ "Juosta vientisa: tarpų joje nėra.": {
+  "n": "n/c8985d0ace345257-434e3ed1.mp3",
+  "s": "s/c8985d0ace345257-998ad2d3.mp3"
  },
  "Juostos tokios pat spalvos. Viršus ir apačia susilieja.": {
   "n": "n/3053371ff435002c-a0d0cd3a.mp3",
@@ -2071,6 +2087,10 @@
   "n": "n/c389148e9a16a404-f24e910b.mp3",
   "s": "s/c389148e9a16a404-ebbe8d82.mp3"
  },
+ "Kita juosta": {
+  "n": "n/9fe59ebe8741d907-4bfffc49.mp3",
+  "s": "s/9fe59ebe8741d907-80e0fc08.mp3"
+ },
  "Kitas žodis": {
   "n": "n/ef09cee90b709c37-70eb381f.mp3",
   "s": "s/ef09cee90b709c37-82118aee.mp3"
@@ -2090,6 +2110,14 @@
  "Klausyk abiejų: pulsas žemai, plojimai aukštai.": {
   "n": "n/2b053f0b8f2c5df5-ed72ef17.mp3",
   "s": "s/2b053f0b8f2c5df5-8a06b845.mp3"
+ },
+ "Klausyk juostos": {
+  "n": "n/8892e1844a29d228-47e2d9d5.mp3",
+  "s": "s/8892e1844a29d228-86adb673.mp3"
+ },
+ "Klausyk juostos ir rask, kur baigiasi pirmas žodis.": {
+  "n": "n/41b3dfe738b3addb-53bc9ea3.mp3",
+  "s": "s/41b3dfe738b3addb-97b037e0.mp3"
  },
  "Klausyk melodijos ir pulso.": {
   "n": "n/2a02abedd57e6fb6-12ec7205.mp3",
@@ -2250,6 +2278,10 @@
  "Kur Tomas ėjo su mama?": {
   "n": "n/6eee910d9be5a8f3-11f53cf7.mp3",
   "s": "s/6eee910d9be5a8f3-d4b24e66.mp3"
+ },
+ "Kur baigiasi pirmas žodis?": {
+  "n": "n/6af2538579314357-da944e31.mp3",
+  "s": "s/6af2538579314357-be295ccb.mp3"
  },
  "Kur berniukai nubėgo?": {
   "n": "n/a0cb773c10b7f537-5f5ed3f0.mp3",
@@ -2803,6 +2835,10 @@
   "n": "n/ffb3da35463bb1d9-36d2c53b.mp3",
   "s": "s/ffb3da35463bb1d9-acada59e.mp3"
  },
+ "Nė viena dalis nėra žodis.": {
+  "n": "n/94d2e38f44129b96-5364e2ae.mp3",
+  "s": "s/94d2e38f44129b96-df56e9a6.mp3"
+ },
  "Nė vienas nemoka visko. Kiekvienas moka ką nors.": {
   "n": "n/6cc3934585759eb0-a2c44787.mp3",
   "s": "s/6cc3934585759eb0-b0120c48.mp3"
@@ -3350,6 +3386,10 @@
  "Pirmas skaičius jau dešimtuke, o antras laukia ant stalo.": {
   "n": "n/be1b948182521b61-abb7ba9c.mp3",
   "s": "s/be1b948182521b61-4c74d3a7.mp3"
+ },
+ "Pirmoji dalis nėra žodis.": {
+  "n": "n/0a74e8a4474855ff-aec7834e.mp3",
+  "s": "s/0a74e8a4474855ff-e3650045.mp3"
  },
  "Plotį lemia priemonė, o spaudimas tik tamsumą.": {
   "n": "n/8a6b3473e3c3721a-ae026d0c.mp3",
@@ -4899,6 +4939,10 @@
   "n": "n/4523bd23cb838fb1-fe805551.mp3",
   "s": "s/4523bd23cb838fb1-4726d579.mp3"
  },
+ "Visas juostas suskaidrei į žodžius.": {
+  "n": "n/24fb489a61fc2cef-f72f98f9.mp3",
+  "s": "s/24fb489a61fc2cef-5f1ae3c3.mp3"
+ },
  "Visas vietas bandei. Taisyklė viena.": {
   "n": "n/daefa9d960b4a7a1-a518fe7c.mp3",
   "s": "s/daefa9d960b4a7a1-0cb5f638.mp3"
@@ -5043,6 +5087,14 @@
   "n": "n/4692b382f2112197-063e43c6.mp3",
   "s": "s/4692b382f2112197-7aff5664.mp3"
  },
+ "aš": {
+  "n": "n/25ba2bde7741d9db-598982d9.mp3",
+  "s": "s/25ba2bde7741d9db-ea9e76c2.mp3"
+ },
+ "aš einu": {
+  "n": "n/31ac229c91aa0346-db7c18d2.mp3",
+  "s": "s/31ac229c91aa0346-fc75b833.mp3"
+ },
  "b": {
   "n": "n/3e23e8160039594a-6a770dfd.mp3",
   "s": "s/3e23e8160039594a-fe75090f.mp3"
@@ -5075,6 +5127,10 @@
   "n": "n/153421e6ca3d2dfe-74051fe0.mp3",
   "s": "s/153421e6ca3d2dfe-f9581874.mp3"
  },
+ "du": {
+  "n": "n/601b2c2473811afe-95b1875b.mp3",
+  "s": "s/601b2c2473811afe-3909e314.mp3"
+ },
  "duo": {
   "n": "n/fdd823e31be438f6-36d88af4.mp3",
   "s": "s/fdd823e31be438f6-44f39cee.mp3"
@@ -5090,6 +5146,10 @@
  "e": {
   "n": "n/3f79bb7b435b0532-51b2286e.mp3",
   "s": "s/3f79bb7b435b0532-ec152a13.mp3"
+ },
+ "einu": {
+  "n": "n/f67d1eabc1ae8b1e-f5f2454b.mp3",
+  "s": "s/f67d1eabc1ae8b1e-3e5ccee4.mp3"
  },
  "f": {
   "n": "n/252f10c83610ebca-774a8742.mp3",
@@ -5239,6 +5299,14 @@
   "n": "n/b419bcf82fa62b4f-c7daee08.mp3",
   "s": "s/b419bcf82fa62b4f-e582c165.mp3"
  },
+ "mes": {
+  "n": "n/f1308241eb024180-2cc8c532.mp3",
+  "s": "s/f1308241eb024180-7b72e799.mp3"
+ },
+ "mes du": {
+  "n": "n/8a18363356d6845c-f9c9bed0.mp3",
+  "s": "s/8a18363356d6845c-f0b238ad.mp3"
+ },
  "mo": {
   "n": "n/f4a4ce5fa6340a35-85e71ab2.mp3",
   "s": "s/f4a4ce5fa6340a35-787e453b.mp3"
@@ -5278,6 +5346,10 @@
  "namas": {
   "n": "n/438884ffc7d8d72d-e1005a40.mp3",
   "s": "s/438884ffc7d8d72d-e98e311a.mp3"
+ },
+ "namus": {
+  "n": "n/fe2e35d180315164-e42646ae.mp3",
+  "s": "s/fe2e35d180315164-b185b612.mp3"
  },
  "nas": {
   "n": "n/047de0f543c7e359-f79a7e02.mp3",
@@ -5390,6 +5462,14 @@
  "skėtį": {
   "n": "n/b852dad61c0f51b2-6f16c0d0.mp3",
   "s": "s/b852dad61c0f51b2-d2382f52.mp3"
+ },
+ "su": {
+  "n": "n/0a64ce10853f25cb-d99e3374.mp3",
+  "s": "s/0a64ce10853f25cb-937f999a.mp3"
+ },
+ "su mama": {
+  "n": "n/5e4b921d45784f31-ee1fcd12.mp3",
+  "s": "s/5e4b921d45784f31-a8994d1f.mp3"
  },
  "t": {
   "n": "n/e3b98a4da31a127d-2c148cc0.mp3",
@@ -5539,6 +5619,10 @@
   "n": "n/bf025552078f496f-98965553.mp3",
   "s": "s/bf025552078f496f-13eec595.mp3"
  },
+ "į namus": {
+  "n": "n/4f8ce53ae23ac0fd-718b36e5.mp3",
+  "s": "s/4f8ce53ae23ac0fd-48a6e2b5.mp3"
+ },
  "Šaknis": {
   "n": "n/04d8e451643e5291-4b80f1bc.mp3",
   "s": "s/04d8e451643e5291-6fce4a2c.mp3"
@@ -5586,6 +5670,10 @@
  "Ši dėžutė jau pasverta. Pasirink kitą.": {
   "n": "n/71197fbe692b362e-6c8c2c01.mp3",
   "s": "s/71197fbe692b362e-9308edb7.mp3"
+ },
+ "Ši juosta jau padalyta.": {
+  "n": "n/f8ae6c5566f4cb7f-d120030a.mp3",
+  "s": "s/f8ae6c5566f4cb7f-7b7a61ff.mp3"
  },
  "Ši plytelė ne savo krūvoje. Pažiūrėk, ką rodė bandymas.": {
   "n": "n/12d7fec90973ad46-516bb3fa.mp3",

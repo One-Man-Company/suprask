@@ -3867,6 +3867,296 @@ const pokalbioEile = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 15. Kalbos srautas: kur baigiasi žodis                              */
+/*                                                                     */
+/* Modelis: juosta grojama VIENTISAI (vienas įrašas, be girdimos         */
+/* pauzės), o ekrane raidės stovi be tarpų — „įnamus“. Vaikas            */
+/* paspaudžia raidę, prieš kurią, jo manymu, prasideda antras žodis.    */
+/* Atsakymą sprendžia PRASMĖ, o ne tyla: padalinta vieta teisinga tik    */
+/* tada, kai ABI dalys yra žodžiai iš `config.words`. Todėl neteisingas  */
+/* padalijimas duoda gabalą be prasmės („įna“), o ne „tylą, kurios       */
+/* nepagavai“. Tai būtent ta nuostata, kad srautą galima dalyti iš       */
+/* ausies: modelis parodo, kad ausis pauzės neranda, o prasmė — randa.  */
+/*                                                                     */
+/* Kodėl ne skiemenų įrašai iš eilės: kiekvienas atskiras mp3 turi       */
+/* pradžios ir pabaigos tylą (150 ms + 60 ms), tad grojimas po vieną     */
+/* PRIDĖTŲ pauzių, kurių kalboje nėra, ir modelis teigtų priešingai,     */
+/* negu rodo (LL-33). Todėl grojamas tik visas sakinys, o padalijimas    */
+/* rodomas raidėmis — ten, kur vaikas tikrai gali rodyti pirštu.         */
+/* ------------------------------------------------------------------ */
+const KS_STYLE_ID = "cc-kalbos-srautas-style";
+
+const KS_CSS = `
+.ks-wrap { width: 100%; min-width: 0; max-width: min(34rem, 100%); margin: 0 auto; }
+.ks-tape {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
+  gap: 0; padding: .55rem .15rem; min-height: 4.4rem;
+  border: 2px solid var(--line); border-radius: var(--r-m); background: var(--paper-2);
+}
+.ks-letter {
+  /* Raidės dalijasi eilutės pločiu po lygiai: 6 raidžių juosta 360 px ekrane
+     duoda ~50 px taikinį, 4 raidžių — ~75 px. Fiksuotas min-width čia netiko —
+     „įmokyklą“ (8 raidės) traukdavo taikinį iki 27 px, o tai mažiau nei
+     pusė standarto (§5). Todėl ilgiausia juosta — 6 raidės (žr. modelio
+     komentarą), o plotis skaičiuojamas iš turimo. */
+  flex: 1 1 0; min-width: 0; min-height: 56px; padding: .2rem 0; margin: 0;
+  border: 0; border-radius: 6px; background: transparent;
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(1.15rem, 5.2vw, 1.6rem); line-height: 1; color: var(--ink);
+  cursor: pointer;
+}
+.ks-letter[disabled] { cursor: default; opacity: 1; }
+.ks-letter.ks-cut { box-shadow: inset 3px 0 0 0 var(--accent); }
+.ks-letter:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+.ks-head {
+  display: block; width: 100%; text-align: center; margin: 0 0 .3rem;
+  font-size: clamp(.95rem, 3.4vw, 1.05rem); color: var(--ink-soft); font-weight: 800;
+}
+.ks-status { margin: .55rem 0 0; text-align: center; min-height: 2.6rem;
+  font-size: clamp(.95rem, 3.6vw, 1.1rem); font-weight: 800; }
+.ks-pieces { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; padding: 0; margin: .15rem 0 0; list-style: none; }
+.ks-piece { padding: .2rem .6rem; border: 2px solid var(--line); border-radius: 999px;
+  font-family: var(--font-head); font-weight: 900; font-size: clamp(.95rem, 3.6vw, 1.1rem); }
+.ks-piece.ok { border-color: var(--ok); }
+.ks-dots { display: flex; gap: .35rem; justify-content: center; margin: .5rem 0 0; padding: 0; list-style: none; }
+.ks-dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--line); }
+.ks-dot.done { background: var(--ok); }
+`;
+
+function ensureKsStyle() {
+  if (document.getElementById(KS_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = KS_STYLE_ID;
+  style.textContent = KS_CSS;
+  document.head.appendChild(style);
+}
+
+const kalbosSrautas = {
+  mount({ stage, controls, api, config }) {
+    ensureKsStyle();
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const say = (k) => String(S[k] ?? "").trim();
+    const known = new Set((Array.isArray(config.words) ? config.words : []).map((w) => String(w ?? "").trim()).filter(Boolean));
+
+    /* Juosta: `label` yra tariamas sakinys (su tarpu, kad balsas pasakytų du
+       žodžius), o ekrane rodomas tas pats sakinys BE tarpų — būtent taip
+       vaikas pamato, kad kalboje tarpų nėra, o rašte jie dedami.
+       Ilgis ribojamas iki 6 raidžių NE dėl teksto, o dėl piršto: 360 px ekrane
+       juostai lieka ~288 px, tad 6 raidės duoda 48 px taikinį (standarto §5
+       riba), o 8 raidės — 36 px. Ilgesnė juosta būtų modelis, kurio vaikas
+       negali tiksliai bakstelti (LL-06 šeima). Matuojama zonde T8. */
+    const MAX_LETTERS = 6;
+    const rawTapes = (Array.isArray(config.tapes) ? config.tapes : [])
+      .map((t) => {
+        const spoken = String((t && t.label) || "").trim().replace(/\s+/g, " ");
+        return { spoken, stream: spoken.replace(/\s+/g, "") };
+      });
+    const tapes = rawTapes.filter((t) => t.spoken.length >= 4 && /\s/.test(t.spoken) && t.stream.length <= MAX_LETTERS);
+    /* Per ilga juosta NĖRA tyliai numetama: kitaip modulyje liktų juosta,
+       kurios vaikas niekada nepamatys, o `validate_content` ieškotų tik
+       `config.tapes` rakto ir liktų žalias (LL-37, LL-03). */
+    const dropped = rawTapes.filter((t) => !tapes.includes(t));
+    if (dropped.length) {
+      console.error(
+        `[kalbos-srautas] juostos atsisakytos: ${dropped.map((t) => `„${t.spoken}“ (${t.stream.length} raidės, riba ${MAX_LETTERS})`).join(", ")} — ` +
+        "ilgesnė juosta 360 px ekrane duoda mažesnį nei 48 px taikinį");
+    }
+
+    /* Kiekviena juosta turi būti išsprendžiama: bent viena vieta, po kurios
+       ABI dalys yra žodžiai. Kitu atveju modelio negalima užbaigti (LL-03). */
+    const cutsOf = (tape) => {
+      const out = [];
+      for (let i = 1; i < tape.stream.length; i += 1) {
+        const left = tape.stream.slice(0, i);
+        const right = tape.stream.slice(i);
+        if (known.has(left) && known.has(right)) out.push(i);
+      }
+      return out;
+    };
+
+    const required = ["start", "play", "next", "again", "listen", "ask", "two", "twoYes",
+      "leftNo", "rightNo", "bothNo", "done"];
+    const valid = tapes.length >= 2
+      && tapes.every((t) => cutsOf(t).length >= 1)
+      && required.every((k) => say(k));
+
+    if (!valid) {
+      console.error("[kalbos-srautas] reikia bent 2 juostų su tarpu pavadinime, sprendžiamos vietos ir tekstų:", config);
+      stage.innerHTML = `<p class="error-box">Juostų duomenys nesuderinti.</p>`;
+      controls.innerHTML = "";
+      api.readout("Juostų duomenys nesuderinti.");
+      api.note("");
+      return () => {};
+    }
+
+    let t = 0;              // kuri juosta
+    let cut = 0;            // vaiko pasirinkta vieta (0 — dar nepasirinkta)
+    const solved = new Set();
+    let reported = false;
+
+    const tape = () => tapes[t];
+
+    stage.innerHTML = `
+      <div class="ks-wrap">
+        <p class="ks-head" id="ks-head"></p>
+        <div class="ks-tape" id="ks-tape" role="group" aria-label="Juosta be tarpų"></div>
+        <p class="ks-status" id="ks-status" role="status"></p>
+        <ul class="ks-pieces" id="ks-pieces" aria-label="Padalintos dalys"></ul>
+        <ul class="ks-dots" id="ks-dots" aria-label="Kiek juostų jau padalyta"></ul>
+      </div>`;
+
+    controls.innerHTML = `
+      <button class="btn" id="ks-play" type="button">${esc(say("play"))}</button>
+      <button class="btn secondary" id="ks-next" type="button">${esc(say("next"))}</button>
+      <button class="btn ghost" id="ks-again" type="button">${esc(say("again"))}</button>`;
+
+    const tapeEl = stage.querySelector("#ks-tape");
+    const headEl = stage.querySelector("#ks-head");
+    const statusEl = stage.querySelector("#ks-status");
+    const piecesEl = stage.querySelector("#ks-pieces");
+    const dotsEl = stage.querySelector("#ks-dots");
+    const playBtn = controls.querySelector("#ks-play");
+    const nextBtn = controls.querySelector("#ks-next");
+
+    function paintDots() {
+      dotsEl.innerHTML = tapes.map((_, i) => `<li class="ks-dot${solved.has(i) ? " done" : ""}"></li>`).join("");
+    }
+
+    function paintPieces() {
+      const tr = tape();
+      if (!cut) { piecesEl.innerHTML = ""; return; }
+      const left = tr.stream.slice(0, cut);
+      const right = tr.stream.slice(cut);
+      const okL = known.has(left);
+      const okR = known.has(right);
+      piecesEl.innerHTML = [left, right].map((piece, k) => {
+        const ok = k === 0 ? okL : okR;
+        return `<li class="ks-piece${ok ? " ok" : ""}">${esc(piece)}</li>`;
+      }).join("");
+    }
+
+    function paint() {
+      const tr = tape();
+      headEl.textContent = `Juosta ${t + 1} iš ${tapes.length}`;
+      /* Tarpas žymimas RAIDĖS kraštu (border-left), o ne atskiru elementu:
+         atskiras `<span>` atimdavo 7 px iš eilutės ir taikinys nukrisdavo
+         žemiau 48 px (matuota: 48,8 → 46,3 px). Žyma neturi mažinti to, ką
+         žymi (LL-24). */
+      tapeEl.innerHTML = tr.stream.split("").map((ch, i) => {
+        const cutHere = cut === i ? " ks-cut" : "";
+        if (i === 0) return `<span class="ks-letter${cutHere}" aria-hidden="true">${esc(ch)}</span>`;
+        return `<button class="ks-letter${cutHere}" type="button" data-i="${i}"
+          aria-label="Dėk tarpą prieš raidę ${esc(ch)}">${esc(ch)}</button>`;
+      }).join("");
+      tapeEl.querySelectorAll("[data-i]").forEach((b) => {
+        b.addEventListener("click", () => place(Number(b.dataset.i)));
+      });
+      paintPieces();
+      paintDots();
+      api.readout(cut ? say("ask") : say("listen"));
+      api.note(cut ? "" : say("listen"));
+    }
+
+    function place(i) {
+      const tr = tape();
+      /* Išspręsta juosta nebejuda: kitaip žyma „padalyta“ liktų, o ekranas
+         rodytų naują, neteisingą padalijimą — būsena prieštarautų įrašytai
+         pažangai (LL-17). Vaikas gali klausyti dar kartą arba eiti toliau. */
+      if (solved.has(t)) {
+        api.note(say("solved"));
+        api.speak(say("solved"));
+        api.speak(tr.spoken, { rate: .8 });
+        return;
+      }
+      /* LL-32: juosta perpiešiama, o naršyklė numestų fokusą į dokumento
+         pradžią. Todėl įsimenama, kuri raidė buvo aktyvi, ir ji grąžinama. */
+      const focused = document.activeElement;
+      const focusAt = focused && tapeEl.contains(focused) && focused.dataset ? focused.dataset.i : null;
+      cut = i;
+      const left = tr.stream.slice(0, i);
+      const right = tr.stream.slice(i);
+      const okL = known.has(left);
+      const okR = known.has(right);
+      paint();
+      if (focusAt != null) {
+        const again = tapeEl.querySelector(`[data-i="${focusAt}"]`);
+        if (again) again.focus({ preventScroll: true });
+      }
+
+      if (okL && okR) {
+        solved.add(t);
+        paintDots();
+        statusEl.textContent = say("two");
+        api.readout(`${say("two")} ${say("twoYes")}`);
+        api.note(`${left} · ${right}`);
+        /* Tas pats įrašas grojamas DAR KARTĄ: skirtumas tarp „vienas ilgas
+           žodis“ ir „du žodžiai“ yra ne garse, o tame, ką vaikas pavadino. */
+        api.speak(tr.spoken, { rate: .8 });
+        if (solved.size === tapes.length && !reported) {
+          reported = true;
+          api.progress({ tapes: tapes.length });
+          api.readout(say("done"));
+          api.speak(say("done"));
+        }
+        return;
+      }
+
+      /* Klaida nėra galutinė: vieta lieka matoma kaip gabalai, o vaikas gali
+         spausti kitą raidę. Pasakoma, KURI dalis nėra žodis, o ne kas yra
+         teisinga (T3.1). */
+      if (!okL && !okR) statusEl.textContent = say("bothNo");
+      else if (!okL) statusEl.textContent = say("leftNo");
+      else statusEl.textContent = say("rightNo");
+      api.readout(statusEl.textContent);
+      api.note("");
+      api.speak(tr.spoken, { rate: .8 });
+    }
+
+    function play() {
+      const tr = tape();
+      api.readout(say("listen"));
+      api.note(say("listen"));
+      api.speak(tr.spoken, { rate: .8 });
+    }
+
+    function next() {
+      const hadFocus = nextBtn === document.activeElement;
+      t = (t + 1) % tapes.length;
+      cut = 0;
+      statusEl.textContent = "";
+      paint();
+      /* LL-32: mygtukas lieka tame pačiame elemente, todėl fokusas
+         neprarandamas; grąžiname jį tik jei jis buvo sąmoningai perkeltas. */
+      if (hadFocus) nextBtn.focus({ preventScroll: true });
+    }
+
+    function restart() {
+      const hadFocus = nextBtn === document.activeElement;
+      t = 0;
+      cut = 0;
+      solved.clear();
+      statusEl.textContent = "";
+      paint();
+      if (hadFocus) nextBtn.focus({ preventScroll: true });
+      api.readout(say("start"));
+      api.note(say("listen"));
+    }
+
+    playBtn.addEventListener("click", play);
+    nextBtn.addEventListener("click", next);
+    controls.querySelector("#ks-again").addEventListener("click", restart);
+
+    paint();
+    api.readout(say("start"));
+    api.note(say("start"));
+    api.speak(say("start"));
+
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "garso-raides": garsoRaides,
   "skiemenu-jungimas": skiemenuJungimas,
@@ -3882,4 +4172,5 @@ export const SIMS = {
   "veikejas-pagal-teksta": veikejasPagalTeksta,
   "nezinomas-zodis": nezinomasZodis,
   "pokalbio-eile": pokalbioEile,
+  "kalbos-srautas": kalbosSrautas,
 };

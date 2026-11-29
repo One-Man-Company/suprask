@@ -1,0 +1,138 @@
+{
+  "id": "17-kalbos-srautas",
+  "grade": 1,
+  "strand": "lietuviu-kalba",
+  "title": "Kalba be tarpų: kur baigiasi žodis",
+  "subtitle": "Kalbėdami tarpų nedarome, o žodį atpažįstame iš prasmės",
+  "minutes": 9,
+  "outcomes": [
+    "Skiriu žodžius sraute, kuriame nėra girdimų pauzių.",
+    "Pasakau, kodėl tarp žodžių ne visada girdisi tyla.",
+    "Randu žodžio ribą pagal tai, kurie gabaliukai ką reiškia."
+  ],
+  "concept": {
+    "title": "Tarpas rašomas, pauzė negirdima",
+    "big_idea": "Kalbėdami žmonės tarp žodžių nedaro girdimų pauzių. Žodžio ribą parodo prasmė, o ne tyla.",
+    "steps": [
+      "Klausyk juostos. Joje nėra nė vieno tarpelio.",
+      "Paspausk raidę, prieš kurią, tavo manymu, prasideda antras žodis.",
+      "Gavai ne žodžius? Klausyk dar kartą ir rinkis kitą vietą.",
+      "Teisinga ta vieta, po kurios abi dalys yra tikri žodžiai."
+    ],
+    "example": "Mokytoja be pauzės sako „įnamus“. Tu girdi du žodžius: į ir namus."
+  },
+  "sim": {
+    "component": "kalbos-srautas",
+    "config": {
+      "tapes": [
+        {
+          "label": "į namus"
+        },
+        {
+          "label": "su mama"
+        },
+        {
+          "label": "aš einu"
+        },
+        {
+          "label": "mes du"
+        }
+      ],
+      "words": [
+        "į",
+        "namus",
+        "su",
+        "mama",
+        "aš",
+        "einu",
+        "mes",
+        "du"
+      ],
+      "sentences": {
+        "start": "Klausyk juostos ir rask, kur baigiasi pirmas žodis.",
+        "play": "Klausyk juostos",
+        "next": "Kita juosta",
+        "again": "Iš naujo",
+        "listen": "Juosta vientisa: tarpų joje nėra.",
+        "ask": "Kur baigiasi pirmas žodis?",
+        "two": "Dvi dalys yra žodžiai.",
+        "twoYes": "Girdi tą patį srautą. Pasikeitė tik tai, ką pavadinai žodžiu.",
+        "leftNo": "Pirmoji dalis nėra žodis.",
+        "rightNo": "Antroji dalis nėra žodis.",
+        "bothNo": "Nė viena dalis nėra žodis.",
+        "done": "Visas juostas suskaidrei į žodžius.",
+        "solved": "Ši juosta jau padalyta."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Kaip supranti, kur baigiasi vienas žodis ir prasideda kitas?",
+      "options": [
+        "Išgirstu tylą tarp jų",
+        "Atpažįstu žodžius iš prasmės",
+        "Pauzė būna visada"
+      ],
+      "answer": 1,
+      "hint": "Paklausyk juostos. Ar girdi tylą tarp garsų?",
+      "why": "Kalbos sraute girdimų pauzių nėra, tad ribą parodo prasmė."
+    },
+    {
+      "q": "Mokytoja be pauzės sako „kasten“. Ką darysi, kad suprastum?",
+      "options": [
+        "Ieškosiu, kurie gabaliukai yra žodžiai",
+        "Klausysiuosi ilgiau to paties garso",
+        "Paprašysiu pasakyti dar garsiau"
+      ],
+      "answer": 0,
+      "hint": "Ilgesnis klausymas pauzės nepridės.",
+      "why": "Srautą dalija prasmė, o ne garsumas ar klausymosi trukmė."
+    },
+    {
+      "q": "Srautas „ašeinu“ skyla į du žodžius. Kuri vieta teisinga?",
+      "options": [
+        "a-šeinu",
+        "ašei-nu",
+        "aš-einu"
+      ],
+      "answer": 2,
+      "hint": "Patikrink, ar abi dalys yra tikri žodžiai.",
+      "why": "„Aš“ ir „einu“ yra žodžiai, o kiti gabalai prasmės neturi."
+    },
+    {
+      "q": "Kodėl rašydami dedame tarpus, jei kalbėdami jų nedarome?",
+      "options": [
+        "Kad eilutė būtų graži",
+        "Kad būtų matyti, kur baigiasi žodis",
+        "Kad tekstas būtų ilgesnis"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ko negirdi ausis, o ką turi parodyti raidės.",
+      "why": "Tarpas yra rašto ženklas. Jis parodo žodžio ribą, kurios kalba negirdėti.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kai draugas sako ilgą sakinį, kaip supranti, kur baigiasi žodis?",
+  "teacher": {
+    "goal": "Lietuvių kalbos D.1.1 pirmoji pusė: „Skiria lietuvių kalbos garsus kalbos sraute.“ Modelyje vaikas klauso vientisos juostos, kurioje nėra girdimos pauzės (matuota: ilgiausia vidinė tyla 0–5 ms, o žodžio ribos pauzė yra ≥ 150 ms), ir pats ieško žodžio ribos. Juosta kiekvieną kartą grojama ta pati, todėl klaidingos vietos negalima „išgirsti geriau“: pasikeičia tik tai, kokius gabaliukus vaikas pavadina žodžiais. Raidės ir garso skirtumas lieka modulyje „Garsas ir raidė“, skiemenų jungimas — „Skiemenų jungimas“.",
+    "prompt": "Kur baigiasi pirmas žodis? Kaip tai supratai, jei tarpelio negirdėti?",
+    "offline": "Pasakykite du trumpus žodžius kaip vieną srautą: „įnamus“, „sumama“. Vaikas pasako, kur baigiasi pirmas žodis, ir paaiškina kodėl. Tada tą patį srautą pasakykite su ilga pauze netinkamoje vietoje („įna — mus“) ir paklauskite, ar pauzė pavertė gabalą žodžiu. Pabaigoje ant popieriaus juostelės užrašykite srautą be tarpų ir tegul vaikas pats įterpia tarpus ten, kur, jo manymu, baigiasi žodžiai.",
+    "misconceptions": [
+      "„Tarp žodžių girdisi tarpas, todėl juostą padalysiu iš ausies.“ Juosta grojama vientisai, be girdimos pauzės, ir kartojamas tas pats įrašas, todėl tyla neatsiranda — pasikeičia tik tai, ką vaikas pavadino žodžiu.",
+      "„Jei klausysiuosi ilgiau, išgirsiu ribą.“ Ilgesnis to paties įrašo klausymas nieko neprideda: ribą nustato prasmė, o ne klausymosi trukmė.",
+      "„Pauzė rodo žodžio ribą, todėl kalbėdamas turiu daryti tarpus.“ Tarpas yra rašto ženklas; kalboje jis negirdimas, nors rašant būtinas — kitaip skaitytojas žodžių neatpažintų.",
+      "„Jei srautas suskilo į dvi dalis, abi dalys yra žodžiai.“ Modelis tai paneigia: dalis gali būti be prasmės („įna“), ir tada vieta neteisinga, nors padalinta tvarkingai."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, 1–2 kl. pasiekimas D.1.1: „Skiria lietuvių kalbos garsus kalbos sraute, užrašo juos atitinkamomis raidėmis; paaiškina, kuo raidė skiriasi nuo garso“ (sources/pradinio-bp-rekomendacijos-2024.txt:382–386).",
+    "Ten pat, 1–2 kl. turinys: „įsiklausys į kalbos garsus ir mokės juos išgirsti kalbos sraute, garso ar vaizdo įraše“ (sources/pradinio-bp-rekomendacijos-2024.txt:14491–14494).",
+    "Lietuvių kalbos ir literatūros bendroji programa (2022), pasiekimų sritis D — kalbos pažinimas, 1–2 kl. pasiekimas D.1.1.",
+    "research/wiki/curriculum/lietuviu-kalba-1-klase.md:32 — „Garsas kalbos sraute. Vaikas išmoksta išgirsti garsą žodyje, atskirti kalbos garsus nuo triukšmo, muzikos, gamtos garsų“."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (žodžio ribą parodo prasmė), o ne visa garsų klasifikacija.",
+    "3 žingsnis — pagalba laiku: kiekvienas bandymas parodo tą pačią juostą, o grįžtamasis ryšys įvardija, kuri dalis nėra žodis; teisingas atsakymas neparodomas automatiškai.",
+    "5 žingsnis — grįžtamasis ryšys apie veiksmą, o ne apie vaiką; veikla be ekrano atliekama be interneto."
+  ]
+}

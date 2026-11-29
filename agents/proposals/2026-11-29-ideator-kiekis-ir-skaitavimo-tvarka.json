@@ -1,0 +1,18 @@
+{
+  "role": "ideator",
+  "run_id": 623,
+  "created": "2026-11-29T07:50:00+02:00",
+  "type": "tema",
+  "title": "Kiekis ir skaičiavimo tvarka: paskutinis skaičius yra kiekis",
+  "body": "Programa 1 klasei įvardija du gebėjimus vienu sakiniu: skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus IR „susieti objektų skaičių su skaičiumi“ (sources:33739). Platformoje modeliuojamas tik pirmasis: `04-skaiciu-tiese` juda tiese, `30-skaiciavimas-atgal-per-desimti` mažina per dešimtį, o antrasis ne tik nematomas modeliu — jį klaidingai cituoja du moduliai (`27-skaicius-ir-skaitmuo`, `30-skaiciavimas-atgal-per-desimti`), nors niekur vaikas neskaičiuoja realios krūvos ir nesusieja paskutinio ištarto skaičiaus su kiekvieno daikto žyme. Siūlau modelį, kuriame eilė daiktų žymima po vieną: paliestas daiktas gauna numerį ir lieka pažymėtas, tad matosi, kad skaičių yra tiek, kiek žymių, ir kad paskutinis ištartas skaičius yra kiekis. Vaikas pirma spėja, kiek bus, jei skaičiuos nuo kito galo, tada skaičiuoja iš naujo — žymės sunumeruojamos atvirkščiai, o kiekis nekinta; nuėmus vieną daiktą kiekis visur mažėja vienu. Klaidinga nuostata: „jei pradėsiu skaičiuoti nuo kito galo ar perskaičiuosiu, daiktų bus daugiau (mažiau)“ — ji turi matomą pasekmę, o ne paaiškinimą. Sąmoningai neimamas dešimtukas (`05-desimtukas` jau moko atpažinti kiekį akimis iki 10) ir dviejų požymių atranka (`38-du-pozymiai-paieska` skaičiuoja tik atrinktus daiktus): čia kintamasis yra tvarka, o krūva ta pati.",
+  "target": "content/lt/grade-01/matematika/41-kiekis-ir-skaitavimo-tvarka.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33739 — „1 klasė. Skaičiai nuo 0 iki 100. Mokomasi skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus, susieti objektų skaičių su skaičiumi“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:39544 — „1 klasė. 1. SKAIČIAI IR SKAIČIAVIMAI. 1.1. Natūralieji ir sveikieji skaičiai. Skaičiai nuo 0 iki 100. Pasitelkiant įvairius praktinius modelius mokomasi skaičius perskaityti, užrašyti skaitmenimis“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:17218–17223 — 1 kl. metų plano pirmoji tema „Skaičiai nuo 0 iki 100“ (12+3 val.), t. y. skaičiavimas yra atskira 1 kl. tema, ne tik sudėties priedas",
+    "research/wiki/curriculum/matematika-1-klase.md:39 — „Susieja objektų skaičių su skaičiumi (kiekis ↔ skaitmuo)“; :168 — metų pabaigos reikalavimas „Skaičiuoja iki 100 pirmyn ir atgal nuo bet kurio skaičiaus“",
+    "Patikra, kad temos nėra: content/lt/grade-01/matematika/ — 30 modulių; `grep -rn „paskutinis skaič\\|paskutinį skaič\\|perskaičiuo\\|skaičiavimo tvark“ content/lt/grade-01/` → 0 modulių. `38-du-pozymiai-paieska` skaičiuoja atrinktus daiktus, bet jo kintamasis — du požymiai, o `05-desimtukas` — kiekio atpažinimas akimis be skaičiavimo. Numeris 41 laisvas (aukščiausias esamas — 40; 38, 39, 40 jau įgyvendinti)"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 623,
+  "created": "2026-11-29T07:56:00+02:00",
+  "type": "tema",
+  "title": "Tarp žodžių nėra pauzės: srautą dalija prasmė",
+  "body": "D.1.1 pirmoji pusė — „Skiria lietuvių kalbos garsus kalbos sraute“ — platformoje nesimodeliuota: `01-garsas-ir-raide` ima vieną žodį ir jo raidę, `02-skiemenu-jungimas` — vieno žodžio skiemenis, `06-garso-trukme` — vieną garsą. Visi trys dirba su žodžiu, kuris ekrane jau atskirtas tarpais, todėl vaikas niekada nepamato, kad kalbėdami žmonės tarpų nepadaro. Siūlau modelį, kuriame ta pati juosta grojama be jokių pauzių, o vaikas baksteli, kur, jo manymu, baigiasi žodis: bakstelėjus vieną kartą, juosta lieka vienas ilgas „žodis“, kurio lietuvių kalboje nėra, o bakstelėjus prasmingai — atsiranda žinomi žodžiai. Tada modelis duoda antrą juostą, kur ta pati vieta skiriasi, ir parodo, kad garsas nepakito — pasikeitė tik tai, kurį žodį vaikas atpažino. Klaidinga nuostata: „tarp žodžių girdisi tarpas, todėl juostą galiu padalyti iš ausies“ — ji griūna nuo įvykio, o ne nuo paaiškinimo. Kad modeliui nereikėtų laisvo teksto lauko, abi juostos imamos iš trumpų oficialios programos pavyzdžių („į mokyklą“, „ką tu“), o skiemenų įrašai grojami vienas po kito be pauzės — tai tas pats sluoksnių grojimas, kurį jau naudoja `02-ritmas-ir-perkusija`.",
+  "target": "content/lt/grade-01/lietuviu-kalba/17-kalbos-srautas.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:382–386 — „D.1.1. Skiria lietuvių kalbos garsus kalbos sraute, užrašo juos atitinkamomis raidėmis; paaiškina, kuo raidė skiriasi nuo garso“ (1–2 kl. pasiekimas, D.1 sritis)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:39746 — ta pati formuluotė 9 skyriaus 1–2 kl. lentelėje",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:14491–14494 — 1–2 kl. turinys: „įsiklausys į kalbos garsus ir mokės juos išgirsti kalbos sraute, garso ar vaizdo įraše“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:391–400 — oficiali 1 kl. veikla: mokiniai klausosi įrašų su triukšmu ir kalba, „tarp daiktų, gamtos, muzikos garsų mokomasi atskirti kalbos garsus“ — atskyrimas vyksta sraute, ne atskirame žodyje",
+    "research/wiki/curriculum/lietuviu-kalba-1-klase.md:32 — „Garsas kalbos sraute. Vaikas išmoksta išgirsti garsą žodyje, atskirti kalbos garsus nuo triukšmo, muzikos, gamtos garsų“; :115 „Viena užduotis = vienas garsas / viena raidė“",
+    "Patikra, kad temos nėra: lietuvių kalboje 14 modulių, aukščiausias numeris 16, todėl 17 laisvas; `grep -rn „sraute“ content/lt/grade-01/lietuviu-kalba/` → 2 eilutės, abi `06-garso-trukme.json` `teacher.goal` ir `sources`, t. y. vieno garso modulio paaiškinimas, ne modelis; `grep -rn „tarp žodžių\\|srautas“ content/lt/grade-01/` → 0 modelių"
+  ]
+}

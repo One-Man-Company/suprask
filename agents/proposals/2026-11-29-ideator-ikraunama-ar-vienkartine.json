@@ -1,0 +1,18 @@
+{
+  "role": "ideator",
+  "run_id": 623,
+  "created": "2026-11-29T07:52:00+02:00",
+  "type": "tema",
+  "title": "Baterija: įkraunama ar vienkartinė",
+  "body": "Programa 1–2 klasei elektroniką pradeda nuo elektros srovės šaltinių sąrašo („elementas, elementų baterija, akumuliatorius“) ir atskirame punkte prašo išsiaiškinti, „kaip tinkamai įjungti/išjungti prietaisą, naudoti įkroviklį ir pan.“ Platformoje tai neuždengta: `01-elektros-grandine` sprendžia, ar kelias vientisas, o `07-elektronika` — jungiklio ir mygtuko skirtumą; baterijos rūšies ir įkroviklio elgsenos nemodeliuoja niekas, nors „saugus elgesys“ abiejų modulių `sources` eilutėse tepaminėtas kaip sąrašo dalis. Siūlau modelį, kuriame žaislas neveikia: vaikas įdeda šaltinį ir spaudžia „Įkrauk“. Įkraunama baterija po krovimo vėl suka žaislą, vienkartinė — ne, kad ir kiek laiko būtų krovusi, ir teisingas veiksmas yra ją pakeisti. Klaidinga nuostata: „visas baterijas galima įkrauti, jei tik paliksi ilgiau“ — ji turi matomą pasekmę (žaislas nejuda), o ne paaiškinimą, ir nieko nebaudžia: bandymų skaičius neribojamas. Sąmoningai neimama nei grandinė, nei kištukai: 6–7 m. vaikui rodomi tik 1,5–4,5 V daiktai, o saugumas su tinklo prietaisais lieka mokytojo blokui, nes ekranas negali parodyti elektros kaip matomos medžiagos (atviras klausimas `klausimai.md:21`).",
+  "target": "content/lt/grade-01/technologijos/11-ikraunama-ar-vienkartine.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9788–9796 — „23.4.1. Elektros, elektronikos prietaisai, jų paskirtis, raida. Aptariama elektros srovė, nuolatinės elektros srovės šaltiniai: elementas, elementų baterija, akumuliatorius ir pan.“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9809–9815 — „23.4.2. Elektros, elektronikos prietaisų saugi eksploatacija… Aiškinamasi kaip tinkamai įjungti/išjungti prietaisą, naudoti įkroviklį ir pan. Aptariamas senų elementų, baterijų surinkimas ir perdirbimas“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:22868–22872 — ilgalaikio plano tęsinys 1–2 kl.: „analizuos elektros prietaisus savo aplinkoje… nagrinės saugų elektrinių/elektroninių prietaisų naudojimą (kaip tinkamai įjungti/išjungti prietaisą, naudoti įkroviklį ir pan.)“",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:64 — 23.4 lentelės eilutė 1–2 kl.: „elektros srovė, nuolatinės srovės šaltiniai (elementas, baterija, akumuliatorius), prietaisai aplinkoje, jungiklis/mygtukas, saugus elgesys“",
+    "Patikra, kad temos nėra: `grep -rln „įkrov\\|akumuliator\\|vienkartin“ content/lt/grade-01/` → **0 failų**; `grep -rn „saugus elgesys“ content/lt/grade-01/` → **1** eilutė (`technologijos/01-elektros-grandine.json:98`, `sources` sąraše, o modelis sprendžia kelio vientisumą), o `07-elektronika.json` saugumą mini tik `teacher.offline`. Technologijose 8 moduliai, aukščiausias numeris 10, todėl 11 laisvas"
+  ]
+}

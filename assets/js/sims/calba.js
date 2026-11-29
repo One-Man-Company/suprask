@@ -1075,7 +1075,7 @@ const plakatasIrInformacija = {
       return `<button type="button" class="pi-zone" data-zone="${z.id}"
         aria-label="${z.label || kindWord}${z.alt ? ". " + z.alt : ""}"
         style="display:block;width:100%;${z.kind === "piesinys" ? "grid-column:1 / -1;" : ""}min-height:4.8rem;text-align:left;padding:.5rem .55rem;border:2px solid var(--line);border-radius:var(--r-s);background:var(--paper);cursor:pointer;font:inherit;color:inherit">
-        <span style="display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)">${kindWord}</span>
+        <span style="display:block;font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)">${kindWord}</span>
         ${body}
       </button>`;
     }

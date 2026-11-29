@@ -166,7 +166,7 @@ Viskas teisinga. Užduotis gera, atsakymas „Du“, hintas „Suplok: sau-lė. 
 - Plakatas turi 5 zonas (2 piešiniai, 3 užrašai) — tikras informacijos šaltinis.
 - SVG piešiniai turi `aria-label` ir `alt` tekstus.
 - „Slėpti piešinius“ mygtukas — puikus modelio parametras, leidžiantis vaikui pajusti, kad piešinys neša informaciją.
-- Užduotys Nr. 1–4 perkelia taisyklę į kitus plakatus (rankų plovimas, rūšiavimas, gesintuvas).
+- Užduotys Nr. 1–4 perkelia taisyklę į kitus plakatus (rankų plovimas, rūšiavimas, gesintuvas). *(2026-11-29, #618: tai buvo netiesa — simuliacija turi vieną plakatą, o 1 ir 4 užduotys klausė apie plakatus, kurių ekrane nėra. Žr. LL-250; užduotys dabar lieka tame pačiame plakate.)*
 - Skaitliukas „Užraše rasta / piešinyje rasta“ rodo, kur informacija buvo rasta, o ne taškus.
 
 ---

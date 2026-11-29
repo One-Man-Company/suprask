@@ -111,29 +111,29 @@
   },
   "tasks": [
     {
-      "q": "Plakate parašyta: „Plauk rankas 20 sekundžių“. Kur ieškosi atsakymo, kiek laiko plauti?",
+      "q": "Kur plakate parašyta, kurios kelio pusės laikytis važiuojant dviračiu?",
       "options": [
-        "Piešinys su muilo putomis",
-        "Užrašas po pavadinimu",
-        "Plakato pavadinimas"
+        "Segėk atšvaitą dešinėje pusėje, kelių aukštyje.",
+        "Važiuodamas dviračiu laikykis dešinės kelio pusės.",
+        "Prieš eidamas per gatvę nusiimk ausinukus ir apsidairyk."
       ],
       "answer": 1,
-      "hint": "Skaičių paprastai parašo, o ne nupiešia.",
-      "why": "Laikas parašytas žodžiais, todėl atsakymas yra tekste."
+      "hint": "Kuris užrašas kalba apie tą patį daiktą, kaip klausimas?",
+      "why": "Apie važiavimą dviračiu kalba tik tas užrašas."
     },
     {
-      "q": "Plakate nupiešti trys konteineriai be užrašų. Kaip sužinosi, kiek jų yra?",
+      "q": "Kur piešinyje yra antrasis berniuko atšvaitas?",
       "options": [
-        "Iš piešinio",
-        "Iš užrašo po piešiniu",
-        "Iš plakato pavadinimo"
+        "Ant dviračio",
+        "Ant galvos",
+        "Ant kuprinės"
       ],
-      "answer": 0,
-      "hint": "Plakate nėra nė vieno sakinio. Ką dar jis turi?",
-      "why": "Kai užrašų nėra, informacija lieka piešinyje."
+      "answer": 2,
+      "hint": "Vieną atšvaitą matai prie kojos. Kur dar žiūrėti?",
+      "why": "Piešinyje vienas atšvaitas prie kojos, kitas ant kuprinės."
     },
     {
-      "q": "Draugė sako: „Man užtenka užrašų, piešinių nežiūriu.“ Kaip jai paaiškintum?",
+      "q": "Kaip paaiškinsi draugei, kad piešinys neša informaciją?",
       "options": [
         "Kad piešinys tik puošia plakatą.",
         "Kad užrašus skaityti nebūtina.",
@@ -144,15 +144,15 @@
       "why": "Vieną dalį pasako žodžiai, kitą parodo paveikslas."
     },
     {
-      "q": "Gaisro gesintuvo plakate yra ir užrašas, ir piešinys. Kur ieškosi, kaip laikyti gesintuvą?",
+      "q": "Piešiniai paslėpti. Kuris užrašas vis tiek atsakys į klausimą apie atšvaitą?",
       "options": [
-        "Antraštėje",
-        "Piešinyje",
-        "Po plakatu"
+        "Važiuodamas dviračiu laikykis dešinės kelio pusės.",
+        "Segėk atšvaitą dešinėje pusėje, kelių aukštyje.",
+        "Prieš eidamas per gatvę nusiimk ausinukus ir apsidairyk."
       ],
       "answer": 1,
-      "hint": "Skaityk klausimą: ko prašoma — teksto ar judesio?",
-      "why": "Judesį parodo piešinys, o užrašas tik įvardija veiksmą.",
+      "hint": "Kuris užrašas kalba apie atšvaitą, o ne apie gatvę?",
+      "why": "Užrašas atsako ir be piešinio. Skaičių būtų pasakęs piešinys.",
       "optional": true
     }
   ],
@@ -162,7 +162,7 @@
     "prompt": "Kurioje plakato dalyje radai atsakymą? Kaip supratai, kad ten?",
     "offline": "Namie ar poliklinikoje raskite vieną plakatą. Perskaitykite užrašus, apžiūrėkite piešinį. Paklauskite vaiko, ko užrašas nepasako, o ką parodo piešinys. Tada paslėpkite piešinį delnu ir paklauskite, ar dabar atsakymas dar randamas.",
     "misconceptions": [
-      "Vaikas atsakymo ieško tik užrašuose ir piešinių nežiūri — klausimas apie skaičių ar judesį lieka neatsakytas.",
+      "Vaikas atsakymo ieško tik užrašuose ir piešinių nežiūri — klausimas apie skaičių lieka neatsakytas.",
       "Vaikas plakatą laiko tik paveikslėliu ir neperskaito nė vieno užrašo.",
       "Vaikas atsako iš atminties, o ne ieško toje vietoje, kur informacija pateikta."
     ]
@@ -174,7 +174,7 @@
   ],
   "svietimas1": [
     "1 žingsnis — viena didelė idėja: plakate informacija yra dviejų rūšių, parašyta ir nupiešta.",
-    "2 žingsnis — užduotys perkelia taisyklę į kitus plakatus (rankų plovimas, rūšiavimas, gesintuvas), o ne kartoja tą patį (T2.2).",
+    "2 žingsnis — užduotys lieka tame pačiame plakate, kurį vaikas mato: klausiama, kuri dalis atsako, o ne apie plakatą, kurio ekrane nėra (T2.2).",
     "3 žingsnis — užuomina nukreipia į paieškos klaidą, o ne į atsakymą; jokio laikmačio (T3.1, T3.3).",
     "8 žingsnis — veikla be ekrano su tikru plakatu namie ar poliklinikoje, įskaitant piešinio paslėpimą (T8.3)."
   ]

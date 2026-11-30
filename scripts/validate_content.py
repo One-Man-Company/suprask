@@ -565,6 +565,98 @@ def check_field_limits_against_standard(rep: Report) -> None:
         )
 
 
+def guideline_step_numbers(text: str) -> set[int]:
+    """Žingsniai, kuriems `docs/SVIETIMAS-1-GAIRES.md` turi skyrių (LL-283).
+
+    `svietimas1` eilutė yra **citata**: ji nurodo, kurį „Švietimo kelrodžio“
+    žingsnį modulis vykdo, ir rodoma mokytojui kaip „Švietimas #1 sąsaja“.
+    Citata gali remtis tik tuo žingsniu, apie kurį gairės ką nors sako.
+    4 žingsnis („Profesionalūs ir autonomiškai veikiantys mokyklų vadovai“)
+    ir 7 žingsnis (6+3+3 tinklas) turinio gairėse skyriaus neturi — būtent
+    todėl `11-ikraunama-ar-vienkartine` galėjo rašyti „4 žingsnis — skirtingi
+    keliai prie to paties“, nors Kelrodyje 4 žingsnis yra apie vadovus, o
+    žodžių „skirtingi keliai“ visuose trijuose `sources/*.txt` nėra nė karto.
+
+    Skaičiai imami iš dokumento, o ne iš kietos lentelės: jei gairės kada
+    pridės 4 žingsnio skyrių, vartas atsileis pats (LL-38 — viena norma).
+    """
+    steps: set[int] = set()
+    for m in re.finditer(
+        r"^###\s+3\.\d+\.\s+Žingsni(?:s|ai)\s+(\d{1,2})(?:\s*[–—-]\s*(\d{1,2}))?",
+        text,
+        re.M,
+    ):
+        first = int(m.group(1))
+        last = int(m.group(2)) if m.group(2) else first
+        if 1 <= first <= last <= 10:
+            steps.update(range(first, last + 1))
+    return steps
+
+
+SVIETIMAS_STEP_RE = re.compile(r"^\s*(\d{1,2})\s*žingsnis\b")
+T_CODE_RE = re.compile(r"\bT(\d{1,2})\.\d+\b")
+SVIETIMAS_DOC = ROOT / "docs" / "SVIETIMAS-1-GAIRES.md"
+
+
+def svietimas_steps() -> set[int]:
+    """Leidžiami žingsniai, perskaityti iš gairių dokumento (vienas šaltinis)."""
+    try:
+        return guideline_step_numbers(SVIETIMAS_DOC.read_text(encoding="utf-8"))
+    except OSError:
+        return set()
+
+
+
+def svietimas_step_problems(lines: list[str], allowed: set[int]) -> list[tuple[int, str]]:
+    """`svietimas1` citatos, kurios nurodo ne tą žingsnį (LL-283).
+
+    Du sluoksniai, abu be spėjimo apie prasmę:
+
+    1. **Žingsnis turi egzistuoti gairėse.** Jei eilutė sako „4 žingsnis“, o
+       gairės 4 žingsnio neaprašo (platforma mokyklų vadovų nevertina), tai
+       ne sąsaja, o išgalvota citata.
+    2. **Jei eilutė cituoja taisyklės kodą (T5.1, T3.4), jo numeris turi
+       sutapti su žingsniu.** „4 žingsnis — … (T3.1)“ yra du skirtingi
+       teiginiai viename sakinyje; skaitytojas negali žinoti, kuriuo tikėti.
+
+    Ko šis vartas NEMATO: eilutės su teisingu numeriu, bet svetimu turiniu
+    („2 žingsnis — viena didelė idėja“). Tai lieka žmogaus darbui; vartas
+    gaudo tik tai, ką galima palyginti su dokumentu, o ne su nuomone.
+    """
+    problems: list[tuple[int, str]] = []
+    for i, line in enumerate(lines, 1):
+        if not isinstance(line, str):
+            continue
+        m = SVIETIMAS_STEP_RE.match(line)
+        if not m:
+            continue
+        n = int(m.group(1))
+        if n not in allowed:
+            listed = ", ".join(str(x) for x in sorted(allowed))
+            problems.append((
+                i,
+                f"„{n} žingsnis“ — gairėse šio žingsnio skyriaus nėra "
+                f"(sąsają galima sieti tik su: {listed})",
+            ))
+            continue
+        codes = {int(c) for c in T_CODE_RE.findall(line)}
+        if codes and n not in codes:
+            bad = ", ".join(f"T{c}.x" for c in sorted(codes))
+            problems.append((
+                i,
+                f"„{n} žingsnis“ cituoja {bad} — taisyklės kodas priklauso kitam žingsniui",
+            ))
+    return problems
+
+
+def check_svietimas1(rel, data: dict, rep: Report, allowed: set[int]) -> None:
+    lines = data.get("svietimas1")
+    if not isinstance(lines, list):
+        return
+    for i, why in svietimas_step_problems(lines, allowed):
+        rep.err(f"{rel}: svietimas1[{i}] {why}")
+
+
 def check_field_limits(rel, data: dict, rep: Report) -> None:
     """Standarto §2 simbolių ribos — iki šiol netikrintos nė vienu vartu.
 
@@ -717,6 +809,7 @@ def check_module(path: Path, data: dict, rep: Report, sims: set[str], grades_met
         rep.err(f"{rel}: trūksta šaltinių")
     if not data.get("svietimas1"):
         rep.err(f"{rel}: trūksta sąsajos su Švietimas #1")
+    check_svietimas1(rel, data, rep, svietimas_steps())
 
     # teksto kiekis pagal klasę
     limit = SIMPLIFIED_MAX.get(grade, 10**6)
@@ -749,6 +842,15 @@ def main() -> int:
     # Norma turi vieną egzempliorių: jei standarte kas pakeis §2 ribą, o
     # FIELD_LIMITS liks sena, tai turi būti klaida, ne tyli žalia (LL-38).
     check_field_limits_against_standard(rep)
+
+    # `svietimas1` yra citata iš `docs/SVIETIMAS-1-GAIRES.md`, todėl leidžiami
+    # žingsniai imami iš to paties dokumento (LL-283).
+    allowed_steps = svietimas_steps()
+    if not allowed_steps:
+        rep.err(
+            "docs/SVIETIMAS-1-GAIRES.md: nerasta nė vieno „Žingsnis N“ skyriaus — "
+            "svietimas1 citatos liktų be normos"
+        )
 
     grades_file = CONTENT / "grades.json"
     if not grades_file.exists():

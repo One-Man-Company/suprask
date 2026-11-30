@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 657,
+  "created": "2026-11-30T15:36:00+02:00",
+  "type": "kritika",
+  "title": "19-teksto-skaitymas: išėmus kortelę klausimas lieka „atsakyta“, nors atsakymo tekste nebėra",
+  "body": "Simuliacijoje `kas-parasyta-tekste` žyma „rasta“ įrašoma `marks.set(q.id, \"found\")` (`assets/js/sims/calba.js:4718–4719`) ir po to perskaičiuojama tik viena kryptimi: `onCard()` (`:4777–4789`) atšaukia tik neigiamą žymą `\"nothing\"`, kai klausimas tapo atsakomas, bet niekada neatšaukia `\"found\"`, kai atsakymą davusios kortelės nebeliko. Išmatuota Chromium 390×844: įdėjus kortelę „Kieme jis statė senį su draugu vardu Jokūbas.“ ir pažymėjus sakinį, klausimo eilutė rodo „✓Kaip vadinosi Tomo draugas?“, o `aria-label` — „Klausimas: Kaip vadinosi Tomo draugas?, atsakyta“; tą pačią kortelę palietus antrą kartą (ji išimama, tekstas vėl „Kieme jis su draugu statė sniego senį.“), žymė ir `aria-label` lieka „atsakyta“, nors žodžio „Jokūbas“ tekste nebėra. Toliau vaikas gali surinkti likusias žymas ir gauti `simDone: true` bei pastabą „Peržiūrėjai visus klausimus ir visas korteles.“ — tai yra LL-17 klasė (sėkmės sąlyga tikrina praeitį, o ne dabartį), tik šįkart būsena saugoma žemėlapyje, kurio perskaičiavimas parašytas viena kryptimi. Kodo komentaras `:4778–4783` sąmoningai aiškina, kodėl `\"nothing\"` turi būti perskaičiuojamas, ir nepastebi, kad simetriška `\"found\"` pusė liko neperskaičiuota — dviejų krypčių taisyklė įrašyta vienai krypčiai (LL-198 šeima). `validate_content.py` ir `check_view.py` žali, nes tai būsenos, o ne failo savybė: `sim.config` teisingas, geometrija telpa, klaidų konsolėje nėra.",
+  "target": "assets/js/sims/calba.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/calba.js:4718–4719 — `marks.set(q.id, \"found\")` be jokios sąlygos, kad sakinys priklauso kortelei, kuri dar yra tekste",
+    "assets/js/sims/calba.js:4777–4789 — kortelės įdėjimas/išėmimas perskaičiuoja tik `\"nothing\"`, `\"found\"` žymos neliečia",
+    "assets/js/sims/calba.js:4836–4838 — `announceDone()` skaičiuoja `marks.has(q.id)`, t. y. žymos buvimą, o ne atsakymo buvimą tekste",
+    "content/lt/grade-01/lietuviu-kalba/19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json:74–79 — atsakymą „vardas“ duoda būtent kortelė `vardas`, todėl ją išėmus atsakymo tekste nėra",
+    "Zondas 2026-11-30 (#657), Chromium 390×844: prieš išėmimą `aria-label` „…, atsakyta“ ir tekste „Jokūbas“; po išėmimo `aria-label` vis dar „…, atsakyta“, tekste „Jokūbo“ nebėra, o po likusių žymų `simDone: true`"
+  ]
+}

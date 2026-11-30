@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 657,
+  "created": "2026-11-30T15:41:00+02:00",
+  "type": "kritika",
+  "title": "05-plakatas-ir-informacija: paslėptas piešinys ir toliau perskaitomas ekrano skaitytuvu — „Slėpti piešinius“ yra reginčiojo privilegija",
+  "body": "Simuliacija turi mygtuką „Slėpti piešinius“, kuris vizualiai pakeičia piešinį užrašu „Piešinys paslėptas“ (`assets/js/sims/calba.js:1119–1133`), o pastaba kviečia: „Piešiniai paslėpti. Pabandyk atsakyti toliau — ar visada pavyksta?“ (`:1160`). Bet zonos pasiekiamas vardas sudaromas vieną kartą `zoneMarkup()` metu iš `z.alt` (`:1076`) ir `applyHidden()` jo neliečia: išmatavus Chromium 390×844, prieš spaudimą `aria-label` yra „Piešinys su berniuku. Berniukas tamsoje. Du atšvaitai: vienas kelių aukštyje, kitas ant kuprinės.“, o po spaudimo — **tas pats sakinys, žodis į žodį**, nors viduje jau stovi „Piešinys paslėptas“. Be to, mygtukas turi `aria-label`, todėl jo vidinis tekstas ekrano skaitytuvo neskaitomas (LL-154 pastaba apie `aria-label` ir vidinį tekstą), t. y. vaikas su skaitytuvu net negirdi, kad kažkas paslėpta. Antras sluoksnis yra turinio: antrojo simuliacijos klausimo „Kiek atšvaitų turi berniukas?“ atsakymas („du“) yra būtent tame `alt` tekste, tad skaitytuvo vartotojui dingsta visa prasmė — jam piešinys „nesislepia“ niekada, o užduotis, kuri remiasi atsakymo paieška abiejose dalyse („Vieną dalį pasako žodžiai, kitą parodo paveikslas“, JSON:143), tampa neįveikiama kitaip, nei numatyta. Tai LL-153 klasė (tekstas, aprašantis būseną, nevedamas iš tos būsenos), tik objektas ne `sceneLabel()`, o mygtuko `aria-label`. Vartai žali: `check_view.py` matuoja dydžius ir slinktį, `validate_content.py` tikrina `alt` buvimą (jis yra), o atributo turinys po būsenos pakeitimo niekam nelyginamas.",
+  "target": "assets/js/sims/calba.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/calba.js:1072–1078 — `aria-label` sudaromas `zoneMarkup()` metu iš `z.label` ir `z.alt`, vieną kartą per piešimą",
+    "assets/js/sims/calba.js:1119–1133 — `applyHidden()` keičia tik `wrap.innerHTML` ir mygtuko tekstą, `aria-label` nekeičia",
+    "assets/js/sims/calba.js:1158–1161 — pastaba kviečia atsakyti su paslėptais piešiniais, nors skaitytuvui jie nepaslėpti",
+    "content/lt/grade-01/lietuviu-kalba/05-plakatas-ir-informacija.json:36–42 — antras piešinio klausimas (`:76`) atsakomas būtent iš `alt` teksto „Du atšvaitai…“",
+    "Zondas 2026-11-30 (#657), Chromium 390×844: `aria-label` prieš `#pi-toggle` ir po jo — identiškas; viduje po spaudimo yra „Piešinys paslėptas“"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 657,
+  "created": "2026-11-30T15:35:00+02:00",
+  "type": "kritika",
+  "title": "01-garsas-ir-raide: antras paspaudimas per 1,4 s perėjimo langą tyliai praleidžia žodį, o pabaigoje vis tiek „Įveikei visas raides“",
+  "body": "Simuliacijos `garso-raides` (`assets/js/sims/calba.js:46–72`) teisingo atsakymo šaka iškart vykdo `i += 1` (`:63`), o perėjimą atideda `setTimeout(..., 1400)` (`:64`). Per tas 1,4 sekundės mygtukas lieka DOM'e, aktyvus ir net pažymėtas teisingu rėmeliu (`:56–57`), o jokios užrakinimo vėliavos nėra. Jei vaikas (6–7 metų vaikams tai įprastas gestas) paliečia tą patį mygtuką antrą kartą, ta pati šaka įvykdoma dar kartą: `i` padidėja du kartus, antrasis žodis niekada nepasirodo, o po 1,4 s `draw()` parodo trečią. Išmatuota Chromium 390×844, http://127.0.0.1:8987: vienas paspaudimas → `#sim-readout` „Žodis 1 iš 7“ → „Žodis 2 iš 7“, žodis rodomas, viso 16 paspaudimų iki pabaigos; paspaudimas ir dar vienas po 25 ms → „Žodis 1 iš 7“ → „Žodis 3 iš 7“, o iš 7 žodžių vaikas išgirdo ir matė 6 (trūko „medis“), nors pabaigos ekrane vis tiek „Įveikei visas raides!“ ir `simDone: true`. Tai ne LL-15 (spėjimas, kurį modelis pameta) ir ne LL-29 (pažanga po pirmo žingsnio): čia pažanga sąžininga, bet **mokymosi vienetas praleidžiamas tyliai**, o vaikas gauna pilną įveikimo pranešimą, tad neturi jokio signalo, kad kažko nematė. Vartai to nemato: `check_view.py` matuoja geometriją, `validate_content.py` — JSON laukus, o antras paspaudimas tame pačiame elemente yra teisėtas įvykis.",
+  "target": "assets/js/sims/calba.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/calba.js:54–64 — teisingo atsakymo šaka be užrakinimo: `i += 1` vykdoma kiekvieną paspaudimą, perėjimas atidėtas 1400 ms",
+    "assets/js/sims/calba.js:56–57 — mygtukas po teisingo atsakymo tik nuspalvinamas, bet lieka aktyvus ir fokusuojamas 1,4 s",
+    "assets/js/sims/calba.js:104–119 — pabaigos ekranas skelbia „Įveikei visas raides!“ ir kviečia `api.progress({ correct: true })` nepriklausomai nuo to, ar visi žodžiai buvo parodyti",
+    "content/lt/grade-01/lietuviu-kalba/01-garsas-ir-raide.json:26–98 — 7 žodžiai; praleidus vieną, pabaigos klausimas „Kurie du žodžiai prasideda ta pačia raide?“ remiasi sąrašu, kurio vaikas nematė",
+    "Zondas 2026-11-30 (#657), Chromium 390×844: vienas paspaudimas — 16 paspaudimų, 7 žodžiai; dvigubas — 12 paspaudimų, 6 girdėti žodžiai, `#gr-fin-q` vis tiek rodomas, `simDone: true`"
+  ]
+}

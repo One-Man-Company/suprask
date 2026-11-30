@@ -5,11 +5,12 @@
   "type": "tema",
   "title": "A:garsas-kalbos-sraute — Garsas kalbos sraute",
   "body": "1 klasės programos pozicija A:garsas-kalbos-sraute — Garsas kalbos sraute. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 01-garsas-ir-raide, 01-garso-aukstis, 04-kaip-zmones-sveikinasi. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
-  "target": "content/lt/grade-01/lietuviu-kalba/18-garsas-kalbos-sraute.json",
+  "target": "content/lt/grade-01/lietuviu-kalba/18-garso-vieta.json",
   "priority": "low",
   "status": "new",
   "evidence": [
     "research/wiki/curriculum/1-klases-temų-žemėlapis.md:26 — programos pozicija A:garsas-kalbos-sraute",
     "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
-  ]
+  ],
+  "note": "Tikslas pataisytas 2026-11-30 (#643): sukurtas failas yra 18-garso-vieta.json, o ne 18-garsas-kalbos-sraute.json. Priezastis: 17-kalbos-srautas jau dengia srauto dalijima i zodzius ta pacia D.1.1 formuluote, todel antras failas tuo paciu vardu atrodytu kaip tos pacios temos kartojimas; siame modulyje modelis kitas - kurioje zodzio vietoje garsas yra ir ka jis pakeicia. Be pataisymo begikas negaletu uzdaryti pasiūlymo, nes pakeistas failas nesutaptu su target."
 }

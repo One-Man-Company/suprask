@@ -1,22 +1,22 @@
 {
  "grade": 1,
- "generated": "2026-11-30T10:23:28",
- "source_hash": "c7cf15d5f954aed6",
+ "generated": "2026-11-30T11:53:34",
+ "source_hash": "d47255889f499bb2",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
   "README.md": "f3dce4d7012404f0",
   "kti-dalykai-1-klase.md": "25b1831c4d8d4d77",
-  "lietuviu-kalba-1-klase.md": "29dcf1a997bedcdc",
+  "lietuviu-kalba-1-klase.md": "20327bb5eafddabb",
   "matematika-1-klase.md": "e51d1bf352397494",
   "pasaulio-pazinimas-1-klase.md": "f394365b5ed4ab8b"
  },
  "curriculum_positions": 47,
  "counts": {
-  "covered": 45,
-  "partial": 2,
+  "covered": 46,
+  "partial": 1,
   "missing": 0
  },
- "modules_now": 102,
+ "modules_now": 103,
  "rows": [
   {
    "key": "26.2.3",
@@ -221,20 +221,20 @@
    "section": "Ko platformoje nėra",
    "sritis": "",
    "topic": "Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme)",
-   "outcome": "05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, apie kurį būtų klausiama",
+   "outcome": "05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, apie kurį būtų klausiama. *(2026-11-30, paleidimas #653: spraga uždaryta moduliu 19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p — tas pats tekstas, kuriame du klausimai atsakomi, du ne; žr. §9.5.)*",
    "strand": "lietuviu-kalba",
    "level": "",
    "interactivity": "",
    "svietimas": "",
    "source": "research/wiki/curriculum/lietuviu-kalba-1-klase.md:145",
    "modules": [
+    "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
     "11-teksto-supratimas",
     "02-skiemenu-jungimas",
-    "12-zinute-skaitytojui",
-    "17-kalbos-srautas"
+    "12-zinute-skaitytojui"
    ],
-   "status": "partial",
-   "target": "content/lt/grade-01/lietuviu-kalba/19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json"
+   "status": "covered",
+   "target": ""
   },
   {
    "key": "A:garsas-kalbos-sraute",
@@ -324,6 +324,7 @@
    "strand": "lietuviu-kalba",
    "modules": [
     "11-teksto-supratimas",
+    "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
     "14-veikejas-pagal-teksta"
    ],
    "status": "covered",
@@ -361,9 +362,9 @@
    "strand": "lietuviu-kalba",
    "modules": [
     "11-teksto-supratimas",
+    "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
     "14-veikejas-pagal-teksta",
-    "03-sakinio-zodziai",
-    "14-pinigai"
+    "03-sakinio-zodziai"
    ],
    "status": "covered",
    "target": ""

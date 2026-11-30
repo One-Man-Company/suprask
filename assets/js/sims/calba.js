@@ -4466,7 +4466,406 @@ const garsoVieta = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 13. Kas parašyta tekste: tekstas atsako ne į visus klausimus        */
+/* ------------------------------------------------------------------ */
+/* Modelis: TEKSTAS NEKEIČIAMAS klausimams — keičiama tik tai, kuri
+   kortelė įdėta į tekstą. Tas pats keturių sakinių tekstas į vieną
+   klausimą atsako, į kitą ne, o trečias klausimas atrodo atsakomas,
+   nes jame minimas tas pats žmogus — bet atsakymo nėra.
+
+   Kodėl modelis, o ne sakinys: nebuvimo negalima nupiešti. Paveikslėlis
+   rodo tai, kas yra; tuštumos jis nerodo. Todėl vienintelis būdas
+   įsitikinti, kad „vardo nėra“, yra peržiūrėti visus sakinius — ir tai
+   daroma ekrane, ne atmintyje (žr. foundations/nera-ir-neirodyta).
+
+   Būsena išvedama, o ne įrašyta: `answered(q) = q.control || card.answers === q.id`.
+   Jei config suderintas kitaip, komponentas nepiešia klaidingos būsenos,
+   o pasako žodžiais (LL-25: sąlyga, kurią modelis turi, o užduotis pamiršo).
+
+   Klaidingos nuostatos, kurias modelis laužo:
+     1) „jei klausia, vadinasi, tekste atsakymas yra“;
+     2) „sakinys, kuriame minimas tas pats daiktas, yra atsakymas“ —
+        mėlynos striukės kortelė mini Tomą, bet nė vieno klausimo neatsako;
+     3) „kai tekste nėra, reikia spėti“ — trečias lygiavertis variantas
+        „Tekstas to nesako“ nėra baudžiamas ir nėra „kita“ parinktis.
+
+   Pažanga žymima VIENĄ kartą, kai peržiūrėti visi klausimai IR įdėtos
+   visos kortelės (LL-17, LL-29), o spėjimas įrašomas pirma ir
+   palyginamas su tuo, ką vaikas rado (LL-15, T5.1). */
+
+const kptStem = (s) => String(s ?? "").toLowerCase().trim().replace(/^[„"']+|[.,!?;:„"']+$/g, "").slice(0, 6);
+
+const kasParasytaTekste = {
+  mount({ stage, controls, api, config }) {
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const title = String(config.title ?? "").trim();
+    const noLine = String(config.noLine ?? "").trim();
+    const lines = (Array.isArray(config.lines) ? config.lines : [])
+      .filter((l) => l && String(l.text ?? "").trim())
+      .map((l) => ({ id: String(l.id ?? ""), text: String(l.text).trim() }));
+    const questions = (Array.isArray(config.questions) ? config.questions : [])
+      .filter((q) => q && q.id && String(q.label ?? "").trim() && String(q.quote ?? "").trim());
+    const cards = (Array.isArray(config.cards) ? config.cards : [])
+      .filter((c) => c && c.id && String(c.text ?? "").trim());
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const say = (k, fallback = "") => String(S[k] ?? fallback).trim();
+
+    /* Kortelė be `answers` ir be `absent` negali įrodyti, kad neatsako —
+       todėl tokia konfigūracija atmetama, o ne piešiama (LL-37). */
+    const cardsOk = cards.every((c) => (c.answers === null || c.answers === undefined
+      ? Array.isArray(c.absent) && c.absent.length > 0
+      : questions.some((q) => q.id === c.answers)));
+    const valid = lines.length >= 2 && questions.length >= 2 && cards.length >= 1
+      && noLine && say("predict") && cardsOk;
+
+    if (!valid) {
+      console.error("[kas-parasyta-tekste] reikia „noLine“, bent 2 sakinių, 2 klausimų su „label“ ir „quote“ bei kortelių su „answers“ arba „absent“", config);
+      stage.innerHTML = `<p class="error-box">Teksto duomenys nesuderinti.</p>`;
+      controls.innerHTML = "";
+      api.readout("Teksto duomenys nesuderinti.");
+      note("");
+      return () => {};
+    }
+
+    const byCard = new Map(cards.map((c) => [c.id, c]));
+    const baseUnanswered = questions.filter((q) => !q.control).length;
+    const CARD_AT = Math.min(2, lines.length);   // kortelė įsiterpia po antro sakinio
+
+    let prediction = null;      // "all" | "notAll" | null
+    let selected = null;        // klausimo id
+    const marks = new Map();    // klausimo id -> "found" | "nothing"
+    const checked = new Set();  // `${qid}:${lineIdx}` — sakiniai, kuriuos vaikas jau tikrino
+    const usedCards = new Set();
+    let placed = null;          // kortelės id, kuri šiuo metu tekste
+    let compared = false;
+    let reported = false;
+    /* Pastabos buferis. Palyginimas su spėjimu ir pabaigos sakinys atsiranda
+       tame pačiame žingsnyje, o `note()` perrašo visą eilutę. Be buferio
+       antrasis kvietimas nutrintų pirmąjį — taip pranykdavo būtent tas
+       Grįžtamasis ryšys, dėl kurio spėjimas ir buvo įrašytas (LL-230). */
+    let noteBuf = [];
+    function note(text) {
+      noteBuf = [String(text ?? "").trim()].filter(Boolean);
+      api.note(noteBuf.join(" "));
+    }
+    function addNote(text) {
+      const t = String(text ?? "").trim();
+      if (!t || noteBuf.includes(t)) return;
+      noteBuf.push(t);
+      api.note(noteBuf.join(" "));
+    }
+
+    const shownLines = () => {
+      const out = lines.map((l) => ({ ...l, kind: "base" }));
+      if (placed && byCard.has(placed)) {
+        out.splice(CARD_AT, 0, { id: `card:${placed}`, text: byCard.get(placed).text, kind: "card" });
+      }
+      return out;
+    };
+
+    /* Atsakymas išvedamas iš DABARTINĖS būsenos: kontrolinis klausimas
+       atsakomas visada, kitas — tik tada, kai tekste yra jį atsakanti kortelė. */
+    const answered = (q) => Boolean(q.control) || Boolean(placed && byCard.get(placed) && byCard.get(placed).answers === q.id);
+
+    const contains = (lineText, q) => lineText.toLowerCase().includes(kptStem(q.quote));
+
+    function paint(focus) {
+      const rows = shownLines();
+      stage.innerHTML = `
+        <div style="width:100%;min-width:0;max-width:min(40rem, 100%);display:grid;gap:.6rem">
+          <p id="kpt-predict" style="margin:0;text-align:center;font-family:var(--font-head);font-weight:900;font-size:16px;line-height:1.3;overflow-wrap:anywhere">${esc(say("predict"))}</p>
+          <div id="kpt-guess" role="group" aria-label="Tavo spėjimas" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap"></div>
+          <div style="border:3px solid var(--line);border-radius:var(--r-m);background:#fffdf6;padding:.6rem .6rem .5rem">
+            ${title ? `<p style="margin:0 0 .4rem;text-align:center;font-family:var(--font-head);font-weight:900;letter-spacing:.04em;font-size:14px;text-transform:uppercase;color:var(--ink-soft);overflow-wrap:anywhere">${esc(title)}</p>` : ""}
+            <div id="kpt-lines" role="group" aria-label="Teksto sakiniai" style="display:grid;gap:.4rem"></div>
+          </div>
+          <div id="kpt-ask" role="group" aria-label="Klausimai" style="display:grid;gap:.4rem"></div>
+          <button class="btn secondary" id="kpt-nothing" type="button" style="min-height:52px;font-size:16px;width:100%;overflow-wrap:anywhere">${esc(noLine)}</button>
+        </div>`;
+
+      controls.innerHTML = `
+        <div style="display:grid;gap:.5rem;width:100%;min-width:0">
+          <p style="margin:0;text-align:center;font-size:16px;color:var(--ink-soft)">Kortelės į tekstą</p>
+          <div id="kpt-cards" role="group" aria-label="Kortelės" style="display:grid;gap:.5rem"></div>
+        </div>
+        <button class="btn secondary" id="kpt-again" type="button">Iš naujo</button>`;
+
+      paintGuess();
+      paintLines(rows);
+      paintQuestions();
+      paintCards();
+      controls.querySelector("#kpt-again").addEventListener("click", reset);
+      stage.querySelector("#kpt-nothing").addEventListener("click", onNothing);
+      restoreFocus(focus);
+    }
+
+    function paintGuess() {
+      const wrap = stage.querySelector("#kpt-guess");
+      if (!wrap) return;
+      const opts = [["all", say("allYes", "Į visus klausimus")], ["notAll", say("allNo", "Ne į visus")]];
+      wrap.innerHTML = opts.map(([key, label]) => `
+        <button class="btn ${prediction === key ? "" : "secondary"}" type="button" data-guess="${key}"
+          aria-pressed="${prediction === key ? "true" : "false"}"
+          style="min-height:52px;font-size:16px;overflow-wrap:anywhere">${esc(label)}</button>`).join("");
+      wrap.querySelectorAll("[data-guess]").forEach((b) => {
+        b.addEventListener("click", () => {
+          prediction = b.dataset.guess;
+          paintGuess();
+          api.readout(String(prediction === "all" ? say("allYes") : say("allNo")));
+          note(String(say("start")));
+          const first = stage.querySelector("#kpt-ask [data-q]");
+          if (first && typeof first.focus === "function") first.focus({ preventScroll: true });
+        });
+      });
+    }
+
+    function paintLines(rows) {
+      const wrap = stage.querySelector("#kpt-lines");
+      wrap.innerHTML = rows.map((l, i) => {
+        const q = questions.find((x) => x.id === selected);
+        const tried = q ? checked.has(`${q.id}:${l.id}`) : false;
+        const found = q && marks.get(q.id) === "found" && contains(l.text, q);
+        const mark = l.kind === "card" ? "✚ " : "";
+        return `
+        <button class="btn secondary" type="button" data-line="${esc(l.id)}"
+          aria-label="Sakinys ${i + 1}: ${esc(l.text)}${l.kind === "card" ? " (kortelė)" : ""}"
+          style="display:block;width:100%;min-height:48px;text-align:left;padding:.5rem .65rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere;font-size:16px;${found ? "box-shadow:inset 0 0 0 4px var(--ok);" : ""}${tried && !found ? "border-style:dashed;" : ""}">
+          <span aria-hidden="true" style="display:inline-block;margin-right:.4rem;font-weight:900;color:var(--ink-soft)">${i + 1}</span>${mark}${esc(l.text)}
+        </button>`;
+      }).join("");
+      wrap.querySelectorAll("[data-line]").forEach((b) => {
+        b.addEventListener("click", () => onLine(b.dataset.line));
+      });
+    }
+
+    function paintQuestions() {
+      const wrap = stage.querySelector("#kpt-ask");
+      wrap.innerHTML = questions.map((q) => {
+        const m = marks.get(q.id);
+        const tag = m === "found" ? "✓" : (m === "nothing" ? "–" : "");
+        return `
+        <button class="btn ${selected === q.id ? "" : "secondary"}" type="button" data-q="${esc(q.id)}"
+          aria-pressed="${selected === q.id ? "true" : "false"}"
+          aria-label="Klausimas: ${esc(q.label)}${m === "found" ? ", atsakyta" : m === "nothing" ? ", tekstas neatsako" : ""}"
+          style="display:block;width:100%;min-height:48px;text-align:left;padding:.5rem .65rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere;font-size:16px">
+          <span aria-hidden="true" style="font-weight:900;margin-right:.35rem">${tag}</span>${esc(q.label)}
+        </button>`;
+      }).join("");
+      wrap.querySelectorAll("[data-q]").forEach((b) => {
+        b.addEventListener("click", () => selectQuestion(b.dataset.q));
+      });
+    }
+
+    function paintCards() {
+      const wrap = controls.querySelector("#kpt-cards");
+      wrap.innerHTML = cards.map((c) => `
+        <button class="btn ${placed === c.id ? "" : "secondary"}" type="button" data-card="${esc(c.id)}"
+          aria-pressed="${placed === c.id ? "true" : "false"}"
+          style="min-height:56px;text-align:left;padding:.55rem .65rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere;font-size:16px">${esc(c.text)}</button>`).join("");
+      wrap.querySelectorAll("[data-card]").forEach((b) => {
+        b.addEventListener("click", () => onCard(b.dataset.card));
+      });
+    }
+
+    function restoreFocus(sel) {
+      if (!sel) return;
+      const el = stage.querySelector(sel) || controls.querySelector(sel);
+      if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
+    }
+
+    /* Fokusas po veiksmo grįžta į TĄ PATĮ klausimą, o ne į pirmą sąraše —
+       kitaip vaikas, atsakęs į trečią klausimą, atsiduria prie pirmo ir
+       negali suprasti, kur jis yra (LL-32). */
+    function focusQ(qid) {
+      const el = stage.querySelector(`#kpt-ask [data-q="${CSS.escape(qid)}"]`);
+      if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
+    }
+
+    function selectQuestion(qid) {
+      if (!prediction) {
+        note(String(say("start")));
+        api.readout(String(say("predict")));
+        return;
+      }
+      selected = qid;
+      const q = questions.find((x) => x.id === qid);
+      paint();
+      focusQ(qid);
+      api.readout(q.label);
+      api.speak(q.label, { rate: .85 });
+      note(marks.has(qid) ? String(say("same")) : "Perskaityk visus sakinius ir spausk tą, kuris atsako.");
+    }
+
+    function onLine(lineId) {
+      if (!selected) {
+        note("Pirma pasirink klausimą.");
+        const first = stage.querySelector("#kpt-ask [data-q]");
+        if (first && typeof first.focus === "function") first.focus({ preventScroll: true });
+        return;
+      }
+      const q = questions.find((x) => x.id === selected);
+      if (!q) return;
+      if (marks.has(q.id)) {
+        note("Šis klausimas jau peržiūrėtas. Pasirink kitą.");
+        return;
+      }
+      const row = shownLines().find((l) => l.id === lineId);
+      if (!row) return;
+      checked.add(`${q.id}:${lineId}`);
+
+      if (answered(q) && contains(row.text, q)) {
+        marks.set(q.id, "found");
+        selected = null;
+        paint();
+        focusQ(q.id);
+        const tail = compareSuffix();
+        api.readout(`${say("found")} „${q.quote}“${tail}`);
+        if (!tail) note("Atsakymas yra sakinyje, ne galvoje.");
+        announceDone();
+        return;
+      }
+
+      const all = shownLines().every((l) => checked.has(`${q.id}:${l.id}`));
+      paint();
+      const same = stage.querySelector(`#kpt-lines [data-line="${CSS.escape(lineId)}"]`);
+      if (same && typeof same.focus === "function") same.focus({ preventScroll: true });
+      if (all) {
+        note("Peržiūrėjai visus sakinius. Jei atsakymo nėra, pasakyk: tekstas jo nesako.");
+        api.readout(String(say("notHere")));
+      } else {
+        note(String(say("notHere")));
+        api.readout(String(say("notHere")));
+      }
+    }
+
+    function onNothing() {
+      if (!selected) {
+        note("Pirma pasirink klausimą.");
+        const first = stage.querySelector("#kpt-ask [data-q]");
+        if (first && typeof first.focus === "function") first.focus({ preventScroll: true });
+        return;
+      }
+      const q = questions.find((x) => x.id === selected);
+      if (!q) return;
+      if (marks.has(q.id)) {
+        note("Šis klausimas jau peržiūrėtas. Pasirink kitą.");
+        return;
+      }
+      if (answered(q)) {
+        /* Ne bauda: tas pats sakinys, kurį vaikas palietė, paaiškinamas dar
+           kartą (LL-33). Tekstas lieka ekrane, tad atsakymą galima rasti. */
+        api.readout("Vienas sakinys vis dėlto atsako į šį klausimą.");
+        note("Perskaityk sakinius dar kartą. Vienas jų atsako.");
+        return;
+      }
+      marks.set(q.id, "nothing");
+      selected = null;
+      paint();
+      focusQ(q.id);
+      const tail = compareSuffix();
+      api.readout(`${String(say("nothing"))}${tail}`);
+      if (!tail) note("Tekstas to nesako. Tai irgi atsakymas.");
+      announceDone();
+    }
+
+    function onCard(cardId) {
+      const card = byCard.get(cardId);
+      if (!card) return;
+      placed = placed === cardId ? null : cardId;
+      if (placed) usedCards.add(cardId);
+      /* Žymos perskaičiuojamos pagal DABARTINĮ tekstą. Anksčiau „tekstas
+         neatsako“ likdavo net įdėjus kortelę, kuri būtent tą klausimą
+         atsako: vaikas matė praeities būseną, o ne tai, kas dabar parašyta
+         (LL-17). Rasta ir rasta lieka, nes kortelės įdėjimas nekeičia
+         bazinių sakinių; neigiama žyma atšaukiama, kai klausimas tapo
+         atsakomas. */
+      for (const q of questions) {
+        if (marks.get(q.id) === "nothing" && answered(q)) {
+          marks.delete(q.id);
+          for (const key of [...checked]) if (key.startsWith(`${q.id}:`)) checked.delete(key);
+        }
+      }
+      const answersTo = placed ? questions.find((q) => q.id === card.answers) : null;
+      paint();
+      const again = controls.querySelector(`#kpt-cards [data-card="${CSS.escape(cardId)}"]`);
+      if (again && typeof again.focus === "function") again.focus({ preventScroll: true });
+      api.readout(String(say("inserted")));
+      note(placed
+        ? (answersTo
+          ? `${say("inserted")} Tekstas dabar sako: ${card.text}`
+          : "Kortelė tekste yra, bet nė vieno klausimo ji neatsako.")
+        : "Kortelė išimta. Tekstas liko toks, koks buvo be jos.");
+      announceDone();
+    }
+
+    /* Palyginimas su spėjimu — vieną kartą, kai peržiūrėti VISI ne kontroliniai
+       klausimai. Grąžina PRIEDĄ tai pačiai eilutei, o ne atskirą tekstą: jei
+       palyginimas rašomas atskiru kvietimu, jis užrašo ką tik rastą atsakymą ir
+       vaikas nebesupranta, ką pasiekė (LL-230 — du kanalai, kurių sutapimo
+       niekas neligina). Skaičius skaičiuojamas iš config, tad nepersensta
+       (LL-21). */
+    function compareSuffix() {
+      if (compared || !prediction) return "";
+      const open = questions.filter((q) => !q.control);
+      if (!open.every((q) => marks.has(q.id))) return "";
+      compared = true;
+      const right = prediction === "notAll";
+      /* Skaičius skaičiuojamas iš config, o ne įrašytas sakinyje: jei
+         `sim.config` turės tris ne kontrolinius klausimus, sakinys su
+         įrašytu „du“ meluotų (LL-21). Todėl `sentences` neturi skaičiaus,
+         o jį prideda ši eilutė. */
+      const words = ["", "Vienas", "Du", "Trys", "Keturi", "Penki"];
+      const count = words[open.length] || String(open.length);
+      /* Pastaba PERRAŠOMA, o ne papildoma: prieš tai ten stovėjo nurodymas
+         „perskaityk sakinius“, kuris šiuo metu jau atliktas. Palyginimas yra
+         vienintelis to žingsnio turinys — kitaip vaikas skaito du skirtingus
+         sakinius apie tą patį veiksmą (LL-230). */
+      note(`${count} ${open.length === 1 ? "klausimas liko" : "klausimai liko"} be atsakymo.`);
+      return ` ${String(right ? say("rightPred") : say("wrongPred"))}`;
+    }
+
+    /* Pažanga žymima vieną kartą, kai peržiūrėti VISI klausimai IR įdėtos
+       VISOS kortelės (LL-17, LL-29). Didelės eilutės NEperrašo: joje turi likti
+       tai, ką vaikas ką tik rado — „baigta“ ten užgožtų atsakymą ir vaikas
+       pamatytų rezultatą vietoj įrodymo (LL-230). Todėl baigtis pasakoma
+       pastaboje, o pažanga įrašoma tyliai. */
+    function announceDone() {
+      if (reported) return;
+      const allSeen = questions.every((q) => marks.has(q.id));
+      const allCards = cards.every((c) => usedCards.has(c.id));
+      if (!allSeen || !allCards) return;
+      reported = true;
+      api.progress({ questions: questions.length, cards: cards.length });
+      addNote(String(say("done")));
+    }
+
+    function reset() {
+      prediction = null;
+      selected = null;
+      marks.clear();
+      checked.clear();
+      usedCards.clear();
+      placed = null;
+      compared = false;
+      paint();
+      const g = stage.querySelector("#kpt-guess [data-guess]");
+      if (g && typeof g.focus === "function") g.focus({ preventScroll: true });
+      api.readout(String(say("again")));
+      note(String(say("start")));
+    }
+
+    paint();
+    api.readout(String(say("predict")));
+    note(String(say("start")));
+    api.speak(String(say("predict")), { rate: .85 });
+    return () => {};
+  },
+};
+
 export const SIMS = {
+  "kas-parasyta-tekste": kasParasytaTekste,
   "garso-vieta": garsoVieta,
   "garso-raides": garsoRaides,
   "skiemenu-jungimas": skiemenuJungimas,

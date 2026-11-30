@@ -1,0 +1,203 @@
+{
+  "id": "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
+  "grade": 1,
+  "strand": "lietuviu-kalba",
+  "title": "Tekstas atsako ne į visus klausimus",
+  "subtitle": "Atsakymą randi ten, kur parašyta. Ko nėra, to nesakai",
+  "minutes": 9,
+  "outcomes": [
+    "Randu sakinyje parašytą atsakymą ir parodau jį pirštu.",
+    "Sakau „tekstas to nesako“, kai peržiūrėjau visus sakinius.",
+    "Atskiriu sakinį, kuriame minimas žmogus, nuo sakinio, kuris atsako."
+  ],
+  "concept": {
+    "title": "Tekstas liudija, o ne žino viską",
+    "big_idea": "Tekstas atsako tik į tai, kas jame parašyta. Jei atsakymo nėra, sakai: tekstas to nesako.",
+    "steps": [
+      "Perskaityk klausimą ir pasakyk, ko ieškai.",
+      "Perskaityk visus sakinius iš eilės.",
+      "Rask sakinį, kuriame parašyta tai, ko klausia.",
+      "Jei neradai, pasakyk: tekstas to nesako."
+    ],
+    "example": "Klausimas „Kaip vadinosi Tomo draugas?“ lieka be atsakymo. Klausimas „Iš ko jie padarė seniui nosį?“ turi atsakymą: morka."
+  },
+  "sim": {
+    "component": "kas-parasyta-tekste",
+    "config": {
+      "title": "Sniego senis",
+      "noLine": "Tekstas to nesako",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "Po pietų Tomas išėjo į kiemą."
+        },
+        {
+          "id": "l2",
+          "text": "Kieme jis su draugu statė sniego senį."
+        },
+        {
+          "id": "l3",
+          "text": "Seniui jie padarė nosį iš morkos."
+        },
+        {
+          "id": "l4",
+          "text": "Paskui berniukai nubėgo namo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "kada",
+          "label": "Kada Tomas išėjo į kiemą?",
+          "control": true,
+          "quote": "Po pietų"
+        },
+        {
+          "id": "vardas",
+          "label": "Kaip vadinosi Tomo draugas?",
+          "control": false,
+          "quote": "Jokūbas"
+        },
+        {
+          "id": "metai",
+          "label": "Kiek metų Tomui?",
+          "control": false,
+          "quote": "septyneri"
+        },
+        {
+          "id": "nosis",
+          "label": "Iš ko jie padarė seniui nosį?",
+          "control": true,
+          "quote": "morkos"
+        }
+      ],
+      "cards": [
+        {
+          "id": "vardas",
+          "text": "Kieme jis statė senį su draugu vardu Jokūbas.",
+          "mentions": "draugu",
+          "answers": "vardas"
+        },
+        {
+          "id": "amzius",
+          "text": "Tomui septyneri metai.",
+          "mentions": "Tomui",
+          "answers": "metai"
+        },
+        {
+          "id": "spalva",
+          "text": "Tomo striukė buvo mėlyna.",
+          "mentions": "Tomo",
+          "answers": null,
+          "absent": [
+            "vardu",
+            "vardas",
+            "septyneri",
+            "metų"
+          ]
+        }
+      ],
+      "sentences": {
+        "start": "Pirma spėk. Tada rinkis klausimą.",
+        "predict": "Ar šis tekstas atsakys į visus klausimus?",
+        "allYes": "Į visus klausimus",
+        "allNo": "Ne į visus",
+        "found": "Štai kur tai parašyta:",
+        "notHere": "Šiame sakinyje atsakymo nėra.",
+        "nothing": "Nė vienas sakinys to nepasako.",
+        "same": "Šis klausimas jau peržiūrėtas.",
+        "rightPred": "Taip ir yra.",
+        "wrongPred": "Tu sakei, kad į visus.",
+        "inserted": "Kortelė įdėta. Pažiūrėk, ar klausimas dabar atsakomas.",
+        "done": "Peržiūrėjai visus klausimus ir visas korteles.",
+        "again": "Pradedam iš naujo. Tas pats tekstas."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Tekstas: „Rytą Ilzė padėjo močiutei virtuvėje. Jiedvi kepė obuolių pyragą. Pyragas iškepė prieš pietus.“ Ką jos kepė?",
+      "options": [
+        "Pyragą",
+        "Sriubą",
+        "Tekstas to nesako"
+      ],
+      "answer": 0,
+      "hint": "Perskaityk sakinį apie darbą virtuvėje ir pažiūrėk, kas ten pavadinta.",
+      "why": "Antrame sakinyje parašyta, kad jos kepė obuolių pyragą.",
+      "optional": false
+    },
+    {
+      "q": "Tas pats tekstas. Kiek obuolių buvo pyrage?",
+      "options": [
+        "Tris obuolius",
+        "Daug obuolių",
+        "Tekstas to nesako"
+      ],
+      "answer": 2,
+      "hint": "Ar kuriame nors sakinyje yra skaičius apie obuolius?",
+      "why": "Tekstas pasako, kad pyragas obuolių, bet kiek jų, neparašyta.",
+      "optional": false
+    },
+    {
+      "q": "Tekstas: „Vaidas turi dviratį. Dviratis raudonas. Vaidas juo važiuoja į treniruotę.“ Kokio amžiaus Vaidas?",
+      "options": [
+        "Tekstas to nesako",
+        "Septynerių metų",
+        "Dvylikos metų"
+      ],
+      "answer": 0,
+      "hint": "Ar sakinyje yra skaičius, kuris pasakytų amžių?",
+      "why": "Tekste yra dviratis ir treniruotė, o amžiaus nėra.",
+      "optional": false
+    },
+    {
+      "q": "Tekste parašyta, kad berniukas turi dvi kates. Brolis sako, kad yra ir šuo. Kuo remtis?",
+      "options": [
+        "Tuo, ką sako brolis",
+        "Tuo, kas parašyta tekste",
+        "Tuo, ką žinome apie kates"
+      ],
+      "answer": 1,
+      "hint": "Kas parašyta, o kas tik pasakyta?",
+      "why": "Tekstas apie šunį nepasako, todėl remtis galima tik tekstu.",
+      "optional": false
+    },
+    {
+      "q": "Tekstas: „Boružė ropojo lapu. Boružė turėjo septynis taškus.“ Kur boružė įlipo?",
+      "options": [
+        "Į lapą",
+        "Nieko nepasakyta",
+        "Į gėlę"
+      ],
+      "answer": 1,
+      "hint": "Ar sakinys pasako, kad ji kur nors įlipo?",
+      "why": "Sakinys sako, kad ji ropojo lapu. Kad įlipo, neparašyta.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip supratai, kad tekstas ko nors nepasako? Pasakyk, ką darei su akimis.",
+  "teacher": {
+    "goal": "Skaitymo sritis B.1.2 (slenkstinis B.1.2.1 „randa tekste bent dalį aiškiai pateiktos informacijos“, patenkinamas B.1.2.2 „randa tekste aiškiai pateiktą informaciją“). Vaikas mokosi atskirti du dalykus: kad klausime minimas daiktas dar nereiškia, jog tekste yra atsakymas, ir kad „tekstas to nesako“ yra toks pat atsakymas kaip ir rastas sakinys.",
+    "prompt": "Ar šis klausimas turi atsakymą tekste? Kuriame sakinyje jis parašytas, o kurio klausimo niekur nėra?",
+    "offline": "Užrašykite ant keturių popieriaus juostelių keturis sakinius apie vieną įvykį. Užduokite klausimą, į kurį vienas sakinys atsako, ir leiskite vaikui uždėti pirštą ant tos juostelės. Tada užduokite klausimą, į kurį neatsako nė viena juostelė, ir duokite tuščią kortelę su užrašu „Neparašyta“. Vaikas peržiūri juosteles po vieną ir padeda tuščią kortelę gale. Po to paslėpkite po viena juostele naują sakinį ir paklauskite, ar klausimas dabar atsakomas.",
+    "misconceptions": [
+      "„Jei klausia, vadinasi, tekste atsakymas yra.“ Programoje buvę teksto užduotys visada turėjo atsakymą, todėl ši taisyklė atsirado iš patirties, ne iš teksto. Modelyje du klausimai lieka be atsakymo, ir tai parodoma peržiūrėjus visus sakinius.",
+      "„Sakinys, kuriame minimas tas pats žmogus, yra atsakymas.“ Kortelė „Tomo striukė buvo mėlyna“ mini Tomą, bet nė vieno klausimo neatsako; vaikas įkiša kortelę ir pamato, kad atsakymas nepasirodė.",
+      "„Kai tekste nėra, reikia spėti iš to, ką žinau.“ Trečias variantas „Tekstas to nesako“ yra lygiavertis, o ne baudžiamas; užduotis 4 klausia ne „kas teisus“, o „kuo remtis“."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, B.1.2.1 (slenkstinis): „Skaito nedidelės apimties tekstus, randa tekste bent dalį aiškiai pateiktos informacijos“ (sources/pradinio-bp-rekomendacijos-2024.txt:32449–32452).",
+    "Ten pat, B.1.2.2 (patenkinamas): „Skaito savo poreikius ir galimybes atitinkančius tekstus, randa tekste aiškiai pateiktą informaciją“ (sources/pradinio-bp-rekomendacijos-2024.txt:32463–32467).",
+    "Lietuvių kalbos ir literatūros bendroji programa (2022), 1 klasė, skaitymo sritis B.1.2.",
+    "Markman, E. M. (1979). Realizing that you don't understand: Elementary school children's awareness of inconsistencies. Child Development, 50(3), 643–655. https://doi.org/10.2307/1128929 — prieštaravimo pastebėjimas nėra savaiminis: reikia užkoduoti abi dalis ir palyginti, todėl modelis duoda veiksmą, o ne prašo „atkreipti dėmesį“.",
+    "Cain, K., & Oakhill, J. V. (1999). Inference making ability and its relation to comprehension failure in young children. Reading and Writing, 11, 489–503. https://doi.org/10.1023/A:1008084120205 — tiesioginius klausimus pirmokai atsako gerai, išvados klausimus — ne, todėl modulis lieka ties tiesiogine informacija ir neigiamu atveju.",
+    "Barnes, M. A., Dennis, M., & Haefele-Kalvaitis, J. (1996). The effects of knowledge availability and knowledge accessibility on coherence and elaborative inferencing in children from six to fifteen years of age. Journal of Experimental Child Psychology, 61(3), 216–241. https://doi.org/10.1006/jecp.1996.0015 — vaikai atsakymą ima iš lengviau pasiekiamų žinių, o ne iš teksto, todėl spėjimas lyginamas su tekstu, ne su atmintimi."
+  ],
+  "svietimas1": [
+    "1 žingsnis — viena didelė idėja: atsakymas yra tik tai, kas parašyta; ko tekste nėra, to nesakai (T1.1, T1.2).",
+    "3 žingsnis — spėjimas įrašomas pirma ir parodomas greta to, ką vaikas rado, o ne po to, kai rezultatas žinomas (T3.1, T5.1).",
+    "3 žingsnis — netinkamas pasirinkimas neįskaitomas ir nebaudžiamas: tekstas lieka ekrane, kortelę galima keisti be galo (T3.2, P3).",
+    "8 žingsnis — veikla be ekrano su keturiomis popieriaus juostelėmis ir tuščia kortele „Neparašyta“ (T8.3)."
+  ]
+}

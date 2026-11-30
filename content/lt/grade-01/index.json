@@ -140,6 +140,14 @@
           "file": "grade-01/lietuviu-kalba/18-garso-vieta.json",
           "minutes": 9,
           "sim": "garso-vieta"
+        },
+        {
+          "id": "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
+          "title": "Tekstas atsako ne į visus klausimus",
+          "subtitle": "Atsakymą randi ten, kur parašyta. Ko nėra, to nesakai",
+          "file": "grade-01/lietuviu-kalba/19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json",
+          "minutes": 9,
+          "sim": "kas-parasyta-tekste"
         }
       ]
     },

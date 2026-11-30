@@ -755,6 +755,10 @@
   "n": "n/e7b63df02068ca08-df469c51.mp3",
   "s": "s/e7b63df02068ca08-ccc57476.mp3"
  },
+ "Ar šis tekstas atsakys į visus klausimus?": {
+  "n": "n/2c4b583e012b465e-ebd4f871.mp3",
+  "s": "s/2c4b583e012b465e-990df735.mp3"
+ },
  "Ar šis ėjimas baigsis saugiai?": {
   "n": "n/ed482fbd6864674f-732c4efa.mp3",
   "s": "s/ed482fbd6864674f-f12e5241.mp3"
@@ -1719,6 +1723,10 @@
   "n": "n/9e60165006948279-94496dcf.mp3",
   "s": "s/9e60165006948279-245eb87a.mp3"
  },
+ "Iš ko jie padarė seniui nosį?": {
+  "n": "n/f3c4418665dd8f93-00c54622.mp3",
+  "s": "s/f3c4418665dd8f93-4599a226.mp3"
+ },
  "Iš ko padaryta stiklinė?": {
   "n": "n/5c43be036cb0f5d4-99a7f5dd.mp3",
   "s": "s/5c43be036cb0f5d4-3b834c8e.mp3"
@@ -1867,6 +1875,10 @@
   "n": "n/86be9a55762d316a-5317057b.mp3",
   "s": "s/86be9a55762d316a-9982aa77.mp3"
  },
+ "Kada Tomas išėjo į kiemą?": {
+  "n": "n/b7f9a652d442c94a-b50ce7c0.mp3",
+  "s": "s/b7f9a652d442c94a-9b4521ba.mp3"
+ },
  "Kada nors? Tai ne šiandien. Nežinau, kada ateiti.": {
   "n": "n/f75f8908490212af-b716348b.mp3",
   "s": "s/f75f8908490212af-3fe39059.mp3"
@@ -1882,6 +1894,10 @@
  "Kaimo šventė": {
   "n": "n/1ce73d2630332022-b05b7a80.mp3",
   "s": "s/1ce73d2630332022-ed8a9f61.mp3"
+ },
+ "Kaip vadinosi Tomo draugas?": {
+  "n": "n/074777154d6c03b6-4480665a.mp3",
+  "s": "s/074777154d6c03b6-aae6ad14.mp3"
  },
  "Kairys": {
   "n": "n/08fb4f03cd1bff19-598065e4.mp3",
@@ -2082,6 +2098,10 @@
  "Kiek dėmių trūksta iki dešimties?": {
   "n": "n/bf34b68515d8a369-20bfcf55.mp3",
   "s": "s/bf34b68515d8a369-f0ddec9a.mp3"
+ },
+ "Kiek metų Tomui?": {
+  "n": "n/0da4a1e2b7248283-3643ee15.mp3",
+  "s": "s/0da4a1e2b7248283-b52ccbf8.mp3"
  },
  "Kiek monetų ir banknotų prireiks? Pasakyk spėjimą.": {
   "n": "n/b2cf869590b9446d-61101fba.mp3",
@@ -2286,6 +2306,10 @@
  "Kortelė pasako taisyklę.": {
   "n": "n/be3e3477d0727a8a-6b6ddb3b.mp3",
   "s": "s/be3e3477d0727a8a-8b93b87b.mp3"
+ },
+ "Kortelė įdėta. Pažiūrėk, ar klausimas dabar atsakomas.": {
+  "n": "n/912e7478995265cf-6d062160.mp3",
+  "s": "s/912e7478995265cf-fb23bc9e.mp3"
  },
  "Kreidelė. Labai stora linija.": {
   "n": "n/00f8e1822fbf1cb9-16d802ec.mp3",
@@ -2847,6 +2871,10 @@
   "n": "n/38cebf4836a918cb-65706811.mp3",
   "s": "s/38cebf4836a918cb-7211c8dd.mp3"
  },
+ "Ne į visus": {
+  "n": "n/d7b20fbfd20ec9c4-2b428938.mp3",
+  "s": "s/d7b20fbfd20ec9c4-a7aef0f1.mp3"
+ },
  "Ne šitaip. Pagalvok, kas šiam gyvūnui duoda maistą.": {
   "n": "n/beb4970f59e8dc3c-a6653abf.mp3",
   "s": "s/beb4970f59e8dc3c-5b3fa734.mp3"
@@ -2930,6 +2958,10 @@
  "Nė vienas nemoka visko. Kiekvienas moka ką nors.": {
   "n": "n/6cc3934585759eb0-a2c44787.mp3",
   "s": "s/6cc3934585759eb0-b0120c48.mp3"
+ },
+ "Nė vienas sakinys to nepasako.": {
+  "n": "n/5de1c752af6fec51-5628e6cc.mp3",
+  "s": "s/5de1c752af6fec51-47640501.mp3"
  },
  "Nė vieno laido. Kelias visai nutrūkęs.": {
   "n": "n/59d8042b3c1fd28c-3f002c4f.mp3",
@@ -3319,6 +3351,10 @@
   "n": "n/0fd3dedf58878dc2-16276493.mp3",
   "s": "s/0fd3dedf58878dc2-f9046277.mp3"
  },
+ "Peržiūrėjai visus klausimus ir visas korteles.": {
+  "n": "n/f3110ef8075993b4-aa87b01b.mp3",
+  "s": "s/f3110ef8075993b4-8cb87b50.mp3"
+ },
  "Peržiūrėjai visus žodžius. Viena pora sulimpa, kita ne.": {
   "n": "n/6c377b5b0499b6eb-d5842a27.mp3",
   "s": "s/6c377b5b0499b6eb-b20f0739.mp3"
@@ -3498,6 +3534,10 @@
  "Pirma spėk. Tada dėk ant svarstyklių.": {
   "n": "n/99bab1d18f71938b-bf127f46.mp3",
   "s": "s/99bab1d18f71938b-20a6908b.mp3"
+ },
+ "Pirma spėk. Tada rinkis klausimą.": {
+  "n": "n/58af89ab25a878c7-ee802349.mp3",
+  "s": "s/58af89ab25a878c7-1949a00c.mp3"
  },
  "Pirma spėk. Tada įjunk jungiklį.": {
   "n": "n/fe164bd6a1648cee-43918563.mp3",
@@ -3682,6 +3722,10 @@
  "Pradedam iš naujo. Tas pats sūris keturiose vietose.": {
   "n": "n/4ba000629b86347d-cd92e48e.mp3",
   "s": "s/4ba000629b86347d-6bb1f1b6.mp3"
+ },
+ "Pradedam iš naujo. Tas pats tekstas.": {
+  "n": "n/0ed18a91518daf25-2ec4c548.mp3",
+  "s": "s/0ed18a91518daf25-2b647d10.mp3"
  },
  "Pradedam iš naujo. Tie patys žodžiai.": {
   "n": "n/d481ca1880b5fa8f-ebe4ee5d.mp3",
@@ -4547,6 +4591,10 @@
   "n": "n/24f35faa30bbd472-f19af8db.mp3",
   "s": "s/24f35faa30bbd472-53e9058b.mp3"
  },
+ "Taip ir yra.": {
+  "n": "n/4eb57953fd4eb20c-a8845ce2.mp3",
+  "s": "s/4eb57953fd4eb20c-66da9138.mp3"
+ },
  "Taip ir yra: jie jaučiasi skirtingai.": {
   "n": "n/ba8cb74f673436c8-53fc588c.mp3",
   "s": "s/ba8cb74f673436c8-5c89699d.mp3"
@@ -4946,6 +4994,10 @@
  "Tu sakei, kad sunkesnė. Dabar pasverk.": {
   "n": "n/043eb145d38c5ca8-fc1c499c.mp3",
   "s": "s/043eb145d38c5ca8-e5e26ac3.mp3"
+ },
+ "Tu sakei, kad į visus.": {
+  "n": "n/f1de507a34e17da1-003752b8.mp3",
+  "s": "s/f1de507a34e17da1-082dcdaa.mp3"
  },
  "Tu spėjai daugiau. Gavosi tas pats skaičius.": {
   "n": "n/643aa4d3a401841d-0c5db8af.mp3",
@@ -5967,6 +6019,10 @@
   "n": "n/5b4f00cb074435a6-7ddbbbc1.mp3",
   "s": "s/5b4f00cb074435a6-202180ac.mp3"
  },
+ "Į visus klausimus": {
+  "n": "n/aa776ddca952ad17-3a410f8e.mp3",
+  "s": "s/aa776ddca952ad17-8c3fdeec.mp3"
+ },
  "Įdėklas": {
   "n": "n/0dc122424c37d3cf-3c5ebf6b.mp3",
   "s": "s/0dc122424c37d3cf-34fba1e4.mp3"
@@ -6087,6 +6143,10 @@
   "n": "n/14cb40d0bab43293-365a001c.mp3",
   "s": "s/14cb40d0bab43293-1eeaa38a.mp3"
  },
+ "Šiame sakinyje atsakymo nėra.": {
+  "n": "n/d934a5cdd4fbd5f5-7b15783d.mp3",
+  "s": "s/d934a5cdd4fbd5f5-12a0fa28.mp3"
+ },
  "Šiame įrenginyje garso groti nepavyko.": {
   "n": "n/4a9765d2028c9650-d277e61b.mp3",
   "s": "s/4a9765d2028c9650-aaf4740e.mp3"
@@ -6114,6 +6174,10 @@
  "Šis kamuoliukas jau turi numerį.": {
   "n": "n/cd1ff1efc238df1b-778ec704.mp3",
   "s": "s/cd1ff1efc238df1b-00c5c403.mp3"
+ },
+ "Šis klausimas jau peržiūrėtas.": {
+  "n": "n/028a9f29ff5c7216-cacdb0f9.mp3",
+  "s": "s/028a9f29ff5c7216-1baebdde.mp3"
  },
  "Šis langelis tuščias.": {
   "n": "n/1bdad69c0b55ae7f-eedac404.mp3",
@@ -6158,6 +6222,10 @@
  "Šokis": {
   "n": "n/b884c619db132783-3b869aac.mp3",
   "s": "s/b884c619db132783-d83b306a.mp3"
+ },
+ "Štai kur tai parašyta:": {
+  "n": "n/8eb090ae1035890f-74d0f841.mp3",
+  "s": "s/8eb090ae1035890f-0c5ca747.mp3"
  },
  "Šviesa dega. Pirštas dar laiko.": {
   "n": "n/c871f9fbbadcd21d-941ce0e4.mp3",

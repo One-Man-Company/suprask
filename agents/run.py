@@ -184,11 +184,22 @@ CREATION_TYPES = ("tema", "metodas")
 # `kritikas` (14:00) krisdavo į `kalbu-redaktorius` eilę (13:10, iki 4 modulių)
 # kiekvieną antradienį/penktadienį — 2 iš 7 paleidimų = 28 % jo darbo.
 #
-# Dabar laukiama tiek, kiek realiai gali trukti tai, ko laukiama: paprastas
-# rašymas — 900 s, o jei užraktą laiko EILĖS vaidmuo (jo paleidimai ilgi, bet
-# baigtiniai) — `LOCK_WAIT_QUEUE`. Skaičius paimtas su rezervu virš p95.
+# 2026-11-30 (#662) išmatuota, kad ir tos dvi statinės ribos pralaimi:
+# 41 iš 174 paleidimų (7 d.) vis dar baigėsi `skipped: lock`, o TIKRO laikytojo
+# pabaiga buvo pasiekiama per vid. 16 min po laukimo pradžios. Priežastis ne
+# per mažas skaičius, o tai, kad laukiama NE to, kas laiko užraktą: 900 s
+# biudžetas taikomas ir `publikavimo-agentui` (median 426 s), ir `kritikui`
+# (median 432 s, p90 4553 s). Be to, paėmęs užraktą laikytojas užrašo į
+# `runs.db` SAVO terminą — `started + ROLES[role]["timeout"]`, po kurio jis
+# būtinai baigsis. Todėl biudžetas skaičiuojamas iš laikytojo termino, o
+# statinės ribos lieka tik tam atvejui, kai laikytojo eilutės rasti nepavyksta.
 LOCK_WAIT_DEFAULT = 900
 LOCK_WAIT_QUEUE = 2700
+# Kiek vėliau nei laikytojo terminas dar verta laukti: laikytojas terminą
+# pasiekia retai (jis skirtas biudžetui, ne trukmei), todėl lubos yra
+# `HOLDER_DEADLINE_MAX`, o rezervas dengia commit'o + push'o likutį.
+HOLDER_DEADLINE_SLACK = 120
+HOLDER_DEADLINE_MAX = 7200
 
 # Kiek laiko žymė `agents/.wait.<role>` laikoma galiojančia. Žymė atnaujinama
 # kas 10 s, kol paleidimas laukia; pasenusi (lūžusio proceso) ignoruojama.
@@ -1720,6 +1731,34 @@ def role_wait_marker(role: str) -> Path:
     return AGENTS / f".wait.{role}"
 
 
+def holder_deadline_wait(role: str, now: dt.datetime | None = None) -> int | None:
+    """Kiek sekundžių verta laukti, kol `role` baigs SAVO darbą.
+
+    Laikytojas, ėmęs užraktą, iš karto įrašo į `runs.db` `started` eilutę, o jo
+    terminas yra `started + ROLES[role]["timeout"]` — po jo procesą žudo
+    systemd (`TimeoutStartSec`). Todėl laukti ilgiau nei terminas + rezervas
+    yra beprasmiška, o laukti trumpiau — tai prarasti savo langą (LL-10:
+    „skipped“ yra rezultatas, kurį vaidmuo gauna net nepradėjęs darbo).
+
+    Grąžina `None`, jei laikytojo eilutės rasti nepavyksta (tada galioja
+    statinės ribos). Gryna funkcija be šalutinio poveikio, kad zondas galėtų
+    išbandyti kiekvieną šaką be `runs.db`.
+    """
+    raw = db.running_since(role)
+    if not raw:
+        return None
+    try:
+        started = dt.datetime.fromisoformat(raw.replace(" ", "T"))
+    except ValueError:
+        return None
+    if started.tzinfo is None:
+        started = started.astimezone()
+    now = now or dt.datetime.now().astimezone()
+    deadline = started + dt.timedelta(seconds=int(ROLES[role]["timeout"]))
+    need = (deadline - now).total_seconds() + HOLDER_DEADLINE_SLACK
+    return max(0, min(int(need), HOLDER_DEADLINE_MAX))
+
+
 def lock_wait_budget(env_wait: str | None, holders: list[str], current: int) -> int:
     """Kiek sekundžių laukti užrakto, atsižvelgiant į tai, KAS jį laiko.
 
@@ -1727,12 +1766,22 @@ def lock_wait_budget(env_wait: str | None, holders: list[str], current: int) -> 
     „eilės laužiamas užraktas laikomas ilgiau“ turi turėti įrodymą, o ne likti
     docstringu (LL-36). `env_wait` visada laimi — rankinis paleidimas turi
     galėti nustatyti savo ribą.
+
+    Nuo #662 laukiama pagal laikytojo TERMINĄ, ne pagal statines ribas: kai
+    laikytojo eilutė `runs.db` randama, biudžetas yra „liko iki jo termino +
+    rezervas“ (lubos `HOLDER_DEADLINE_MAX`). Statinės ribos lieka atsargai,
+    kai eilutės nėra arba jų kelias nesutampa.
     """
     if env_wait:
         try:
             return int(env_wait)
         except ValueError:
             return current
+    for holder in holders:
+        if holder in ROLES:
+            need = holder_deadline_wait(holder)
+            if need is not None:
+                return max(current, need)
     if any(h in queue_roles() for h in holders):
         return max(current, LOCK_WAIT_QUEUE)
     return current

@@ -852,3 +852,55 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
     daugiaetapiai; **#42973** — `AGENTS.md` draudžiamas.
   - `content/`, `assets/js/sims/`, `agents/scope.json`, kitų vaidmenų failai —
     neliesti.
+
+## 2026-11-30 20:45
+- **Mačiau:** `system_report.py` (7 d., 174 paleidimai): 41 `skipped`, visi
+  `lock` — 16,8 h sienos laiko. Blogiausi: `programos-derintojas` 100 %
+  nenaudingų (2 paleidimai, abu `skipped: lock`), `tyrejas` 100 %, `leidejas`
+  43 %, `sistemos-architektas` 43 %, `metodininkas` 43 %. Priežastis ne
+  „per mažas biudžetas“: 41 iš 46 `skipped` įrašų būtų išgelbėti laukiant iki
+  TIKRO laikytojo pabaigos (vid. reikėjo dar 1128 s). `lock_wait_budget()`
+  laukė pagal statinį skaičių, priklausantį nuo laikytojo **tipo** (900 /
+  2700 s), o tas skaičius nieko nesako apie KONKRETŲ procesą: `kritikas` p90
+  4553 s, `publikavimo-agentas` median 426 s, bet abu gaudavo 900 s.
+- **Keičiau:**
+  - `agents/run.py` — nauja `holder_deadline_wait(role)`: laukiama iki
+    `started + ROLES[role]["timeout"]` + `HOLDER_DEADLINE_SLACK` (120 s), lubos
+    `HOLDER_DEADLINE_MAX` (7200 s). `lock_wait_budget()` klausia jos pirma;
+    statinės ribos lieka tik atsargai, kai laikytojo eilutės nėra.
+  - `agents/db.py` — `running_since(role)`: vienas SQL užklausimas, be kurio
+    laukiantysis neturėjo iš ko sužinoti laikytojo termino.
+  - `deploy/gen_timers.py` — `agent_service_timeout()` ima
+    `max(LOCK_WAIT_QUEUE, HOLDER_DEADLINE_MAX)`; be to systemd būtų žudęs
+    laukiantį procesą 864 s iki leistinos naujos lubos. Timer'iai
+    pergeneruoti ir įdiegti (`--install`, `daemon-reload`), `TimeoutStartSec`
+    15300 → 22200.
+  - `scripts/probe_lock_wait.py` — 16 → 23 lūkesčiai (Z17–Z21 + Z18b), Z1–Z4
+    izoliuoti nuo gyvos `runs.db`.
+  - `research/wiki/guidelines/pamokos.md` — LL-278 (278 įrašai).
+- **Kodėl:** `skipped: lock` yra paleidimas, kuris nepadarė nieko, tik laukė.
+  Statinis skaičius negali būti teisingas dviem skirtingiems laikytojams, kai
+  tikslus atsakymas jau įrašytas `runs.db` (`started` + `ROLES.timeout`).
+- **Patikra:** `probe_lock_wait.py` 23/23, rc 0, < 2 s. Neigiama kontrolė tame
+  pačiame procese su `git show HEAD:agents/run.py`: `kritikas` dirba 5 min →
+  senas 900 s, naujas 7200 s; prie termino likus 30 s → senas **0 s**, naujas
+  149 s. Modelis ant 41 realaus `skipped`: 41/41 išgelbėti (luba 7200 s).
+  `check_agents` rc 0 (1 įspėjimas buvo prieš); `check_lessons` 278;
+  `validate_content --grade 1 --strict` 0/0; `check_docs_facts` 0/0;
+  `check_ui` 0/0; visi 63 `probe_*.py` rc 0.
+- **Neišspręsta sąmoningai:**
+  - **Sistemos apkrova, ne tik laukimas** — 7 d. užimtumas 64 % (107,2 h iš
+    168 h), 2026-11-27 net 20,2 h/d. Net ir su nauja taisykle kai kurie
+    paleidimai liks `skipped`, jei grafikas gerokai sutampa; tai atskiras
+    darbas (grafikų tankinimas), o ne laukimo taisyklės taisymas.
+  - **#5342** (worktree izoliacija, 22 d.), **#56655** (`push_backlog()` be
+    vartų) — daugiaetapiai, neliesti.
+  - **#69436 / #69706** (`scripts/validate_content.py` rašybos sąrašas):
+    reikalauja kalbos šaltinio sprendimo, o `LITHUANIAN_CHARS` diakritikos
+    vartas reikalauja atskiro etapo (25 pranešimai turinyje, kuriuos reikia
+    peržiūrėti ranka) — sąmoningai neimta šiame paleidime, kad neįjungčiau
+    varto su klaidingu sąrašu.
+  - **#69172** (`el.hidden` nepaslepia `.btn`) — `check_ui.py` mano sritis,
+    bet reikia naršyklės matavimo; biudžetas skirtas šios dienos taisymui.
+  - **#69708** (`agents/scope.json`) — žmogaus sprendimas, draudžiamas.
+  - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.

@@ -145,6 +145,23 @@ def recent_runs(limit: int = 50, role: str | None = None) -> list[dict]:
         return [dict(r) for r in conn.execute(q, args)]
 
 
+def running_since(role: str) -> str | None:
+    """Kada PRASIDĖJO šiuo metu veikiantis `role` paleidimas (ISO) arba `None`.
+
+    Laukimo užraktui reikia ne „kiek trunka paprastai“, o „kada laikytojas
+    baigsis“: paleidėjas įrašo `started` eilutę su status `running`, o jo
+    terminas yra `started + ROLES[role]["timeout"]`. Be šios funkcijos
+    laukiantysis temo tik statines p95 ribas (#516), todėl tas pats 900 s
+    biudžetas gaudavo ir 400 s, ir 4600 s darbą.
+    """
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT started FROM runs WHERE role=? AND status='running' "
+            "ORDER BY id DESC LIMIT 1", (role,)
+        ).fetchone()
+    return (row["started"] if row else None)
+
+
 def role_stats() -> list[dict]:
     with connect() as conn:
         rows = conn.execute(

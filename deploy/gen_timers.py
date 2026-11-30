@@ -87,10 +87,17 @@ StandardError=journal
 
 
 def agent_service_timeout() -> int:
-    """`TimeoutStartSec` grafikos vaidmenims: ilgiausias biudžetas + laukimas."""
+    """`TimeoutStartSec` grafikos vaidmenims: ilgiausias biudžetas + laukimas.
+
+    Laukimo luba yra `HOLDER_DEADLINE_MAX` (#662): nuo tada, kai laukiama pagal
+    laikytojo TERMINĄ, o ne pagal statines p95 ribas, biudžetas gali būti
+    ilgesnis nei `LOCK_WAIT_QUEUE`. Jei šis skaičius atsiliktų, systemd nužudytų
+    laukiantį procesą likus kelioms minutėms iki užrakto — ir tai atrodytų kaip
+    naujas, nesuprantamas `timeout`.
+    """
     longest = max((int(c["timeout"]) for c in runner.ROLES.values() if not c.get("queue")),
                   default=3600)
-    return longest + runner.LOCK_WAIT_QUEUE + 600
+    return longest + max(runner.LOCK_WAIT_QUEUE, runner.HOLDER_DEADLINE_MAX) + 600
 
 
 def main() -> int:

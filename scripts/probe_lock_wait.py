@@ -28,6 +28,7 @@ Naudojimas:
 
 from __future__ import annotations
 
+import datetime as dt
 import os
 import pathlib
 import sys
@@ -47,6 +48,13 @@ def expect(name: str, got, want) -> None:
     results.append((name, got == want, f"gauta {got!r}, laukta {want!r}"))
 
 
+def expect_near(name: str, got: int, want: int, tol: int = 2) -> None:
+    """Skaičiui, kuris imamas iš laikrodžio: ISO žymė `runs.db` yra sekundžių
+    tikslumo, todėl skirtumas iki 2 s yra matavimo, ne taisyklės, reikalas."""
+    results.append((name, abs(int(got) - int(want)) <= tol,
+                    f"gauta {got!r}, laukta {want!r} ±{tol}"))
+
+
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="probe-lock-"))
 _orig_marker = runner.role_wait_marker
 runner.role_wait_marker = lambda role: tmp / f".wait.{role}"  # type: ignore[assignment]
@@ -63,6 +71,10 @@ def marker(role: str, age_s: float = 0.0) -> None:
 
 def main() -> int:
     # ── Užrakinimo biudžetas ────────────────────────────────────────────────
+    # Statinės ribos tikrinamos su „laikytojo eilutės nėra“ — kitaip zondas
+    # priklausytų nuo to, ar `runs.db` šiuo metu turi `running` eilutę.
+    _orig_running = runner.db.running_since
+    runner.db.running_since = lambda role: None  # type: ignore[assignment]
     expect("Z1 eilė laiko → ilgesnis laukimas",
            runner.lock_wait_budget(None, ["kurejas"], runner.LOCK_WAIT_DEFAULT),
            runner.LOCK_WAIT_QUEUE)
@@ -74,6 +86,54 @@ def main() -> int:
     expect("Z4 biudžetas niekada nemažėja",
            runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_QUEUE),
            runner.LOCK_WAIT_QUEUE)
+
+    # ── Biudžetas pagal laikytojo TERMINĄ (#662) ────────────────────────────
+    # Taisyklė, kuri pakeitė statines ribas: 41 iš 174 paleidimų (7 d.) krisdavo
+    # `skipped: lock`, nors tikroji laikytojo pabaiga ateidavo per vid. 16 min.
+    now = dt.datetime.now().astimezone()
+
+    def fake_started(role: str, elapsed_s: int) -> None:
+        stamp = (now - dt.timedelta(seconds=elapsed_s)).isoformat(timespec="seconds")
+        runner.db.running_since = lambda r, _s=stamp, _role=role: (
+            _s if r == _role else None)  # type: ignore[assignment]
+
+    # Laikytojas dirba 5 min iš 9600 s biudžeto → laukiama ne 900 s, o daug.
+    fake_started("kritikas", 300)
+    want = min(int(runner.ROLES["kritikas"]["timeout"] - 300 + runner.HOLDER_DEADLINE_SLACK),
+               runner.HOLDER_DEADLINE_MAX)
+    expect("Z17 biudžetas iš laikytojo termino",
+           runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT), want)
+
+    # Terminas arti → pagal terminą laukiama trumpai. Numatytasis startas 900 s
+    # yra APATINĖ riba (Z4: biudžetas niekada nemažėja), todėl ši taisyklė
+    # matoma tik tada, kai paleidimas pradeda nuo mažesnio biudžeto — kitaip
+    # laukiama ilgiau nei reikia, o tai nieko nekainuoja (užraktą atleidus
+    # ciklas baigiasi iš karto).
+    fake_started("publikavimo-agentas", int(runner.ROLES["publikavimo-agentas"]["timeout"]) - 60)
+    expect_near("Z18 artėjantis terminas — trumpas laukimas",
+                runner.lock_wait_budget(None, ["publikavimo-agentas"], 0),
+                60 + runner.HOLDER_DEADLINE_SLACK)
+    expect("Z18b apatinė riba išlieka",
+           runner.lock_wait_budget(None, ["publikavimo-agentas"], runner.LOCK_WAIT_DEFAULT),
+           runner.LOCK_WAIT_DEFAULT)
+
+    # Luba: terminas toli → biudžetas nukerpamas iki `HOLDER_DEADLINE_MAX`.
+    fake_started("sistemos-architektas", 0)
+    expect("Z19 biudžetas nukerpamas iki lubos",
+           runner.lock_wait_budget(None, ["sistemos-architektas"], runner.LOCK_WAIT_DEFAULT),
+           runner.HOLDER_DEADLINE_MAX)
+
+    # ENV laimi ir prieš termino taisyklę (rankinis paleidimas turi savo ribą).
+    expect("Z20 ENV laimi ir prieš terminą",
+           runner.lock_wait_budget("60", ["sistemos-architektas"], runner.LOCK_WAIT_DEFAULT), 60)
+
+    # Neseniai BAIGĘS laikytojas negali duoti 0 — laukiama bent tiek, kiek buvo.
+    fake_started("kritikas", int(runner.ROLES["kritikas"]["timeout"]) + 600)
+    expect("Z21 praėjęs terminas — biudžetas nesumažėja",
+           runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT),
+           runner.LOCK_WAIT_DEFAULT)
+
+    runner.db.running_since = _orig_running  # type: ignore[assignment]
 
     # ── Laukimo žymė ───────────────────────────────────────────────────────
     marker("kritikas")

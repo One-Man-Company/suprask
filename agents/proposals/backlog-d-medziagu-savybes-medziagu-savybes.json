@@ -1,15 +1,16 @@
 {
-  "role": "sistemos-architektas",
-  "run_id": 0,
-  "created": "2026-11-29T20:52:28",
-  "type": "tema",
-  "title": "D:medziagu-savybes — Medžiagų savybės",
-  "body": "1 klasės programos pozicija D:medziagu-savybes — Medžiagų savybės. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 01-garso-aukstis, 02-medziagu-bandymas, 08-metu-laikai. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
-  "target": "content/lt/grade-01/technologijos/12-medziagu-savybes.json",
-  "priority": "low",
-  "status": "new",
-  "evidence": [
-    "research/wiki/curriculum/1-klases-temų-žemėlapis.md:75 — programos pozicija D:medziagu-savybes",
-    "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
-  ]
+ "role": "sistemos-architektas",
+ "run_id": 0,
+ "created": "2026-11-29T20:52:28",
+ "type": "tema",
+ "title": "D:medziagu-savybes — Medžiagų savybės",
+ "body": "1 klasės programos pozicija D:medziagu-savybes — Medžiagų savybės. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 01-garso-aukstis, 02-medziagu-bandymas, 08-metu-laikai. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+ "target": "content/lt/grade-01/technologijos/13-minksta-dar-nereiskia-plastiska.json",
+ "priority": "low",
+ "status": "new",
+ "evidence": [
+  "research/wiki/curriculum/1-klases-temų-žemėlapis.md:75 — programos pozicija D:medziagu-savybes",
+  "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
+ ],
+ "note": "Kūrėjas #644: modulis sukurtas kaip `13-minksta-dar-nereiskia-plastiska.json`. Numeris 13, o ne 12, nes technologijų sraute 12 jau užimtas (`12-kieta-dar-nereiskia-tvirta`). Failo vardas atspindi vieną didelę idėją (minkštumas vs plastiškumas), o ne programos pozicijos pavadinimą „Medžiagų savybės“: pozicija yra skėtinė, o modulis moko vieno skirtumo, todėl `topic` pavadinimas būtų žadėjęs daugiau, negu modelyje yra."
 }

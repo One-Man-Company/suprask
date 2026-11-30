@@ -4622,6 +4622,34 @@ const kasParasytaTekste = {
 
     const contains = (lineText, q) => lineText.toLowerCase().includes(kptStem(q.quote));
 
+    /* Žyma galioja TIK tol, kol ją pagrindžia DABARTINIS tekstas (LL-17).
+       „Rasta“ turi išnykti, kai atsakymą davusios kortelės nebeliko, o
+       „neatsako“ — kai kortelė klausimą padarė atsakomą. Abi kryptys
+       rašomos VIENOJE vietoje: anksčiau perskaičiuota buvo tik neigiama
+       pusė, tad išėmus kortelę klausimas liko „atsakyta“ be atsakymo
+       tekste, o pabaigos sąlyga skaičiavo žymos buvimą, ne atsakymo
+       buvimą (LL-282). Grąžina atšauktų žymų klausimus — kad ekranas
+       galėtų pasakyti, kas dingo kartu su kortele. */
+    function reconcile() {
+      const dropped = [];
+      for (const q of questions) {
+        const m = marks.get(q.id);
+        if (!m) continue;
+        const here = answered(q) && shownLines().some((l) => contains(l.text, q));
+        if (m === "found" ? here : !here) continue;
+        marks.delete(q.id);
+        for (const key of [...checked]) if (key.startsWith(`${q.id}:`)) checked.delete(key);
+        dropped.push(q);
+      }
+      /* Atšaukta žyma reiškia, kad pabaigos sąlyga vėl netenkinama: be šio
+         nustatymo `announceDone()` liktų „įvykdytas“ ir vaikas antrą kartą
+         nebegalėtų teisingai užbaigti (LL-29, LL-282). Tas pats galioja
+         palyginimui su spėjimu — jis buvo pasakytas apie tekstą, kurio
+         dabar nebėra. */
+      if (dropped.length) { reported = false; compared = false; }
+      return dropped;
+    }
+
     function paint(focus) {
       const rows = shownLines();
       stage.innerHTML = `
@@ -4826,28 +4854,25 @@ const kasParasytaTekste = {
       if (!card) return;
       placed = placed === cardId ? null : cardId;
       if (placed) usedCards.add(cardId);
-      /* Žymos perskaičiuojamos pagal DABARTINĮ tekstą. Anksčiau „tekstas
-         neatsako“ likdavo net įdėjus kortelę, kuri būtent tą klausimą
-         atsako: vaikas matė praeities būseną, o ne tai, kas dabar parašyta
-         (LL-17). Rasta ir rasta lieka, nes kortelės įdėjimas nekeičia
-         bazinių sakinių; neigiama žyma atšaukiama, kai klausimas tapo
-         atsakomas. */
-      for (const q of questions) {
-        if (marks.get(q.id) === "nothing" && answered(q)) {
-          marks.delete(q.id);
-          for (const key of [...checked]) if (key.startsWith(`${q.id}:`)) checked.delete(key);
-        }
-      }
+      /* Žymos perskaičiuojamos pagal DABARTINĮ tekstą ABIEMIS kryptimis:
+         „tekstas neatsako“ atšaukiama, kai klausimas tapo atsakomas, o
+         „rasta“ — kai atsakymą davusios kortelės nebeliko (LL-17, LL-282).
+         Anksčiau perskaičiuota buvo tik neigiama pusė, todėl išėmus kortelę
+         klausimas liko „✓ atsakyta“, nors atsakymo tekste nebebuvo. */
+      const lost = reconcile();
       const answersTo = placed ? questions.find((q) => q.id === card.answers) : null;
       paint();
       const again = controls.querySelector(`#kpt-cards [data-card="${CSS.escape(cardId)}"]`);
       if (again && typeof again.focus === "function") again.focus({ preventScroll: true });
       api.readout(String(say("inserted")));
+      const gone = lost.length
+        ? ` Dingo atsakymas: ${lost.map((q) => `„${q.label}“`).join(", ")}.`
+        : "";
       note(placed
         ? (answersTo
-          ? `${say("inserted")} Tekstas dabar sako: ${card.text}`
-          : "Kortelė tekste yra, bet nė vieno klausimo ji neatsako.")
-        : "Kortelė išimta. Tekstas liko toks, koks buvo be jos.");
+          ? `${say("inserted")} Tekstas dabar sako: ${card.text}${gone}`
+          : `Kortelė tekste yra, bet nė vieno klausimo ji neatsako.${gone}`)
+        : `Kortelė išimta. Tekstas liko toks, koks buvo be jos.${gone}`);
       announceDone();
     }
 
@@ -4884,6 +4909,12 @@ const kasParasytaTekste = {
        pastaboje, o pažanga įrašoma tyliai. */
     function announceDone() {
       if (reported) return;
+      /* `marks.has()` čia yra TEISINGA tik todėl, kad žyma egzistuoja TIK
+         tol, kol ją pagrindžia dabartinis tekstas (`reconcile()`). Jei kada
+         nors atsiras kelias, kuris rašo žymą aplenkdamas `reconcile()`, ši
+         eilutė vėl pradės skaičiuoti praeitį ir vaikas gaus `simDone: true`
+         be atsakymo tekste (LL-17, LL-282). Sąlyga apie tekstą, ne apie
+         žemėlapį, neturi atsirasti atskirai. */
       const allSeen = questions.every((q) => marks.has(q.id));
       const allCards = cards.every((c) => usedCards.has(c.id));
       if (!allSeen || !allCards) return;

@@ -1116,6 +1116,25 @@ const plakatasIrInformacija = {
     let toggleEl = null;
     let nextEl = null;
 
+    /* Pasiekiamas vardas — IŠ BŪSENOS, ne iš momentinio kadro (LL-276).
+       Kol piešinys matomas, vardas pasako, kas jame nupiešta. Kai piešinys
+       paslėptas, tas pats vardas NETURI kartoti `alt` aprašo: būtent jame
+       yra antrojo klausimo atsakymas („du atšvaitai“), tad paliktas senas
+       vardas reikštų, kad ekrano skaitytuvui piešinys niekada nesislepia. */
+    function zoneAriaLabel(z, isHidden) {
+      const kindWord = z.kind === "piesinys" ? "Piešinys" : "Užrašas";
+      const base = z.label || kindWord;
+      if (z.kind === "piesinys" && isHidden) return `${base}. Piešinys paslėptas.`;
+      return z.alt ? `${base}. ${z.alt}` : base;
+    }
+
+    function syncZoneLabels() {
+      zonesEl.querySelectorAll("[data-zone]").forEach((btn) => {
+        const z = zoneById[btn.dataset.zone];
+        if (z) btn.setAttribute("aria-label", zoneAriaLabel(z, hidden));
+      });
+    }
+
     function zoneMarkup(z) {
       const kindWord = z.kind === "piesinys" ? "Piešinys" : "Užrašas";
       const body = z.kind === "piesinys"
@@ -1124,7 +1143,7 @@ const plakatasIrInformacija = {
         }</span>`
         : `<span style="display:block;margin-top:.25rem;font-family:var(--font-head);font-weight:700;font-size:clamp(.98rem,3.6vw,1.1rem);line-height:1.32">${z.text || ""}</span>`;
       return `<button type="button" class="pi-zone" data-zone="${z.id}"
-        aria-label="${z.label || kindWord}${z.alt ? ". " + z.alt : ""}"
+        aria-label="${zoneAriaLabel(z, hidden)}"
         style="display:block;width:100%;${z.kind === "piesinys" ? "grid-column:1 / -1;" : ""}min-height:4.8rem;text-align:left;padding:.5rem .55rem;border:2px solid var(--line);border-radius:var(--r-s);background:var(--paper);cursor:pointer;font:inherit;color:inherit">
         <span style="display:block;font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)">${kindWord}</span>
         ${body}
@@ -1180,6 +1199,10 @@ const plakatasIrInformacija = {
       });
       toggleEl.textContent = hidden ? "Rodyti piešinius" : "Slėpti piešinius";
       toggleEl.setAttribute("aria-pressed", hidden ? "true" : "false");
+      /* Vaizdas ir pasiekiamas vardas keičiami toje pačioje funkcijoje ir iš
+         tos pačios būsenos (LL-276): kitaip skaitytuvas toliau skaito seną
+         `alt` aprašą ir piešinys jam niekada nepasislepia. */
+      syncZoneLabels();
     }
 
     function onZoneClick(event) {
@@ -1232,9 +1255,15 @@ const plakatasIrInformacija = {
     function onToggle() {
       hidden = !hidden;
       applyHidden();
-      api.note(hidden
+      /* `.sim-note` (`#sim-note`) nėra `aria-live` — tai jau aprašyta to paties
+         modulio klaidos kelyje (`onZoneClick`). Todėl vien pastaba būsenos
+         nepasakytų ekrano skaitytuvo vaikui: būsena rašoma ir į gyvąjį srautą
+         `#sim-readout`, o klausimas lieka matomas virš plakato. */
+      const stateText = hidden
         ? "Piešiniai paslėpti. Pabandyk atsakyti toliau — ar visada pavyksta?"
-        : "Piešiniai vėl matomi. Ar atsakymas atsirado?");
+        : "Piešiniai vėl matomi. Ar atsakymas atsirado?";
+      api.readout(stateText);
+      api.note(stateText);
     }
 
     function paint() {

@@ -213,6 +213,95 @@ def check_sim_config(rel, comp: str, cfg, rep: Report) -> None:
                 "turinys keistų garso įrašą, bet ne ekraną (#14726)"
             )
     check_sim_palette(rel, comp, cfg, rep)
+    check_verdict_pair(rel, cfg, rep)
+
+
+# --- spėjimo šakos: ar neteisinga šaka ką nors pasako (LL-258) -----------
+# `verdictRight` ir `verdictWrong` yra to paties įvykio dvi išvestys. Kai
+# neteisinga šaka yra teisingosios kopija su vienu žodžiu priekyje, ji
+# atrodo kaip grįžtamasis ryšys (tekstas yra, garso įrašas yra), bet vaikas,
+# spėjęs kitaip, išgirsta tą patį sakinį kaip teisingai atspėjęs. Nė vienas
+# ikišiolinis vartas dviejų šakų tarpusavyje nelygino: `check_audio` klausė
+# „ar yra įrašas“, `check_language` — „ar sakinys trumpas“, o šis failas —
+# „ar laukas ne tuščias“ (#69438, LL-258).
+#
+# Ribos (sąmoningos): tikrinamas TIK raktų poros, kurias modelis deklaruoja
+# kaip `verdictRight`/`verdictWrong`; kitų modelių poros (`cmpYes`/`cmpNo`)
+# turi savo reikšmę ir savo žodyną, tad bendra taisyklė ten negalėtų būti
+# vienoda. Skaičiuojami žodžiai nuo 3 raidžių: „o“, „ir“, „taip“ neša
+# gramatiką, ne prasmę.
+VERDICT_PAIR = ("verdictRight", "verdictWrong")
+VERDICT_SHARE_LIMIT = 0.5
+
+
+def _verdict_words(text: str) -> list[str]:
+    return [w for w in re.findall(r"[^\W\d_]+", str(text).lower(), re.UNICODE) if len(w) > 2]
+
+
+def verdict_pair_problem(right: str, wrong: str) -> str:
+    """Grąžina problemos aprašymą arba tuščią eilutę (gryna funkcija — zondas)."""
+    if not str(wrong).strip():
+        return "neteisinga šaka tuščia — vaikas, spėjęs kitaip, negirdi nieko"
+    rw = set(_verdict_words(right))
+    ww = _verdict_words(wrong)
+    if not ww:
+        return "neteisingoje šakoje nėra nė vieno prasminio žodžio"
+    shared = [w for w in ww if w in rw]
+    share = len(shared) / len(ww)
+    if share >= VERDICT_SHARE_LIMIT:
+        return (
+            f"neteisinga šaka pasako beveik tą patį kaip teisingoji "
+            f"({round(share * 100)} % žodžių bendri, riba < {round(VERDICT_SHARE_LIMIT * 100)} %; "
+            f"bendri: {', '.join(sorted(set(shared))[:6])}) — įvardyk vaiko pasirinkimą"
+        )
+    return ""
+
+
+def check_verdict_pair(rel, cfg: dict, rep: Report) -> None:
+    sentences = cfg.get("sentences")
+    if not isinstance(sentences, dict):
+        return
+    right, wrong = (sentences.get(k) for k in VERDICT_PAIR)
+    if not isinstance(right, str) or not isinstance(wrong, str):
+        return
+    problem = verdict_pair_problem(right, wrong)
+    if problem:
+        rep.err(
+            f"{rel}: „sim.config.sentences.{VERDICT_PAIR[1]}“ {problem} "
+            f"(teisingoji: „{right}“, neteisingoji: „{wrong}“) — LL-258, gairės T2.3"
+        )
+    missing = verdict_unnamed_guess(cfg, wrong)
+    if missing:
+        rep.err(
+            f"{rel}: „sim.config.sentences.{VERDICT_PAIR[1]}“ neįvardija nė vieno "
+            f"neteisingo spėjimo varianto ({missing}) — vaikas, spėjęs kitaip, "
+            f"neišgirsta, kad jo spėjimas buvo kitas (LL-258, gairės T2.3)"
+        )
+
+
+def _stem(label: str, n: int = 4) -> str:
+    """Kalbos kamienas: „Forma“ → „form“ (1 kl. linksniai keičia galūnę)."""
+    clean = re.sub(r"[^\w]+", "", str(label).lower(), flags=re.UNICODE)
+    return clean[:n]
+
+
+def verdict_unnamed_guess(cfg: dict, wrong: str) -> str:
+    """Neteisingi spėjimo variantai, kurių neteisinga šaka nepavadina.
+
+    Tuščia eilutė — bent vienas neteisingas variantas įvardytas arba modulis
+    neturi `guess`/`truth` (tada taisyklė netaikoma sąmoningai, o ne tyliai).
+    """
+    guesses = [g for g in (cfg.get("guess") or []) if isinstance(g, dict) and g.get("label")]
+    truth = str(cfg.get("truth") or "").strip()
+    if not guesses or not truth:
+        return ""
+    others = [g for g in guesses if g.get("id") != truth]
+    if not others:
+        return ""
+    haystack = str(wrong).lower()
+    if any(_stem(g["label"]) and _stem(g["label"]) in haystack for g in others):
+        return ""
+    return ", ".join(f"„{g['label']}“" for g in others)
 
 
 # --- sim.config.palette: ar seką įmanoma išspręsti be spalvos ------------

@@ -60,6 +60,18 @@ const demeIrSpalvos = {
       ? config.guess.filter((g) => g && g.id && g.label)
       : [];
 
+    /* KURIS SPĖJIMAS YRA TEISINGAS — iš `sim.config`, ne iš kodo.
+       Iki šiol palyginimas buvo kietai įrašytas (`guess === "spalva"`), tad
+       config galėjo pakeisti spėjimo variantus, o modelis tebelygintų su
+       senu žodžiu. Dabar teisingą variantą įvardija pats modulis (`truth`),
+       o jei jis nerastas tarp `guess[]` — tai config defektas, ne tyli
+       klaida: rašoma į konsolę, o vartai (`0 konsolės klaidų`) jį pagaus. */
+    const TRUTH = typeof config.truth === "string" ? config.truth.trim() : "";
+    if (GUESS.length && !GUESS.some((g) => g.id === TRUTH)) {
+      console.error(`deme-ir-spalvos: „sim.config.truth“ (${JSON.stringify(TRUTH)}) `
+        + `nera tarp guess[] (${GUESS.map((g) => g.id).join(", ")}) — spėjimas liktų nepalygintas`);
+    }
+
     let guess = "";            // vaiko pasirinkimas: "" | GUESS[].id
     let current = startColor.id;
     const seen = new Set([startColor.id]);
@@ -221,11 +233,19 @@ const demeIrSpalvos = {
       if (compared() && !reported) {
         timer = setTimeout(() => {
           timer = 0;
-          const right = guess === "spalva";
-          say(right
+          /* Lyginama su `sim.config.truth`, o ne su kietu žodžiu: config
+             keičia spėjimo variantus, o modelis turi lyginti su tuo, kurį
+             modulis paskelbė teisingu. Kiekviena šaka turi SAVO eilutę, ir
+             neteisingoji įvardija vaiko pasirinkimą (LL-258, T2.3): kitaip
+             vaikas, spėjęs „Formą“, išgirstų tą patį sakinį kaip teisingai
+             atspėjęs. Jei eilutės trūksta, sakoma bendra, bet niekada
+             netylima — tylus grįžtamasis ryšys yra ta pati klaida. */
+          const right = guess === TRUTH;
+          const line = right
             ? (SENT.verdictRight || "Taip. Pasikeitė spalva, o forma liko ta pati.")
-            : (SENT.verdictWrong || "Pasikeitė spalva, o forma liko ta pati."));
-          api.note(SENT.doneNote || "Forma liko ta pati — keitėsi tik spalva.");
+            : (SENT.verdictWrong || "Tu spėjai kitaip. Forma liko ta pati, o spalva pasikeitė.");
+          say(line);
+          api.note(SENT.doneNote || "Ta pati forma, kita spalva — kitas įspūdis.");
           if (!reported) {
             reported = true;
             api.progress({ correct: true });
@@ -238,6 +258,12 @@ const demeIrSpalvos = {
       clearTimer();
       guess = "";
       returned = false;
+      /* `reported` TURI būti išvalytas kartu su viskuo kitu: kitaip antras
+         žaidimas po „Iš naujo“ baigiasi tyliai — spėjimas vėl palyginamas
+         (`compared()`), bet sprendimo sakinys nebesakomas, nes vėliava liko
+         nuo pirmo karto. Vaikas antrą kartą renkasi spalvas ir išgirsta tik
+         „Vėl geltona. Paveikslas toks pat.“ (matuota: L9 zondas). */
+      reported = false;
       current = startColor.id;
       seen.clear();
       seen.add(startColor.id);

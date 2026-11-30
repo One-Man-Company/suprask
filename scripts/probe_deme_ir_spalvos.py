@@ -104,9 +104,12 @@ async () => {
   };
 
   /* L2 — spėjimas nuima užraktą ir lieka matomas kaip aria-pressed.
+     Neteisingas variantas imamas pagal `sim.config.truth`, o ne pagal kietą
+     žodį: modulis gali pakeisti spėjimo variantus, o zondas turi spausti tą,
+     kurį pats modulis laiko neteisingu (LL-21).
      Jei spėjimo mygtukų NĖRA (sena versija), tai yra defektas, o ne
      zondo lūžis — todėl grąžinama struktūra, o ne išimtis (LL-37). */
-  const wrong = guesses().find((b) => b.dataset.guess !== "spalva") || guesses()[0];
+  const wrong = guesses().find((b) => b.dataset.guess !== TRUTH_ID) || guesses()[0];
   if (wrong) wrong.click();
   await sleep(150);
   out.l2 = {
@@ -136,9 +139,27 @@ async () => {
   out.l4.simDoneAfterReturn = done();
   out.l4.mentionsColor = /spalv/i.test(out.l4.readout);
 
-  /* L5 — klaidingas spėjimas neužkirto kelio (matuota aukščiau), o atsakymas
-     kalba apie TAI, kas pasikeitė, o ne apie vaiko klaidą */
-  out.l5 = { verdict: out.l4.readout, punished: /neteisingai|klaida|blogai/i.test(out.l4.readout) };
+  /* L5 — klaidingas spėjimas neužkirto kelio (matuota aukščiau), ir jo
+     grįžtamasis ryšys SKIRIASI nuo teisingo: neteisinga šaka įvardija vaiko
+     pasirinkimą ir tai, kas iš tikrųjų įvyko (LL-258). Vien „nubaustas /
+     nenubaustas“ čia nepakako — būtent todėl, kad abu sakiniai buvo
+     beveik tapatūs, žalias L5 ilgai slėpė tą defektą. */
+  const rightText = String(SENT_RIGHT || "");
+  const commonShare = (a, b) => {
+    const norm = (s) => s.toLowerCase().split(/[^a-ząčęėįšųūž]+/i).filter((w) => w.length > 2);
+    const A = norm(a);
+    const B = new Set(norm(b));
+    if (!A.length) return 1;
+    return A.filter((w) => B.has(w)).length / A.length;
+  };
+  out.l5 = {
+    verdict: out.l4.readout,
+    rightVerdict: rightText,
+    punished: /neteisingai|klaida|blogai/i.test(out.l4.readout),
+    namesGuess: new RegExp(CHOSEN_LABEL, "i").test(out.l4.readout),
+    differsFromRight: out.l4.readout.trim() !== rightText.trim(),
+    shared: commonShare(out.l4.readout, rightText),
+  };
 
   /* L6 — „Iš naujo“ grąžina užraktą ir išvalo pasirinkimą */
   const resetBtn = q("#deme-reset");
@@ -150,6 +171,36 @@ async () => {
     pressed: guesses().map((b) => b.getAttribute("aria-pressed")),
     activeIsGuess: !!(document.activeElement && document.activeElement.dataset
       && document.activeElement.dataset.guess !== undefined),
+  };
+
+  /* L9 — antras žaidimas po „Iš naujo“ vėl baigiasi SPRENDIMU.
+     `reported` vėliava, kuri lieka po pirmo karto, antrą žaidimą padaro
+     tylų: spėjimas palyginamas, bet sakinys nebesakomas. Tikrinama būtent
+     tai, ko nematė L3–L6: sprendimas turi kartotis, o ne būti vienkartis. */
+  if (resetBtn) {
+    guesses()[0]?.click();
+    await sleep(140);
+  }
+  out.l9 = {
+    hasGuessButtons: guesses().length > 0,
+    verdictAgain: await (async () => {
+      const idsNow = colors().map((b) => b.dataset.color);
+      const again = async (id) => {
+        const b = colors().find((x) => x.dataset.color === id);
+        if (!b) return null;
+        b.click();
+        await sleep(1500);
+        return rd();
+      };
+      if (idsNow.length < 2) return "";
+      const back = idsNow[0];
+      const otherNow = idsNow.find((x) => x !== back);
+      await again(otherNow);
+      const text = await again(back);
+      return text || "";
+    })(),
+    said: rd(),
+    note: nt().slice(0, 80),
   };
 
   /* L8 — matmenys ir skaitomas tekstas */
@@ -198,6 +249,18 @@ def main() -> int:
     sentences = cfg.get("sentences") or {}
     module_id = json.loads(MODULE.read_text(encoding="utf-8")).get("id") or "01-spalva-ir-nuotaika"
     legend_word = cfg.get("forma") or "Forma"
+    # Klaidingas spėjimas imamas iš config (`truth` nurodo teisingą), o jo
+    # etiketė — iš `guess[].label`, t. y. TAS PATS žodis, kurį vaikas mato
+    # mygtuke. Kietas „Forma“ klaustų kitą dalyką, jei modulis pakeistų
+    # variantus (LL-21, LL-34).
+    guesses = [g for g in (cfg.get("guess") or []) if isinstance(g, dict) and g.get("id")]
+    truth = str(cfg.get("truth") or "").strip()
+    wrong_guess = next((g for g in guesses if g.get("id") != truth), None)
+    if wrong_guess is None:
+        print("KLAIDA: `sim.config.guess` neturi nė vieno NETIESINGO varianto — "
+              "L5 neturi ką matuoti", file=sys.stderr)
+        return 1
+    wrong_label = str(wrong_guess.get("label") or wrong_guess["id"])
 
     try:
         from playwright.sync_api import sync_playwright
@@ -234,8 +297,11 @@ def main() -> int:
                     if m.type == "error" else None)
             page.goto(f"{base}#/modulis/1/{ROUTE}", wait_until="networkidle")
             page.wait_for_timeout(700)
-            driver = DRIVE.replace("MODULE_ID", json.dumps(module_id)) \
-                         .replace("LEGEND_WORD", json.dumps(legend_word))
+            driver = (DRIVE.replace("MODULE_ID", json.dumps(module_id))
+                      .replace("LEGEND_WORD", json.dumps(legend_word))
+                      .replace("SENT_RIGHT", json.dumps(sentences.get("verdictRight") or ""))
+                      .replace("CHOSEN_LABEL", json.dumps(wrong_label))
+                      .replace("TRUTH_ID", json.dumps(truth)))
             data = page.evaluate(driver)
             browser.close()
     finally:
@@ -288,6 +354,12 @@ def main() -> int:
     check("L5 klaidingas spėjimas nebaudžiamas, o paaiškinamas (P3)",
           l5.get("punished") is False,
           f"verdict={l5.get('verdict')!r}")
+    check("L5 neteisingas spėjimas įvardijamas, o ne pakartojamas teisingasis (LL-258)",
+          l5.get("namesGuess") is True and l5.get("differsFromRight") is True
+          and (l5.get("shared") or 1.0) < 0.5,
+          f"įvardija „{wrong_label}“={l5.get('namesGuess')}, skiriasi nuo teisingo={l5.get('differsFromRight')}, "
+          f"bendrų žodžių {round((l5.get('shared') or 0) * 100)} % (riba < 50 %), "
+          f"gauta={l5.get('verdict')!r}")
 
     l6 = data.get("l6", {})
     check("L6 „Iš naujo“ grąžina užraktą ir išvalo pasirinkimą",
@@ -305,6 +377,19 @@ def main() -> int:
     missing = [t for t in evidence if t and t not in manifest]
     check("L7 kiekvienas rodomas ir girdimas sakinys turi įrašą",
           not missing, f"be įrašo: {missing}" if missing else f"patikrinta {len([e for e in evidence if e])}")
+
+    l9 = data.get("l9", {})
+    verdict_texts = {str(sentences.get(k) or "").strip() for k in ("verdictRight", "verdictWrong")}
+    verdict_texts.discard("")
+    # Kiekvienas lūkštis turi kirsti ir sveikam, ir sergančiam modeliui: pirmoji
+    # versija priėmė ir „Vėl geltona. Paveikslas toks pat.“, tad su defektu
+    # (neišvalyta `reported` vėliava) liko žalia — matuoklis, žalias ir
+    # sergant, yra tas pats defektas, kurį taisome.
+    check("L9 antras žaidimas po „Iš naujo“ vėl baigiasi sprendimu",
+          l9.get("hasGuessButtons") is True
+          and (l9.get("verdictAgain") or "").strip() in verdict_texts,
+          f"antrą kartą pasakyta={l9.get('verdictAgain')!r}, "
+          f"laukta vieno iš {sorted(verdict_texts)!r}, note={l9.get('note')!r}")
 
     l8 = data.get("l8", {})
     check("L8 360 px: nėra horizontalios slinkties", l8.get("docScroll") == 0,

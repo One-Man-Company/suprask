@@ -1531,10 +1531,6 @@
   "n": "n/735c9686fc9378a1-5005e9b0.mp3",
   "s": "s/735c9686fc9378a1-1cea765a.mp3"
  },
- "Forma liko ta pati — keitėsi tik spalva.": {
-  "n": "n/6f9f55075e7168ab-36abe34c.mp3",
-  "s": "s/6f9f55075e7168ab-2a03b764.mp3"
- },
  "Forma nepakito nė vienu tašku.": {
   "n": "n/14332e8e45a97b65-3d3875ec.mp3",
   "s": "s/14332e8e45a97b65-3eb7634c.mp3"
@@ -3127,10 +3123,6 @@
   "n": "n/e4ff17609ce48006-064c37ee.mp3",
   "s": "s/e4ff17609ce48006-c893f127.mp3"
  },
- "Pasikeitė spalva, o forma liko ta pati.": {
-  "n": "n/bcdedb6de70e3d19-165fddfa.mp3",
-  "s": "s/bcdedb6de70e3d19-c53403e8.mp3"
- },
  "Pasikeitė tik užpildas.": {
   "n": "n/34d8b4041ab57b09-ac014acd.mp3",
   "s": "s/34d8b4041ab57b09-b304d244.mp3"
@@ -4567,6 +4559,10 @@
   "n": "n/e632b7095b0bf32c-a06fa4b3.mp3",
   "s": "s/e632b7095b0bf32c-509cb345.mp3"
  },
+ "Ta pati forma, kita spalva — kitas įspūdis.": {
+  "n": "n/61e41a9b2c78f610-c7ee6aad.mp3",
+  "s": "s/61e41a9b2c78f610-8039f34d.mp3"
+ },
  "Ta pati lygybė.": {
   "n": "n/a9dad1a5182e618f-eddbe215.mp3",
   "s": "s/a9dad1a5182e618f-ee034586.mp3"
@@ -4886,6 +4882,10 @@
  "Trys šlapi batai. Bakstelėk batą ir pasirink, kas viduje.": {
   "n": "n/a4ea763a5ef66dcf-8f4a04c8.mp3",
   "s": "s/a4ea763a5ef66dcf-e9206e90.mp3"
+ },
+ "Tu laukei, kad keisis forma. Keitėsi tik spalva — dėmė liko toje pat vietoje.": {
+  "n": "n/a501f0d964780807-2d95bcbf.mp3",
+  "s": "s/a501f0d964780807-379d8351.mp3"
  },
  "Tu man netrugink": {
   "n": "n/e13f6e62cc91f803-2c61515e.mp3",

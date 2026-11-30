@@ -31,6 +31,7 @@
         { "id": "melyna", "name": "Mėlyna", "hex": "#4a7fbf" }
       ],
       "start": "geltona",
+      "truth": "spalva",
       "guess": [
         { "id": "forma", "label": "Forma" },
         { "id": "spalva", "label": "Spalva" }
@@ -51,8 +52,8 @@
         "colorNote": "Pasikeitė tik užpildas.",
         "backNote": "Forma nepakito nė vienu tašku.",
         "verdictRight": "Taip. Pasikeitė spalva, o forma liko ta pati.",
-        "verdictWrong": "Pasikeitė spalva, o forma liko ta pati.",
-        "doneNote": "Forma liko ta pati — keitėsi tik spalva.",
+        "verdictWrong": "Tu laukei, kad keisis forma. Keitėsi tik spalva — dėmė liko toje pat vietoje.",
+        "doneNote": "Ta pati forma, kita spalva — kitas įspūdis.",
         "geltona": "Geltona dėmė. Formos tos pačios.",
         "raudona": "Raudona dėmė. Formos tos pačios.",
         "zalia": "Žalia dėmė. Formos tos pačios.",

@@ -1,0 +1,135 @@
+{
+  "id": "12-kieta-dar-nereiskia-tvirta",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Kieta dar nereiškia tvirta",
+  "subtitle": "Pirštas jaučia kietumą, puodelis — tvirtumą",
+  "minutes": 9,
+  "outcomes": [
+    "Palietęs juostelę pasakau, ar ji kieta.",
+    "Patikrinu, ar ta juostelė išlaiko puodelį.",
+    "Paaiškinu, kodėl kieta medžiaga gali lūžti."
+  ],
+  "concept": {
+    "title": "Du klausimai apie tą patį daiktą",
+    "big_idea": "Juostelė gali būti kieta pirštui, o puodelio vis tiek neišlaikyti.",
+    "steps": [
+      "Pirma paliesk kiekvieną juostelę pirštu.",
+      "Spėk, kuri juostelė išlaikys puodelį.",
+      "Padėk puodelį ir palygink su savo spėjimu.",
+      "Pakeisk juostelę ir bandyk dar kartą."
+    ],
+    "example": "Kreidelė pirštui kieta, o tiltelis iš jos lūžta."
+  },
+  "sim": {
+    "component": "kieta-dar-nereiskia-tvirta",
+    "config": {
+      "labels": {
+        "group": "Juostelės medžiaga",
+        "place": "Padėk puodelį",
+        "reset": "Iš naujo"
+      },
+      "materials": {
+        "popierius": "Popierius",
+        "kartonas": "Kartonas",
+        "medis": "Mediena",
+        "kreidele": "Kreidelė"
+      },
+      "sentences": {
+        "pradzia": "Keturios vienodo storio juostelės. Kuri išlaikys puodelį?",
+        "spejimas": "Spėjimas įrašytas. Dabar statyk puodelį ant juostelės.",
+        "pasirinkta": "Ši juostelė jau pasirinkta. Spausk „Padėk puodelį“.",
+        "laiko": "Puodelis stovi. Juostelė jo neprarijo.",
+        "linko": "Juostelė įlinko ir puodelis nusileido žemyn.",
+        "siektiek": "Juostelė šiek tiek įlinko. Puodelis pasviro, bet laiko.",
+        "luzo": "Juostelė lūžo. Puodelis nukrito.",
+        "visos-istirtos": "Visos keturios išbandytos. Kieta dar nereiškia tvirta.",
+        "is-naujo": "Pradedam iš naujo. Tos pačios keturios juostelės."
+      },
+      "notes": {
+        "pradzia": "Pirma paliesk juosteles, tada spėk.",
+        "spejimas": "Dabar spausk „Padėk puodelį“.",
+        "pasirinkta": "Spėjimas nepakito. Dabar spausk „Padėk puodelį“.",
+        "laiko": "Medis laiko, o juostelė vos pastebimai įlinksta.",
+        "linko": "Popierius lankstosi, todėl puodelis grimzta.",
+        "siektiek": "Kartonas kietesnis už popierių, bet puodelio neišlaiko.",
+        "luzo": "Kreidelė pirštui kieta, bet puodelio neišlaiko — ji lūžta.",
+        "visos-istirtos": "Pirštas klausia, ar lankstosi. Puodelis klausia, ar išlaiko.",
+        "is-naujo": "Pasirink juostelę ir spėk iš naujo."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Kreidelė pirštui kieta. Ar ji išlaikys puodelį?",
+      "options": [
+        "Taip, nes ji kieta",
+        "Ne, ji lūš",
+        "Taip, jei puodelis nedidelis"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, kas įvyko, kai puodelis atsistojo ant kreidelės.",
+      "why": "Kieta medžiaga gali lūžti, todėl kieta dar nereiškia tvirta."
+    },
+    {
+      "q": "Popieriaus juostelė įlinko, puodelis nusileido. Ką tai rodo?",
+      "options": [
+        "Popierius lankstosi, todėl neišlaiko",
+        "Popierius buvo per trumpas",
+        "Puodelis buvo per didelis"
+      ],
+      "answer": 0,
+      "hint": "Palygink su medine juostele: ji to paties storio.",
+      "why": "Storis vienodas, bet popierius lankstosi, o mediena ne."
+    },
+    {
+      "q": "Kartoninė dėžutė kieta, bet jos sienelės lankstosi. Ko klausti pirmiausia?",
+      "options": [
+        "Ar ji lankstosi, ar išlaiko?",
+        "Ar ji raudonos spalvos?",
+        "Ar ji sunki?"
+      ],
+      "answer": 0,
+      "hint": "Prisimink du klausimus: pirštas ir puodelis.",
+      "why": "Kietumas ir tvirtumas yra du skirtingi klausimai."
+    },
+    {
+      "q": "Tiltelis turi išlaikyti vaiką. Kurią juostelę rinktis?",
+      "options": [
+        "Ploną popieriaus juostelę",
+        "Storą medinę lentą",
+        "Vaško kreidelę"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, kuri juostelė įlinko labiausiai.",
+      "why": "Mediena laiko, o popierius ir kreidelė neišlaiko.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip paaiškintum, kad kieta kreidelė gali lūžti?",
+  "teacher": {
+    "goal": "Suprasti, kad kietumas (ar medžiaga lankstosi pirštui) ir tvirtumas (ar ji išlaiko svorį) yra dvi atskiros savybės. Modelis laiko vieną kintamąjį — medžiagą: visos keturios juostelės vienodo ilgio ir storio, atramos visada toje pačioje vietoje. Sąmoningai nesakoma „trapus“: tai 2 klasės ir vėlesnė sąvoka (LL-23); lūžimo priežastis lieka šiame bloke.",
+    "prompt": "Kodėl kreidelė pirštui kieta, o puodelio neišlaikė?",
+    "offline": "Į šakutę įsmeikite keturias vienodo ilgio juosteles: popieriaus, kartono, medinės liniuotės atraižos ir vaško kreidelės, ir padėkite jas tarp dviejų vienodo aukščio puodelių. Vaikas pirma paliečia kiekvieną ir pasako, ar kieta. Tada ant kiekvienos juostelės iš eilės statykite tą patį nedidelį puodelį (tuščią, kad būtų saugu) ir žiūrėkite, kas įlinksta, o kas lūžta. Klausimas: „Pirštas jautė kietą — kodėl puodelis vis tiek nukrito?“ Baigdami paprašykite vaiko surikiuoti juosteles nuo tos, kuri išlaiko labiausiai, iki tos, kuri lūžta. Saugumas: lūžusią kreidelę rinkite į popierių, skeveldras meskite, o ne lieskite.",
+    "misconceptions": [
+      "„Kieta medžiaga yra tvirta.“ Tai pagrindinė šio modulio klaida. Kreidelė nesilanksto pirštui, todėl atrodo stipriausia, o puodelį statai — ji lūžta tame pačiame kadre, be jokio paaiškinimo.",
+      "„Jei juostelė įlinko, ji bloga.“ Įlinkimas ne „blogis“, o informacija: popierius ir kartonas lankstosi, todėl puodelio neišlaiko. Modelis įlinkio nebaudžia ir nevertina kaip klaidos.",
+      "„Popierius įlinko, nes buvo plonesnis.“ Visos keturios juostelės modelio scenoje vienodo storio, todėl storis negali paaiškinti skirtumo. Tai ta pati klaida, kuri daroma lyginant skirtingo storio lentas namuose — todėl veikla be ekrano prašo VIENODO ilgio ir storio juostelių.",
+      "„Mediena visada tinkamiausia.“ Modelis rodo tik vieną darbą — išlaikyti puodelį. Tam mediena tinka, bet kitam darbui (pvz., lankstymui) ji netinka; todėl sąvoka „tinkamumas darbui“, o ne „geriausia medžiaga“.",
+      "„Lūžimas yra nelaimė.“ Modelis lūžimą rodo kaip rezultatą, ne kaip bausmę: vaikas gali bandyti iš naujo kiek nori, o „Iš naujo“ grąžina visas keturias juosteles."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.1: „Apibūdina konstrukcinių medžiagų (popieriaus, kartono ir kt.) fizines savybes (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.)“ — savybės vardijamos atskirai, todėl „kieta“ ir „tvari“ yra du programos teiginiai, ne vienas.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.1 (turinio sričių skyrius): „Atliekamos praktinės veiklos (pvz. popieriaus plastikos gaminiai: karpiniai, lankstiniai), kurių metu aptariamos konstrukcinių medžiagų fizinės savybės ir jų tinkamumas pasirinktų darbelių gaminimui.“",
+    "Technologijų bendroji programa (2022), 23.3.1 „Konstrukcinės medžiagos aplink mus“: medžiagų fizinių savybių pažinimas ir tinkamumo darbui nustatymas 1–2 klasėje.",
+    "Ashby, M. F., & Johnson, K. (2010). Materials and Design: The Art and Science of Material Selection in Product Design (2nd ed.). Butterworth-Heinemann — medžiagos savybės, kurias vaikas jaučia pirštu (kietumas, standumas), ir savybės, kurios pasirodo tik apkrovus (atsparumas lūžimui), yra įvardijamos atskirai ir gali nesutapti: vaškas kietas ir standus, bet trapus.",
+    "Kalish, C. W., & Gelman, S. A. (1992). On wooden pillows: Multiple classification and children's category-based inductions. Child Development, 63(6), 1536–1557. https://pubmed.ncbi.nlm.nih.gov/1446568/ — ikimokyklinukai (nuo 3 m.) spėdami apie medžiagos savybes remiasi MEDŽIAGA, o ne daikto rūšimi: to paties daikto iš skirtingos medžiagos savybės (tekstūra, trapumas) prognozuojamos pagal medžiagą. Todėl modelyje keturios juostelės yra VIENODO ilgio ir storio — skirtumą neša tik medžiaga, o ne forma."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (kietumas ir tvirtumas — du atskiri klausimai). Tankis, masė, tempimo stiprumas ir žodis „trapus“ sąmoningai neįtraukti; lūžimo priežastis lieka mokytojo bloke, nes 6–7 m. vaikui tai nauja sąvoka.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (kartoninė dėžutė, tiltelis vaikui), o ne atkartoja kreidelės pavyzdį.",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas pirma ir palyginamas su rezultatu tame pačiame ekrane; klaida nebaudžiama, laikmačio nėra, yra praplėtimo užduotis.",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie veiksmą („spėjai kreidelę, o ji lūžo“), ne apie vaiką."
+  ]
+}

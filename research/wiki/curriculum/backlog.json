@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-11-30T02:04:23",
+ "generated": "2026-11-30T03:17:13",
  "source_hash": "c7cf15d5f954aed6",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -16,7 +16,7 @@
   "partial": 3,
   "missing": 0
  },
- "modules_now": 98,
+ "modules_now": 99,
  "rows": [
   {
    "key": "26.2.3",
@@ -33,7 +33,7 @@
     "22-medziai-krumai-zoles",
     "02-medziagu-bandymas",
     "08-metu-laikai",
-    "33-stebejimas"
+    "12-kieta-dar-nereiskia-tvirta"
    ],
    "status": "covered",
    "target": "",
@@ -811,10 +811,10 @@
     "01-garso-aukstis",
     "02-medziagu-bandymas",
     "08-metu-laikai",
-    "22-medziai-krumai-zoles"
+    "12-kieta-dar-nereiskia-tvirta"
    ],
    "status": "partial",
-   "target": "content/lt/grade-01/technologijos/12-medziagu-savybes.json"
+   "target": "content/lt/grade-01/technologijos/13-medziagu-savybes.json"
   },
   {
    "key": "D:drabuziu-prieziura",

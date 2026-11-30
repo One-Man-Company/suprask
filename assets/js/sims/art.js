@@ -1792,4 +1792,144 @@ export const art = {
       ${ribs}
     </g>`;
   },
+
+  /* ------------------------------------------------------------------ */
+  /* Medžiagų juostelė ir puodelis (1 klasės technologijos)              */
+  /*                                                                    */
+  /* Kodėl atskiri metodai: modelyje „kieta dar nereiškia tvirta“ tas     */
+  /* pats tiltelis daromas iš KETURIŲ medžiagų, o skirtis turi būti       */
+  /* matoma iš tekstūros, ne iš plokščios spalvos (LL-13). Juostelės      */
+  /* geometrija (ilgis, storis, atramos) yra VIENAME metode, todėl         */
+  /* modelis negali netyčia padaryti vienos storesnės — o būtent storis    */
+  /* būtų tas dėmuo, kuris išgaruoja perkeliant dėmes (LL-27).            */
+  /*                                                                    */
+  /* `sag` yra ta pati reikšmė, kurią matuoja ir zondas: juostelės vidurys */
+  /* nusileidžia lygiai tiek, kiek pasakyta, todėl „įlinko“ yra brėžinio    */
+  /* savybė, o ne teksto teiginys (LL-03).                                */
+  /* ------------------------------------------------------------------ */
+
+  /**
+   * Medžiagos juostelė. `kind`: popierius | kartonas | medis | kreidele.
+   * `x, y` — kairys viršutinis kampas, `w` — ilgis, `h` — storis (visoms
+   * medžiagoms tas pats). `opts.sag` — kiek vidurys įlinksta žemyn,
+   * `opts.broken` — juostelė perlūžusi į dvi dalis.
+   */
+  strip(kind, x, y, w, h, opts = {}) {
+    const f = (v) => v.toFixed(1);
+    const C = {
+      popierius: { fill: "#fdfbf3", edge: "#a9a294", tex: "#cdc6b4" },
+      kartonas: { fill: "#dcb887", edge: "#8a6239", tex: "#a8814f" },
+      medis: { fill: "#b07b4a", edge: "#7c5327", tex: "#8a5c33" },
+      kreidele: { fill: "#c8506e", edge: "#8a2f47", tex: "#f6ecd2" },
+    }[kind] || { fill: "#dcb887", edge: "#8a6239", tex: "#a8814f" };
+
+    /* Viena dalis: viršutinė ir apatinė briauna braižomos ta pačia
+       parabole, todėl storis visame ilgyje lieka `h`. */
+    const piece = (px, pw, sag, jag) => {
+      const cx = px + pw / 2;
+      const pt = (t, yy) => {
+        const u = 1 - t;
+        return [
+          u * u * px + 2 * u * t * cx + t * t * (px + pw),
+          u * u * (y + yy) + 2 * u * t * (y + yy + sag * 2) + t * t * (y + yy),
+        ];
+      };
+      const body = `M${f(px)} ${f(y)} Q${f(cx)} ${f(y + sag * 2)} ${f(px + pw)} ${f(y)}`
+        + ` L${f(px + pw)} ${f(y + h)} Q${f(cx)} ${f(y + h + sag * 2)} ${f(px)} ${f(y + h)} Z`;
+      const curve = (t0, t1, yy, stroke, sw, op) => {
+        const a = pt(t0, yy);
+        const b = pt(t1, yy);
+        return `<path d="M${f(a[0])} ${f(a[1])} Q${f(cx)} ${f(y + yy + sag * 2)} ${f(b[0])} ${f(b[1])}"`
+          + ` stroke="${stroke}" stroke-opacity="${op}" stroke-width="${sw}" fill="none" stroke-linecap="round"/>`;
+      };
+
+      let tex = "";
+      if (kind === "popierius") {
+        /* Pluoštas: trys plonos linijos, ne užpildas — popierius turi likti
+           šviesiausias, bet ne tuščias stačiakampis. */
+        tex = [0.32, 0.52, 0.72]
+          .map((t) => curve(0.05, 0.95, h * t, C.tex, 1.2, ".95")).join("");
+      } else if (kind === "kartonas") {
+        /* Gofravimas: statmenos juostelės per visą storį. Būtent jos skiria
+           kartoną nuo popieriaus plokščiame 10 px brėžinyje. */
+        tex = Array.from({ length: 11 }, (_, i) => {
+          const t = 0.08 + i * 0.084;
+          const a = pt(t, 2.2);
+          const b = pt(t, h - 2.2);
+          return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"`
+            + ` stroke="${C.tex}" stroke-opacity=".55" stroke-width="1.5"/>`;
+        }).join("");
+      } else if (kind === "medis") {
+        const knot = pt(0.64, h * 0.52);
+        tex = [0.36, 0.66].map((t) => curve(0.04, 0.96, h * t, C.tex, 1.5, ".8")).join("")
+          + `<circle cx="${f(knot[0])}" cy="${f(knot[1])}" r="1.7" fill="${C.tex}" fill-opacity=".65"/>`;
+      } else {
+        /* Vaško kreidelė: popierinė etiketė su dryželiais per vidurį, o galuose
+           atviras vaškas. Etiketė yra tai, ką vaikas atpažįsta iš piešimo
+           pamokos, todėl juostelė neatrodo kaip raudona liniuotė. */
+        tex = [0.34, 0.66].map((t) => {
+          const a = pt(t, 0.4);
+          const b = pt(t, h - 0.4);
+          return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"`
+            + ` stroke="${C.tex}" stroke-opacity=".95" stroke-width="${f(h * 0.5)}"/>`;
+        }).join("")
+          + [0.5].map((t) => {
+            const a = pt(t, 1.5);
+            const b = pt(t, h - 1.5);
+            return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"`
+              + ` stroke="${C.edge}" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+          }).join("");
+      }
+
+      /* Nelygus lūžio kraštas: zigzagas toje pusėje, kuri perlūžo. Be jo dvi
+         dalys atrodytų tik perpjautos žirklėmis. */
+      let jagged = "";
+      if (jag) {
+        const ex = jag > 0 ? px + pw : px;
+        const zig = [0, 0.34, 0.68, 1].map((t, i) =>
+          `${f(ex + (i % 2 ? jag * 2.6 : 0) - (i % 2 ? 0 : 0))},${f(y + h * t)}`).join(" ");
+        jagged = `<polyline points="${zig}" fill="none" stroke="${C.edge}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      }
+
+      return `<path class="mt-strip" d="${body}" fill="${C.fill}" stroke="${C.edge}" stroke-width="2.2" stroke-linejoin="round"/>`
+        + tex + jagged;
+    };
+
+    if (opts.broken) {
+      const half = w * 0.47;
+      /* Dvi dalys krenta į vidurį: kairioji sukama pagal laikrodžio rodyklę
+         apie savo kairį galą, dešinioji — prieš laikrodį apie dešinį. */
+      return `<g transform="rotate(7 ${f(x)} ${f(y + h)})">${piece(x, half, 0, 1)}</g>`
+        + `<g transform="rotate(-7 ${f(x + w)} ${f(y + h)})">${piece(x + w - half, half, 0, -1)}</g>`;
+    }
+    return piece(x, w, Math.max(0, Number(opts.sag) || 0), 0);
+  },
+
+  /**
+   * Puodelis su ąsele. `x, y` — dugno vidurys, `w` — plotis, `h` — aukštis.
+   * `tilt` — laipsniai (nukritęs puodelis guli pakrypęs).
+   *
+   * Kodėl ne `pictogram("stikline")`: modelio tekstas sako „puodelis“, o
+   * stiklinė be ąselės vaikui yra kitas daiktas (LL-13 — piešinys ir užrašas
+   * privalo sutarti).
+   */
+  cup(x, baseY, w = 34, h = 30, tilt = 0) {
+    const f = (v) => v.toFixed(1);
+    const top = baseY - h;
+    const body = `M${f(x - w / 2)} ${f(top)} L${f(x - w * 0.4)} ${f(baseY - 5)}`
+      + ` Q${f(x)} ${f(baseY + 2)} ${f(x + w * 0.4)} ${f(baseY - 5)} L${f(x + w / 2)} ${f(top)} Z`;
+    const handle = `M${f(x + w / 2 - 1)} ${f(top + 6)}`
+      + ` C ${f(x + w / 2 + 12)} ${f(top + 3)} ${f(x + w / 2 + 12)} ${f(baseY - 9)}`
+      + ` ${f(x + w * 0.4)} ${f(baseY - 8)}`;
+    return `<g class="mt-cup" transform="rotate(${tilt} ${f(x)} ${f(baseY)})">
+      <ellipse cx="${f(x)}" cy="${f(baseY + 3)}" rx="${f(w * 0.46)}" ry="3"
+               fill="#5a3d16" opacity=".18"/>
+      <path d="${handle}" fill="none" stroke="#c9dbe6" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="${body}" fill="#f2f7fa" stroke="#5b7f96" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="${f(x)}" cy="${f(top)}" rx="${f(w / 2)}" ry="3.4"
+               fill="#eef7fc" stroke="#5b7f96" stroke-width="2.2"/>
+      <path d="M${f(x - w * 0.34)} ${f(top + 5)} L${f(x - w * 0.26)} ${f(baseY - 9)}"
+            stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    </g>`;
+  },
 };

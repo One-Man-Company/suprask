@@ -1823,6 +1823,18 @@
   "n": "n/c8985d0ace345257-434e3ed1.mp3",
   "s": "s/c8985d0ace345257-998ad2d3.mp3"
  },
+ "Juostelė lūžo. Puodelis nukrito.": {
+  "n": "n/b788890011fe1195-032d0f9a.mp3",
+  "s": "s/b788890011fe1195-a97eb0d2.mp3"
+ },
+ "Juostelė įlinko ir puodelis nusileido žemyn.": {
+  "n": "n/648ce94f11e4bfb1-81b0a70e.mp3",
+  "s": "s/648ce94f11e4bfb1-d6557b0b.mp3"
+ },
+ "Juostelė šiek tiek įlinko. Puodelis pasviro, bet laiko.": {
+  "n": "n/b12e1910e12e2d2a-1a89af03.mp3",
+  "s": "s/b12e1910e12e2d2a-e4b8d43e.mp3"
+ },
  "Juostos tokios pat spalvos. Viršus ir apačia susilieja.": {
   "n": "n/3053371ff435002c-a0d0cd3a.mp3",
   "s": "s/3053371ff435002c-d562c032.mp3"
@@ -2030,6 +2042,10 @@
  "Keturios sąvaržėlės": {
   "n": "n/f27cdd838f6daead-a92e514a.mp3",
   "s": "s/f27cdd838f6daead-ef6ee7d0.mp3"
+ },
+ "Keturios vienodo storio juostelės. Kuri išlaikys puodelį?": {
+  "n": "n/dc95eaa1eeeff59f-ab219161.mp3",
+  "s": "s/dc95eaa1eeeff59f-02873918.mp3"
  },
  "Keturios šaknys atrodo skirtingai, o visos yra po žeme.": {
   "n": "n/e31efa6132a19890-104af1dd.mp3",
@@ -3595,6 +3611,10 @@
   "n": "n/d481ca1880b5fa8f-ebe4ee5d.mp3",
   "s": "s/d481ca1880b5fa8f-67a0bc47.mp3"
  },
+ "Pradedam iš naujo. Tos pačios keturios juostelės.": {
+  "n": "n/5990f513e8717bed-84ea6432.mp3",
+  "s": "s/5990f513e8717bed-1ce9ff92.mp3"
+ },
  "Pradedam iš naujo. Trys vienodo dydžio kaladėlės.": {
   "n": "n/5b1b1cb7703dc981-0d5edcfe.mp3",
   "s": "s/5b1b1cb7703dc981-e06bba54.mp3"
@@ -3686,6 +3706,10 @@
  "Pulsas žemai, plojimai aukštai.": {
   "n": "n/9deadd952326e379-e68d462b.mp3",
   "s": "s/9deadd952326e379-e0d247f1.mp3"
+ },
+ "Puodelis stovi. Juostelė jo neprarijo.": {
+  "n": "n/0014e93a2e7ad8bc-4365fb88.mp3",
+  "s": "s/0014e93a2e7ad8bc-e53056f2.mp3"
  },
  "Puošybos nebėra. Raidė ta pati.": {
   "n": "n/5e80563fb93c52c9-b08e44a8.mp3",
@@ -4226,6 +4250,10 @@
  "Spėjimas įrašytas. Dabar statyk kelią.": {
   "n": "n/c26817a306408861-7ba30af5.mp3",
   "s": "s/c26817a306408861-fa2f1dc5.mp3"
+ },
+ "Spėjimas įrašytas. Dabar statyk puodelį ant juostelės.": {
+  "n": "n/c918e260f56346cc-c9066818.mp3",
+  "s": "s/c918e260f56346cc-6e8c8049.mp3"
  },
  "Spėjimas įrašytas. Dabar stumk laiką į priekį.": {
   "n": "n/7ff6529daca94a22-77bea667.mp3",
@@ -5207,6 +5235,10 @@
   "n": "n/936e4c7947cd9753-0a09e79f.mp3",
   "s": "s/936e4c7947cd9753-a2164229.mp3"
  },
+ "Visos keturios išbandytos. Kieta dar nereiškia tvirta.": {
+  "n": "n/1df96d92b6071dce-451e4839.mp3",
+  "s": "s/1df96d92b6071dce-23285135.mp3"
+ },
  "Visos poros jau sudėtos.": {
   "n": "n/13d34add48f879a8-57106d2d.mp3",
   "s": "s/13d34add48f879a8-c4eeb30d.mp3"
@@ -5882,6 +5914,10 @@
  "Ši juosta jau padalyta.": {
   "n": "n/f8ae6c5566f4cb7f-d120030a.mp3",
   "s": "s/f8ae6c5566f4cb7f-7b7a61ff.mp3"
+ },
+ "Ši juostelė jau pasirinkta. Spausk „Padėk puodelį“.": {
+  "n": "n/9320fe3d3fe380f6-a00bacf8.mp3",
+  "s": "s/9320fe3d3fe380f6-13d4d427.mp3"
  },
  "Ši plytelė ne savo krūvoje. Pažiūrėk, ką rodė bandymas.": {
   "n": "n/12d7fec90973ad46-516bb3fa.mp3",

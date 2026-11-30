@@ -777,6 +777,14 @@
           "file": "grade-01/technologijos/11-ikraunama-ar-vienkartine.json",
           "minutes": 9,
           "sim": "baterija"
+        },
+        {
+          "id": "12-kieta-dar-nereiskia-tvirta",
+          "title": "Kieta dar nereiškia tvirta",
+          "subtitle": "Pirštas jaučia kietumą, puodelis — tvirtumą",
+          "file": "grade-01/technologijos/12-kieta-dar-nereiskia-tvirta.json",
+          "minutes": 9,
+          "sim": "kieta-dar-nereiskia-tvirta"
         }
       ]
     },

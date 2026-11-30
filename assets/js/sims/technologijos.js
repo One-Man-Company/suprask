@@ -3394,7 +3394,386 @@ const baterija = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Kieta dar nereiškia tvirta: tiltelis puodeliui (23.3.1)             */
+/*                                                                     */
+/* Ką sako programa. 23.3.1 vardija savybes ATSKIRAI: „lengva, sunki,   */
+/* minkšta, kieta, tvari, lengvai apdirbama“ (sources:9722–9728). Tai,  */
+/* kad „kieta“ ir „tvari“ yra du žodžiai, yra programos teiginys — ir   */
+/* būtent šio skirtumo platformoje nemokė niekas: 02-medziagu-bandymas  */
+/* bando plaukimą, 03-lankstymas-ir-karpiniai — sluoksnius.              */
+/*                                                                     */
+/* Klaidinga nuostata. „Kieta medžiaga yra tvirta.“ 6–7 m. vaikas       */
+/* kietumą jaučia pirštu (kreidelė nesilanksto kaip popierius), todėl   */
+/* kreidelė atrodo stipriausia. Bandymas tą nuostatą griuna TAME        */
+/* PAČIAME kadre: popierius įlinksta, kartonas kiek įlinksta, medis      */
+/* laiko, kreidelė lūžta. Todėl modelis rodo du skirtingus klausimus    */
+/* apie tą patį daiktą: pirštas klausia „ar lankstosi?“, puodelis —      */
+/* „ar išlaiko?“.                                                       */
+/*                                                                     */
+/* LL-27 (dėmuo, kuris išgaruoja perkeliant dėmes). Visos keturios      */
+/* juostelės yra VIENODO ilgio ir VIENODO storio, o atramos per visus    */
+/* bandymus toje pačioje vietoje. Todėl vienintelis kintamasis yra       */
+/* medžiaga, o skirtumas tarp „įlinko 2 px“ ir „įlinko 26 px“ yra        */
+/* medžiagos, ne geometrijos pasekmė.                                    */
+/*                                                                     */
+/* LL-15/LL-33 (spėjimas). Spėjimas įrašomas PIRMA, tada puodelis          */
+/* statomas, ir palyginamas su įrašytu spėjimu — paaiškinimas            */
+/* nerašomas pagal pirmą pavyzdį.                                        */
+/*                                                                     */
+/* Sąmoningai NĖRA tankio, masės, tempimo stiprumo ir žodžio „trapus“:   */
+/* tai 2 klasės ir vėlesnės sąvokos (LL-23). Lūžimo priežastis pasakyta   */
+/* mokytojo bloke, ne modelyje.                                          */
+/* ------------------------------------------------------------------ */
+
+const KT_STYLE_ID = "cc-kietumas-style";
+
+/* Scena 320 × 190 vienetų: 360 px ekrane piešiama beveik 1:1, todėl ir
+   puodelis, ir juostelės lieka matomi (LL-06). Atramos (du stulpeliai)
+   yra VISUOSE bandymuose toje pačioje vietoje — kitaip vaikas lygintų
+   ne medžiagas, o skirtingus tiltelius (LL-27). */
+const KT_VIEW = "0 0 320 190";
+const KT_GROUND = 158;       // lentos, ant kurios stovi atramos, viršus
+const KT_POST_X = [66, 254]; // atramų centrai
+const KT_POST_W = 14;
+const KT_SPAN = KT_POST_X[1] - KT_POST_X[0]; // 188 — juostelės ilgis
+const KT_TOP = 96;           // juostelės viršutinė briauna ant atramų
+const KT_STRIP_H = 11;       // storis — VISOSE medžiagose tas pats
+
+/* Kiek kiekviena medžiaga įlinksta (scenos vienetai) ir ar lūžta.
+   Skaičiai yra modelio TIESA, o ne iliustracija: juos skaito ir piešinys,
+   ir `aria-label`, ir zondas. Todėl „įlinko“ negali atsirasti tekste,
+   kurio brėžinys neparodo. */
+const KT_MATERIALS = {
+  popierius: { sag: 26, broken: false },
+  kartonas: { sag: 9, broken: false },
+  medis: { sag: 1.5, broken: false },
+  kreidele: { sag: 0, broken: true },
+};
+
+const KT_CSS = `
+.kt-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.kt-scene {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--sky) 6%, var(--paper-2));
+}
+.kt-shelf {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem; width: 100%;
+}
+.kt-mat {
+  display: flex; flex-direction: column; align-items: center;
+  gap: .1rem;
+  min-width: 0; min-height: 72px;
+  padding: .35rem .3rem .4rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.kt-mat svg { display: block; width: 100%; max-width: 96px; height: auto; }
+.kt-mat.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.kt-mat:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kt-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.kt-actions .btn { min-height: 48px; }
+.kt-verdict {
+  margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.2;
+  text-align: center; color: var(--ink);
+}
+.kt-verdict[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .kt-mat { transition: none; } }
+`;
+
+const KT_SAY = {
+  pradzia: "Keturios vienodo storio juostelės. Kuri išlaikys puodelį?",
+  spejimas: "Spėjimas įrašytas. Dabar statyk puodelį ant juostelės.",
+  pasirinkta: "Ši juostelė jau pasirinkta. Spausk „Padėk puodelį“.",
+  laiko: "Puodelis stovi. Juostelė jo neprarijo.",
+  linko: "Juostelė įlinko ir puodelis nusileido žemyn.",
+  siektiek: "Juostelė šiek tiek įlinko. Puodelis pasviro, bet laiko.",
+  luzo: "Juostelė lūžo. Puodelis nukrito.",
+  "visos-istirtos": "Visos keturios išbandytos. Kieta dar nereiškia tvirta.",
+  "is-naujo": "Pradedam iš naujo. Tos pačios keturios juostelės.",
+};
+
+const KT_NOTES = {
+  pradzia: "Pirma paliesk juosteles, tada spėk.",
+  spejimas: "Dabar spausk „Padėk puodelį“.",
+  pasirinkta: "Spėjimas nepakito. Dabar spausk „Padėk puodelį“.",
+  laiko: "Medis laiko, o juostelė vos pastebimai įlinksta.",
+  linko: "Popierius lankstosi, todėl puodelis grimzta.",
+  siektiek: "Kartonas lankstosi mažiau už popierių, bet vis tiek lankstosi.",
+  luzo: "Kreidelė pirštui kieta, bet puodelio neišlaiko — ji lūžta.",
+  "visos-istirtos": "Pirštas klausia, ar lankstosi. Puodelis klausia, ar išlaiko.",
+  "is-naujo": "Pasirink juostelę ir spėk iš naujo.",
+};
+
+function ensureKtStyle() {
+  if (document.getElementById(KT_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = KT_STYLE_ID;
+  style.textContent = KT_CSS;
+  document.head.appendChild(style);
+}
+
+/* Puodelio padėtis ties juostelės viduriu, kai ji įlinkusi `sag` vienetų.
+   Kvadratinės kreivės vidurys nusileidžia lygiai `sag`, todėl puodelis remiasi
+   į VIRŠUTINĘ juostelės briauną (ne į apatinę) ir visada ją liečia — kitaip jis
+   kabotų ore, o tekstas teigtų, kad stovi (LL-13, LL-03). */
+function ktCupBase(sag) {
+  return KT_TOP + sag;
+}
+
+const kietumas = {
+  mount({ stage, controls, api, config }) {
+    ensureKtStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`:
+       kitaip sąvoka liktų modelyje po to, kai ją išima iš modulio (LL-34). */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const M = config.materials || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : KT_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : KT_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const matName = (key, fallback) => (typeof M[key] === "string" ? M[key] : fallback);
+
+    const ORDER = ["popierius", "kartonas", "medis", "kreidele"];
+    const NAME = {
+      popierius: matName("popierius", "Popierius"),
+      kartonas: matName("kartonas", "Kartonas"),
+      medis: matName("medis", "Mediena"),
+      kreidele: matName("kreidele", "Kreidelė"),
+    };
+
+    const st = {
+      guess: null,      // spėjimas, įrašytas PIRŠ bandymo (LL-15)
+      tried: [],        // išbandytos medžiagos šiame apsilankyme
+      last: null,       // paskutinio bandymo rezultatas
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `<svg class="kt-scene" id="kt-scene" viewBox="${KT_VIEW}" role="img" aria-label=""></svg>`;
+
+    controls.innerHTML = `
+      <div class="kt-shelf" role="group" aria-label="${label("group", "Juostelės medžiaga")}">
+        ${ORDER.map((k) => `
+          <button type="button" class="kt-mat" id="kt-mat-${k}" aria-pressed="false">
+            <svg viewBox="0 0 100 26" aria-hidden="true" focusable="false">
+              ${art.strip(k, 4, 7, 92, 11)}
+            </svg>
+            <span>${NAME[k]}</span>
+          </button>`).join("")}
+      </div>
+      <div class="kt-actions">
+        <button type="button" class="btn" id="kt-place">${label("place", "Padėk puodelį")}</button>
+        <button type="button" class="btn ghost" id="kt-reset">${label("reset", "Iš naujo")}</button>
+      </div>
+      <p class="kt-verdict" id="kt-verdict" hidden></p>`;
+
+    const scene = stage.querySelector("#kt-scene");
+    const verdict = controls.querySelector("#kt-verdict");
+    const placeBtn = controls.querySelector("#kt-place");
+    const mats = {};
+    ORDER.forEach((k) => { mats[k] = controls.querySelector(`#kt-mat-${k}`); });
+
+    /* Atramos ir lenta — tos pačios visuose bandymuose. Stulpeliai
+       brėžiami per visą aukštį, todėl juostelė tikrai guli ANT jų, o ne
+       šalia (LL-03). */
+    function ktFrame() {
+      const posts = KT_POST_X.map((cx) =>
+        `<rect x="${cx - KT_POST_W / 2}" y="${KT_TOP + KT_STRIP_H}" width="${KT_POST_W}"`
+        + ` height="${KT_GROUND - KT_TOP - KT_STRIP_H}" rx="3"`
+        + ` fill="#b07b4a" stroke="#7c5327" stroke-width="2.2"/>`).join("");
+      return `${art.plank(10, KT_GROUND + 8, 300, 12)}
+        <ellipse cx="160" cy="${KT_GROUND + 22}" rx="150" ry="7" fill="#5a3d16" opacity=".12"/>
+        ${posts}`;
+    }
+
+    function paintScene() {
+      const key = st.guess;
+      let content = "";
+      let say = "";
+
+      if (!key) {
+        /* Tuščias tiltelis: atramos ir tarpas. Tai kvietimas veikti, o ne
+           iliustracija — vaikas mato, kur juostelė atsiras. */
+        content = `<g stroke="#a9a294" stroke-width="2" stroke-dasharray="6 6">
+            <line x1="${KT_POST_X[0] + KT_POST_W / 2}" y1="${KT_TOP + KT_STRIP_H / 2}"
+                  x2="${KT_POST_X[1] - KT_POST_W / 2}" y2="${KT_TOP + KT_STRIP_H / 2}"/>
+          </g>`;
+        say = "Tarp atramų dar nieko nėra.";
+      } else {
+        const m = KT_MATERIALS[key] || KT_MATERIALS.medis;
+        /* Puodelis atsiranda TIK po paspaudimo. Kol vaikas tik spėja, ant
+           atramų guli vientisa juostelė be puodelio — kitaip mygtukas
+           „Padėk puodelį“ nieko nebeatliktų, o scena teigtų rezultatą,
+           kurio dar niekas neišbandė (LL-13, LL-17). */
+        const done = st.tried.includes(key);
+        const sag = done ? m.sag : 0;
+        const broken = done && m.broken;
+        const x0 = KT_POST_X[0] - 14;
+        const w = KT_SPAN + 28;
+
+        if (broken) {
+          content = art.strip(key, x0, KT_TOP, w, KT_STRIP_H, { broken: true })
+            + art.cup(160, KT_GROUND - 26, 36, 30, 78);
+          say = `${NAME[key]} lūžo. Puodelis nukrito ant lentos.`;
+        } else if (!done) {
+          content = art.strip(key, x0, KT_TOP, w, KT_STRIP_H, { sag: 0 });
+          say = `${NAME[key]}: juostelė guli ant atramų, puodelio dar nėra.`;
+        } else {
+          content = art.strip(key, x0, KT_TOP, w, KT_STRIP_H, { sag })
+            + art.cup(160, ktCupBase(sag), 36, 30, 0);
+          say = `${NAME[key]}: ${sag >= 20
+            ? "juostelė smarkiai įlinko ir puodelis nusileido žemyn."
+            : sag >= 6
+              ? "juostelė šiek tiek įlinko, puodelis pasviro."
+              : "juostelė beveik neįlinko, puodelis stovi."}`;
+        }
+      }
+
+      scene.innerHTML = `${ktFrame()}${content}`;
+      scene.setAttribute("aria-label", `Dvi atramos ir lenta. ${say}`);
+    }
+
+    function paint() {
+      ORDER.forEach((k) => {
+        const on = st.guess === k;
+        mats[k].classList.toggle("is-on", on);
+        mats[k].setAttribute("aria-pressed", String(on));
+        const done = st.tried.includes(k);
+        mats[k].setAttribute("aria-label",
+          `${NAME[k]}. ${done ? "Jau išbandyta." : "Bakstelėk, jei spėji, kad išlaikys puodelį."}`);
+      });
+      /* Verdiktas lieka matomas po bandymo, kad palyginimas su spėjimu
+         nepranyktų (LL-15): vaikas mato ir savo spėjimą, ir rezultatą. */
+      if (st.last) {
+        verdict.hidden = false;
+        verdict.textContent = st.last.text;
+      } else {
+        verdict.hidden = true;
+        verdict.textContent = "";
+      }
+      paintScene();
+    }
+
+    /* Balsas tik tada, kai sakinys pasikeitė (LL-14). Tariamas sakinys
+       privalo turėti garso įrašą, todėl jis imamas iš `sim.config` rakto, o ne
+       suklijuojamas su vardu (`Spėjai popierius`) — tokio teksto generatorius
+       nesurenka, ir vaikas girdėtų tylą. */
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey, speakKey) {
+      api.readout(text);
+      say(line(speakKey || noteKey || ""));
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    /* Pažanga — tik kai išbandytos VISOS keturios medžiagos. Vienas
+       bandymas dar neparodo skirtumo, nes nėra su kuo lyginti (LL-29). */
+    function checkProgress() {
+      if (st.tried.length < ORDER.length || st.reported) return;
+      st.reported = true;
+      show(line("visos-istirtos"), "visos-istirtos");
+      api.progress({ correct: true });
+    }
+
+    function pick(key) {
+      if (!KT_MATERIALS[key]) return;
+      if (st.guess === key) {
+        show(line("pasirinkta"), "pasirinkta");
+        placeBtn.focus();
+        return;
+      }
+      st.guess = key;
+      st.last = null;
+      st.said = "";
+      paint();
+      /* Sakinys apie spėjimą nepasako, kuri medžiaga laikys: jis tik
+         patvirtina, kad spėjimas įrašytas (T3.1, LL-22). */
+      show(`Tavo spėjimas: ${NAME[key]}.`, "spejimas");
+      placeBtn.focus();
+    }
+
+    function place() {
+      if (!st.guess) {
+        show("Pirma bakstelėk juostelę, kurią nori išbandyti.", "pradzia");
+        mats[ORDER[0]].focus();
+        return;
+      }
+      const key = st.guess;
+      const m = KT_MATERIALS[key];
+      const firstTime = !st.tried.includes(key);
+      if (firstTime) st.tried.push(key);
+
+      /* Spėjimas kartojamas NEpaperkamuoju linksniu, kad sakinys būtų
+         taisyklingas su bet kuria medžiaga („Tavo spėjimas: Kreidelė.“). */
+      const guessed = `Tavo spėjimas: ${NAME[key]}.`;
+      let result, noteKey;
+      if (m.broken) {
+        result = `${guessed} ${line("luzo")}`;
+        noteKey = "luzo";
+      } else if (m.sag >= 20) {
+        result = `${guessed} ${line("linko")}`;
+        noteKey = "linko";
+      } else if (m.sag >= 6) {
+        result = `${guessed} ${line("siektiek")}`;
+        noteKey = "siektiek";
+      } else {
+        result = `${guessed} ${line("laiko")}`;
+        noteKey = "laiko";
+      }
+
+      st.last = { text: result, key };
+      st.said = "";
+      paint();
+      show(result, noteKey);
+      checkProgress();
+      if (st.tried.length < ORDER.length) {
+        const next = ORDER.find((k) => !st.tried.includes(k));
+        if (next) mats[next].focus();
+      }
+    }
+
+    function reset() {
+      st.guess = null;
+      st.tried = [];
+      st.last = null;
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      mats[ORDER[0]].focus();
+    }
+
+    ORDER.forEach((k) => mats[k].addEventListener("click", () => pick(k)));
+    placeBtn.addEventListener("click", place);
+    controls.querySelector("#kt-reset").addEventListener("click", reset);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return null;
+  },
+};
+
 export const SIMS = {
+  "kieta-dar-nereiskia-tvirta": kietumas,
   "elektros-grandine": elektrosGrandine,
   "medziagu-bandymas": medziaguBandymas,
   "lankstymas-ir-karpiniai": lankstymasIrKarpiniai,

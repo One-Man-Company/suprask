@@ -4198,7 +4198,469 @@ const minkstaIrPlastiska = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Blizgučiai: šviesu dar nereiškia blizgu                            */
+/*                                                                     */
+/* Ką sako programa. 23.3.1 išorinius požymius vardija atskirai —       */
+/* „kieti, minkšti, plastiški, blizgūs“ (sources:2104–2107), o metodinė  */
+/* dalis tą patį skaido į du jutimo kanalus: užrištomis akimis —        */
+/* „lengva, sunki, minkšta, kieta, lanksti, švelni, šiurkšti“, o        */
+/* atrištomis — „pagal išorinius požymius (spalva, skaidrumas,           */
+/* blizgesys)“ (sources:2399–2406). Platformoje pirmą kanalą jau        */
+/* dengia `12-kieta-dar-nereiskia-tvirta` (kietumas) ir                  */
+/* `13-minksta-dar-nereiskia-plastiska` (minkštumas vs plastiškumas),    */
+/* o blizgesys — ketvirtoji programos savybė — neturi NĖ VIENO modulio:  */
+/* `02-medziagu-bandymas` blizgesį mini tik kaip klaidingą spėjimo       */
+/* pagrindą, o ne kaip savybę, kurią vaikas ištiria.                     */
+/*                                                                     */
+/* Klaidinga nuostata. „Blizgi medžiaga yra šviesi (balta).“ 6–7 m.      */
+/* vaikas blizgesį painioja su šviesumu, nes abu atrodo kaip „daug       */
+/* šviesos“. Modelis tuos du dalykus atskiria fiziškai: lempa apšviečia   */
+/* TOLYGIAI (šviesumas keičiasi), o blikas atsiranda tik ten, kur          */
+/* šviesa atsispindi nuo lygaus paviršiaus (blizgesys). Todėl niūrus      */
+/* metalas tamsoje gali turėti ryškų bliką, o visiškai baltas popierius    */
+/* — ne. Tai prieštaraujantis pavyzdys, kurio negali duoti nei            */
+/* paveikslėlis, nei sakinys: jis atsiranda tik judinant lempą (LL-28).   */
+/*                                                                     */
+/* LL-27 (dėmuo, kuris išgaruoja perkeliant dėmes). Visos trys plokštės   */
+/* yra VIENODO dydžio ir stovi toje pačioje lentynoje, o lempos            */
+/* apšvietimas visoms trys skaičiuojamas TA PAČIA formule. Todėl          */
+/* skirtumas tarp „pagaišvėjo“ ir „sužibo“ yra medžiagos, o ne            */
+/* geometrijos pasekmė.                                                 */
+/*                                                                     */
+/* LL-15/LL-267 (spėjimas ir trečia būsena). Spėjimas įrašomas PIRMA     */
+/* judinant lempą; plokštė, kuri tik pasirinkta, scenoje dar neatspindi   */
+/* (blikas 0), kol lempa nepajudėta.                                     */
+/*                                                                     */
+/* Sąmoningai NĖRA: „atspindžio kampo“, „šviesos sugerties“, „faktūros“  */
+/* ir „šviesumo“ kaip dydžio su vienetais — tai vyresnių klasių kalba     */
+/* (LL-23). Modelyje lieka vienas veiksmas (judink lempą) ir viena        */
+/* matoma pasekmė (ar atsirado blikas).                                  */
+/* ------------------------------------------------------------------ */
+
+const BS_STYLE_ID = "cc-blizgi-style";
+
+/* Scena 320 × 178 vienetų. Trys plokštės vienoje lentynoje, lempa virš
+   jų slenkanti horizontaliai. */
+const BS_VIEW = "0 0 320 178";
+const BS_GROUND = 146;        // lentynos viršus — visų plokščių apačia
+const BS_PW = 80;             // plokštės plotis (visiems tas pats)
+const BS_PH = 70;             // plokštės aukštis (visiems tas pats)
+const BS_CX = [58, 160, 262]; // plokščių centrai
+const BS_LAMP_R = 15;         // lempos rutulio spindulys
+const BS_LAMP_Y = 46;         // lempos ašis (švytėjimo ratas r*2,6 = 39, todėl telpa)
+const BS_LAMP_X = [70, 160, 250]; // trys lempos padėtys (kairė, vidurys, dešinė)
+
+/* Medžiagos TIESA, o ne iliustracija: iš čia skaičiuoja ir piešinys, ir
+   `aria-label`, ir zondas. `gloss` yra medžiagos savybė (ar paviršius
+   lygus), o `lit` priklauso nuo lempos padėties — du atskiri dydžiai,
+   būtent todėl nuostata „blizgu = šviesu“ griūna. */
+const BS_MATERIALS = {
+  metalas: { gloss: true },
+  popierius: { gloss: false },
+  mediena: { gloss: false },
+};
+const BS_ORDER = ["metalas", "popierius", "mediena"];
+
+/* Apšvietimas: kiekviena plokštė gauna tiek šviesos, kiek lempos
+   atstumas leidžia. Visoms trys — TA PATI formulė, todėl skirtumo
+   negali duoti geometrija. */
+function bsLit(index, lamp) {
+  const d = Math.abs(BS_LAMP_X[lamp] - BS_CX[index]);
+  return Math.max(0.08, 1 - d / 240);
+}
+
+/* Blikas: TIK blizgioms medžiagoms IR TIK tada, kai lempa jau pajudėta.
+   `op` krenta su atstumu, bet niekada netampa 0 ties artimiausia plokšte —
+   kitaip prieštaraujantis pavyzdys išnyktų. */
+function bsHot(index, lamp, moved) {
+  if (!moved) return null;
+  if (!BS_MATERIALS[BS_ORDER[index]].gloss) return null;
+  const lit = bsLit(index, lamp);
+  return { fx: 0.42, fy: 0.34, r: 0.26, op: Math.max(0.25, lit) };
+}
+
+const BS_CSS = `
+.bs-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.bs-scene {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--sky) 6%, var(--paper-2));
+}
+.bs-caps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; margin: .15rem 0 0;
+  font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; color: var(--ink);
+  overflow-wrap: break-word;
+}
+.bs-pick {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; width: 100%;
+}
+.bs-mat {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  min-width: 0; min-height: 72px;
+  padding: .35rem .25rem .4rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.bs-mat svg { display: block; width: 100%; max-width: 84px; height: auto; }
+.bs-mat.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.bs-mat:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bs-guess {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem; width: 100%;
+}
+.bs-guess-btn {
+  min-width: 0; min-height: 56px;
+  padding: .4rem .3rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.bs-guess-btn.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.bs-guess-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bs-move {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; width: 100%;
+}
+.bs-move-btn {
+  min-width: 0; min-height: 56px;
+  padding: .4rem .3rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.bs-move-btn.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.bs-move-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bs-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.bs-actions .btn { min-height: 48px; }
+.bs-verdict {
+  margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25;
+  text-align: center; color: var(--ink);
+}
+.bs-verdict[hidden] { display: none; }
+.bs-verdict .bs-verdict-line { display: block; }
+.bs-verdict .bs-verdict-line + .bs-verdict-line { margin-top: .15rem; }
+`;
+
+const BS_SAY = {
+  pradzia: "Trys plokštės. Pasirink vieną ir spėk, ar ji blizgės.",
+  spejimas: "Spėjimas įrašytas. Dabar judink lempą.",
+  pasirinkta: "Ši plokštė jau pasirinkta. Judink lempą.",
+  "reikia-medziagos": "Pirma bakstelėk plokštę.",
+  "reikia-spejimo": "Pirma pasakyk, ką spėji.",
+  "ta pati vieta": "Lempas jau čia. Pasirink kitą vietą.",
+  judinta: "Lempas pajudėjo. Pažiūrėk į plokštes.",
+  blizga: "Atsirado ryškus taškas. Ši medžiaga blizgi.",
+  neblizga: "Paviršius pagaišvėjo, bet ryškaus taško nėra.",
+  "visos-istirtos": "Visos trys ištirtos. Šviesu dar nereiškia blizgu.",
+  "is-naujo": "Pradedam iš naujo. Trys plokštės ir lempa virš jų.",
+};
+
+const BS_NOTES = {
+  pradzia: "Spėk prieš judindamas lempą.",
+  spejimas: "Dabar pasirink, kur padėsi lempą.",
+  pasirinkta: "Spėjimas nepakito. Judink lempą.",
+  "reikia-medziagos": "Kiekviena plokštė tikrinama atskirai.",
+  "reikia-spejimo": "Be spėjimo bandymas nieko nepalygina.",
+  "ta pati vieta": "Lempas nejudėjo, todėl niekas nepasikeitė.",
+  judinta: "Žiūrėk ne į tai, kiek šviesu, o ar yra taškas.",
+  blizga: "Metalas tamsus, bet lygus — todėl blizga.",
+  neblizga: "Baltas popierius šviesus, bet nelygus — todėl neblizga.",
+  "visos-istirtos": "Šviesumas priklauso nuo lempos. Blizgesys — nuo medžiagos.",
+  "is-naujo": "Pasirink plokštę ir spėk iš naujo.",
+};
+
+function ensureBsStyle() {
+  if (document.getElementById(BS_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = BS_STYLE_ID;
+  style.textContent = BS_CSS;
+  document.head.appendChild(style);
+}
+
+const blizgus = {
+  mount({ stage, controls, api, config }) {
+    ensureBsStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`:
+       kitaip sąvoka liktų modelyje po to, kai ją išima iš modulio (LL-34). */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const M = config.materials || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : BS_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : BS_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const name = (key) => (typeof M[key] === "string" ? M[key] : key);
+
+    const GUESSES = ["blizga", "neblizga"];
+    const guessText = (key) => label(`guess-${key}`, key);
+    const placeText = (i) => label(`place-${i}`, `Vieta ${i + 1}`);
+
+    const st = {
+      pick: null,        // kuri plokštė pasirinkta
+      guesses: {},       // spėjimas PIRŠ bandymo (LL-15)
+      lamp: 1,           // lempos padėtis (0…2)
+      moved: false,      // ar lempa šiame bandyme jau pajudėta
+      tested: {},        // kuri plokštė išbandyta (blikas pamatytas)
+      last: null,        // paskutinis rezultatas po scena
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `<div class="bs-wrap">
+      <svg class="bs-scene" id="bs-scene" viewBox="${BS_VIEW}" role="img" aria-label=""></svg>
+      <p class="bs-caps">
+        ${BS_ORDER.map((k) => `<span>${name(k)}</span>`).join("")}
+      </p>
+    </div>`;
+
+    controls.innerHTML = `
+      <div class="bs-pick" role="group" aria-label="${label("pick", "Pasirink medžiagą")}">
+        ${BS_ORDER.map((k) => `
+          <button type="button" class="bs-mat" id="bs-mat-${k}" aria-pressed="false">
+            <svg viewBox="0 0 60 44" aria-hidden="true" focusable="false">
+              ${art.surface(k, 5, 6, 50, 32)}
+            </svg>
+            <span>${name(k)}</span>
+          </button>`).join("")}
+      </div>
+      <div class="bs-guess" role="group" aria-label="${label("guessGroup", "Tavo spėjimas")}">
+        ${GUESSES.map((g) => `
+          <button type="button" class="bs-guess-btn" id="bs-guess-${g}" aria-pressed="false">
+            ${guessText(g)}
+          </button>`).join("")}
+      </div>
+      <div class="bs-move" role="group" aria-label="${label("moveGroup", "Kur padėti lempą")}">
+        ${[0, 1, 2].map((i) => `
+          <button type="button" class="bs-move-btn" id="bs-move-${i}" aria-pressed="false">
+            ${placeText(i)}
+          </button>`).join("")}
+      </div>
+      <div class="bs-actions">
+        <button type="button" class="btn ghost" id="bs-reset">${label("reset", "Iš naujo")}</button>
+      </div>
+      <p class="bs-verdict" id="bs-verdict" hidden></p>`;
+
+    const scene = stage.querySelector("#bs-scene");
+    const verdict = controls.querySelector("#bs-verdict");
+    const mats = {};
+    BS_ORDER.forEach((k) => { mats[k] = controls.querySelector(`#bs-mat-${k}`); });
+    const guessBtns = {};
+    GUESSES.forEach((g) => { guessBtns[g] = controls.querySelector(`#bs-guess-${g}`); });
+    const moveBtns = {};
+    [0, 1, 2].forEach((i) => { moveBtns[i] = controls.querySelector(`#bs-move-${i}`); });
+
+    function paintScene() {
+      const lampX = BS_LAMP_X[st.lamp];
+      const plates = BS_ORDER.map((kind, i) => {
+        const x = BS_CX[i] - BS_PW / 2;
+        const y = BS_GROUND - BS_PH;
+        const lit = bsLit(i, st.lamp);
+        /* Blikas piešiamas TIK tada, kai lempa jau pajudėta IR medžiaga
+           blizgi — todėl spėjimas ir rezultatas negali susilieti (LL-267). */
+        const hot = bsHot(i, st.lamp, st.moved);
+        return `<g class="bs-plate-g" data-kind="${kind}">
+          ${art.surface(kind, x, y, BS_PW, BS_PH, { lit, hot })}
+        </g>`;
+      }).join("");
+
+      /* Lempą piešiame kaip saulę su šviesos kūgiu — kad vaikas matytų,
+         KODĖL plokštė šviesesnė, o ne tik kad ji šviesesnė (LL-13). */
+      /* Kūgio kampai apkarpomi pagal scenos plotį (10…310), nes lempos
+         kraštinėse padėtyse kūgis kitaip išlįstų už rėmo ir būtų
+         nukerpamas — t. y. vaikas matytų šviesą be krypties (LL-13). */
+      const cL = Math.max(10, lampX - 74);
+      const cR = Math.min(310, lampX + 74);
+      const cone = `<path d="M${lampX} ${BS_LAMP_Y + 8} L${cL} ${BS_GROUND - 6}`
+        + ` L${cR} ${BS_GROUND - 6} Z" fill="#ffe9a8" opacity=".3"/>`;
+      const lamp = `${cone}${art.sun(lampX, BS_LAMP_Y, BS_LAMP_R, "bs", 1)}`;
+
+      const shown = st.last
+        ? ` ${st.last.text}`
+        : st.pick
+          ? ` Pasirinkta: ${name(st.pick)}.`
+          : " Nė viena plokštė dar neliesta.";
+      scene.innerHTML = `${art.plank(6, BS_GROUND, 308, 13)}${plates}${lamp}`;
+      scene.setAttribute("aria-label",
+        `Trys plokštės lentynoje ir lempa virš ${placeText(st.lamp).toLowerCase()}.${shown}`.trim());
+    }
+
+    function paint() {
+      BS_ORDER.forEach((k) => {
+        const on = st.pick === k;
+        mats[k].classList.toggle("is-on", on);
+        mats[k].setAttribute("aria-pressed", String(on));
+        mats[k].setAttribute("aria-label",
+          `${name(k)}. ${st.tested[k] ? "Jau išbandyta." : "Bakstelėk, jei nori tikrinti šią plokštę."}`);
+      });
+      const chosen = st.pick ? st.guesses[st.pick] : null;
+      GUESSES.forEach((g) => {
+        const on = chosen === g;
+        guessBtns[g].classList.toggle("is-on", on);
+        guessBtns[g].setAttribute("aria-pressed", String(on));
+        guessBtns[g].disabled = !st.pick;
+        guessBtns[g].setAttribute("aria-label",
+          st.pick ? `Spėju apie ${name(st.pick)}: ${guessText(g)}.` : `${guessText(g)}. Pirma pasirink plokštę.`);
+      });
+      [0, 1, 2].forEach((i) => {
+        const on = st.lamp === i && st.moved;
+        moveBtns[i].classList.toggle("is-on", on);
+        moveBtns[i].setAttribute("aria-pressed", String(on));
+        moveBtns[i].setAttribute("aria-label", `${placeText(i)}. ${st.lamp === i ? "Lempa jau čia." : "Padėk lempą čia."}`);
+      });
+
+      if (st.last) {
+        verdict.hidden = false;
+        verdict.innerHTML =
+          `<span class="bs-verdict-line">Tavo spėjimas: ${guessText(st.last.guess)}.</span>`
+          + `<span class="bs-verdict-line">${st.last.text}</span>`;
+      } else {
+        verdict.hidden = true;
+        verdict.textContent = "";
+      }
+      paintScene();
+    }
+
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey, speakKey) {
+      api.readout(text);
+      say(line(speakKey || noteKey || ""));
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    /* Pažanga — tik kai VISOS trys plokštės išbandytos: viena plokštė dar
+       neparodo skirtumo, nes nėra su kuo lyginti (LL-29). */
+    function checkProgress() {
+      if (Object.keys(st.tested).length < BS_ORDER.length || st.reported) return;
+      st.reported = true;
+      show(line("visos-istirtos"), "visos-istirtos");
+      api.progress({ correct: true });
+    }
+
+    function pick(kind) {
+      if (!BS_MATERIALS[kind]) return;
+      if (st.pick === kind) {
+        show(line("pasirinkta"), "pasirinkta");
+        moveBtns[0].focus();
+        return;
+      }
+      st.pick = kind;
+      st.moved = false;
+      st.last = null;
+      st.said = "";
+      paint();
+      /* Sakinys apie spėjimą nepasako, ar plokštė blizgi (T3.1, LL-22). */
+      show(`${name(kind)}: pasirinkta. Ką spėji?`, "spejimas");
+      (st.guesses[kind] ? moveBtns[0] : guessBtns[GUESSES[0]]).focus();
+    }
+
+    function guess(key) {
+      if (!st.pick) {
+        show(line("reikia-medziagos"), "reikia-medziagos");
+        mats[BS_ORDER[0]].focus();
+        return;
+      }
+      st.guesses[st.pick] = key;
+      st.moved = false;
+      st.last = null;
+      st.said = "";
+      paint();
+      show(`${name(st.pick)}: tavo spėjimas įrašytas.`, "spejimas");
+      moveBtns[0].focus();
+    }
+
+    function move(i) {
+      if (!st.pick) {
+        show(line("reikia-medziagos"), "reikia-medziagos");
+        mats[BS_ORDER[0]].focus();
+        return;
+      }
+      if (!st.guesses[st.pick]) {
+        show(line("reikia-spejimo"), "reikia-spejimo");
+        guessBtns[GUESSES[0]].focus();
+        return;
+      }
+      if (st.lamp === i && st.moved) {
+        show(line("ta pati vieta"), "ta pati vieta");
+        moveBtns[(i + 1) % 3].focus();
+        return;
+      }
+      st.lamp = i;
+      st.moved = true;
+      const gloss = BS_MATERIALS[st.pick].gloss;
+      st.tested[st.pick] = true;
+      const key = gloss ? "blizga" : "neblizga";
+      st.last = { text: line(key), key, guess: st.guesses[st.pick] };
+      st.said = "";
+      paint();
+      show(`${name(st.pick)}: ${line(key)}`, key);
+      checkProgress();
+      if (Object.keys(st.tested).length < BS_ORDER.length) {
+        const next = BS_ORDER.find((k) => !st.tested[k]);
+        if (next) mats[next].focus();
+      }
+    }
+
+    function reset() {
+      st.pick = null;
+      st.guesses = {};
+      st.lamp = 1;
+      st.moved = false;
+      st.tested = {};
+      st.last = null;
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      mats[BS_ORDER[0]].focus();
+    }
+
+    BS_ORDER.forEach((k) => mats[k].addEventListener("click", () => pick(k)));
+    GUESSES.forEach((g) => guessBtns[g].addEventListener("click", () => guess(g)));
+    [0, 1, 2].forEach((i) => moveBtns[i].addEventListener("click", () => move(i)));
+    controls.querySelector("#bs-reset").addEventListener("click", reset);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return null;
+  },
+};
+
 export const SIMS = {
+  "blizgi-medziaga": blizgus,
   "kieta-dar-nereiskia-tvirta": kietumas,
   "minksta-nereiskia-plastiska": minkstaIrPlastiska,
   "elektros-grandine": elektrosGrandine,

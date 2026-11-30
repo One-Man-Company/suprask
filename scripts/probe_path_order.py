@@ -414,8 +414,25 @@ def main() -> int:
             write_runs(["published", "published", "running"])
             get_run_id = getattr(cp, "current_run_id", None) or (lambda: "<nėra>")
             one = get_run_id()
-            check("L3d vienas `running` įrašas → jo numeris (be žmogaus atminties)",
-                  one == 3, f"current_run_id()={one}")
+            #    LL-271: VIENAS `running` įrašas NĖRA įrodymas, kad tai šis
+            #    procesas. Bėgiklis kelia agentą per gateway, tad `run.py`
+            #    protėvių grandinėje nėra — įrankis negali atskirti savo
+            #    paleidimo nuo kito vaidmens, kuris ką tik pradėjo tame
+            #    pačiame medyje. Matuota 2026-11-30 07:27:40: #646 numeris
+            #    pateko į pastabą, nors failą rašė `kurejas`. Todėl vieno
+            #    `running` įrašo numeris turi būti NEPRISIIMTAS (`None`).
+            check("L3d vienas `running` įrašas → None (numeris nespėjamas)",
+                  one is None, f"current_run_id()={one}")
+
+            #    Bet eilutė turi būti MATOMA: „nežinau“ ir „nėra“ nėra tas
+            #    pats, o `--accept-order` privalo pasakyti, kad numeris
+            #    egzistuoja, tik neįrodytas (LL-37).
+            unclaimed = getattr(cp, "unclaimed_running_runs", None)
+            rows_seen = unclaimed() if callable(unclaimed) else "<nėra>"
+            check("L3d neprisiimtos `running` eilutės įvardijamos, o ne nutylimos",
+                  isinstance(rows_seen, list) and len(rows_seen) == 1
+                  and rows_seen[0].get("id") == 3,
+                  f"unclaimed_running_runs()={rows_seen}")
 
             write_runs(["published", "published"])
             none_running = get_run_id()

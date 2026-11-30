@@ -1,0 +1,145 @@
+{
+  "id": "14-blizgi-dar-nereiskia-sviesi",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Blizgi dar nereiškia šviesi",
+  "subtitle": "Ryškus taškas atsiranda, kai paviršius lygus",
+  "minutes": 9,
+  "outcomes": [
+    "Pasakau, ar medžiagos paviršius lygus, ar šiurkštus.",
+    "Palyginu šviesią ir blizgią medžiagą tame pačiame bandyme.",
+    "Paaiškinu, kuo blizgios medžiagos savybės skiriasi nuo šviesių."
+  ],
+  "concept": {
+    "title": "Du skirtingi dalykai",
+    "big_idea": "Šviesi medžiaga atrodo šviesi. Blizgi medžiaga turi ryškų tašką, kur šviesa atsispindi. Baltas popierius šviesus, bet neblizgus, o tamsus metalas — atvirkščiai.",
+    "steps": [
+      "Spėk, ar pasirinkta plokštė blizgės.",
+      "Padėk lempą virš plokštės ir pažiūrėk į paviršių.",
+      "Ieškok ne šviesos, o ryškaus taško.",
+      "Palygink visas tris plokštes tarpusavyje."
+    ],
+    "example": "Šaukštas tamsus, bet blizga. Baltas lapas šviesus, bet neblizga."
+  },
+  "sim": {
+    "component": "blizgi-medziaga",
+    "config": {
+      "labels": {
+        "pick": "Pasirink medžiagą",
+        "guessGroup": "Tavo spėjimas",
+        "guess-blizga": "Blizgės",
+        "guess-neblizga": "Neblizgės",
+        "moveGroup": "Kur padėti lempą",
+        "place-0": "Kairėje",
+        "place-1": "Viduryje",
+        "place-2": "Dešinėje",
+        "reset": "Iš naujo"
+      },
+      "materials": {
+        "metalas": "Metalas",
+        "popierius": "Popierius",
+        "mediena": "Mediena"
+      },
+      "sentences": {
+        "pradzia": "Trys plokštės: metalas, popierius ir mediena.",
+        "spejimas": "Spėjimas įrašytas. Dabar judink lempą.",
+        "pasirinkta": "Ši plokštė jau pasirinkta. Judink lempą.",
+        "reikia-medziagos": "Pirma bakstelėk plokštę.",
+        "reikia-spejimo": "Pirma pasakyk, ką spėji.",
+        "ta pati vieta": "Lempas jau čia. Pasirink kitą vietą.",
+        "judinta": "Lempas pajudėjo. Pažiūrėk į plokštes.",
+        "blizga": "Atsirado ryškus taškas. Ši medžiaga blizgi.",
+        "neblizga": "Paviršius pagaišvėjo, bet ryškaus taško nėra.",
+        "visos-istirtos": "Visos trys ištirtos. Šviesu dar nereiškia blizgu.",
+        "is-naujo": "Pradedam iš naujo. Trys plokštės ir lempa virš jų."
+      },
+      "notes": {
+        "pradzia": "Spėk prieš judindamas lempą.",
+        "spejimas": "Dabar pasirink, kur padėsi lempą.",
+        "pasirinkta": "Spėjimas nepakito. Judink lempą.",
+        "reikia-medziagos": "Kiekviena plokštė tikrinama atskirai.",
+        "reikia-spejimo": "Be spėjimo bandymas nieko nepalygina.",
+        "ta pati vieta": "Lempas nejudėjo, todėl niekas nepasikeitė.",
+        "judinta": "Žiūrėk ne į tai, kiek šviesu, o ar yra taškas.",
+        "blizga": "Metalas tamsus, bet lygus — todėl blizga.",
+        "neblizga": "Baltas popierius šviesus, bet nelygus — todėl neblizga.",
+        "visos-istirtos": "Šviesumas priklauso nuo lempos. Blizgesys — nuo medžiagos.",
+        "is-naujo": "Pasirink plokštę ir spėk iš naujo."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Baltas lapas ir tamsus šaukštas guli prie lempos. Kuris blizga?",
+      "options": [
+        "Baltas lapas, nes jis šviesus",
+        "Tamsus šaukštas, nes jo paviršius lygus",
+        "Abu, nes abu matomi"
+      ],
+      "answer": 1,
+      "hint": "Palauk, kol lempa nušvies lapą, ir pažiūrėk, ar atsiras taškas.",
+      "why": "Blizgesį duoda lygus paviršius, o ne tai, kiek medžiaga šviesi."
+    },
+    {
+      "q": "Kam darbui labiau tinka blizgi medžiaga?",
+      "options": [
+        "Veidrodėliui",
+        "Rankšluosčiui",
+        "Trintukui"
+      ],
+      "answer": 0,
+      "hint": "Pagalvok, ką veidrodis daro su šviesa.",
+      "why": "Lygus paviršius atspindi šviesą, todėl veidrodis blizgus."
+    },
+    {
+      "q": "Ta pati metalinė plokštė: kartą prie lempos, kartą tamsoje. Kada ji blizga?",
+      "options": [
+        "Tik prie lempos, nes blikui reikia šviesos",
+        "Visada, nes ji metalinė",
+        "Niekada, nes ji tamsi"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, ką darei su lempa modelyje.",
+      "why": "Blikui reikia ir lygaus paviršiaus, ir šviesos."
+    },
+    {
+      "q": "Nori, kad tavo piešinio drugelis atrodytų blizgus. Ką rinksiesi?",
+      "options": [
+        "Baltą popierių",
+        "Blizgų lipduką",
+        "Šiurkštų audinį"
+      ],
+      "answer": 1,
+      "hint": "Kuri medžiaga turi lygų, atspindintį paviršių?",
+      "why": "Blikui reikia ir lygaus paviršiaus, ir šviesos.",
+      "optional": true
+    }
+  ],
+  "reflect": "Pavadink du blizgius daiktus namuose. Kuris iš jų tamsus, o vis tiek blizga?",
+  "teacher": {
+    "goal": "Suprasti, kad šviesumas ir blizgesys yra dvi skirtingos išorinės savybės: šviesumas priklauso nuo to, kiek medžiaga atspindi šviesos apskritai, o blizgesys — nuo to, ar paviršius lygus, kad šviesa atsispindėtų vienu ryškiu tašku. Modelis tuos du dalykus atskiria fiziškai: lempa apšviečia tolygiai (šviesumas keičiasi), o blikas atsiranda tik ant lygaus paviršiaus. Todėl baltas popierius pagaišvėja, bet nesužiba, o tamsus metalas sužiba. Sąmoningai nevartojami „atspindžio kampas“, „šviesos sugertis“, „faktūra“ ir „šviesumo“ matavimas vienetais — tai vyresnių klasių kalba (LL-23). Kietumą moko `12-kieta-dar-nereiskia-tvirta`, minkštumą ir plastiškumą — `13-minksta-dar-nereiskia-plastiska`, plaukimą — `02-medziagu-bandymas`.",
+    "prompt": "Kodėl tamsus šaukštas blizga, o baltas lapas ne, nors lapas šviesesnis?",
+    "offline": "Padėkite ant stalo tris daiktus: metalinį šaukštą, baltą popieriaus lapą ir medinę liniuotę. Įjunkite stalinę lempą arba paimkite žibintuvėlį ir lėtai perveskite šviesą per visus tris. Paprašykite vaiko pirma spėti, kuris daiktas sužibs, tada stebėti, kur atsiranda ryškus taškas. Klausimas: „Pažiūrėk ne į tai, kiek daiktas šviesus, o ar ant jo yra taškas.“ Tada palyginkite su veidrodžiu ir su šiurkščiu rankšluosčiu, kad vaikas pajustų, jog šviesumas ir blizgesys nesutampa. Saugumas: lempą laikykite toliau nuo akių, nežiūrėkite tiesiai į ją.",
+    "misconceptions": [
+      "„Blizgi medžiaga yra šviesi.“ Tai pagrindinė šio modulio klaida: baltas popierius atrodo „labiau blizgus“ nei tamsus metalas, nes jis šviesesnis. Modelis šią taisyklę laužo tame pačiame ekrane — popierius pagaišvėja, bet bliko negauna, o metalas sužiba, nors jo spalva tamsesnė.",
+      "„Blizgesys yra medžiagos savybė, kuri niekada nesikeičia.“ Blikui reikia ir šviesos: toje pačioje plokštėje, pajudinus lempą, blikas atsiranda arba susilpnėja. Modelis tai rodo, o užduotis apie plokštę tamsoje tikrina perkėlimą.",
+      "„Jei paviršius neblizgus, jis neįdomus / blogas.“ Neblizgios medžiagos tam tikriems darbams tinka labiau: rankšluosčiui nereikia blizgėti, o trintukui — juo labiau. Modelis blizgesio nevertina kaip pranašumo, o rodo, kam kuri medžiaga tinka.",
+      "„Metalas visada blizga, net tamsoje.“ Modelio lempa juda, todėl blikas silpnėja toistant, ir tai rodo, kad blizgesį duoda šviesos atspindys, o ne pati medžiaga. Naktį šaukštas neblizga, nors jis metalinis.",
+      "„Mediena ir popierius yra tas pats, nes abu neblizgūs.“ Abu neblizgūs, bet jų paviršiai skirtingi: popierius lygus ir baltas, mediena šiurkštesnė ir rudesnė. Modelis juos rodo kartu, kad „neblizgus“ nevirstų viena kategorija."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.1 „Konstrukcinės medžiagos aplink mus“: „kokie yra išoriniai požymiai (kieti, minkšti, plastiški, blizgūs ir t.t.)“ (sources/pradinio-bp-rekomendacijos-2024.txt:2104–2107) — blizgesys įvardytas kaip atskiras išorinis požymis, o ne šviesumo laipsnis.",
+    "Ten pat, metodinė 23.3.1 dalis: ta pati veikla skaido savybes į DU jutimo kanalus — užrištomis akimis „lengva, sunki, minkšta, kieta, lanksti, švelni, šiurkšti“, o atrištomis akimis „pagal išorinius požymius (spalva, skaidrumas, blizgesys)“ (sources/pradinio-bp-rekomendacijos-2024.txt:2399–2406). Blizgesys programoje priskirtas REGOS kanalui, o kietumas ir minkštumas — lytėjimo, todėl tai du skirtingi tyrimo būdai.",
+    "Ten pat, 23.3.1 pasiekimų aprašas: „Apibūdina konstrukcinių medžiagų (popieriaus, kartono ir kt.) fizines savybes (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.)“ ir reikalavimas nustatyti „tinkamumą pasirinktų darbelių gaminimui“ (sources/pradinio-bp-rekomendacijos-2024.txt:9718–9730).",
+    "Technologijų bendroji programa (2022), 23.3.1 „Konstrukcinės medžiagos aplink mus“: medžiagų išorinių požymių pažinimas ir tinkamumo darbui nustatymas 1–2 klasėje.",
+    "Kalish, C. W., & Gelman, S. A. (1992). On wooden pillows: Multiple classification and children's category-based inductions. Child Development, 63(6), 1536–1557. https://pubmed.ncbi.nlm.nih.gov/1446568/ — vaikai, spėdami apie medžiagos savybes, remiasi MEDŽIAGA, o ne daikto rūšimi: to paties daikto iš skirtingos medžiagos savybės prognozuojamos pagal medžiagą. Todėl modelyje trys plokštės yra vienodo dydžio ir toje pačioje lentynoje, o skirtumą neša tik medžiaga.",
+    "Schwarz, B., et al. (2020). Preschoolers' induction of the concept of material kind to make predictions: The effects of comparison and linguistic labels. Frontiers in Psychology, 11, 531503. https://doi.org/10.3389/fpsyg.2020.531503 — 4–7 m. vaikams medžiagos sąvoką padeda atskleisti DVIEJŲ tos pačios medžiagos pavyzdžių palyginimas vienu metu; todėl trys medžiagos modelyje stovi greta ir lyginamos tame pačiame ekrane, o ne rodomos po vieną."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (šviesumas ir blizgesys — du atskiri dalykai). Kietumas lieka `12-kieta-dar-nereiskia-tvirta`, minkštumas ir plastiškumas — `13-minksta-dar-nereiskia-plastiska`; atspindžio kampas, šviesos sugertis ir šviesumo matavimas sąmoningai neįtraukti.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (lapas ir šaukštas, veidrodis, ta pati plokštė tamsoje), o ne atkartoja modelio pavyzdį.",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas pirma ir parodomas greta rezultato tame pačiame lauke; klaida nebaudžiama, laikmačio nėra, yra praplėtimo užduotis.",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie veiksmą („paviršius pagaišvėjo“), ne apie vaiką; veikla be ekrano atliekama su trimis namų daiktais ir žibintuvėliu, veikia be interneto."
+  ]
+}

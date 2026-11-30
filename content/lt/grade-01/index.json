@@ -801,6 +801,14 @@
           "file": "grade-01/technologijos/13-minksta-dar-nereiskia-plastiska.json",
           "minutes": 9,
           "sim": "minksta-nereiskia-plastiska"
+        },
+        {
+          "id": "14-blizgi-dar-nereiskia-sviesi",
+          "title": "Blizgi dar nereiškia šviesi",
+          "subtitle": "Ryškus taškas atsiranda, kai paviršius lygus",
+          "file": "grade-01/technologijos/14-blizgi-dar-nereiskia-sviesi.json",
+          "minutes": 9,
+          "sim": "blizgi-medziaga"
         }
       ]
     },

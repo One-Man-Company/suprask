@@ -783,6 +783,10 @@
   "n": "n/850358511b12a071-dbb36792.mp3",
   "s": "s/850358511b12a071-5964052b.mp3"
  },
+ "Atsirado ryškus taškas. Ši medžiaga blizgi.": {
+  "n": "n/75f3f35c563f9fb1-b84059be.mp3",
+  "s": "s/75f3f35c563f9fb1-f9230cb9.mp3"
+ },
  "Atsukti stiklainį": {
   "n": "n/a7e694b435a3d645-49ef5d0e.mp3",
   "s": "s/a7e694b435a3d645-f303ffc4.mp3"
@@ -2571,6 +2575,14 @@
   "n": "n/fe352e35865e1d09-253da876.mp3",
   "s": "s/fe352e35865e1d09-6278e347.mp3"
  },
+ "Lempas jau čia. Pasirink kitą vietą.": {
+  "n": "n/b700b381183bcea3-ba0f164f.mp3",
+  "s": "s/b700b381183bcea3-89519ae7.mp3"
+ },
+ "Lempas pajudėjo. Pažiūrėk į plokštes.": {
+  "n": "n/277382ffb5f30c13-af3b9752.mp3",
+  "s": "s/277382ffb5f30c13-7a033f48.mp3"
+ },
  "Lengvesnis pirmas": {
   "n": "n/944a34af81067786-feb719fd.mp3",
   "s": "s/944a34af81067786-6b54f2f2.mp3"
@@ -3215,6 +3227,10 @@
   "n": "n/f7939fa2f55cb84b-a0ffb4e2.mp3",
   "s": "s/f7939fa2f55cb84b-73492272.mp3"
  },
+ "Paviršius pagaišvėjo, bet ryškaus taško nėra.": {
+  "n": "n/047f8018022d4e01-2a8ef1e0.mp3",
+  "s": "s/047f8018022d4e01-999d16a9.mp3"
+ },
  "Pažiūrėk dar kartą į medį ir žemę.": {
   "n": "n/0d67d9d60f16f690-1d2ecdd5.mp3",
   "s": "s/0d67d9d60f16f690-0e5cf7fa.mp3"
@@ -3350,6 +3366,10 @@
  "Pirma bakstelėk luitą.": {
   "n": "n/d980dec1af994850-8bc63b4b.mp3",
   "s": "s/d980dec1af994850-fb66b380.mp3"
+ },
+ "Pirma bakstelėk plokštę.": {
+  "n": "n/e2378aa5db1f4a06-24eb5fa6.mp3",
+  "s": "s/e2378aa5db1f4a06-91fa1350.mp3"
  },
  "Pirma junk poras, tada klausk atvirkščiai.": {
   "n": "n/aebd7828d9486977-111a08df.mp3",
@@ -3674,6 +3694,10 @@
  "Pradedam iš naujo. Trys luitai priešais tave.": {
   "n": "n/55a81c4f02e895b4-ae30cfef.mp3",
   "s": "s/55a81c4f02e895b4-632ac00d.mp3"
+ },
+ "Pradedam iš naujo. Trys plokštės ir lempa virš jų.": {
+  "n": "n/4c7a2cbc725f3eab-48dcb4f7.mp3",
+  "s": "s/4c7a2cbc725f3eab-56042e68.mp3"
  },
  "Pradedam iš naujo. Trys vienodo dydžio kaladėlės.": {
   "n": "n/5b1b1cb7703dc981-0d5edcfe.mp3",
@@ -4275,6 +4299,10 @@
   "n": "n/a76bfadbd298abf8-0bd14893.mp3",
   "s": "s/a76bfadbd298abf8-d777be8d.mp3"
  },
+ "Spėjimas įrašytas. Dabar judink lempą.": {
+  "n": "n/79ed0fbc0f095f6f-c0969775.mp3",
+  "s": "s/79ed0fbc0f095f6f-0e807317.mp3"
+ },
  "Spėjimas įrašytas. Dabar junk poras.": {
   "n": "n/73d5bbf7ace698dd-b5798fd8.mp3",
   "s": "s/73d5bbf7ace698dd-cc4de04a.mp3"
@@ -4770,6 +4798,10 @@
  "Trys luitai: mediena, kempinė ir molis. Pasirink vieną.": {
   "n": "n/2e644b7bc1520ab7-fcb746f8.mp3",
   "s": "s/2e644b7bc1520ab7-bfc361f1.mp3"
+ },
+ "Trys plokštės: metalas, popierius ir mediena.": {
+  "n": "n/8d4e50889ceb3012-855ff2bb.mp3",
+  "s": "s/8d4e50889ceb3012-8ea096ae.mp3"
  },
  "Trys priemonės — trys storiai. Spaudimas keitė tik tamsumą.": {
   "n": "n/d21fe3ab484b8406-64889c20.mp3",
@@ -5322,6 +5354,10 @@
  "Visos poros jau sudėtos.": {
   "n": "n/13d34add48f879a8-57106d2d.mp3",
   "s": "s/13d34add48f879a8-c4eeb30d.mp3"
+ },
+ "Visos trys ištirtos. Šviesu dar nereiškia blizgu.": {
+  "n": "n/25bb23089d96dbde-d9f360d0.mp3",
+  "s": "s/25bb23089d96dbde-1b62ea5d.mp3"
  },
  "Visos trys vandenyje. Medis plaukia, akmuo ir metalas dugne.": {
   "n": "n/f42e2afc12600ac5-8c9803ce.mp3",
@@ -6014,6 +6050,10 @@
  "Ši juostelė jau pasirinkta. Spausk „Padėk puodelį“.": {
   "n": "n/9320fe3d3fe380f6-a00bacf8.mp3",
   "s": "s/9320fe3d3fe380f6-13d4d427.mp3"
+ },
+ "Ši plokštė jau pasirinkta. Judink lempą.": {
+  "n": "n/7abb3e47dfd1d23b-333813a3.mp3",
+  "s": "s/7abb3e47dfd1d23b-3520af63.mp3"
  },
  "Ši plytelė ne savo krūvoje. Pažiūrėk, ką rodė bandymas.": {
   "n": "n/12d7fec90973ad46-516bb3fa.mp3",

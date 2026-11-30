@@ -63,6 +63,12 @@ const BALANCE = { half: 104, column: 118, hang: 46, tilt: 0.17, pan: 28 };
  * skaitliuką, ne tik medžiagos vardą. */
 let SQ_SEQ = 0;
 
+/* Bliko gradiento skaitliukas. `surface()` piešiamas kelis kartus tame
+ * pačiame puslapyje (trys medžiagos po kelis apšvietimus), o du vienodi
+ * `radialGradient` id tame pačiame dokumente reikštų, kad antras blikas
+ * gauna pirmo spalvą. Todėl id turi skaitliuką. */
+let SH_SEQ = 0;
+
 export const art = {
   /** Gradientai ir šešėliai. `id` turi būti unikalus puslapyje. */
   defs(id) {
@@ -1909,6 +1915,77 @@ export const art = {
             stroke-width="2.4" stroke-linecap="round"/>
       <rect x="-19" y="-74" width="38" height="26" rx="10"
             fill="#f2c9a0" stroke="#bd8a5e" stroke-width="2"/>
+    </g>`;
+  },
+
+  /**
+   * Medžiagos plokštė su apšvietimu ir bliku. `kind`: metalas | popierius | mediena.
+   * `x, y, w, h` — plokštės rėmas. `opts.lit` (0…1) — kiek plokštė apšviesta
+   * tolygiai (matinis šviesėjimas), `opts.hot` — {fx, fy, r, op} bliko vieta
+   * plokštės dalimis ir stiprumas.
+   *
+   * Kodėl abu kanalai atskirai: modelio prasmė yra TA, kad apšviesta
+   * matinė plokštė PAGAIŠVĖJA, bet bliko neturi, o blizgi — turi mažą
+   * ryškų tašką. Jei abu reiškiniai būtų piešiami viena reikšme, vaikas
+   * negalėtų atskirti „šviesu“ nuo „blizgu“ ir modelis mokytų būtent tos
+   * nuostatos, kurią turi griauti (LL-28, LL-27).
+   */
+  surface(kind, x, y, w, h, opts = {}) {
+    const f = (v) => v.toFixed(1);
+    const C = {
+      metalas: { fill: "#8c9aa6", edge: "#4f5f6b", tex: "#c9d6e0", gloss: true },
+      popierius: { fill: "#fbf8ee", edge: "#a9a294", tex: "#d8d2c0", gloss: false },
+      mediena: { fill: "#b98a55", edge: "#7c5327", tex: "#8a5c33", gloss: false },
+    }[kind] || { fill: "#c9c3b4", edge: "#8a8578", tex: "#d8d2c0", gloss: false };
+    const lit = Math.max(0, Math.min(1, Number(opts.lit) || 0));
+
+    let tex = "";
+    if (kind === "metalas") {
+      /* Šlifavimo brūkšniai — metalas lygus, bet ne baltas. Būtent todėl
+         jis gali blizgėti, nors pats tamsus. */
+      tex = [0.16, 0.34, 0.52, 0.7, 0.88].map((t) =>
+        `<line x1="${f(x + w * t)}" y1="${f(y + 4)}" x2="${f(x + w * (t - 0.06))}" y2="${f(y + h - 4)}"`
+        + ` stroke="${C.tex}" stroke-opacity=".45" stroke-width="1.6"/>`).join("");
+    } else if (kind === "popierius") {
+      tex = [0.2, 0.42, 0.64, 0.86].map((t) =>
+        `<line x1="${f(x + 4)}" y1="${f(y + h * t)}" x2="${f(x + w - 4)}" y2="${f(y + h * t)}"`
+        + ` stroke="${C.tex}" stroke-opacity=".8" stroke-width="1.2"/>`).join("");
+    } else {
+      tex = [0.24, 0.48, 0.72].map((t) =>
+        `<path d="M${f(x + 5)} ${f(y + h * t)} q ${f(w * 0.2)} ${f(-h * 0.05)} ${f(w * 0.42)} 0"`
+        + ` t ${f(w * 0.42)} 0" stroke="${C.tex}" stroke-opacity=".6" stroke-width="1.8" fill="none"/>`).join("");
+    }
+
+    /* Tolygus apšvietimas: balta plokštė ant viršaus, ne spalvos keitimas —
+       taip ta pati medžiaga lieka ta pati, tik šviesesnė. */
+    const litFill = lit > 0
+      ? `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"`
+        + ` fill="#ffffff" opacity="${f(lit * 0.42)}"/>`
+      : "";
+
+    /* Blikas: mažas ryškus taškas su šviesesniu žiedu. Piešiamas TIK kai
+       perduotas `hot` — matinė plokštė jo niekada negauna, nes taip sako
+       medžiaga (gloss), o ne tai, kiek ji apšviesta. */
+    let hot = "";
+    if (opts.hot) {
+      const hid = `sh-${(SH_SEQ += 1)}`;
+      const cx = x + w * Number(opts.hot.fx ?? 0.5);
+      const cy = y + h * Number(opts.hot.fy ?? 0.3);
+      const r = Math.max(3, Number(opts.hot.r ?? 0.22) * w);
+      const op = Math.max(0, Math.min(1, Number(opts.hot.op ?? 1)));
+      hot = `<defs><radialGradient id="${hid}">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="${f(0.98 * op)}"/>
+          <stop offset="0.55" stop-color="#fff4d0" stop-opacity="${f(0.6 * op)}"/>
+          <stop offset="1" stop-color="#fff4d0" stop-opacity="0"/>
+        </radialGradient></defs>
+        <ellipse class="bs-hot" cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(r * 0.7)}"`
+        + ` fill="url(#${hid})"/>`;
+    }
+
+    return `<g class="bs-plate">
+      <rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="4"
+            fill="${C.fill}" stroke="${C.edge}" stroke-width="2.6"/>
+      ${tex}${litFill}${hot}
     </g>`;
   },
 

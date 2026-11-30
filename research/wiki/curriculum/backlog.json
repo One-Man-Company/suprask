@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-11-30T06:59:10",
+ "generated": "2026-11-30T07:27:29",
  "source_hash": "c7cf15d5f954aed6",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -12,11 +12,11 @@
  },
  "curriculum_positions": 47,
  "counts": {
-  "covered": 44,
-  "partial": 3,
+  "covered": 45,
+  "partial": 2,
   "missing": 0
  },
- "modules_now": 101,
+ "modules_now": 102,
  "rows": [
   {
    "key": "26.2.3",
@@ -514,7 +514,8 @@
    "strand": "matematika",
    "modules": [
     "18-taskas-tiese-spindulys-atkarpa",
-    "04-skaiciu-tiese"
+    "04-skaiciu-tiese",
+    "14-blizgi-dar-nereiskia-sviesi"
    ],
    "status": "covered",
    "target": ""
@@ -757,7 +758,7 @@
     "01-garso-aukstis",
     "06-garso-trukme",
     "07-balsiai-ir-priebalsiai",
-    "06-garso-isgavimas"
+    "14-blizgi-dar-nereiskia-sviesi"
    ],
    "status": "covered",
    "target": ""
@@ -808,13 +809,13 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:75",
    "strand": "technologijos",
    "modules": [
+    "14-blizgi-dar-nereiskia-sviesi",
     "01-garso-aukstis",
     "02-medziagu-bandymas",
-    "08-metu-laikai",
-    "12-kieta-dar-nereiskia-tvirta"
+    "08-metu-laikai"
    ],
-   "status": "partial",
-   "target": "content/lt/grade-01/technologijos/14-medziagu-savybes.json"
+   "status": "covered",
+   "target": ""
   },
   {
    "key": "D:drabuziu-prieziura",

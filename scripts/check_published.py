@@ -1732,7 +1732,7 @@ def accept_order(grade: int, apply: bool, run_id: int | None = None) -> dict:
 
 
 def current_run_id() -> int | None:
-    """Paleidimo numeris, kuriame šis procesas dirba — arba `None`.
+    """Paleidimo numeris, kuriame šis procesas dirba — TIK jei jį galima įrodyti.
 
     Kodėl reikia (LL-236, LL-254). Iki šio pakeitimo `--run-id` pagalba
     skelbė „paduoda `agents/run.py`“, bet `run.py` jo NIEKADA nepaduoda
@@ -1743,28 +1743,54 @@ def current_run_id() -> int | None:
     Proza buvo teisinga („be numerio rašoma data“), bet teiginys apie
     šaltinį — ne, ir būtent tas teiginys žmogui sakė „numerį turi įrankis“.
 
-    Numeris imamas iš `runs.db` (`status='running'`) — tai tas pats
-    šaltinis, kurį `agents/run.py` pats įrašo. Sąmoningai NESPĖJAMA:
-    jei veikiančių eilučių yra 0 (rankinis bėgimas) arba daugiau nei 1
-    (pvz. lygiagretus paleidimas), grąžinama `None` ir pastaba rašoma
-    be numerio. Vienas `running` įrašas nėra „tikėtina, kad tas“ — jis
-    yra vienintelis įrašas, kuris gali būti šis procesas, o `--run-id`
-    visada turi pirmenybę.
+    Tada (nuo #616) buvo imamas `runs.db` vienintelis `status='running'`
+    įrašas, su argumentu „jis yra vienintelis įrašas, kuris gali būti šis
+    procesas“. **Šis argumentas neteisingas ir 2026-11-30 buvo paneigtas
+    matavimu** (LL-271). Bėgiklis pakelia agento apvalkalą per *gateway*
+    procesą, o ne per `run.py`, tad `run.py` protėvio grandinėje NĖRA
+    (`/proc/<pid>/stat` → 799919 gateway, ne 2438246 `run.py`). Todėl
+    įrankis negali atskirti „aš esu tas `running` įrašas“ nuo „kitas
+    vaidmuo tame pačiame medyje ką tik pradėjo savo darbą“. Matuota:
+    `scripts/known_path_order.json` 07:27:40 gavo pastabą „Aprėptis
+    išplėsta **#646**“, nors failą rašė `run.py kurejas` (pradėtas
+    07:26:42, `14-blizgi-dar-nereiskia-sviesi` 07:27:29), o #646 yra
+    `publikavimo-agentas` paleidimas, kuris tuo metu tik skaitė. Numeris
+    buvo **neteisingas**, ir `git diff` atrodė kaip tiksli provenencija
+    (LL-236 forma, tik kitas šaltinis).
+
+    Todėl numeris nebėra spėjamas. Jį žino tik tas, kas jį turi:
+    `--run-id`, kurį paduoda pats agentas (jo rolės faile parašyta
+    „numerį rašyk visada“). Kai `--run-id` nėra, bet `runs.db` rodo
+    lygiai vieną `running` įrašą, jis **neprisiimamas** — grąžinamas
+    `None`, o `--accept-order` išveda įspėjimą, kuriame tą eilutę
+    įvardija kaip *neprisiimtą*. Taip „nežinau“ lieka teisinga, o
+    informacija vis tiek matoma (`probe_path_order.py` L3d).
+    """
+    return None
+
+
+def unclaimed_running_runs() -> list[dict]:
+    """`status='running'` eilutės, kurių ŠIS procesas negali prisiimti.
+
+    Naudojama tik tam, kad `--accept-order` pasakytų žmogui, jog numeris
+    egzistuoja, bet neįrodytas — kitaip „be numerio“ atrodytų kaip
+    „numerio nėra“ (LL-37). Sąmoningai negrąžina nieko, ką būtų galima
+    įrašyti į pastabą kaip faktą.
     """
     if not RUN_DB.is_file():
-        return None
+        return []
     try:
         conn = sqlite3.connect(f"file:{RUN_DB}?mode=ro", uri=True, timeout=10)
         try:
             rows = conn.execute(
-                "SELECT id FROM runs WHERE status='running' ORDER BY id DESC"
+                "SELECT id, role, started FROM runs WHERE status='running' ORDER BY id DESC"
             ).fetchall()
         finally:
             conn.close()
     except sqlite3.Error:  # DB užrakinta/neperskaitoma — ne spėliojame
-        return None
-    ids = [int(r[0]) for r in rows if r and r[0] is not None]
-    return ids[0] if len(ids) == 1 else None
+        return []
+    return [{"id": int(r[0]), "role": r[1] or "", "started": r[2] or ""}
+            for r in rows if r and r[0] is not None]
 
 
 def _coverage_note(before: int, after: int, added: int,
@@ -1804,6 +1830,23 @@ def accept_order_main(grade: int, apply: bool, as_json: bool,
         print("MARŠRUTO TVARKOS APRĖPTIS NEIŠMATUOTA — nė viena klasė "
               "neskelbiama „live“, tad nėra ko užfiksuoti")
         return 1
+    # Pastaba neša numerį tik tada, kai numeris žinomas (LL-236). Kai jo
+    # nėra, bet `runs.db` turi `running` eilutę, tai pasakoma ŽODŽIAIS:
+    # tyli „be numerio“ pastaba atrodytų kaip „numerio nėra“, o numeris
+    # egzistuoja — tik neįrodytas (LL-271, LL-37).
+    #
+    # `--json` atveju įspėjimas NESPAUSDINAMAS atskirai: jis sugadintų JSON
+    # (`unclaimed` keliauja į tą patį objektą). Tai ta pati LL-37 pusė —
+    # įspėjimas turi būti matomas, bet negali sulaužyti mašininio skaitytojo.
+    unclaimed = unclaimed_running_runs() if run_id is None else []
+    if unclaimed and not as_json:
+        items = ", ".join(f"#{r['id']} ({r['role']}, nuo {r['started'][11:19]})"
+                          for r in unclaimed)
+        print(f"· Pastaboje nebus paleidimo numerio: `runs.db` rodo "
+              f"{len(unclaimed)} veikiančią eilutę ({items}), bet ŠIS procesas "
+              f"jos negali prisiimti — keli vaidmenys dirba tame pačiame medyje, "
+              f"o eilutė gali būti kito jų. Numeris įrašomas tik su "
+              f"`--run-id <nr.>`.")
     rows = [accept_order(g, apply, run_id) for g in grades]
     ok = all(r["ok"] for r in rows)
     if as_json:
@@ -3811,10 +3854,12 @@ def main() -> int:
                     help="kartu su --accept-order: įrašyk papildytą seką į "
                          "`scripts/known_path_order.json`")
     ap.add_argument("--run-id", type=int, default=0,
-                    help="paleidimo numeris, įrašomas į sekos failo pastabą "
-                         "(be jo numeris imamas iš `agents/runs.db` "
-                         "`status='running'` įrašo; jei jo nėra arba jų "
-                         "keli — rašoma data be numerio)")
+                    help="paleidimo numeris, įrašomas į sekos failo pastabą. "
+                         "Be jo numeris NEĮRAŠOMAS („nežinau“) — jis "
+                         "nespėjamas iš `agents/runs.db` `status='running'` "
+                         "eilutės, nes ta eilutė gali būti kito vaidmens "
+                         "paleidimas tame pačiame medyje (LL-271). Jei tokia "
+                         "eilutė yra, jos numeris įvardijamas kaip neprisiimtas")
     ap.add_argument("--audio-full", action="store_true",
                     help="tikrinti visus garso įrašus (tai yra ir numatytasis režimas)")
     ap.add_argument("--audio-sample", type=int, default=0,
@@ -3829,6 +3874,10 @@ def main() -> int:
     if args.path_order:
         return path_order_main(args.grade, args.json)
     if args.accept_order:
+        # Numeris NĖRA spėjamas (LL-271): `current_run_id()` prisiima tik
+        # tai, ką galima įrodyti, o šiandien neįrodoma nieko. Jei `runs.db`
+        # rodo `running` eilutę, `accept_order_main()` ją įvardija kaip
+        # neprisiimtą — kitaip „be numerio“ atrodytų kaip „numerio nėra“.
         return accept_order_main(args.grade, args.apply, args.json,
                                  args.run_id or current_run_id())
     if args.scope:

@@ -244,6 +244,291 @@ const klausimasRenkaVeiksma = {
   },
 };
 
+/**
+ * Poros ir skirtumas (1 klasė): kiek vienu daugiau, kiek vienu mažiau.
+ *
+ * Modelio idėja: dvi eilės stovi viena priešais kitą (šeši vaikai ir keturi
+ * kamuoliai). Kol poros nesudėtos, skirtumo nesimato — matomi tik du
+ * skaičiai. Vaikas spaudžia „Sujunk porą“: poros susidaro po vieną, o likę
+ * be poros vaikai pažymimi. Būtent jie ir yra skirtumas.
+ *
+ * Klaidinga nuostata (LL-28): „jei klausia, kiek daugiau, atsakymas yra
+ * didesnis skaičius arba reikia sudėti abi eiles“. Spėjimo mygtukai
+ * sąmoningai siūlo būtent šiuos du skaičius (6 ir 10), o modelis parodo
+ * trečią — porų trūkumą (2). Spėjimas įrašomas ir palyginamas, o ne
+ * pametamas (LL-15, LL-33): palyginimas skaitomas iš įrašytos reikšmės,
+ * ne iš pirmo pavyzdžio.
+ *
+ * Antra dalis — tas pats skirtumas klausiamas atvirkščiai („kiek mažiau“):
+ * vaikas mato, kad abu klausimai rodo į tą patį skaičių, o ne į du
+ * skirtingus. Pažanga žymima tik po atvirkštinio palyginimo (LL-29), o
+ * didysis tekstas visada sako, kas dabar matoma, o ne ką jau įvykdė
+ * (LL-264).
+ *
+ * Scena surenkama iš `art.js` dalių (LL-13): `art.defs`, `art.kid`,
+ * `art.ball`, `art.grass`. Vaikas ir kamuolys yra atpažįstami daiktai, o ne
+ * dėmės — porą turi būti galima suskaičiuoti akimis.
+ */
+
+/* Vaikų marškinėlių spalvos. Spalva čia nieko nereiškia (standartas §4.4):
+   porą rodo jungtis, o likusį be poros — brūkšniuotas rėmelis. Geometrija
+   surašyta vienoje vietoje: kolonos, eilutės ir jungties galai skaičiuojami
+   iš tų pačių skaičių, kad jungtis nesibaigtų ore, o rėmelis neužkliūtų
+   kaimyninės kolonos (LL-03, LL-13). */
+const PS_KID_COLORS = ["#ff8a3d", "#4f7fbf", "#8a63b8", "#3f9a6d", "#c85c4a", "#b8862f"];
+const PS_VIEW_W = 360;
+const PS_VIEW_H = 320;
+const PS_X0 = 44;         // pirmos kolonos centras
+const PS_STEP = 54.4;     // (360 − 2 × 44) / 5 = 54,4 — šešios kolonos telpa
+const PS_KID_SCALE = 1.9; /* `art.kid` yra 16 vienetų pločio ir 40 aukščio
+                             brėžinys, todėl 1,9 leidžia figūrėlę atpažinti
+                             360 px ekrane (apie 30 vienetų pločio), o tarpas
+                             tarp kolonų lieka 24 vienetai. */
+const PS_KID_H = 44.2;    // `art.kid` tikrasis aukštis (getBBox: −44,1 … 0), ne 40
+const PS_KID_HALF_W = 8;  // `art.kid` pusė pločio brėžinio vienetais
+const PS_HILL_Y = 118;    // pievos horizontas — nuo čia žemė
+const PS_KID_FEET = 168;  // vaikų pėdos ant pievos
+const PS_BALL_CY = 248;   // kamuoliai guli priekyje, tose pačiose kolonose
+const PS_BALL_R = 20;
+
+const porosIrSkirtumas = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const L = config.label || {};
+    /* Proza — tik iš `config.sentences` (LL-42): kiekvienas sakinys turi
+       garso įrašą, o ne kietai įrašytą eilutę kode. */
+    const line = (key) => (typeof S[key] === "string" ? S[key].trim() : "");
+    const lab = (key, fallback) => {
+      const v = typeof L[key] === "string" ? L[key].trim() : "";
+      return v || fallback || "";
+    };
+
+    const KIDS = Math.round(Number(config.kids) || 6);
+    const BALLS = Math.round(Number(config.balls) || 4);
+    /* Scena turi likti įskaitoma 360 px ekrane. Šešios kolonos yra didžiausia,
+       kai vaiko figūrėlė dar aukštesnė už 30 px ir tarpai tarp jų lieka. */
+    if (!(KIDS >= 2 && BALLS >= 1 && KIDS <= 6 && BALLS < KIDS)) {
+      console.error("poros-ir-skirtumas: netinkamas eilių skaičius", { KIDS, BALLS });
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken")}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return null;
+    }
+    const PAIRS = Math.min(KIDS, BALLS);
+    const DIFF = KIDS - BALLS;
+
+    const state = { guess: null, pairs: 0, reversed: false, reported: false };
+
+    stage.innerHTML = `
+      <div style="width:100%;max-width:30rem;margin:0 auto;min-width:0">
+        <p style="margin:0 0 4px;font-size:16px;font-weight:800;line-height:1.2;text-align:center">
+          ${lab("rows", "Vaikai viršuje, kamuoliai apačioje")}
+        </p>
+        <svg id="ps-scene" viewBox="0 0 ${PS_VIEW_W} ${PS_VIEW_H}" width="100%" role="img"
+             aria-label="" style="display:block;width:100%;height:auto"></svg>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="width:100%;max-width:30rem;margin:0 auto;display:grid;gap:8px;min-width:0">
+        <div role="group" aria-label="${lab("guessGroup", "Spėk, kiek vaikų daugiau")}"
+             style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0">
+          <button type="button" class="btn secondary ps-guess" data-v="big" aria-pressed="false"
+                  style="min-height:52px;min-width:0;padding:.35rem .3rem;font-size:20px;line-height:1.1">${KIDS}</button>
+          <button type="button" class="btn secondary ps-guess" data-v="sum" aria-pressed="false"
+                  style="min-height:52px;min-width:0;padding:.35rem .3rem;font-size:20px;line-height:1.1">${KIDS + BALLS}</button>
+          <button type="button" class="btn secondary ps-guess" data-v="diff" aria-pressed="false"
+                  style="min-height:52px;min-width:0;padding:.35rem .3rem;font-size:20px;line-height:1.1">${DIFF}</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:8px;min-width:0">
+          <button type="button" class="btn" id="ps-pair"
+                  style="min-height:52px;min-width:0;padding:.35rem .5rem;line-height:1.15">${lab("pair", "Sujunk porą")}</button>
+          <button type="button" class="btn secondary" id="ps-reverse"
+                  style="min-height:52px;min-width:0;padding:.35rem .5rem;line-height:1.15">${lab("reverse", "Klausk atvirkščiai")}</button>
+          <button type="button" class="btn ghost" id="ps-reset"
+                  style="min-height:52px;min-width:0;padding:.35rem .5rem;line-height:1.15">${lab("reset", "Iš naujo")}</button>
+        </div>
+      </div>`;
+
+    const svgEl = stage.querySelector("#ps-scene");
+    const pairBtn = controls.querySelector("#ps-pair");
+    const reverseBtn = controls.querySelector("#ps-reverse");
+    const guessBtns = [...controls.querySelectorAll(".ps-guess")];
+
+    /* --- scena statoma VIENĄ kartą -------------------------------- */
+    /* Dvi eilės viena po kitos tose pačiose kolonose: priekyje (aukščiau)
+       vaikai, žemiau — kamuoliai. Porą rodo vertikali jungtis toje pačioje
+       kolonoje, o ne skaičius šalia. Jungtis eina nuo vaiko pėdų iki kamuolio
+       viršaus, todėl nesibaigia ore ir neužkloja nei vieno, nei kito
+       (LL-03, LL-24). Kolonų centrai skaičiuojami vienoje vietoje, kad
+       vaikas, kamuolys ir jungtis visada būtų toje pačioje x. */
+    const colX = (i) => PS_X0 + i * PS_STEP;
+    const linkTop = PS_KID_FEET - 4;
+    const linkBottom = PS_BALL_CY - PS_BALL_R;
+    let markup = `${art.defs("ps")}
+      <rect x="0" y="0" width="${PS_VIEW_W}" height="${PS_VIEW_H}" rx="16" fill="url(#ps-sky)"/>
+      ${art.sun(316, 40, 15, "ps")}
+      ${art.cloud(60, 46, 0.9)}${art.cloud(232, 28, 0.7, 0.85)}
+      ${art.hills(PS_VIEW_W, PS_HILL_Y)}
+      ${art.grass(18, PS_HILL_Y + 16, 1.2)}${art.grass(342, PS_HILL_Y + 18, 1)}
+      ${art.grass(176, PS_VIEW_H - 8, 1)}`;
+    for (let i = 0; i < KIDS; i += 1) {
+      const x = colX(i);
+      const hasBall = i < BALLS;
+      markup += `
+        <g data-col="${i}">
+          <path class="ps-link" d="M${x} ${linkTop} L${x} ${linkBottom}"
+                fill="none" stroke="#2f7fa8" stroke-width="4" stroke-linecap="round"
+                stroke-dasharray="7 7" opacity="0"/>
+          ${art.kid(x, PS_KID_FEET, PS_KID_SCALE, PS_KID_COLORS[i % PS_KID_COLORS.length])}
+          ${hasBall ? `<g class="ps-ball">${art.ball(x, PS_BALL_CY, PS_BALL_R,
+                             "#f2cf94", "#a9793f")}</g>` : ""}
+          <g class="ps-mark" opacity="0">
+            <rect x="${x - PS_KID_HALF_W * PS_KID_SCALE - 4}"
+                  y="${PS_KID_FEET - PS_KID_H * PS_KID_SCALE - 4}"
+                  width="${PS_KID_HALF_W * 2 * PS_KID_SCALE + 8}"
+                  height="${PS_KID_H * PS_KID_SCALE + 8}" rx="14"
+                  fill="#ffd976" fill-opacity=".28" stroke="#a9650f" stroke-width="3"
+                  stroke-dasharray="8 6"/>
+          </g>
+          ${hasBall ? "" : `<circle class="ps-gap" cx="${x}" cy="${PS_BALL_CY}" r="${PS_BALL_R + 6}"
+                fill="none" stroke="#a9650f" stroke-width="3" stroke-dasharray="7 6" opacity="0"/>`}
+        </g>`;
+    }
+    svgEl.innerHTML = markup;
+
+    const links = [...svgEl.querySelectorAll(".ps-link")];
+    const marks = [...svgEl.querySelectorAll(".ps-mark")];
+    const gaps = [...svgEl.querySelectorAll(".ps-gap")];
+
+    /* --- būsena --------------------------------------------------- */
+    const finished = () => state.pairs >= PAIRS;
+
+    function guessLine() {
+      /* Palyginimas skaitomas iš ĮRAŠYTOS reikšmės, o ne rašomas pagal
+         pirmą variantą (LL-33). */
+      if (state.guess === KIDS) return line("guessBig");
+      if (state.guess === KIDS + BALLS) return line("guessSum");
+      if (state.guess === DIFF) return line("guessDiff");
+      return "";
+    }
+
+    function paintScene() {
+      links.forEach((el, i) => { el.style.opacity = i < state.pairs ? "1" : "0"; });
+      marks.forEach((el, i) => {
+        /* Rėmelis rodomas TIK po to, kai poros sudėtos: anksčiau jis
+           parodytų „be poros“ dar nesujungtą eilutę ir klaidintų. */
+        el.style.opacity = finished() && i >= state.pairs ? "1" : "0";
+      });
+      /* Tuščia vieta po vaiku be kamuolio žymima TIK pasibaigus poroms:
+         prieš tai ji atrodytų kaip praleistas kamuolys, o ne kaip skirtumas
+         (LL-17 — būsena rodo ne tai, kas jau įvyko). */
+      gaps.forEach((el) => { el.style.opacity = finished() ? "1" : "0"; });
+      /* Lietuvių kalboje skaičius keičia daiktavardžio formą (1 pora, 2 poros,
+       10 porų) — ekrano skaitytuvas skaito būtent šį sakinį, todėl forma
+       parenkama, o ne priklijuojama bendra (LL-31 šeima). */
+      const pairPhrase = state.pairs === 0
+        ? "Porų dar nėra"
+        : (state.pairs === 1 ? "Sudėta 1 pora" : `Sudėtos ${state.pairs} poros`);
+      svgEl.setAttribute("aria-label",
+        `${KIDS} vaikai viršuje, ${BALLS} kamuoliai apačioje. ${pairPhrase}.`);
+    }
+
+    function readoutLine() {
+      if (!state.guess) return line("guessAsk");
+      if (!finished()) return line("pairAsk");
+      if (!state.reversed) return line("pairDone");
+      return line("reverseAnswer");
+    }
+
+    function paint() {
+      paintScene();
+      guessBtns.forEach((btn) => {
+        const own = btn.dataset.v === "big" ? KIDS
+          : btn.dataset.v === "sum" ? KIDS + BALLS : DIFF;
+        const on = state.guess === own;
+        btn.setAttribute("aria-pressed", String(on));
+        btn.className = on ? "btn ps-guess" : "btn secondary ps-guess";
+      });
+      api.readout(readoutLine());
+    }
+
+    function note(text) {
+      if (!text) return;
+      api.note(text);
+      api.speak(text);
+    }
+
+    /* --- veiksmai -------------------------------------------------- */
+    guessBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.guess = btn.dataset.v === "big" ? KIDS
+          : btn.dataset.v === "sum" ? KIDS + BALLS : DIFF;
+        paint();
+        if (finished()) {
+          note(`${line("pairDone")} ${guessLine()}`.trim());
+        } else {
+          note(line("guessTaken"));
+        }
+      });
+    });
+
+    pairBtn.addEventListener("click", () => {
+      if (!state.guess) {
+        /* Niekas neužrakinta tyliai (LL-04): pasakome, ko trūksta. */
+        note(line("pairFirst"));
+        return;
+      }
+      if (finished()) {
+        note(line("noMorePairs"));
+        return;
+      }
+      state.pairs += 1;
+      paint();
+      if (finished()) {
+        note(`${line("pairDone")} ${guessLine()}`.trim());
+      } else {
+        note(line("pairOne"));
+      }
+    });
+
+    reverseBtn.addEventListener("click", () => {
+      if (!finished()) {
+        note(line("reverseFirst"));
+        return;
+      }
+      if (state.reversed) {
+        note(line("reverseAnswer"));
+        return;
+      }
+      state.reversed = true;
+      paint();
+      note(line("reverseAnswer"));
+      if (!state.reported) {
+        state.reported = true;
+        /* Pažanga — tik po atvirkštinio palyginimo (LL-29): dvi poros
+           mažiau už visą ciklą negali reikšti „atlikta“. */
+        api.progress({ correct: true });
+        api.note(line("done"));
+        api.speak(line("done"));
+      }
+    });
+
+    controls.querySelector("#ps-reset").addEventListener("click", () => {
+      state.guess = null;
+      state.pairs = 0;
+      state.reversed = false;
+      paint();
+      note(line("reset"));
+    });
+
+    paint();
+    api.note(line("start"));
+    api.speak(line("start"));
+    return null;
+  },
+};
+
 export const SIMS = {
   "klausimas-renka-veiksma": klausimasRenkaVeiksma,
+  "poros-ir-skirtumas": porosIrSkirtumas,
 };

@@ -389,6 +389,14 @@
           "file": "grade-01/matematika/41-kiekis-ir-skaitavimo-tvarka.json",
           "minutes": 9,
           "sim": "kiekis-ir-tvarka"
+        },
+        {
+          "id": "42-kiek-vienu-daugiau",
+          "title": "Skirtumas: kiek vienu daugiau",
+          "subtitle": "Poros parodo, kiek vienas skaičius didesnis",
+          "file": "grade-01/matematika/42-kiek-vienu-daugiau.json",
+          "minutes": 10,
+          "sim": "poros-ir-skirtumas"
         }
       ]
     },

@@ -2,6 +2,19 @@
 
 Kiekvienas žinių bazės pakeitimas — vienas įrašas. Naujausi viršuje. Formatas: data · failas · kas pasikeitė · kodėl.
 
+## 2026-11-30 (02:10) — Modulis #641: `42-kiek-vienu-daugiau` — skirtumą rodo poros, o ne didesnis skaičius
+
+- **Naujas modulis** `content/lt/grade-01/matematika/42-kiek-vienu-daugiau.json` (pasiūlymas #68643, tema/normal). 5 užduotys (5-a `optional`, atsakymai 0/2/1/2/0), 4 `concept.steps`, 5 šaltiniai, 5 Švietimo #1 sąsajos, `teacher` su veikla be ekrano ir 3 nuostatomis. Trukmė 10 min.
+- **Klaidinga nuostata, kurią modelis parodo paveikslu:** „jei klausia, kiek daugiau, atsakymas yra didesnis skaičius arba reikia sudėti abi eiles“. Spėjimo mygtukai siūlo būtent 6 ir 10; poros susidaro po vieną, o du vaikai lieka be poros — skirtumas 2. Paskui tas pats skirtumas klausiamas atvirkščiai („kiek mažiau“), kad vaikas matytų, jog abu klausimai rodo į tą patį skaičių.
+- **Simuliacija** `poros-ir-skirtumas` (`assets/js/sims/uzdavinys.js`, +262 eil.): dvi eilės tose pačiose kolonose (`art.kid` viršuje, `art.ball` apačioje), jungtis — ta pati x, `art.hills`/`art.grass`/`art.sun`/`art.cloud` fonas (LL-13). Visi sakiniai iš `sim.config.sentences` (LL-42). Palyginimas skaitomas iš **įrašyto** spėjimo, o ne rašomas pagal pirmą variantą (LL-15, LL-33). `api.progress` — tik po atvirkštinio palyginimo (LL-29). Didžiųjų tekstų sąrašas sudarytas iš būsenos, o ne iš fazės vardo (LL-264).
+- **Rėmelio geometrija** atimta iš `art.kid` `getBBox()`, o ne iš spėjamo 40 vienetų — žr. naują pamoką LL-266.
+- **Naujas elgsenos zondas** `scripts/probe_kiek_vienu_daugiau.py` — 14 lūkesčių, rc 0: užraktas be spėjimo, spėjimas įrašomas, poros po vieną, rėmeliai tik po visų porų, trys skirtingi palyginimai (6 / 10 / 2), `simDone` trys būsenos, atvirkštinis klausimas, readout be liepiamosios formos, „Iš naujo“, taikiniai ≥ 48 px @360, 0 konsolės klaidų.
+- **Nauja pamoka LL-266** — „Iliustracijos rėmelis, apibrėžtas spėjamu dydžiu, o ne išmatuotu“: rėmelis skaičiuotas iš 40, o tikrasis `art.kid` aukštis 44,1 vieneto. `check_lessons.py` → 266.
+- **Registracija ir skaičiai:** `index.json` (matematika 32), `path.json` (98 žingsnių, modulis į pabaigą — jau užfiksuotų ID tvarka nepajudėta), `grades.json` (`modules: 98`), `scripts/known_path_order.json` (`--accept-order --apply`; 97 → 98 ID). `check_docs_facts.py` → 0 klaidų: README (pajėgumo sakinys, matematikos eilutė, būsenos eilutė, garso sakinys), `docs/ARCHITEKTURA.md`, `research/wiki/grades/01/index.md`, `research/wiki/grades/README.md`.
+- **Garsas:** 1536 tekstai / 3072 įrašai / 3072 mp3 (Piper), po `--prune` 4 našlaičių pašalinti.
+- **Eilė:** `python3 scripts/curriculum_backlog.py` pergeneruotas (47 pozicijų, padengta 44, iš dalies 3, be modulio 0, `modules_now` 98).
+- **Vartai.** `validate_content --strict` 0/0 · `check_language --grade 1 --strict` 0/0 (riba 10 ž.) · `check_registry --grade 1` 98/436/98/98, našlaičiai 0 · `check_audio` 1536 tekstai / 3072 įrašai · `check_art` 10 failų art.js · `check_ui` 0/0 · `check_refs` 27/27 · `check_docs_facts` 0/0 · `check_lessons` 266 · `check_published --path-order` 98 žingsnių, nepajudėta · `check_published --scope` vientisa · `check_view --module 42-kiek-vienu-daugiau` desktop/phone/small + `--sim-font-strict` + `--text-scale 200` + `tiny 320` → problemos 0 · `check_svg_fit` perteklius 0,0 px · `probe_kiek_vienu_daugiau` 14/14.
+
 ## 2026-11-30 (00:55) — Modulis #640: `06-garso-isgavimas` — tas pats daiktas, trys veiksmai
 
 - **Naujas modulis** `content/lt/grade-01/muzika/06-garso-isgavimas.json` (pasiūlymas #68640, tema/normal). 4 užduotys (4-a `optional`, atsakymai 1/1/0/2), 4 `concept.steps`, 4 šaltiniai, 4 Švietimo #1 sąsajos, `teacher` su veikla be ekrano ir 4 nuostatomis. Trukmė 10 min.

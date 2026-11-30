@@ -1,0 +1,138 @@
+{
+  "id": "42-kiek-vienu-daugiau",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Skirtumas: kiek vienu daugiau",
+  "subtitle": "Poros parodo, kiek vienas skaičius didesnis",
+  "minutes": 10,
+  "outcomes": [
+    "Sudedu dvi eiles poromis ir suskaičiuoju, kiek lieka be poros.",
+    "Pasakau, kiek vienu daugiau. Tada pasakau, kiek mažiau.",
+    "Paaiškinu, kodėl skirtumą rodo poros, o ne didesnis skaičius."
+  ],
+  "concept": {
+    "title": "Skirtumas — tai porų trūkumas",
+    "big_idea": "Du skaičiai patys nepasako skirtumo. Padėk eiles vieną prieš kitą ir junk poras. Kas lieka be poros, tą ir skaičiuoji.",
+    "steps": [
+      "Šeši vaikai ir keturi kamuoliai. Kol poros nesudėtos, skirtumo nesimato.",
+      "Junk po vieną porą: vienas vaikas ir vienas kamuolys.",
+      "Du vaikai lieka be poros. Šis skirtumas yra du.",
+      "Klausk atvirkščiai: „Kiek mažiau kamuolių?“ Skaičius tas pats."
+    ],
+    "example": "Sėdi šeši vaikai. Kamuolių keturi. Dviem vaikams kamuolio neužtenka."
+  },
+  "sim": {
+    "component": "poros-ir-skirtumas",
+    "config": {
+      "kids": 6,
+      "balls": 4,
+      "label": {
+        "rows": "Vaikai viršuje, kamuoliai apačioje",
+        "pair": "Sujunk porą",
+        "reverse": "Klausk atvirkščiai",
+        "reset": "Iš naujo",
+        "guessGroup": "Spėk, kiek vaikų daugiau"
+      },
+      "sentences": {
+        "start": "Šeši vaikai laukia kamuolių. Kamuolių keturi.",
+        "guessAsk": "Spėk, kiek vaikų daugiau negu kamuolių.",
+        "guessTaken": "Spėjimas įrašytas. Dabar junk poras.",
+        "pairFirst": "Pirma spėk, kiek jų daugiau.",
+        "pairOne": "Pora sudėta. Žiūrėk, kas lieka be poros.",
+        "pairDone": "Skirtumą rodo vaikai be porų. Jų du.",
+        "noMorePairs": "Visos poros jau sudėtos.",
+        "guessBig": "Spėjai šešis. Šeši yra visi vaikai, o ne skirtumas.",
+        "guessSum": "Spėjai dešimt. Dešimt yra abi eilės kartu, o ne skirtumas.",
+        "guessDiff": "Spėjai du. Du vaikai lieka be poros. Tai ir yra skirtumas.",
+        "reverseFirst": "Pirma junk poras, tada klausk atvirkščiai.",
+        "reverseAnswer": "Kamuolių dviem mažiau negu vaikų. Skaičius tas pats — du.",
+        "done": "Abu klausimai rodo tą patį skirtumą.",
+        "reset": "Pradedam iš naujo. Porų dar nėra.",
+        "broken": "Scena nesuderinta su eilėmis."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Simuliacijoje buvo šeši vaikai ir keturi kamuoliai. Be poros liko du vaikai. Kiek vaikų daugiau negu kamuolių?",
+      "options": [
+        "Du",
+        "Šeši",
+        "Dešimt"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į tuos vaikus, kuriems neteko kamuolio.",
+      "why": "Be poros liko du vaikai, todėl vaikų dviem daugiau."
+    },
+    {
+      "q": "Keturi vaikai ir keturi kamuoliai. Kiek vaikų daugiau negu kamuolių?",
+      "options": [
+        "Keturi",
+        "Aštuoni",
+        "Nė vienu — jų tiek pat"
+      ],
+      "answer": 2,
+      "hint": "Padėk eiles priešais ir junk poras. Ar kas nors lieka be poros?",
+      "why": "Kai kiekviena pora susidaro, viena eilė nėra ilgesnė. Skirtumo nėra."
+    },
+    {
+      "q": "Septyni vaikai ir trys kamuoliai. Kiek kamuolių mažiau negu vaikų?",
+      "options": [
+        "Dešimt",
+        "Keturi",
+        "Septyni"
+      ],
+      "answer": 1,
+      "hint": "Suskaičiuok, kiek kamuolių trūksta iki vaikų skaičiaus.",
+      "why": "Septyni minus trys yra keturi. Kamuolių keturiais mažiau."
+    },
+    {
+      "q": "Krepšyje penki obuoliai, lėkštėje du. Kiek obuolių daugiau krepšyje?",
+      "options": [
+        "Septyni",
+        "Penki",
+        "Trys"
+      ],
+      "answer": 2,
+      "hint": "Skirtumą rodo poros, o ne abiejų skaičių suma.",
+      "why": "Penki minus du yra trys. Krepšyje trimis obuoliais daugiau."
+    },
+    {
+      "q": "Mokytoja turi šešis pieštukus ir keturias knygas. Kaip greičiausiai sužinai, kiek pieštukų daugiau?",
+      "options": [
+        "Sudėliok poromis ir pažiūrėk, kas lieka",
+        "Sudėk šeši ir keturi",
+        "Paimk didesnį skaičių"
+      ],
+      "answer": 0,
+      "hint": "Klausimas prašo skirtumo, o ne abiejų daiktų kiekio.",
+      "why": "Sudėliojus poromis lieka tai, kas neturi poros. Būtent tai ir yra skirtumas.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kodėl sudėjęs abu skaičius skirtumo nesužinai?",
+  "teacher": {
+    "goal": "Suprasti, kad skirtumas tarp dviejų kiekių yra tai, kas lieka be poros, kai eilės sudedamos viena prieš kitą, ir kad klausimai „kiek daugiau“ bei „kiek mažiau“ rodo į tą patį skaičių.",
+    "prompt": "Kodėl atsakymas į klausimą „kiek daugiau“ nėra didesnis skaičius?",
+    "offline": "Padėkite ant stalo šešias pupeles viena eile, o keturias — kita eile priešais. Paprašykite vaiko jungti poras po vieną (viena pupelė iš pirmos eilės ir viena iš antros). Kai poros baigsis, paklauskite, kurios pupelės liko be poros ir kiek jų. Tada pakeiskite klausimą: „Kiek mažiau antros eilės pupelių?“ Tegul vaikas įsitikina, kad atsakymas tas pats, o ne naujas skaičius.",
+    "misconceptions": [
+      "„Kiek daugiau — tai didesnis skaičius“: vaikas į klausimą apie skirtumą atsako šeši, nes tiek yra vaikų. Modelyje spėjimas šeši įrašomas, o paskui parodoma, kad šeši yra visa eilė, o ne porų trūkumas.",
+      "„Reikia sudėti abi eiles“: vaikas šeši ir keturi sudeda į dešimt, nes įpratęs, kad uždavinyje skaičius reikia sudėti. Modelis duoda dešimt kaip atskirą spėjimą ir parodo, kad tai abi eilės kartu.",
+      "„Daugiau ir mažiau — du skirtingi atsakymai“: vaikas mano, kad paklausus atvirkščiai reikės kito skaičiaus. Mygtukas „Klausk atvirkščiai“ parodo, kad abu klausimai veda į tą patį porų trūkumą."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Matematika“: „uždavinio sąlygoje gali būti prašoma sužinoti, kiek yra iš viso; koks bus likutis; keliais vienetais yra mažiau“, o dviejų žingsnių uždaviniai numatyti 2 klasei (sources/pradinio-bp-rekomendacijos-2024.txt:774–780).",
+    "NŠA (2024), ten pat: „Mokomasi tokiose lygybėse nustatyti ir trūkstamą skaičių“, todėl skirtumas rodomas kaip lygybės a − b = c komponentas, o ne kaip atskira taisyklė (sources/pradinio-bp-rekomendacijos-2024.txt:774–779).",
+    "research/wiki/curriculum/matematika-1-klase.md:79 — 1 klasėje sprendžiami vieno veiksmo uždaviniai, kurių klausimas gali būti „keliais vienetais yra mažiau“; :173 — metų pabaigos reikalavimas „Sprendžia vieno veiksmo žodinį uždavinį (viso / likutis / „keliais mažiau“)“.",
+    "Carpenter, T. P., & Moser, J. M. (1984). The acquisition of addition and subtraction concepts in grades one through three. Journal for Research in Mathematics Education, 15(3), 179–202 — palyginimo uždaviniai (compare problems) yra sunkiausia vieno veiksmo uždavinių grupė, nes skirtumas neturi atitikmens nė vienoje eilėje.",
+    "Fuson, K. C. (1992). Research on whole number addition and subtraction. In D. A. Grouws (Ed.), Handbook of research on teaching and learning mathematics (pp. 243–275). Macmillan — vienas prie vieno sudėliotos eilės (matching) yra pagrindinis skirtumo modelis pradinėse klasėse."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (skirtumas yra porų trūkumas) ir vienas modelis, o ne uždavinių tipų sąrašas; „kiek kartų daugiau“ ir dviejų žingsnių uždaviniai sąmoningai palikti 2 klasei.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina tą pačią taisyklę naujose situacijose (lygios eilės, atvirkštinis klausimas, obuoliai, pieštukai), o ne kartoja šešių ir keturių pavyzdį.",
+    "3 žingsnis — pagalba laiku: kiekvienas neteisingas variantas turi savo užuominą, spėjimas įrašomas ir palyginamas su tuo, ką parodė poros, o teisingas atsakymas niekada neparodomas automatiškai; jokių laikmačių.",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys įvardija, ką rodo ekranas („Dešimt yra abi eilės kartu“), o ne vertina vaiką; pažanga žymima tik po atvirkštinio palyginimo.",
+    "P2 — veiksmas prieš paaiškinimą: vaikas pirma spėja ir jungia poras, o sakinys apie skirtumą pasakomas tada, kai jau turi savo duomenis."
+  ]
+}

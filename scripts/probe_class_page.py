@@ -13,6 +13,14 @@ kiekvienas lūkestis turi atskirą defektą (įterpimas į vidurį, perstatymas,
 dublikatas, trūkstamas ID, neteisingas vardiklis, nėra kortelės, kortelė
 už maršruto), ir kiekvienas privalo kirsti.
 
+Nuo #667 tas pats `--self-test` tikrina ir **krypčių puslapius**
+(`#/klase/1/<kryptis>`, `strand_page_check()`): ten galioja kita taisyklė —
+numeris yra viso kelio vieta, ne krypties eilė, o vardiklis yra visas kelias,
+ne krypties modulių skaičius. Neigiamos kontrolės S2–S6 būtent tai ir kerta
+(numeris 1,2,3 vietoj 1,3,5; vardiklis 3 vietoj 5; svetimas modulis;
+atvirkščia tvarka; numerio nėra), o T14 paleidžia taisyklę visoms 9 repo
+kryptims su tikru `path.json`.
+
 Naudojimas:
     python3 scripts/probe_class_page.py      # 0 — visi lūkesčiai išsipildė
 """

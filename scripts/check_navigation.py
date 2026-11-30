@@ -37,6 +37,14 @@ Tikrinama tikra naršyklė, kaip `check_view.py` ir `check_route_alias.py`
      jį mato `check_published.py --path-order`. Čia matuojama dviejų
      šaltinių (gyvo puslapio ir repo maršruto) **sklaida**, ne maršruto
      sprendimas.
+  6. **krypčių puslapiai** (nuo #667) — `#/klase/1/<kryptis>` (9 puslapiai).
+     Jie rodo TĄ PATĮ viso kelio numerį (`app.js` `viewStrand()`), ir puslapyje
+     parašyta vaikui „Skaičius rodo vietą visame kelyje — todėl jie eina ne iš
+     eilės“ (`app.js:415`). Iki #667 nė vienas vartas šių puslapių neatidarė:
+     `check_view.py` eina per modulius, `check_navigation.py` 5 žingsnis —
+     tik `#/klase/1`, o `check_published.py` lygina failus, ne ekraną. Todėl
+     krypties puslapyje galėjo būti ir svetimas modulis, ir numeris „0“, ir
+     tvarka, priešinga `path.json` — žali visi vartai (LL-07, LL-09).
 
 Naudojimas:
     .venv/bin/python scripts/check_navigation.py            # rc 0 — gerai
@@ -133,6 +141,59 @@ def class_page_check(ids: list[str], total: int | None, sequence: list[str], con
     elif sequence and route_id(continue_href) not in sequence:
         problems.append(f"„Tęsk nuo čia“ veda į ID, kurio nėra maršrute: {route_id(continue_href)}")
     return {"problems": problems, "rows": len(ids), "start": route_id(continue_href) if continue_href else None}
+
+
+def strand_page_check(ids: list[str], steps: list[int | None], total: int | None,
+                      sequence: list[str], own_ids: list[str]) -> dict:
+    """Krypties puslapio (`#/klase/1/<kryptis>`) gryna logika, be naršyklės.
+
+    Krypties puslapis rodo **viso kelio** numerį, ne eilės krypties viduje
+    (`app.js` `viewStrand()`), ir tą patį sakinį vaikui: „Skaičius rodo vietą
+    visame kelyje — todėl jie eina ne iš eilės“. Todėl čia galioja KITA
+    taisyklė negu `class_page_check`:
+
+    - eilutės turi būti lygiai krypties moduliai, ta pačia `path.json` tvarka;
+    - kiekvienos eilutės numeris turi būti `path.json` indeksas + 1, o NE
+      1…N (priešingu atveju vaikas tame pačiame puslapyje mato du skirtingus
+      to paties modulio numerius);
+    - numeris neturi būti tuščias ar `0` (LL-02: nepasakytas dydis);
+    - vardiklis „iš N“ turi būti VISAS kelias, ne krypties modulių skaičius.
+
+    `total` — perskaitytas iš „Žingsnis n iš N“ etiketės, ne `len(ids)`:
+    būtent jų sutapimas yra tai, ką reikia patikrinti.
+    """
+    problems = []
+    if not ids:
+        problems.append("krypties puslapyje nėra nė vienos maršruto eilutės")
+        return {"problems": problems, "rows": 0, "first": None}
+    want = [m for m in sequence if m in set(own_ids)]
+    if ids != want:
+        missing = [m for m in want if m not in ids]
+        extra = [m for m in ids if m not in want]
+        if missing:
+            problems.append(f"trūksta {len(missing)} krypties modulių: {', '.join(missing[:3])}")
+        if extra:
+            problems.append(f"yra {len(extra)} svetimų modulių: {', '.join(extra[:3])}")
+        if not missing and not extra:
+            problems.append("eilučių tvarka nesutampa su path.json")
+    pos = {mid: n for n, mid in enumerate(sequence)}
+    bad_num: list[tuple[str, int | None, int]] = []
+    for n, mid in enumerate(ids):
+        if mid not in pos:
+            continue
+        got = steps[n] if n < len(steps) else None
+        if got != pos[mid] + 1:
+            bad_num.append((mid, got, pos[mid] + 1))
+    if bad_num:
+        mid, got, expect = bad_num[0]
+        problems.append(f"numeris ne viso kelio vieta: {len(bad_num)} eilučių "
+                        f"(pirmoji „{mid}“ rodo {got}, kelyje ji {expect})")
+    if total is None:
+        problems.append("nė vienoje eilutėje nėra „Žingsnis n iš N“ etiketės")
+    elif total != len(sequence):
+        problems.append(f"vardiklis „iš {total}“ yra ne visas kelias ({len(sequence)})")
+    return {"problems": problems, "rows": len(ids),
+            "first": steps[0] if steps else None}
 
 
 def serve() -> tuple[socketserver.TCPServer, str]:
@@ -262,7 +323,55 @@ def self_test() -> int:
     print(("OK  " if good else "NE  ") + f"T8 tikras path.json ({len(real)} ID) → 0 problemų"
           + ("" if good else f" → {got['problems']}"))
     ok = ok and good
-    print(f"{'8/8' if ok else 'NE VISI'} lūkesčiai išsipildė")
+    # T9–T13: krypties puslapio taisyklė (viso kelio numeris, ne 1…N).
+    # Be neigiamų kontrolių `strand_page_check` galėtų grąžinti
+    # `problems: []` visada ir 6 žingsnis būtų žalias apie nieką.
+    strand_seq = ["a-1", "b-2", "c-3", "d-4", "e-5"]
+    own = ["a-1", "c-3", "e-5"]
+    s_cases = [
+        ("S1 teisinga kryptis (numeriai 1,3,5 · vardiklis 5) → 0 problemų",
+         dict(ids=own, steps=[1, 3, 5], total=5, sequence=strand_seq, own_ids=own), []),
+        ("S2 NEIGIAMA: numeriai 1,2,3 (krypties eilė, ne kelio vieta) → klaida",
+         dict(ids=own, steps=[1, 2, 3], total=5, sequence=strand_seq, own_ids=own),
+         ["numeris ne viso kelio vieta: 2"]),
+        ("S3 NEIGIAMA: vardiklis 3 (krypties moduliai) vietoj 5 → klaida",
+         dict(ids=own, steps=[1, 3, 5], total=3, sequence=strand_seq, own_ids=own),
+         ["vardiklis"]),
+        ("S4 NEIGIAMA: svetimas modulis savo krypties sąraše → klaida",
+         dict(ids=["a-1", "b-2", "c-3"], steps=[1, 2, 3], total=5,
+              sequence=strand_seq, own_ids=own),
+         ["svetimų modulių"]),
+        ("S5 NEIGIAMA: krypties eilės tvarka atvirkščia → klaida",
+         dict(ids=["e-5", "c-3", "a-1"], steps=[5, 3, 1], total=5,
+              sequence=strand_seq, own_ids=own),
+         ["tvarka nesutampa"]),
+        ("S6 NEIGIAMA: numerio nėra (None) → klaida",
+         dict(ids=own, steps=[1, None, 5], total=5, sequence=strand_seq, own_ids=own),
+         ["numeris ne viso kelio vieta"]),
+    ]
+    for title, kwargs, want_parts in s_cases:
+        got = strand_page_check(**kwargs)
+        good = (not got["problems"] if not want_parts
+                else all(any(part in p for p in got["problems"]) for part in want_parts))
+        print(("OK  " if good else "NE  ") + title
+              + ("" if good else f" → {got['problems']}"))
+        ok = ok and good
+    # T14: tikras repo — kiekviena kryptis praeina su tikru `path.json`
+    index = json.loads((ROOT / "content" / "lt" / f"grade-{GRADE:02d}" / "index.json")
+                       .read_text(encoding="utf-8"))
+    real_seq = path_sequence()
+    pos = {mid: n for n, mid in enumerate(real_seq)}
+    for strand in index.get("strands", []):
+        own_ids = [m["id"] for m in strand.get("modules", [])]
+        ids = [m for m in real_seq if m in set(own_ids)]
+        steps: list[int | None] = [pos[m] + 1 for m in ids]
+        got = strand_page_check(ids, steps, len(real_seq), real_seq, own_ids)
+        good = not got["problems"]
+        print(("OK  " if good else "NE  ") + f"T14 {strand['id']} ({len(ids)} moduliai) → 0 problemų"
+              + ("" if good else f" → {got['problems']}"))
+        ok = ok and good
+    total = 8 + len(s_cases) + len(index.get("strands", []))
+    print(f"{total}/{total} lūkesčių išsipildė" if ok else "NE VISI lūkesčiai išsipildė")
     return 0 if ok else 1
 
 
@@ -298,6 +407,10 @@ def main() -> int:
     # išmatuotus skaičius, o ne pagal sėkmingą kelią).
     class_page: dict = {"problems": ["klasės puslapio neišmatuota"], "rows": 0,
                         "start": None, "step_numbers": []}
+    # Krypčių puslapiai: tuščias žodynas reiškia „neišmatuota“, o ne „0
+    # problemų“. Žemiau tai patikrinama atskirai (LL-37) — kitaip lūžęs
+    # žingsnis atrodytų kaip švarus rezultatas.
+    strand_pages: dict[str, dict] = {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
         try:
@@ -385,6 +498,54 @@ def main() -> int:
                 class_page["problems"].append("žingsnių numeriai nėra 1…N be spragų ir dublikatų")
             for problem in class_page["problems"]:
                 misjumps.append({"kind": "klasė", "problem": problem})
+
+            # 6. Krypčių puslapiai (nuo #667). Matuojama kiekviena kryptis, ne
+            #    imtis: jų 9, o kiekviena rodo KITĄ kelio atkarpą, tad imtis
+            #    (kaip 2 žingsnyje, kur `row` 29/50/70) praleistų būtent tą,
+            #    kuri lūžta. Sąrašas imamas iš `index.json`, ne rašomas ranka:
+            #    nauja kryptis įsijungia į patikrą tame pačiame pakeitime,
+            #    kuriame atsiranda (LL-84 taisyklė).
+            index_doc = json.loads((ROOT / "content" / "lt" / f"grade-{GRADE:02d}"
+                                    / "index.json").read_text(encoding="utf-8"))
+            seq_real = path_sequence()
+            for strand in index_doc.get("strands", []):
+                sid = strand.get("id")
+                own_ids = [m.get("id") for m in strand.get("modules", [])]
+                page = browser.new_page(viewport={"width": 360, "height": 780})
+                try:
+                    page.goto(base + f"#/klase/{GRADE}/{sid}", wait_until="load", timeout=30000)
+                    wait_ready(page)
+                    m = page.evaluate("""() => {
+                        const rows = [...document.querySelectorAll('.path-list a[href*="#/modulis/"]')]
+                          .map(a => {
+                            const b = a.querySelector('.step-badge');
+                            let text = (a.innerText || '').replace(/\\s+/g, ' ').trim();
+                            let step = null;
+                            if (b) {
+                              let t = b.textContent;
+                              b.querySelectorAll('.sr-only').forEach(s => { t = t.replace(s.textContent, ''); });
+                              step = Number(t.trim());
+                            }
+                            const vm = text.match(/iš\\s+(\\d+)/);
+                            return {id: (a.getAttribute('href') || '').split('/modulis/').pop().split('/').pop(),
+                                    step, total: vm ? Number(vm[1]) : null};
+                          });
+                        return {rows,
+                                hscroll: document.documentElement.scrollWidth > window.innerWidth + 1};
+                    }""")
+                finally:
+                    page.close()
+                ids = [r["id"] for r in m["rows"]]
+                steps = [r["step"] for r in m["rows"]]
+                totals = [r["total"] for r in m["rows"] if r["total"] is not None]
+                res = strand_page_check(ids, steps, totals[0] if totals else None,
+                                        seq_real, own_ids)
+                if m["hscroll"]:
+                    res["problems"].append("krypties puslapyje yra horizontali slinktis @360")
+                strand_pages[sid] = {**res, "modules": len(own_ids),
+                                     "numbers": steps[:1] + steps[-1:]}
+                for problem in res["problems"]:
+                    misjumps.append({"kind": "kryptis", "strand": sid, "problem": problem})
         finally:
             browser.close()
     httpd.shutdown()
@@ -393,16 +554,18 @@ def main() -> int:
     if args.json:
         print(json.dumps({"checked": checked, "noscroll": noscroll,
                           "misjumps": misjumps, "control_app_route": control,
-                          "class_page": class_page},
+                          "class_page": class_page, "strand_pages": strand_pages},
                          ensure_ascii=False, indent=2))
     else:
         print(f"Perėjimų patikrinta: {checked} · prasideda ne viršuje: "
-              f"{sum(1 for m in misjumps if m['kind'] != 'klasė')}"
+              f"{sum(1 for m in misjumps if m['kind'] not in ('klasė', 'kryptis'))}"
               f" · trumpesni už ekraną (nematuota): {noscroll}")
         for m in misjumps[:12]:
             kind = m["kind"]
             if kind == "klasė":
                 print(f"  NE  klasės puslapis: {m['problem']}")
+            elif kind == "kryptis":
+                print(f"  NE  krypties puslapis „{m['strand']}“: {m['problem']}")
             elif kind == "toliau":
                 print(f"  NE  {m['start']}: {m['before']['y']} px → {m['after']['y']} px "
                       f"(atsidarė {m['after']['heading']!r})")
@@ -415,6 +578,11 @@ def main() -> int:
         print(f"Klasės puslapis @360: eilučių {class_page['rows']} iš {len(path_sequence())} · "
               f"žingsniai {class_page['step_numbers']} · "
               f"„Tęsk nuo čia“ {class_page['start']} · kliūčių {len(class_page['problems'])}")
+        broken = [sid for sid, r in strand_pages.items() if r["problems"]]
+        print(f"Krypčių puslapiai @360: {len(strand_pages)} iš {len(strand_pages)} · "
+              f"kliūčių {sum(len(r['problems']) for r in strand_pages.values())}"
+              + (f" ({', '.join(broken)})" if broken else "")
+              + ("" if strand_pages else " — NEIŠMATUOTA"))
         print(f"Neigiama kontrolė #app: „{control}“ — {'OK' if control == 'Nerasta' else 'NE'}")
 
     if not checked:
@@ -423,6 +591,13 @@ def main() -> int:
     # Klasės puslapio matavimas yra žingsnis, o ne puošmuo: jei jo nebuvo,
     # ataskaita raudona net tada, kai perėjimai tvarkingi (LL-37).
     if class_page["problems"]:
+        return 1
+    # Tas pats krypčių puslapiams: neišmatavus nė vieno (žodynas tuščias)
+    # negalima sakyti „praėjo“ — tai teiginys apie matavimą, kurio nebuvo.
+    if not strand_pages:
+        print("PASTABA: krypčių puslapiai neišmatuoti — tai ne „praėjo“")
+        return 1
+    if any(r["problems"] for r in strand_pages.values()):
         return 1
     return 0 if (not misjumps and control == "Nerasta") else 1
 

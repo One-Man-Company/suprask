@@ -1,0 +1,146 @@
+{
+  "id": "13-minksta-dar-nereiskia-plastiska",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Minkšta dar nereiškia plastiška",
+  "subtitle": "Kempinė grįžta, molis lieka įdubęs",
+  "minutes": 9,
+  "outcomes": [
+    "Palietęs pasakau, ar medžiaga kieta, ar minkšta.",
+    "Palyginu dvi minkštas medžiagas ir pasakau, kuri atgauna formą.",
+    "Paaiškinu, kam darbui kuri medžiaga tinka."
+  ],
+  "concept": {
+    "title": "Du klausimai apie minkštą daiktą",
+    "big_idea": "Kempinė ir molis abu minkšti: pirštas įlenda į abu. Atleidus pirštą kempinė grįžta, o molis lieka įdubęs.",
+    "steps": [
+      "Spėk, kas nutiks paviršiui, kai jį paspausi.",
+      "Paspausk luitą ir pažiūrėk, ar pirštas įlenda.",
+      "Atleisk pirštą ir pažiūrėk, ar paviršius grįžo.",
+      "Palygink visus tris luitus tarpusavyje."
+    ],
+    "example": "Kempinė po lėkštės atšoka, o plastilinas lieka su nykščio duobutė."
+  },
+  "sim": {
+    "component": "minksta-nereiskia-plastiska",
+    "config": {
+      "labels": {
+        "pick": "Pasirink medžiagą",
+        "guessGroup": "Tavo spėjimas",
+        "guess-liks": "Liks įdubęs",
+        "guess-gris": "Grįš atgal",
+        "guess-neidubs": "Neįdubs",
+        "press": "Paspausk",
+        "release": "Atleisk pirštą",
+        "reset": "Iš naujo"
+      },
+      "materials": {
+        "medis": "Mediena",
+        "kempine": "Kempinė",
+        "molis": "Molis"
+      },
+      "sentences": {
+        "pradzia": "Trys luitai: mediena, kempinė ir molis. Pasirink vieną.",
+        "spejimas": "Spėjimas įrašytas. Dabar spausk luitą.",
+        "pasirinkta": "Šis luitas jau pasirinktas. Spausk jį.",
+        "reikia-medziagos": "Pirma bakstelėk luitą.",
+        "reikia-spejimo": "Pirma pasakyk, ką spėji.",
+        "spausta": "Pirštas spaudžia. Dabar atleisk pirštą.",
+        "neispausk": "Pirma paspausk luitą, tada atleisi.",
+        "liks": "Pirštas įlindo. Paviršius liko įdubęs.",
+        "gris": "Pirštas įlindo. Paviršius grįžo atgal.",
+        "neidubs": "Pirštas net neįlindo. Paviršius liko lygus.",
+        "visi-istirti": "Visi trys ištirti. Minkšta dar nereiškia plastiška.",
+        "is-naujo": "Pradedam iš naujo. Trys luitai priešais tave."
+      },
+      "notes": {
+        "pradzia": "Spėk, kas nutiks paviršiui, ir tik tada spausk.",
+        "spejimas": "Dabar spausk luitą pirštu.",
+        "pasirinkta": "Spėjimas nepakito. Spausk luitą.",
+        "reikia-medziagos": "Kiekvienas luitas spaudžiamas atskirai.",
+        "reikia-spejimo": "Be spėjimo bandymas nieko nepalygina.",
+        "spausta": "Pažiūrėk į paviršių ir atleisk pirštą.",
+        "neispausk": "Pirštas dar nespraudė šio luito.",
+        "liks": "Molis minkštas, bet formos neatgauna.",
+        "gris": "Kempinė minkšta, bet forma grįžta.",
+        "neidubs": "Mediena kieta, todėl pirštas neįlenda.",
+        "visi-istirti": "Pirštas klausia, ar įlenda. Paviršius — ar grįžta.",
+        "is-naujo": "Pasirink luitą ir spėk iš naujo."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Kempinė įlinko po pirštu, o atleidus grįžo. Ar ji plastiška?",
+      "options": [
+        "Taip, nes ji minkšta",
+        "Ne, ji atgauna formą",
+        "Taip, jei spaustum ilgiau"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, ką pamatei, kai pirštą atleidai.",
+      "why": "Kempinė minkšta, bet forma grįžta, todėl ji nėra plastiška."
+    },
+    {
+      "q": "Iš ko lipdysi puoduką, kuris išliktų tokios formos?",
+      "options": [
+        "Iš kempinės",
+        "Iš medienos",
+        "Iš molio"
+      ],
+      "answer": 2,
+      "hint": "Kuri medžiaga lieka tokia, kokią ją palikai?",
+      "why": "Molis minkštas ir lieka formos, todėl iš jo galima lipdyti."
+    },
+    {
+      "q": "Pagalvė po galva įlinksta, o paskui vėl pilna. Ką tai rodo?",
+      "options": [
+        "Ji minkšta, bet forma grįžta",
+        "Ji kieta ir nesilanksto",
+        "Ji lieka įdubusi visą dieną"
+      ],
+      "answer": 0,
+      "hint": "Palauk, kol pajudinėsi, ir pažiūrėk į pagalvę iš naujo.",
+      "why": "Pagalvė elgiasi kaip kempinė: minkšta, bet formą atgauna."
+    },
+    {
+      "q": "Plastilinas ir kempinė abu minkšti. Kuo jie skiriasi?",
+      "options": [
+        "Spalva ir dydžiu",
+        "Ar paviršius grįžta atgal",
+        "Ar juos galima paliesti"
+      ],
+      "answer": 1,
+      "hint": "Abu paspausk ir abu atleisk. Palygink, kas nutiko jų formai.",
+      "why": "Abu minkšti, bet plastilinas lieka įdubęs, o kempinė grįžta.",
+      "optional": true
+    }
+  ],
+  "reflect": "Pavadink du minkštus daiktus namuose. Kuris iš jų atgauna formą, o kuris lieka įdubęs?",
+  "teacher": {
+    "goal": "Suprasti, kad „minkšta“ ir „plastiška“ yra dvi atskiros medžiagos savybės: minkštumas sako, kad pirštas įlenda (kempinė, molis, pagalvė), o plastiškumas — kad medžiaga po veiksmo LIEKA pakeistos formos (molis, plastilinas, vaškas). Modelis laiko vieną kintamąjį — medžiagą: visi trys luitai vienodo dydžio, stovi toje pačioje lentynoje, o abiejų minkštų medžiagų įdubimas spaudžiant yra toks pat. Skirtumą neša tik tai, kas nutinka ATLEIDUS pirštą. Sąvokos „tamprumas“, „elastingumas“ ir „deformacija“ sąmoningai nevartojamos — tai vyresnių klasių kalba (LL-23); kietumas ir tvirtumas jau atskirti `12-kieta-dar-nereiskia-tvirta`, o plaukimą bando `02-medziagu-bandymas`.",
+    "prompt": "Kempinė ir molis abu minkšti. Kodėl tik vienas jų lieka su tavo piršto žyme?",
+    "offline": "Duokite vaikui tris daiktus: medinę kaladėlę, virtuvinę kempinę ir gabalėlį plastilino (arba drėgno molio). Visus tris padėkite ant stalo ir paprašykite pirma spėti, kas nutiks paviršiui paspaudus. Tada vaikas paeiliui spaudžia kiekvieną nykščiu, o jūs skaičiuojate iki trijų ir prašote atleisti. Klausimas po kiekvieno: „Ar pirštas įlindo? Ar žymė liko?“ Pabaigoje paprašykite surikiuoti daiktus pagal tai, kas labiausiai atgauna formą. Saugumas: plastiliną duokite nedidelį, kad nebūtų ryjamas; po veiklos nusiplaukite rankas.",
+    "misconceptions": [
+      "„Jei minkšta, tai ir plastiška.“ Tai pagrindinė šio modulio klaida: kempinė ir molis spaudžiant įdumba vienodai, todėl atrodo vienodi. Skirtumas pasirodo tik atleidus pirštą, ir todėl modelyje yra du atskiri mygtukai — „Paspausk“ ir „Atleisk pirštą“.",
+      "„Molis minkštas, vadinasi, jis silpnas / blogas.“ Molis minkštas ir plastiškas, todėl būtent jis tinka lipdymui. Modelis plastiškumo nevertina kaip trūkumo — jis rodo, kam kuri medžiaga tinka (lipdymui molis, pagalvei kempinė).",
+      "„Kempinė grįžta, nes ji lengva.“ Modelio scenoje visi trys luitai vienodo dydžio ir stovi toje pačioje lentynoje, todėl svoris negali paaiškinti skirtumo. Tai ta pati klaida, kuri daroma lyginant namų daiktus skirtingo dydžio — todėl veikla be ekrano prašo VISUS tris daiktus dėti ant to paties stalo ir spausti tuo pačiu nykščiu.",
+      "„Jei paviršius įdubo, jis liks toks visam laikui.“ Kempinė ir pagalvė atgauna formą per kelias sekundes, todėl modelis rezultatą rodo po atleidimo, o ne po ilgo laukimo. Molio įdubimas tikras, bet ir jis nelygus amžinas — iš naujo lipdant molį galima pakeisti.",
+      "„Pirštas įlenda tik į kempinę.“ Mediena neįdumba (0 vienetų), bet kempinė ir molis įdumba vienodai (14 vienetų). Modelis tai rodo kaip tris skirtingas pasekmes, o ne kaip „gerai / blogai“."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.1 „Konstrukcinės medžiagos aplink mus“: „aiškinamasi iš ko jie pagaminti, kokiomis savybėmis pasižymi, kokie yra išoriniai požymiai (kieti, minkšti, plastiški, blizgūs ir t.t.)“ (sources/pradinio-bp-rekomendacijos-2024.txt:2104–2107) — „minkšti“ ir „plastiški“ yra du atskiri programos žodžiai, o ne vienas laipsnis.",
+    "Ten pat, 23.3.1 pasiekimų aprašas: „Apibūdina konstrukcinių medžiagų (popieriaus, kartono ir kt.) fizines savybes (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.)“ ir „Praktiškai panaudoja gamtines ir antrines žaliavas gaminant įvairius dirbinius“ (sources/pradinio-bp-rekomendacijos-2024.txt:9718–9730).",
+    "Ten pat, 23.3.3 „Konstravimo ir gamybos technologijos“: „eksperimentuoja su medžiagų savybėmis“, „Praktiškai atlieka elementarias operacijas (kerpa, lanksto, glamžo, klijuoja, lipdo ir kt.)“ (sources/pradinio-bp-rekomendacijos-2024.txt:9768–9774) — lipdymas yra programa numatyta 1–2 kl. veikla, todėl plastiškumas yra praktinė, o ne teorinė sąvoka.",
+    "Technologijų bendroji programa (2022), 23.3.1 „Konstrukcinės medžiagos aplink mus“: medžiagų fizinių savybių pažinimas ir tinkamumo darbui nustatymas 1–2 klasėje.",
+    "Kalish, C. W., & Gelman, S. A. (1992). On wooden pillows: Multiple classification and children's category-based inductions. Child Development, 63(6), 1536–1557. https://pubmed.ncbi.nlm.nih.gov/1446568/ — ikimokyklinukai, spėdami apie medžiagos savybes (tekstūrą, trapumą), remiasi MEDŽIAGA, o ne daikto rūšimi: to paties daikto iš skirtingos medžiagos savybės prognozuojamos pagal medžiagą. Todėl modelio trys luitai yra vienodo dydžio, o skirtumą neša tik medžiaga.",
+    "Schwarz, B., et al. (2020). Preschoolers' induction of the concept of material kind to make predictions: The effects of comparison and linguistic labels. Frontiers in Psychology, 11, 531503. https://doi.org/10.3389/fpsyg.2020.531503 — 4–7 m. vaikams medžiagos sąvoką padeda atskleisti DVIEJŲ tos pačios medžiagos pavyzdžių palyginimas vienu metu; todėl modelyje trys medžiagos stovi greta, o ne rodomos po vieną."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (minkštumas ir plastiškumas — du atskiri klausimai). Kietumas ir tvirtumas lieka `12-kieta-dar-nereiskia-tvirta`, plaukimas — `02-medziagu-bandymas`; tamprumas, elastingumas ir deformacija sąmoningai neįtraukti.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (puodukas iš molio, pagalvė, plastilinas), o ne atkartoja kempinės pavyzdį.",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas pirma ir parodomas greta rezultato tame pačiame lauke; klaida nebaudžiama, laikmačio nėra, yra praplėtimo užduotis.",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie veiksmą („paviršius grįžo“), ne apie vaiką; veikla be ekrano atliekama su trimis namų daiktais ir veikia be interneto."
+  ]
+}

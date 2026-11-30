@@ -3347,6 +3347,10 @@
   "n": "n/bbbfb4885794d2cd-da6961e3.mp3",
   "s": "s/bbbfb4885794d2cd-0ea8cb4a.mp3"
  },
+ "Pirma bakstelėk luitą.": {
+  "n": "n/d980dec1af994850-8bc63b4b.mp3",
+  "s": "s/d980dec1af994850-fb66b380.mp3"
+ },
  "Pirma junk poras, tada klausk atvirkščiai.": {
   "n": "n/aebd7828d9486977-111a08df.mp3",
   "s": "s/aebd7828d9486977-77bdea99.mp3"
@@ -3395,6 +3399,10 @@
   "n": "n/b21215b8ca6b01a3-8bc0f40a.mp3",
   "s": "s/b21215b8ca6b01a3-0d316111.mp3"
  },
+ "Pirma pasakyk, ką spėji.": {
+  "n": "n/b07bf31eccbb5307-cf9fabc2.mp3",
+  "s": "s/b07bf31eccbb5307-9cba673a.mp3"
+ },
  "Pirma pasakyk, tada keisk korteles.": {
   "n": "n/76e586fb66924d2d-c80bb9be.mp3",
   "s": "s/76e586fb66924d2d-3075cfef.mp3"
@@ -3410,6 +3418,10 @@
  "Pirma pasirink žodį.": {
   "n": "n/290261f561bf6ff0-b65dffa2.mp3",
   "s": "s/290261f561bf6ff0-3269216f.mp3"
+ },
+ "Pirma paspausk luitą, tada atleisi.": {
+  "n": "n/754ecc3455bc4b97-2d7121a0.mp3",
+  "s": "s/754ecc3455bc4b97-cd5496d5.mp3"
  },
  "Pirma perskaičiuok eilę nuo galo iki galo, tada nuimk kamuoliuką.": {
   "n": "n/5e71915eb02f9fa0-4bc04a85.mp3",
@@ -3510,6 +3522,22 @@
  "Pirmoji dalis nėra žodis.": {
   "n": "n/0a74e8a4474855ff-aec7834e.mp3",
   "s": "s/0a74e8a4474855ff-e3650045.mp3"
+ },
+ "Pirštas net neįlindo. Paviršius liko lygus.": {
+  "n": "n/edcefd5bbdee708f-cc6b27c4.mp3",
+  "s": "s/edcefd5bbdee708f-cec9ecfc.mp3"
+ },
+ "Pirštas spaudžia. Dabar atleisk pirštą.": {
+  "n": "n/37767f54618d947c-10e219dd.mp3",
+  "s": "s/37767f54618d947c-575dab97.mp3"
+ },
+ "Pirštas įlindo. Paviršius grįžo atgal.": {
+  "n": "n/e43b03cef5c983df-458ddec8.mp3",
+  "s": "s/e43b03cef5c983df-4ebb9f02.mp3"
+ },
+ "Pirštas įlindo. Paviršius liko įdubęs.": {
+  "n": "n/ba445b508533a6d0-c5694422.mp3",
+  "s": "s/ba445b508533a6d0-4ba478eb.mp3"
  },
  "Plotį lemia priemonė, o spaudimas tik tamsumą.": {
   "n": "n/8a6b3473e3c3721a-ae026d0c.mp3",
@@ -3642,6 +3670,10 @@
  "Pradedam iš naujo. Tos pačios keturios juostelės.": {
   "n": "n/5990f513e8717bed-84ea6432.mp3",
   "s": "s/5990f513e8717bed-1ce9ff92.mp3"
+ },
+ "Pradedam iš naujo. Trys luitai priešais tave.": {
+  "n": "n/55a81c4f02e895b4-ae30cfef.mp3",
+  "s": "s/55a81c4f02e895b4-632ac00d.mp3"
  },
  "Pradedam iš naujo. Trys vienodo dydžio kaladėlės.": {
   "n": "n/5b1b1cb7703dc981-0d5edcfe.mp3",
@@ -4267,6 +4299,10 @@
   "n": "n/5f943f1299b5b693-b6b090de.mp3",
   "s": "s/5f943f1299b5b693-f5b5d7f0.mp3"
  },
+ "Spėjimas įrašytas. Dabar spausk luitą.": {
+  "n": "n/f8faf581737ff447-a0afa4a7.mp3",
+  "s": "s/f8faf581737ff447-e6162728.mp3"
+ },
  "Spėjimas įrašytas. Dabar spausk Įjunk.": {
   "n": "n/67bcc2f9eb836018-737e9053.mp3",
   "s": "s/67bcc2f9eb836018-746a8dfd.mp3"
@@ -4730,6 +4766,10 @@
  "Trys kortelės. Ta pati pora jungiklių.": {
   "n": "n/57a4c6af8d35b724-94f797e7.mp3",
   "s": "s/57a4c6af8d35b724-10e12c87.mp3"
+ },
+ "Trys luitai: mediena, kempinė ir molis. Pasirink vieną.": {
+  "n": "n/2e644b7bc1520ab7-fcb746f8.mp3",
+  "s": "s/2e644b7bc1520ab7-bfc361f1.mp3"
  },
  "Trys priemonės — trys storiai. Spaudimas keitė tik tamsumą.": {
   "n": "n/d21fe3ab484b8406-64889c20.mp3",
@@ -5238,6 +5278,10 @@
  "Visi trys darbai atlikti.": {
   "n": "n/352dccd1988a710a-48109d94.mp3",
   "s": "s/352dccd1988a710a-4e487f4f.mp3"
+ },
+ "Visi trys ištirti. Minkšta dar nereiškia plastiška.": {
+  "n": "n/2256537b1b1f73f7-4e079687.mp3",
+  "s": "s/2256537b1b1f73f7-33668206.mp3"
  },
  "Visi trys lapai apžiūrėti. Dėmė ta pati.": {
   "n": "n/3a9abb5e82ffc080-0f60c43a.mp3",
@@ -6038,6 +6082,10 @@
  "Šis lapas jau rodomas. Rink kitą.": {
   "n": "n/03a06e325b9d78b2-3aa4ba0b.mp3",
   "s": "s/03a06e325b9d78b2-3950bf44.mp3"
+ },
+ "Šis luitas jau pasirinktas. Spausk jį.": {
+  "n": "n/38871743d519d3ba-fb5e2810.mp3",
+  "s": "s/38871743d519d3ba-13531bea.mp3"
  },
  "Šis požymis jau parodytas. Rinkis kitą.": {
   "n": "n/da3e0402a231c340-f4d28b6f.mp3",

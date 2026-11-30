@@ -793,6 +793,14 @@
           "file": "grade-01/technologijos/12-kieta-dar-nereiskia-tvirta.json",
           "minutes": 9,
           "sim": "kieta-dar-nereiskia-tvirta"
+        },
+        {
+          "id": "13-minksta-dar-nereiskia-plastiska",
+          "title": "Minkšta dar nereiškia plastiška",
+          "subtitle": "Kempinė grįžta, molis lieka įdubęs",
+          "file": "grade-01/technologijos/13-minksta-dar-nereiskia-plastiska.json",
+          "minutes": 9,
+          "sim": "minksta-nereiskia-plastiska"
         }
       ]
     },

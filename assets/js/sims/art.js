@@ -56,6 +56,13 @@ const P = {
  * pakibtų šalia lėkštės, o sakinys teigtų, kad ji ant jos (LL-03, LL-13). */
 const BALANCE = { half: 104, column: 118, hang: 46, tilt: 0.17, pan: 28 };
 
+/* `clipPath` id skaitliukas. `squish()` piešiamas kelis kartus tame pačiame
+ * puslapyje (trys medžiagos po kelis bandymus), o du vienodi SVG `id` tame
+ * pačiame dokumente reiškia, kad `url(#…)` susieja NE tą formą: vidinė
+ * tekstūra būtų kerpama pagal pirmo (medžio) luito kontūrą. Todėl id turi
+ * skaitliuką, ne tik medžiagos vardą. */
+let SQ_SEQ = 0;
+
 export const art = {
   /** Gradientai ir šešėliai. `id` turi būti unikalus puslapyje. */
   defs(id) {
@@ -1807,6 +1814,103 @@ export const art = {
   /* nusileidžia lygiai tiek, kiek pasakyta, todėl „įlinko“ yra brėžinio    */
   /* savybė, o ne teksto teiginys (LL-03).                                */
   /* ------------------------------------------------------------------ */
+
+  /* ------------------------------------------------------------------ */
+  /* Medžiagų luitas ir pirštas (1 klasės technologijos)                  */
+  /*                                                                    */
+  /* Kodėl atskiri metodai: modelyje „minkšta dar nereiškia plastiška“    */
+  /* vaikas spaudžia TĄ PATĮ luitą ir mato, kas nutinka paviršiui. Jei     */
+  /* kempinė ir molis būtų piešiami dviem skirtingomis formomis, skirtumas */
+  /* tarp „atšoko“ ir „liko“ galėtų atsirasti iš geometrijos, o ne iš      */
+  /* medžiagos (LL-27). Todėl abu brėžiami TA PAČIA `squish()` funkcija,   */
+  /* skiriasi tik tekstūra, o įdubimą nusako vienas skaičius `dent`.        */
+  /* ------------------------------------------------------------------ */
+
+  /**
+   * Medžiagos luitas su viršutine briauna, kuri įdumba centre.
+   * `kind`: medis | kempine | molis. `x, y` — viršutinis kairys kampas,
+   * `w, h` — dydis, `dent` — kiek paviršiaus vidurys nusileidžia žemyn.
+   *
+   * `dent = 0` yra vientisas, lygus paviršius; didesnė reikšmė — įdubimas.
+   * Abiejų minkštų medžiagų įdubimas piešiamas vienodai giliai, todėl
+   * vaikas lygina NE gylį, o tai, ar paviršius po piršto grįžta atgal.
+   */
+  squish(kind, x, y, w, h, dent = 0) {
+    const f = (v) => v.toFixed(1);
+    const C = {
+      medis: { fill: "#c99b64", top: "#e3bd8a", edge: "#7c5327", tex: "#8a5c33" },
+      kempine: { fill: "#f3d98a", top: "#fbe9b4", edge: "#a8862a", tex: "#d9b957" },
+      molis: { fill: "#b9a08a", top: "#d3bda8", edge: "#7d6650", tex: "#9b8570" },
+    }[kind] || { fill: "#b9a08a", top: "#d3bda8", edge: "#7d6650", tex: "#9b8570" };
+
+    const cx = x + w * 0.6;
+    const uid = `sq-${kind}-${(SQ_SEQ += 1)}`;
+    const top = `M${f(x)} ${f(y)} Q${f(cx)} ${f(y + dent * 2)} ${f(x + w)} ${f(y)}`;
+    const body = `${top} L${f(x + w)} ${f(y + h)} L${f(x)} ${f(y + h)} Z`;
+
+    let tex = "";
+    if (kind === "medis") {
+      /* Rievės: trys banguotos linijos ir šakelės žymė — mediena atpažįstama
+         iš piešinio, ne iš plokščios spalvos (LL-13). */
+      tex = [0.3, 0.52, 0.74].map((t) => {
+        const gy = y + h * t;
+        return `<path d="M${f(x + 6)} ${f(gy)} q ${f(w * 0.16)} ${f(-h * 0.05)} ${f(w * 0.3)} 0`
+          + ` t ${f(w * 0.3)} 0" stroke="${C.tex}" stroke-opacity=".6"`
+          + ` stroke-width="2" fill="none"/>`;
+      }).join("")
+        + `<circle cx="${f(x + w * 0.7)}" cy="${f(y + h * 0.62)}" r="3.2"`
+        + ` fill="${C.tex}" fill-opacity=".65"/>`;
+    } else if (kind === "kempine") {
+      /* Akutės: skylutės skirtingo dydžio, išsidėsčiusios nevienodai. Būtent
+         jos skiria kempinę nuo lygaus molio paviršiaus 6–7 m. vaikui. */
+      tex = [[0.14, 0.3, 3.4], [0.33, 0.22, 2.4], [0.5, 0.34, 3], [0.68, 0.26, 2.6],
+        [0.84, 0.36, 2.2], [0.22, 0.62, 3.2], [0.42, 0.72, 2.6], [0.6, 0.6, 3.4],
+        [0.78, 0.74, 2.4], [0.3, 0.88, 2.2], [0.55, 0.9, 2.8]].map(([fx, fy, r]) =>
+        `<circle cx="${f(x + w * fx)}" cy="${f(y + h * fy)}" r="${f(r)}"`
+        + ` fill="${C.edge}" fill-opacity=".18"/>`).join("");
+    } else {
+      /* Molis: nykščio lankai ir šešėlis, nes molis lygus, bet ne blizgus. */
+      tex = [0.26, 0.56, 0.82].map((t, i) =>
+        `<path d="M${f(x + w * (t - 0.07))} ${f(y + h * (0.42 + i * 0.16))}`
+        + ` q ${f(w * 0.06)} ${f(-h * 0.07)} ${f(w * 0.13)} 0"`
+        + ` stroke="${C.tex}" stroke-opacity=".55" stroke-width="2.2" fill="none"`
+        + ` stroke-linecap="round"/>`).join("");
+    }
+
+    /* Įdubimo šešėlis. Jis piešiamas TIK kai dent > 0, todėl zondas gali
+       atskirti „paviršius grįžo“ nuo „paviršius liko“ pagal elementą, o ne
+       pagal spalvą (LL-40, prieinamumas be spalvos). */
+    const dip = dent > 0
+      ? `<ellipse class="sv-dip" cx="${f(cx)}" cy="${f(y + dent)}" rx="${f(w * 0.2)}"`
+        + ` ry="${f(Math.max(1.5, dent * 0.5))}" fill="${C.edge}" opacity=".16"/>`
+      : "";
+
+    return `<g class="sv-block">
+      <clipPath id="${uid}"><path d="${body}"/></clipPath>
+      <path d="${body}" fill="${C.fill}" stroke="${C.edge}" stroke-width="2.6"
+            stroke-linejoin="round"/>
+      <g clip-path="url(#${uid})">${tex}${dip}</g>
+      <path d="${top}" fill="none" stroke="${C.top}" stroke-width="3"
+            stroke-linecap="round"/>
+    </g>`;
+  },
+
+  /**
+   * Pirštas, spaudžiantis iš viršaus. `x, y` — piršto galas (liestis taškas).
+   * Piešiamas tik spaudimo metu: kitaip scena nepasako, kas palietė medžiagą.
+   */
+  finger(x, y, s = 1) {
+    const f = (v) => v.toFixed(1);
+    return `<g class="sv-finger" transform="translate(${f(x)} ${f(y)}) scale(${s})"
+               stroke-linejoin="round">
+      <path d="M-8 -6 q0 6 8 6 q8 0 8 -6 v-44 q0 -9 -8 -9 q-8 0 -8 9 Z"
+            fill="#f2c9a0" stroke="#bd8a5e" stroke-width="2"/>
+      <path d="M-3.6 -48 q3.6 -3 7.2 0" fill="none" stroke="#e0a986"
+            stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="-19" y="-74" width="38" height="26" rx="10"
+            fill="#f2c9a0" stroke="#bd8a5e" stroke-width="2"/>
+    </g>`;
+  },
 
   /**
    * Medžiagos juostelė. `kind`: popierius | kartonas | medis | kreidele.

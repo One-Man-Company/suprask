@@ -3772,8 +3772,435 @@ const kietumas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Minkšta medžiaga: kempinė grįžta, molis lieka                        */
+/*                                                                     */
+/* Ką sako programa. 23.3.1 vardija išorinius požymius — „kieti,       */
+/* minkšti, plastiški, blizgūs“ (sources:2107). Tai keturi atskiri       */
+/* žodžiai, o ne vienas laipsnis: „minkštas“ sako, kad pirštas įlenda,   */
+/* o „plastiškas“ — kad medžiaga LIEKA tokios formos. Platformoje       */
+/* kietumą jau skiria `12-kieta-dar-nereiskia-tvirta` (pirštas vs       */
+/* puodelis), o minkštumo ir plastiškumo niekas neskiria:                */
+/* `02-medziagu-bandymas` bando plaukimą, `03-lankstymas-ir-karpiniai`   */
+/* — sluoksnius.                                                        */
+/*                                                                     */
+/* Klaidinga nuostata. „Jei medžiaga minkšta, ji lieka suformuota.“     */
+/* 6–7 m. vaikas spaudžia kempinę ir molį ir abu įdumba vienodai,       */
+/* todėl atrodo, kad abi medžiagos „plastiškos“. Skirtumas atsiranda    */
+/* TIK atleidus pirštą: kempinė grįžta, molis lieka. Todėl modelis       */
+/* turi du atskirus veiksmus (spausti / atleisti), o ne vieną.           */
+/*                                                                     */
+/* LL-27 (dėmuo, kuris išgaruoja perkeliant dėmes). Abiejų minkštų      */
+/* medžiagų įdubimas spaudžiant yra TAS PATS skaičius `MV_PRESS`, o      */
+/* luitai vienodo dydžio ir stovi toje pačioje lentynoje. Todėl          */
+/* skirtumas „grįžo / liko“ yra medžiagos, o ne geometrijos pasekmė.      */
+/*                                                                     */
+/* LL-15/LL-267 (spėjimas ir trečia būsena). Spėjimas įrašomas PIRMA,    */
+/* o luitas, kuris tik pasirinktas, scenoje dar LYGUS — įdubimas          */
+/* atsiranda tik po paspaudimo. Be to vaikas mato ir savo spėjimą, ir     */
+/* rezultatą tame pačiame lauke.                                        */
+/*                                                                     */
+/* Sąmoningai NĖRA tamprumo, elastingumo, „deformacijos“ ir tankio: tai  */
+/* vyresnių klasių sąvokos (LL-23). Modelis lieka prie to, ką pirštas    */
+/* jaučia ir akis mato.                                                 */
+/* ------------------------------------------------------------------ */
+
+const MV_STYLE_ID = "cc-minksta-style";
+
+/* Scena 320 × 182 vienetų. Trys luitai stovi vienoje lentynoje, todėl
+   vaikas lygina medžiagas, o ne tris skirtingas vietas (LL-27). Užrašai
+   NĖRA SVG tekste: 13 vienetų šriftas 360 px ekrane tampa ~13 px, t. y.
+   mažiau už 14 px skaitomumo ribą (`check_view.py --sim-font-strict`), o
+   SVG `<text>` dar ir nesiskaito ekrano skaitytuvui. Todėl vardai
+   užrašyti HTML eilute po scena, toje pačioje trijų stulpelių tvarkoje. */
+const MV_VIEW = "0 0 320 182";
+const MV_GROUND = 150;        // lentynos viršus — visų luitų apačia
+const MV_BW = 76;             // luito plotis (visiems tas pats)
+const MV_BH = 62;             // luito aukštis (visiems tas pats)
+const MV_CX = [58, 160, 262]; // luitų centrai
+const MV_PRESS = 14;          // kiek įdumba spaudžiant — VISOMS minkštoms tiek pat
+
+/* Medžiagos TIESA, o ne iliustracija: iš čia skaičiuoja ir piešinys, ir
+   `aria-label`, ir zondas. `result` yra tas pats raktas, kurį naudoja
+   `sim.config.sentences`, todėl ekranas ir balsas negali išsiskirti. */
+const MV_MATERIALS = {
+  medis: { dent: 0, result: "neidubs" },
+  kempine: { dent: MV_PRESS, result: "gris" },
+  molis: { dent: MV_PRESS, result: "liks" },
+};
+const MV_ORDER = ["medis", "kempine", "molis"];
+
+const MV_CSS = `
+.mv-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.mv-scene {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--sky) 6%, var(--paper-2));
+}
+.mv-scene text { font-family: system-ui, sans-serif; }
+/* Užrašai po scena, trijose kolonose po kiekvienu luitu. 1rem (16 px), t. y.
+   virš 14 px skaitomumo ribos net 360 px ekrane, ir tai tikras HTML tekstas,
+   o ne SVG tekstas (LL-06). */
+.mv-caps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; margin: .15rem 0 0;
+  font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; color: var(--ink);
+  overflow-wrap: break-word;
+}
+.mv-pick {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; width: 100%;
+}
+.mv-mat {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  min-width: 0; min-height: 72px;
+  padding: .35rem .25rem .4rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.mv-mat svg { display: block; width: 100%; max-width: 84px; height: auto; }
+.mv-mat.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.mv-mat:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mv-guess {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem; width: 100%;
+}
+.mv-guess-btn {
+  min-width: 0; min-height: 56px;
+  padding: .4rem .3rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.mv-guess-btn.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.mv-guess-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mv-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.mv-actions .btn { min-height: 48px; }
+.mv-verdict {
+  margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25;
+  text-align: center; color: var(--ink);
+}
+.mv-verdict[hidden] { display: none; }
+.mv-verdict .mv-verdict-line { display: block; }
+.mv-verdict .mv-verdict-line + .mv-verdict-line { margin-top: .15rem; }
+`;
+
+const MV_SAY = {
+  pradzia: "Trys luitai. Pasirink vieną ir spausk pirštu.",
+  spejimas: "Spėjimas įrašytas. Dabar spausk luitą.",
+  pasirinkta: "Šis luitas jau pasirinktas. Spausk jį.",
+  "reikia-medziagos": "Pirma bakstelėk luitą.",
+  "reikia-spejimo": "Pirma pasakyk, ką spėji.",
+  spausta: "Pirštas spaudžia. Dabar atleisk pirštą.",
+  neispausk: "Pirma paspausk luitą, tada atleisi.",
+  liks: "Pirštas įlindo. Paviršius liko įdubęs.",
+  gris: "Pirštas įlindo. Paviršius grįžo atgal.",
+  neidubs: "Pirštas net neįlindo. Paviršius liko lygus.",
+  "visi-istirti": "Visi trys ištirti. Minkšta dar nereiškia plastiška.",
+  "is-naujo": "Pradedam iš naujo. Trys luitai priešais tave.",
+};
+
+const MV_NOTES = {
+  pradzia: "Spėk, kas nutiks paviršiui, ir tik tada spausk.",
+  spejimas: "Dabar spausk luitą pirštu.",
+  pasirinkta: "Spėjimas nepakito. Spausk luitą.",
+  "reikia-medziagos": "Kiekvienas luitas spaudžiamas atskirai.",
+  "reikia-spejimo": "Be spėjimo bandymas nieko nepalygina.",
+  spausta: "Pažiūrėk į paviršių ir atleisk pirštą.",
+  neispausk: "Pirštas dar nespraudė šio luito.",
+  liks: "Molis minkštas, bet formos neatgauna.",
+  gris: "Kempinė minkšta, bet forma grįžta.",
+  neidubs: "Mediena kieta, todėl pirštas neįlenda.",
+  "visi-istirti": "Pirštas klausia, ar įlenda. Paviršius — ar grįžta.",
+  "is-naujo": "Pasirink luitą ir spėk iš naujo.",
+};
+
+function ensureMvStyle() {
+  if (document.getElementById(MV_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = MV_STYLE_ID;
+  style.textContent = MV_CSS;
+  document.head.appendChild(style);
+}
+
+const minkstaIrPlastiska = {
+  mount({ stage, controls, api, config }) {
+    ensureMvStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`:
+       kitaip sąvoka liktų modelyje po to, kai ją išima iš modulio (LL-34). */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const M = config.materials || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : MV_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : MV_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const name = (key) => (typeof M[key] === "string" ? M[key] : key);
+
+    const GUESSES = ["liks", "gris", "neidubs"];
+    const guessText = (key) => label(`guess-${key}`, key);
+
+    const st = {
+      pick: null,      // kuris luitas pasirinktas (ne „paspausk“)
+      guesses: {},     // spėjimas PIRŠ bandymo (LL-15)
+      pressed: {},     // luitas spaudžiamas dabar
+      freed: {},       // luitas atleistas — rezultatas žinomas
+      last: null,      // paskutinis rezultatas, rodomas po scena
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `<div class="mv-wrap">
+      <svg class="mv-scene" id="mv-scene" viewBox="${MV_VIEW}" role="img" aria-label=""></svg>
+      <p class="mv-caps" aria-hidden="true">
+        ${MV_ORDER.map((k) => `<span>${name(k)}</span>`).join("")}
+      </p>
+    </div>`;
+
+    controls.innerHTML = `
+      <div class="mv-pick" role="group" aria-label="${label("pick", "Pasirink medžiagą")}">
+        ${MV_ORDER.map((k) => `
+          <button type="button" class="mv-mat" id="mv-mat-${k}" aria-pressed="false">
+            <svg viewBox="0 0 52 40" aria-hidden="true" focusable="false">
+              ${art.squish(k, 4, 6, 44, 30)}
+            </svg>
+            <span>${name(k)}</span>
+          </button>`).join("")}
+      </div>
+      <div class="mv-guess" role="group" aria-label="${label("guessGroup", "Tavo spėjimas")}">
+        ${GUESSES.map((g) => `
+          <button type="button" class="mv-guess-btn" id="mv-guess-${g}" aria-pressed="false">
+            ${guessText(g)}
+          </button>`).join("")}
+      </div>
+      <div class="mv-actions">
+        <button type="button" class="btn" id="mv-press">${label("press", "Paspausk")}</button>
+        <button type="button" class="btn secondary" id="mv-release">${label("release", "Atleisk pirštą")}</button>
+        <button type="button" class="btn ghost" id="mv-reset">${label("reset", "Iš naujo")}</button>
+      </div>
+      <p class="mv-verdict" id="mv-verdict" hidden></p>`;
+
+    const scene = stage.querySelector("#mv-scene");
+    const verdict = controls.querySelector("#mv-verdict");
+    const pressBtn = controls.querySelector("#mv-press");
+    const releaseBtn = controls.querySelector("#mv-release");
+    const mats = {};
+    MV_ORDER.forEach((k) => { mats[k] = controls.querySelector(`#mv-mat-${k}`); });
+    const guessBtns = {};
+    GUESSES.forEach((g) => { guessBtns[g] = controls.querySelector(`#mv-guess-${g}`); });
+
+    /* Įdubimas priklauso nuo to, AR veiksmas įvyko, o ne nuo pasirinkimo
+       (LL-267): pasirinktas luitas dar lygus. Po atleidimo molis lieka
+       įdubęs, o kempinė ir mediena grįžta į lygų paviršių. */
+    function dentOf(kind) {
+      if (st.pressed[kind]) return MV_MATERIALS[kind].dent;
+      if (st.freed[kind]) return kind === "molis" ? MV_PRESS : 0;
+      return 0;
+    }
+
+    function paintScene() {
+      const blocks = MV_ORDER.map((kind, i) => {
+        const dent = dentOf(kind);
+        const x = MV_CX[i] - MV_BW / 2;
+        const y = MV_GROUND - MV_BH;
+        const finger = st.pressed[kind]
+          ? art.finger(MV_CX[i], y + dent)
+          : "";
+        return `<g class="mv-luitas" data-kind="${kind}">
+          ${art.squish(kind, x, y, MV_BW, MV_BH, dent)}
+          ${finger}
+        </g>`;
+      }).join("");
+      scene.innerHTML = `${art.plank(6, MV_GROUND, 308, 13)}${blocks}`;
+
+      const shown = st.last
+        ? ` ${st.last.text}`
+        : st.pick
+          ? ` Pasirinkta: ${name(st.pick)}.`
+          : " Nė vienas luitas dar neliestas.";
+      const press = MV_ORDER.map((k) => st.pressed[k] ? `${name(k)} spaudžiama.` : "").join(" ");
+      scene.setAttribute("aria-label", `Trys luitai lentynoje.${shown} ${press}`.trim());
+    }
+
+    function paint() {
+      MV_ORDER.forEach((k) => {
+        const on = st.pick === k;
+        mats[k].classList.toggle("is-on", on);
+        mats[k].setAttribute("aria-pressed", String(on));
+        mats[k].setAttribute("aria-label",
+          `${name(k)}. ${st.freed[k] ? "Jau išbandyta." : "Bakstelėk, jei nori spausti šį luitą."}`);
+      });
+      const chosen = st.pick ? st.guesses[st.pick] : null;
+      GUESSES.forEach((g) => {
+        const on = chosen === g;
+        guessBtns[g].classList.toggle("is-on", on);
+        guessBtns[g].setAttribute("aria-pressed", String(on));
+        guessBtns[g].disabled = !st.pick;
+        guessBtns[g].setAttribute("aria-label",
+          st.pick ? `Spėju apie ${name(st.pick)}: ${guessText(g)}.` : `${guessText(g)}. Pirma pasirink luitą.`);
+      });
+      /* Mygtukai lieka aktyvūs: kiekvienas netinkamas paspaudimas paaiškinamas
+         žodžiais, o ne tyliai užrakinamas (LL-04). */
+      releaseBtn.disabled = false;
+
+      if (st.last) {
+        verdict.hidden = false;
+        verdict.innerHTML =
+          `<span class="mv-verdict-line">Tavo spėjimas: ${guessText(st.last.guess)}.</span>`
+          + `<span class="mv-verdict-line">${st.last.text}</span>`;
+      } else {
+        verdict.hidden = true;
+        verdict.textContent = "";
+      }
+      paintScene();
+    }
+
+    /* Balsas tik tada, kai sakinys pasikeitė (LL-14). Tariamas sakinys
+       privalo turėti garso įrašą, todėl jis imamas iš `sim.config` rakto, o ne
+       suklijuojamas su medžiagos vardu (tokio teksto generatorius nesurenka). */
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey, speakKey) {
+      api.readout(text);
+      say(line(speakKey || noteKey || ""));
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    /* Pažanga — tik kai VISI trys luitai atleisti: vienas luitas dar neparodo
+       skirtumo, nes nėra su kuo lyginti (LL-29). */
+    function checkProgress() {
+      if (Object.keys(st.freed).length < MV_ORDER.length || st.reported) return;
+      st.reported = true;
+      show(line("visi-istirti"), "visi-istirti");
+      api.progress({ correct: true });
+    }
+
+    function pick(kind) {
+      if (!MV_MATERIALS[kind]) return;
+      if (st.pick === kind) {
+        show(line("pasirinkta"), "pasirinkta");
+        pressBtn.focus();
+        return;
+      }
+      st.pick = kind;
+      st.last = null;
+      st.said = "";
+      paint();
+      /* Sakinys apie spėjimą nepasako, kas nutiks paviršiui (T3.1, LL-22). */
+      show(`${name(kind)}: pasirinkta. Ką spėji apie paviršių?`, "spejimas");
+      (st.guesses[kind] ? pressBtn : guessBtns[GUESSES[0]]).focus();
+    }
+
+    function guess(key) {
+      if (!st.pick) {
+        show(line("reikia-medziagos"), "reikia-medziagos");
+        mats[MV_ORDER[0]].focus();
+        return;
+      }
+      st.guesses[st.pick] = key;
+      st.last = null;
+      st.said = "";
+      paint();
+      show(`${name(st.pick)}: tavo spėjimas įrašytas.`, "spejimas");
+      pressBtn.focus();
+    }
+
+    function press() {
+      if (!st.pick) {
+        show(line("reikia-medziagos"), "reikia-medziagos");
+        mats[MV_ORDER[0]].focus();
+        return;
+      }
+      if (!st.guesses[st.pick]) {
+        show(line("reikia-spejimo"), "reikia-spejimo");
+        guessBtns[GUESSES[0]].focus();
+        return;
+      }
+      if (st.pressed[st.pick]) {
+        show(line("spausta"), "spausta");
+        releaseBtn.focus();
+        return;
+      }
+      st.pressed[st.pick] = true;
+      st.last = null;
+      st.said = "";
+      paint();
+      show(`${name(st.pick)}: pirštas spaudžia.`, "spausta");
+      releaseBtn.focus();
+    }
+
+    function release() {
+      const kind = st.pick;
+      if (!kind || !st.pressed[kind]) {
+        show(line("neispausk"), "neispausk");
+        pressBtn.focus();
+        return;
+      }
+      st.pressed[kind] = false;
+      st.freed[kind] = true;
+      const key = MV_MATERIALS[kind].result;
+      st.last = { text: line(key), key, guess: st.guesses[kind] };
+      st.said = "";
+      paint();
+      show(`${name(kind)}: ${line(key)}`, key);
+      checkProgress();
+      if (Object.keys(st.freed).length < MV_ORDER.length) {
+        const next = MV_ORDER.find((k) => !st.freed[k]);
+        if (next) mats[next].focus();
+      }
+    }
+
+    function reset() {
+      st.pick = null;
+      st.guesses = {};
+      st.pressed = {};
+      st.freed = {};
+      st.last = null;
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      mats[MV_ORDER[0]].focus();
+    }
+
+    MV_ORDER.forEach((k) => mats[k].addEventListener("click", () => pick(k)));
+    GUESSES.forEach((g) => guessBtns[g].addEventListener("click", () => guess(g)));
+    pressBtn.addEventListener("click", press);
+    releaseBtn.addEventListener("click", release);
+    controls.querySelector("#mv-reset").addEventListener("click", reset);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return null;
+  },
+};
+
 export const SIMS = {
   "kieta-dar-nereiskia-tvirta": kietumas,
+  "minksta-nereiskia-plastiska": minkstaIrPlastiska,
   "elektros-grandine": elektrosGrandine,
   "medziagu-bandymas": medziaguBandymas,
   "lankstymas-ir-karpiniai": lankstymasIrKarpiniai,

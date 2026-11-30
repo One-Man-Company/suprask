@@ -5,7 +5,7 @@
   "type": "tema",
   "title": "Kieta dar nereiškia tvirta: pirštas ir puodelis klausia skirtingai",
   "body": "Technologijų programa 1–2 klasei prašo įvardyti konstrukcinių medžiagų fizines savybes pagal išorinius požymius ir vardija jas atskirai: „lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama“ (sources:9722–9728). Tai, kad „kieta“ ir „tvari“ yra du atskiri žodžiai, yra programos teiginys, o ne mano interpretacija — ir būtent šio skirtumo platformoje nemoko niekas: `02-medziagu-bandymas` bando plaukimą (medžiaga vs svoris), `03-lankstymas-ir-karpiniai` – sluoksnius ir skyles, `09-austinis-ir-megztas-audinys` – siūlų eigą. Siūlau modelį, kuriame tas pats darbas (tiltelis puodeliui) daromas iš keturių vienodo storio juostelių: popieriaus, kartono, medinės lentelės ir vaško kreidelės. Vaikas pirma paliečia kiekvieną juostelę ir spėja, kuri išlaikys — kreidelė juntama kieta, ji nesilanksto kaip popierius, todėl dauguma spės, kad laikys. Paskui spaudžia „Padėk puodelį“ ir mato, kad popierius įlinksta, kartonas kiek įlinksta, medis laiko, o kreidelė lūžta. Klaidinga nuostata: „kieta medžiaga yra tvirta“ — ji griūna ne paaiškinimu, o tuo pačiu bandymu, ir vaikas pats randa, kad pirštas ir puodelis klausia apie skirtingus dalykus. Sąmoningai neimama tankio, masės ir tempimo stiprumo kalbos: modelyje lieka vienas kintamasis (medžiaga) ir viena matoma pasekmė (ar išlaiko), o lūžimo priežastis lieka mokytojo bloke, nes 6–7 m. vaikui „trapumas“ yra nauja sąvoka.",
-  "target": "content/lt/grade-01/technologijos/12-kieta-dar-nereiškia-tvirta.json",
+  "target": "content/lt/grade-01/technologijos/12-kieta-dar-nereiskia-tvirta.json",
   "priority": "normal",
   "status": "new",
   "evidence": [

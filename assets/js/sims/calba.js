@@ -13,7 +13,21 @@ const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] 
 const garsoRaides = {
   mount({ stage, controls, api, config }) {
     let items = shuffle(config.items || []);
-    let i = 0;
+    let i = 0;               // kuris žodis rodomas; keičiamas TIK advance()
+    let current = null;      // žodis, kuris DABAR yra scenoje (vienas šaltinis)
+    /* Perėjimo langas (LL-275). Po teisingo atsakymo kitas žodis parodomas po
+       1,4 s, o tą laiką ekrane dar stovi senojo žodžio raidės — mygtukai lieka
+       DOM'e ir aktyvūs. Antras vaiko paspaudimas (6–7 m. vaikui tai įprastas
+       gestas) turi būti ATMETAMAS, o ne įskaitomas antrą kartą: kitaip būsena
+       pašoktų per vieną žodį, tas žodis dingtų tyliai, o pabaigoje vis tiek
+       būtų pasakyta „Įveikei visas raides!“ (#73529). Todėl `i` keičiamas TIK
+       atidėtoje funkcijoje (`advance()`), o `busy` vėliava uždedama toje
+       pačioje vietoje ir nuimama `draw()` — t. y. tik tada, kai naujas žodis
+       tikrai yra ekrane. Užraktas nėra `disabled` (LL-32), o jo ženklas
+       matomas: mygtukas lieka pažymėtas teisingu rėmeliu, `api.note` sako
+       „Palauk akimirką“. */
+    let busy = false;
+    let transition = null;   // vienintelis atidėtas perėjimas
     let emojiEl = null;
     let wordEl = null;
     let hintEl = null;
@@ -36,15 +50,26 @@ const garsoRaides = {
       lettersWrap = controls.querySelector("#gr-letters");
       api.note("");
       stage.querySelector(".picture").addEventListener("click", () => {
-        const item = items[i % items.length];
+        /* Garsas tariamas žodžio, kuris DABAR yra scenoje (`current`), o ne
+           `items[i]`: per perėjimo langą `i` jau rodo kitą žodį, o ekrane dar
+           stovi senasis — kitaip vaikas girdėtų vieną žodį, o matytų „…“ prie
+           kito paveikslėlio (LL-25). Perėjimo lange žodis NEuždengiamas
+           daugtaškiu: tai grįžtamasis ryšys apie ką tik atsakytą raidę. */
+        const item = current || items[0];
         api.speak(item.word, { rate: .8 });
-        wordEl.textContent = "…";
+        if (!busy) wordEl.textContent = "…";
         hintEl.textContent = "Klausykis pirmo garso. Kokia raidė jį žymi?";
       });
     }
 
     function draw() {
       const item = items[i % items.length];
+      current = item;
+      /* Naujas žodis jau ekrane — perėjimo langas baigtas, mygtukai vėl
+         priima paspaudimus. Atblokuojama TIK čia, nes iki šio kvietimo
+         ekrane dar stovi senojo žodžio raidės. */
+      busy = false;
+      transition = null;
       emojiEl.textContent = item.emoji;
       wordEl.textContent = "?";
       api.readout(`Žodis ${i + 1} iš ${items.length}`);
@@ -52,6 +77,14 @@ const garsoRaides = {
       lettersWrap.innerHTML = opts.map((l) => `<button class="btn secondary" data-letter="${l}" style="min-width:4.2rem;font-size:1.5rem;font-weight:900">${l}</button>`).join("");
       lettersWrap.querySelectorAll("[data-letter]").forEach((b) => {
         b.addEventListener("click", () => {
+          /* Antras paspaudimas per perėjimo langą (1,4 s) NĖRA antras
+             atsakymas: žodis jau įskaitytas, o kitas dar nerodomas. Jis
+             atmetamas ir paaiškinamas, o ne vykdomas antrą kartą (LL-04,
+             LL-275). */
+          if (busy) {
+            api.note("Palauk akimirką — tuoj pasirodys kitas žodis.");
+            return;
+          }
           if (b.dataset.letter === item.letter) {
             b.classList.add("correct");
             b.style.borderColor = "var(--ok)";
@@ -60,8 +93,7 @@ const garsoRaides = {
             wordEl.textContent = item.word;
             api.speak(item.word);
             /* Pažanga čia nežymima: tai dar viena raidė iš kelių (§4). */
-            i += 1;
-            setTimeout(() => { if (i < items.length) draw(); else finish(); }, 1400);
+            advance();
           } else {
             api.note("Paklausyk dar kartą ir atkreipk dėmesį į pirmą garsą.");
             api.speak(item.word, { rate: .8 });
@@ -70,6 +102,21 @@ const garsoRaides = {
           }
         });
       });
+    }
+
+    /* Vienintelė vieta, kur `i` didėja, ir vienintelis atidėtas perėjimas.
+       `i += 1` perkeltas į atidėtos funkcijos vidų: kol ekranas rodo senąjį
+       žodį, modelio būsena nepajuda nė per vieną, todėl nėra lango, kuriame
+       du paspaudimai duotų du žingsnius. */
+    function advance() {
+      if (transition) return;
+      busy = true;
+      transition = setTimeout(() => {
+        transition = null;
+        i += 1;
+        if (i < items.length) draw();
+        else finish();
+      }, 1400);
     }
 
     /* Pabaigos ekranas rodo sąrašą to, ką vaikas ką tik įveikė, ir klausimą
@@ -134,6 +181,10 @@ const garsoRaides = {
       }
       controls.querySelector("#gr-again").addEventListener("click", () => {
         i = 0;
+        /* Būsena atstatoma VISA, ne tik `i` (LL-280): pasenusi `busy`
+           vėliava ar neįvykęs perėjimas antrą žaidimą padarytų tylų. */
+        busy = false;
+        if (transition) { clearTimeout(transition); transition = null; }
         items = shuffle(items);
         paintStage();
         draw();

@@ -586,6 +586,16 @@ sako „mėginys“ ir niekada nepranešamas kaip pilnas (LL-37).
   rc 1 („neturi `root_pages`“), su senu `pages.yml` ir nauju įrankiu — 12/14
   (krenta 4 ir 6: trečias ir ketvirtas puslapis į `_site` nepatenka).
 
+2026-11-30 (paleidimas #661): `DEPTH_SERVED` perkeltas į `scripts/served_at_depth.py`.
+  Sąrašas „failai, atiduodami bet kuriame adresų gylyje“ gyveno tik šiame
+  faile, o antras vartas — `scripts/check_refs.py`, vienintelis įrankis, kuris
+  tikrina, ar nuorodos taikinys apskritai yra, — tos taisyklės neturėjo:
+  `404.html` su `./assets/css/main.css` jis laikė sveiku, nes nuorodą
+  išspręsdavo nuo repo šaknies, kur failas tikrai yra. Tai LL-38 šeima (vartas,
+  nuslinkęs nuo standarto), todėl sąrašas dabar vienas modulis, o abu įrankiai
+  jį importuoja. Įrodymas: `scripts/probe_refs_depth.py` S3 tikrina objektų
+  tapatumą — ranka įrašyta antra kopija padarytų jį raudoną.
+
 Naudojimas:
     python3 scripts/check_published.py               # žmogui
     python3 scripts/check_published.py --json        # dashboard'ui
@@ -621,6 +631,10 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import js_imports  # noqa: E402  — vienas šaltinis, kas yra importas (LL-260)
+# Sąrašas, kuris anksčiau gyveno tik šiame faile: `scripts/served_at_depth.py`.
+# `check_refs.py` turi tą patį sąrašą, nes būtent jis vienintelis tikrina, ar
+# nuorodos taikinys yra; du egzemplioriai išsiskyrė tyliai (LL-38).
+from served_at_depth import SERVED_AT_DEPTH  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "lt"
@@ -2337,7 +2351,8 @@ def strip_version(text: str) -> str:
 # atrodo sveikai, todėl `curl` į `index.html`/`404.html` ir baitų lygybė su
 # gyva svetaine šio defekto nemato: failas paskelbtas teisingai, bet
 # **atiduodamas kitame gylyje**, nei jis parašytas.
-DEPTH_SERVED = ("404.html",)
+DEPTH_SERVED = SERVED_AT_DEPTH
+
 # Nuoroda, kuri prasideda nuo šaknies (`/`, `/suprask/`) arba yra absoliutus
 # `http(s)`/`data:` — nuo gylio nepriklauso. Viskas kita (santykinis kelias) —
 # defektas. Bare `/` irgi absoliutus: mano pirmoji versija reikalavo `/` +

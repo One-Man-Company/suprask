@@ -24,6 +24,18 @@ Ką įrankis daro:
   5. kiekvieną išsprendžia to failo katalogo atžvilgiu ir patikrina, kad failas
      yra. Trūkstamas — klaida (rc 1), su failu ir eilute.
 
+Išimtis — failai, kuriuos svetainė atiduoda **bet kuriame** adresų gylyje
+(`404.html`). Juos naršyklė renderina to adreso, kurio buvo prašyta, atžvilgiu,
+ne repo katalogo: santykinė `./assets/css/main.css` adresu
+`/suprask/content/lt/grade-01/matematika/99-nera.json` virsta
+`…/matematika/assets/css/main.css` → 404, o vaikas pamato baltą nestiliuotą
+puslapį (LL-210, matuota gyvai 2026-11-26). Tokiame puslapyje santykinė nuoroda
+yra **klaida**, net jei failo katalogo atžvilgiu taikinys egzistuoja. Sąrašas
+sąmoningai ne čia: `scripts/served_at_depth.py`, nes tą patį sąrašą skaito
+`check_published.py` — dvi kopijos išsiskirtų tyliai (LL-38). Taisyklės
+neigiamos kontrolės: `--self-test` (R1–R5), CI paleidžia per
+`scripts/probe_refs_depth.py`.
+
 Papildomai (įspėjimas, ne klaida): JS failai, kurių nepasiekia jokia nuoroda
 iš `index.html` — paskelbtas, bet nevykdomas kodas; jis gali slėpti pasenusią
 simuliacijos versiją.
@@ -32,6 +44,7 @@ Naudojimas:
     python3 scripts/check_refs.py             # rc 0 — visos nuorodos veda į failą
     python3 scripts/check_refs.py --json      # ta pati informacija mašinai
     python3 scripts/check_refs.py --root DIR  # zondas: veidrodis su defektu
+    python3 scripts/check_refs.py --self-test # neigiamos kontrolės (R1–R5)
 """
 
 from __future__ import annotations
@@ -46,6 +59,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import js_imports  # noqa: E402  — vienas šaltinis, kas yra importas (LL-260)
+# Tas pats sąrašas, kurį naudoja `check_published.py`: failai, atiduodami bet
+# kuriame adresų gylyje. Du egzemplioriai išsiskirtų tyliai (LL-260/LL-38), o
+# būtent šis įrankis — vienintelis, kuris tikrina, ar nuorodos taikinys yra.
+from served_at_depth import ABSOLUTE_REF as DEPTH_ABSOLUTE_REF  # noqa: E402
+from served_at_depth import is_served_at_depth  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -117,6 +135,13 @@ def scan(root: pathlib.Path) -> tuple[list[dict], int, int]:
         except OSError as exc:
             report(html, "", f"failo nepavyko perskaityti: {exc}")
             continue
+        # Failas, kuris atiduodamas **bet kuriame** adresų gylyje (`404.html`),
+        # renderinamas to adreso atžvilgiu, ne to katalogo, kuriame guli repo.
+        # Santykinė nuoroda jame todėl veda į neegzistuojantį kelią, net jei
+        # failo katalogo atžvilgiu taikinys yra (LL-210). Iki šios taisyklės
+        # `check_refs.py` tokį puslapį laikė sveiku: `./assets/css/main.css`
+        # išspręsdavo nuo repo šaknies, kur failas tikrai yra.
+        depth_served = is_served_at_depth(html.name)
         for m in MARKUP_REF.finditer(text):
             raw = m.group(1)
             if not is_local(raw):
@@ -125,6 +150,16 @@ def scan(root: pathlib.Path) -> tuple[list[dict], int, int]:
             if target is None:
                 continue
             checked += 1
+            if depth_served and not DEPTH_ABSOLUTE_REF.match(raw.strip()):
+                line = text.count("\n", 0, m.start()) + 1
+                missing.append(
+                    {
+                        "file": str(html.relative_to(root)), "line": line, "ref": raw,
+                        "why": "santykinė nuoroda puslapyje, atiduodamame bet kuriame "
+                               "gylyje — adresu giliau ji veda į 404 (LL-210)",
+                    }
+                )
+                continue
             base = root if target.startswith("/") else html.parent
             if not (base / target.lstrip("/")).resolve().exists():
                 line = text.count("\n", 0, m.start()) + 1
@@ -225,12 +260,109 @@ def reachable_js(root: pathlib.Path) -> tuple[list[str], int]:
     return sorted(orphan), len(seen)
 
 
+def self_test() -> int:
+    """Neigiamos kontrolės be tinklo: ar taisyklė tikrai kerta.
+
+    Kiekviena kontrolė turi savo defektą laikiname kataloge, tad žalias
+    rezultatas įrodo, kad būsena matoma, o ne kad sąrašas tuščias (LL-36,
+    LL-37). Be jų taisyklė „santykinė nuoroda gilioje atidavimo vietoje —
+    klaida“ galėtų būti parašyta taip, kad nekirstų nė vieno tikro atvejo, ir
+    visi bėgimai liktų žali.
+
+    R1 — `404.html` su `./assets/css/main.css`: klaida, įvardyta failu ir eilute.
+    R2 — tas pats puslapis su `/assets/css/main.css`: žalia.
+    R3 — `index.html` su ta pačia santykine nuoroda: žalia (taisyklė taikoma
+         tik bet kuriame gylyje atiduodamiems puslapiams).
+    R4 — `index.html` su santykine nuoroda į neegzistuojantį failą: klaida
+         (senoji taisyklė nepakito).
+    R5 — `404.html` su `href="/"`: neklaida (bare šaknis yra absoliuti).
+    """
+    import shutil
+    import tempfile
+
+    def build(files: dict[str, str]) -> pathlib.Path:
+        root = pathlib.Path(tempfile.mkdtemp(prefix="refs-selftest-"))
+        (root / "assets" / "css").mkdir(parents=True)
+        (root / "assets" / "css" / "main.css").write_text("body{}\n", encoding="utf-8")
+        for name, text in files.items():
+            (root / name).write_text(text, encoding="utf-8")
+        return root
+
+    def missing_of(root: pathlib.Path) -> list[dict]:
+        return scan(root)[0]
+
+    results: list[tuple[str, bool, str]] = []
+    cases = [
+        (
+            "R1",
+            {"404.html": '<link rel="stylesheet" href="./assets/css/main.css">\n'},
+            True,
+            "santykinė nuoroda 404.html faile → klaida",
+        ),
+        (
+            "R2",
+            {"404.html": '<link rel="stylesheet" href="/assets/css/main.css">\n'},
+            False,
+            "absoliuti nuoroda tame pačiame faile → žalia",
+        ),
+        (
+            "R3",
+            {
+                "index.html": '<link rel="stylesheet" href="./assets/css/main.css">\n',
+                "404.html": '<link rel="stylesheet" href="/assets/css/main.css">\n',
+            },
+            False,
+            "santykinė nuoroda index.html faile → žalia (taisyklė netaikoma)",
+        ),
+        (
+            "R4",
+            {
+                "index.html": '<link rel="stylesheet" href="./assets/css/nera.css">\n',
+                "404.html": '<link rel="stylesheet" href="/assets/css/main.css">\n',
+            },
+            True,
+            "santykinė nuoroda į neegzistuojantį failą → klaida",
+        ),
+        (
+            "R5",
+            {"404.html": '<a href="/">pradžia</a>\n'},
+            False,
+            'bare href="/" 404.html faile → žalia',
+        ),
+    ]
+    for name, files, expect_error, detail in cases:
+        root = build(files)
+        try:
+            missing = missing_of(root)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+        ok = bool(missing) is expect_error
+        # R1 papildomai: pranešimas turi įvardyti failą ir eilutę, o ne tik
+        # „kažkas negerai“ — kitaip vaiko nematomas defektas lieka nenurodytas.
+        if ok and name == "R1":
+            ok = missing[0]["file"] == "404.html" and missing[0]["line"] == 1
+        print(f"  {'✔' if ok else '✘'} {name}: {detail}"
+              + ("" if ok else f" — gauta {missing}"))
+        results.append((name, ok, detail))
+
+    bad = [name for name, ok, _ in results if not ok]
+    print(f"check_refs savitikra: {len(results) - len(bad)}/{len(results)}"
+          + ("" if not bad else f" — klaida: {', '.join(bad)}"))
+    return 1 if bad else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Vidinių nuorodų patikra")
     ap.add_argument("--root", type=pathlib.Path, default=ROOT)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quiet", action="store_true", help="tik rc")
+    # Savitikra — ne patikra, o įrodymas, kad taisyklė mato savo defektus
+    # (LL-36). Be vartų ji būtų rankinė, t. y. niekada nepaleidžiama.
+    ap.add_argument("--self-test", action="store_true",
+                    help="neigiamos kontrolės be tinklo (CI paleidžia per zondą)")
     args = ap.parse_args()
+    if args.self_test:
+        return self_test()
     root = args.root.resolve()
 
     if not (root / "assets").is_dir():

@@ -3,7 +3,7 @@
   "grades": {
     "1": {
       "accepted_at": "2026-11-30T11:30:46+02:00",
-      "note": "Aprėptis išplėsta #653 (2026-11-30): seka aprėpė 102 ID, o `path.json` turi 103; pridėta 1 ID, kurių tvarka anksčiau nebuvo matuojama (jų perstatymas nebuvo pastebimas). Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai patikrinta prieš įrašant.",
+      "note": "Aprėptis išplėsta #653 (2026-11-30): seka aprėpė 102 ID, o `path.json` turi 103; pridėta 1 ID. 1 iš jų įterptas į maršruto VIDURĮ (ne į pabaigą) — 19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p, tad „kitas žingsnis“ ir eilės numeriai pasislinko jiems ir po jų einantiems moduliams. Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai patikrinta prieš įrašant. Pastaba pataisyta ranka (LL-274): tąkart įrankis dar neskyrė įterpimo į vidurį nuo prirašymo gale, todėl rašė, kad perstatymas nepastebimas. Sekos sąrašas nekeistas.",
       "sequence": [
         "01-garsas-ir-raide",
         "02-skiemenu-jungimas",

@@ -1724,7 +1724,15 @@ def accept_order(grade: int, apply: bool, run_id: int | None = None) -> dict:
     # skaito `pinned_sequence()`, bet `git diff` turi likti skaitomas žmogui.
     stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     entry["accepted_at"] = stamp[:-2] + ":" + stamp[-2:] if len(stamp) > 5 else stamp
-    entry["note"] = _coverage_note(len(base), len(seq), len(added), run_id)
+    # Viduryje įterpti ID matuojami PRIEŠ perrašant užfiksuotą seką (LL-274).
+    # Po įrašymo `inserted_midsequence()` šių ID nebemato — jie tampa
+    # „senais“, tad vienintelė vieta, kur žmogus tai perskaitytų, yra pastaba.
+    # Be šio matavimo įrankis įrašydavo „pridėta N ID … perstatymas nebuvo
+    # pastebimas“, nors būtent tas įrašymas padarė perstatymą nepastebimą.
+    midseq = inserted_midsequence(seq, base)
+    out["inserted_midsequence"] = midseq
+    entry["note"] = _coverage_note(len(base), len(seq), len(added), run_id,
+                                   midseq=midseq)
     PATH_ORDER.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                           encoding="utf-8")
     out["applied"] = True
@@ -1794,7 +1802,8 @@ def unclaimed_running_runs() -> list[dict]:
 
 
 def _coverage_note(before: int, after: int, added: int,
-                   run_id: int | None = None) -> str:
+                   run_id: int | None = None,
+                   midseq: list[str] | None = None) -> str:
     """Pastaba, kurią `--accept-order --apply` įrašo į sekos failą.
 
     Kodėl atskira funkcija, o ne `f` eilutė vietoje (LL-21, LL-236). Iki
@@ -1808,14 +1817,43 @@ def _coverage_note(before: int, after: int, added: int,
     Numeris imamas iš to, kas jį tikrai žino (`--run-id`, kurį paduoda
     `agents/run.py`), o ne spėjamas. Jei numerio nėra (rankinis bėgimas),
     rašoma data be numerio: „nežinau“ yra teisinga, „#592“ — ne.
+
+    Kodėl `midseq` (LL-274). Iki šio pakeitimo pastaba visais atvejais
+    baigdavosi „perstatymas nebuvo pastebimas“ — net tada, kai modulis buvo
+    įterptas į maršruto **vidurį** (2026-11-30: `19-teksto-skaitymas-…`
+    į 12-ą žingsnį iš 103). Toks įrašymas perstumia 91 tolesnį žingsnį, o po
+    jo `inserted_midsequence()` signalo nebeliko: ID tapo užfiksuotu. Taigi
+    pati pastaba buvo vienintelė vieta, kur tai pasakyti, — ir ji sakė
+    priešingai. Dabar įterpimo faktas įvardijamas: kiek ID ir kiek žingsnių
+    pasislinko.
     """
     when = time.strftime("%Y-%m-%d")
     head = f"Aprėptis išplėsta #{run_id} ({when})" if run_id else \
            f"Aprėptis išplėsta ({when})"
+    mid = list(midseq or [])
+    # „Perstatymas nebuvo pastebimas“ yra teisybė TIK tada, kai visi nauji ID
+    # įrašyti į pabaigą. Jei kas nors įterpta į vidurį, ankstesnis sakinys
+    # prieštarautų tam pačiam sakiniui (LL-42: vienas šaltinis, ne du).
+    # Skaičiai skaičiuojami, o ne rašomi ranka (LL-21).
+    if mid:
+        shifted = added - len(mid)
+        if shifted:
+            coverage = f"pridėta {added} ID: {len(mid)} į vidurį, {shifted} į pabaigą"
+        else:
+            coverage = f"pridėta {added} ID"
+        listed = f" — {', '.join(mid)}"
+        tail = (f"{len(mid)} iš jų įterpt{'as' if len(mid) == 1 else 'i'} į maršruto "
+                f"VIDURĮ (ne į pabaigą){listed}, tad „kitas žingsnis“ ir eilės "
+                f"numeriai pasislinko jiems ir po jų einantiems moduliams. "
+                f"Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai "
+                f"patikrinta prieš įrašant.")
+    else:
+        tail = ("Jau užfiksuotų ID santykinė tvarka nepasikeitė — tai "
+                "patikrinta prieš įrašant.")
+        coverage = (f"pridėta {added} ID į pabaigą, tad jų perstatymas "
+                    f"anksčiau nebuvo pastebimas")
     return (f"{head}: seka aprėpė {before} ID, o `path.json` turi {after}; "
-            f"pridėta {added} ID, kurių tvarka anksčiau nebuvo matuojama "
-            f"(jų perstatymas nebuvo pastebimas). Jau užfiksuotų ID santykinė "
-            f"tvarka nepasikeitė — tai patikrinta prieš įrašant.")
+            f"{coverage}. {tail}")
 
 
 def accept_order_main(grade: int, apply: bool, as_json: bool,
@@ -1866,6 +1904,14 @@ def accept_order_main(grade: int, apply: bool, as_json: bool,
         print(f"{'✔' if r['applied'] else '·'} {name}: {verb} {len(r['added'])} ID "
               f"({r['pinned_before']} → {r['sequence_len']}): "
               f"{', '.join(r['added'])}.")
+        # LL-274: įterpimas į vidurį — ne ta pati žinia kaip prirašymas gale.
+        # Po užfiksavimo `path_inserted_midsequence` jo nebemato, tad jei
+        # nepasakoma čia, nepasakoma niekur.
+        mid = r.get("inserted_midsequence") or []
+        if mid:
+            print(f"  Įterpta į maršruto VIDURĮ (ne į pabaigą): {', '.join(mid)} — "
+                  f"„kitas žingsnis“ ir eilės numeriai pasislinko po jų "
+                  f"einantiems moduliams.")
         if not r["applied"]:
             print("  Tai sausa eiga — nieko neįrašyta. Įrašyk: "
                   "`python3 scripts/check_published.py --accept-order --apply`.")

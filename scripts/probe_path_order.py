@@ -379,6 +379,55 @@ def main() -> int:
               and f"seka aprėpė {len(base8[:6])}" in note_no_run,
               f"note={note_no_run[:90]!r}")
 
+        #    L3e — LL-274. Įterpimas į VIDURĮ: pastaba privalo tai įvardyti,
+        #    o `accept_order()` turi grąžinti įterptąjį ID. Iki šio pakeitimo
+        #    pastaba visais atvejais sakė „perstatymas nebuvo pastebimas“, o
+        #    po `--apply` `path_order_check()` signalo nebelikdavo — taigi
+        #    faktas, kad 91 žingsnis pasislinko, išnykdavo iš visų išėjimų.
+        #    Matuojama dviem kryptimis: pastabos tekstu IR tuo, kad signalas
+        #    tikrai išnyksta iš `path_order_check()` (kitaip lūkestis būtų
+        #    apie tekstą, ne apie priežastį).
+        write_pin(pin, 1, base8[:6])
+        mid_seq = base8[:2] + ["a-77"] + base8[2:]
+        (tmp_content / "grade-01" / "path.json").write_text(
+            json.dumps({"sequence": mid_seq}, ensure_ascii=False), encoding="utf-8")
+        before_mid = cp.path_order_check(1, mid_seq)
+        mid_applied = cp.accept_order(1, apply=True, run_id=655)
+        note_mid = json.loads(pin.read_text(encoding="utf-8"))["grades"]["1"]["note"]
+        after_mid = cp.path_order_check(1, mid_seq)
+        check("L3e įterpimas į vidurį įvardijamas pastaboje, ne tik „nepastebimas“",
+              mid_applied["applied"] is True
+              and mid_applied.get("inserted_midsequence") == ["a-77"]
+              and "a-77" in note_mid and "VIDURĮ" in note_mid
+              and before_mid["path_inserted_midsequence"] == ["a-77"]
+              and after_mid["path_inserted_midsequence"] == [],
+              f"before={before_mid['path_inserted_midsequence']} "
+              f"after={after_mid['path_inserted_midsequence']} "
+              f"ret={mid_applied.get('inserted_midsequence')} "
+              f"note_has_mid={'VIDURĮ' in note_mid}")
+
+        #    L3f — neigiama kontrolė tam pačiam: prirašymas GALE neturi
+        #    gauti „VIDURĮ“ žinios. Be jos L3e praeitų ir tada, kai įrankis
+        #    kiekvieną papildymą vadina įterpimu į vidurį.
+        write_pin(pin, 1, base8[:6])
+        (tmp_content / "grade-01" / "path.json").write_text(
+            json.dumps({"sequence": base8[:6] + ["a-88"]}, ensure_ascii=False),
+            encoding="utf-8")
+        tail_applied = cp.accept_order(1, apply=True, run_id=655)
+        note_tail = json.loads(pin.read_text(encoding="utf-8"))["grades"]["1"]["note"]
+        check("L3f prirašymas gale NĖRA vadinamas įterpimu į vidurį",
+              tail_applied["applied"] is True
+              and tail_applied.get("inserted_midsequence") == []
+              and "VIDURĮ" not in note_tail,
+              f"ret={tail_applied.get('inserted_midsequence')} "
+              f"note_has_mid={'VIDURĮ' in note_tail}")
+
+        #    L3e/L3f rašė į `path.json` (vidurys, tada kitas gale). Grąžinama
+        #    ta būsena, kurios laukia L3d ir L4 — kitaip vėlesni lūkesčiai
+        #    matuotų mano paties likutį, o ne savo scenarijų (LL-21).
+        (tmp_content / "grade-01" / "path.json").write_text(
+            json.dumps({"sequence": grown8}, ensure_ascii=False), encoding="utf-8")
+
         #    L3d — paleidimo numerio ŠALTINIS (LL-254). L3a įrodo, kad
         #    perduotas numeris įrašomas; neįrodo, kad jį kas nors perduoda.
         #    Iki šio pakeitimo `--run-id` pagalba skelbė „paduoda

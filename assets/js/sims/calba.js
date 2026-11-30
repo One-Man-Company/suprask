@@ -4157,7 +4157,317 @@ const kalbosSrautas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Garsas turi savo vietą: kuri vieta pasikeitė                        */
+/*                                                                     */
+/* Modelis: vaikas girdi pirmą žodį ir mato jo paveikslėlį bei raides,  */
+/* tada išgirsta antrą žodį, kuris skiriasi TIK VIENU garsu. Jis turi    */
+/* bakstelti tą vietą. Užduotis neturi prasmės be ausies, todėl:        */
+/*  * antras žodis iš pradžių NERAŠOMAS — jo raidės parodomos tik po    */
+/*    dviejų nepavykusių bandymų (T3.2 kopėčios), tad modelis veikia ir */
+/*    kurčiam vaikui, bet ne iš karto ir ne vietoj klausymo;            */
+/*  * pavienis garsas NETARIAMAS (foundations/garsas-ir-laikas:          */
+/*    sintezatorius „s“ perskaito kaip „es“) — tariami tik žodžiai;      */
+/*  * skirtumo vieta NĖRA įrašyta modulio JSON: ji išvedama iš raidžių,  */
+/*    kad du šaltiniai negalėtų išsiskirti (LL-21).                     */
+/* ------------------------------------------------------------------ */
+const GV_STYLE_ID = "cc-garso-vieta-style";
+
+const GV_CSS = `
+.gv-wrap { width: 100%; min-width: 0; max-width: min(34rem, 100%); margin: 0 auto; text-align: center; }
+.gv-head { margin: 0 0 .35rem; font-size: clamp(.95rem, 3.4vw, 1.05rem); font-weight: 800; color: var(--ink-soft); }
+.gv-cards { display: flex; gap: .5rem; justify-content: center; align-items: stretch; }
+.gv-card { flex: 1 1 0; min-width: 0; margin: 0; padding: .35rem .25rem; border: 2px solid var(--line);
+  border-radius: var(--r-m); background: var(--paper-2); }
+.gv-card figcaption { margin: .1rem 0 0; font-size: clamp(.92rem, 4vw, 1rem); font-weight: 800; color: var(--ink-soft); }
+.gv-emoji { display: block; font-size: clamp(2.2rem, 11vw, 3rem); line-height: 1.15; min-height: 1.2em; }
+.gv-word { display: flex; flex-wrap: nowrap; gap: 0; justify-content: center; margin: .55rem 0 0;
+  padding: .3rem .2rem; border: 2px solid var(--line); border-radius: var(--r-m); background: var(--paper-2); }
+.gv-word[hidden] { display: none; }
+.gv-word-b { margin-top: .3rem; border-style: dashed; }
+.gv-letter { flex: 1 1 0; min-width: 0; min-height: 56px; padding: .15rem 0; margin: 0; border: 0;
+  border-radius: 6px; background: transparent; font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(1.15rem, 5.2vw, 1.6rem); line-height: 1; color: var(--ink); cursor: pointer; }
+span.gv-letter { display: flex; align-items: center; justify-content: center; cursor: default; min-height: 44px; }
+.gv-letter[disabled] { opacity: 1; cursor: default; }
+.gv-letter.gv-right { box-shadow: inset 0 -4px 0 0 var(--ok); }
+.gv-letter:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+.gv-status { margin: .5rem 0 0; min-height: 2.6rem; font-size: clamp(.95rem, 3.6vw, 1.1rem); font-weight: 800; }
+.gv-dots { display: flex; gap: .35rem; justify-content: center; margin: .45rem 0 0; padding: 0; list-style: none; }
+.gv-dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--line); }
+.gv-dot.done { background: var(--ok); }
+`;
+
+function ensureGvStyle() {
+  if (document.getElementById(GV_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = GV_STYLE_ID;
+  style.textContent = GV_CSS;
+  document.head.appendChild(style);
+}
+
+const garsoVieta = {
+  mount({ stage, controls, api, config }) {
+    ensureGvStyle();
+    const esc = (s) => String(s ?? "").replace(/[&<>\"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const say = (k) => String(S[k] ?? "").trim();
+
+    /* Piršto riba (kaip `kalbos-srautas`): 360 px ekrane raidžių juostai
+       lieka ~288 px, tad 6 raidės duoda 48 px taikinį, 7 — 41 px (LL-06). */
+    const MAX_LETTERS = 6;
+    const MIN_LETTERS = 3;
+
+    const raw = Array.isArray(config.pairs) ? config.pairs : [];
+    const pairs = raw.map((p) => {
+      const a = String((p && p.first && p.first.word) || "").trim();
+      const b = String((p && p.second && p.second.word) || "").trim();
+      const A = Array.from(a);
+      const B = Array.from(b);
+      const diff = [];
+      if (A.length === B.length) A.forEach((ch, k) => { if (ch !== B[k]) diff.push(k); });
+      return {
+        a, b, A, B, diff,
+        emojiA: String((p && p.first && p.first.emoji) || "").trim(),
+        emojiB: String((p && p.second && p.second.emoji) || "").trim(),
+      };
+    });
+
+    const REQUIRED = ["start", "first", "second", "next", "again", "ask", "wait",
+      "same", "help", "right", "solved", "done"];
+    const missing = REQUIRED.filter((k) => !say(k));
+    /* Poros duomenys privalo būti tikri: vienodo ilgio, be tarpų ir lygiai
+       VIENU skirtumu. Kitu atveju modelis ieškotų skirtumo, kurio nėra, o
+       skyrius liktų neišsprendžiamas (LL-03, LL-28). */
+    const bad = pairs.filter((p) => !p.emojiA || !p.emojiB
+      || p.A.length < MIN_LETTERS || p.A.length > MAX_LETTERS
+      || p.A.length !== p.B.length || p.diff.length !== 1
+      || /\s/.test(p.a) || /\s/.test(p.b));
+    const dupes = pairs.length !== new Set(pairs.map((p) => `${p.a}|${p.b}`)).size;
+
+    if (bad.length || dupes || pairs.length < 3 || missing.length) {
+      console.error(
+        "[garso-vieta] reikia bent 3 porų (vienodo ilgio, lygiai vienu skirtumu, 3–6 raidės), "
+        + `paveikslėlių ir tekstų: ${REQUIRED.join(", ")}; blogos poros: `
+        + `${bad.map((p) => `„${p.a}“/„${p.b}“ (${p.diff.length} skirtumai, ${p.A.length}/${p.B.length} raidės)`).join(", ") || "—"}`
+        + `; trūksta tekstų: ${missing.join(", ") || "—"}`, config);
+      stage.innerHTML = `<p class="error-box">Porų duomenys nesuderinti.</p>`;
+      controls.innerHTML = "";
+      api.readout("Porų duomenys nesuderinti.");
+      api.note("");
+      return () => {};
+    }
+
+    let at = 0;                    // kuri pora
+    const solved = new Set();      // išspręstos poros
+    const tries = new Map();       // pora → nepavykusių bandymų skaičius
+    const heardB = new Set();      // kurių antrų žodžių paveikslėlis jau atskleistas
+    let status = "";               // grįžtamasis ryšys — apie veiksmą (T5.1)
+    let reported = false;
+
+    stage.innerHTML = `
+      <div class="gv-wrap">
+        <p class="gv-head" id="gv-head"></p>
+        <div class="gv-cards">
+          <figure class="gv-card">
+            <span class="gv-emoji" id="gv-emoji-a" aria-hidden="true"></span>
+            <figcaption id="gv-cap-a">pirmas žodis</figcaption>
+          </figure>
+          <figure class="gv-card">
+            <span class="gv-emoji" id="gv-emoji-b" aria-hidden="true"></span>
+            <figcaption id="gv-cap-b"></figcaption>
+          </figure>
+        </div>
+        <div class="gv-word" id="gv-word" role="group" aria-label="Pirmo žodžio raidės"></div>
+        <div class="gv-word gv-word-b" id="gv-word-b" role="group" aria-label="Antro žodžio raidės" hidden></div>
+        <p class="gv-status" id="gv-status" role="status"></p>
+        <ul class="gv-dots" id="gv-dots" aria-label="Kiek porų jau išspręsta"></ul>
+      </div>`;
+
+    controls.innerHTML = `
+      <button class="btn" id="gv-first" type="button" style="min-height:52px">${esc(say("first"))}</button>
+      <button class="btn secondary" id="gv-second" type="button" style="min-height:52px">${esc(say("second"))}</button>
+      <button class="btn secondary" id="gv-next" type="button" style="min-height:48px">${esc(say("next"))}</button>
+      <button class="btn ghost" id="gv-again" type="button" style="min-height:48px">${esc(say("again"))}</button>`;
+
+    const headEl = stage.querySelector("#gv-head");
+    const emojiA = stage.querySelector("#gv-emoji-a");
+    const emojiB = stage.querySelector("#gv-emoji-b");
+    const capB = stage.querySelector("#gv-cap-b");
+    const wordEl = stage.querySelector("#gv-word");
+    const wordBEl = stage.querySelector("#gv-word-b");
+    const statusEl = stage.querySelector("#gv-status");
+    const dotsEl = stage.querySelector("#gv-dots");
+    const firstBtn = controls.querySelector("#gv-first");
+    const secondBtn = controls.querySelector("#gv-second");
+    const nextBtn = controls.querySelector("#gv-next");
+
+    const pair = () => pairs[at];
+
+    function paintDots() {
+      dotsEl.innerHTML = pairs.map((_, k) => `<li class="gv-dot${solved.has(k) ? " done" : ""}"></li>`).join("");
+    }
+
+    /* Antro žodžio raidės rodomos TIK po dviejų nepavykusių bandymų arba po
+       teisingo atsakymo. Iki tol jos būtų atsakymas, perskaitytas akimis —
+       modelis mokytų ne klausyti, o lyginti raides (T2.2, LL-22 šeima). */
+    function paintB(mark) {
+      const p = pair();
+      const show = solved.has(at) || (tries.get(at) || 0) >= 2;
+      wordBEl.hidden = !show;
+      if (!show) { wordBEl.innerHTML = ""; return; }
+      wordBEl.innerHTML = p.B.map((ch, k) => {
+        const cls = mark && k === p.diff[0] ? " gv-right" : "";
+        return `<span class="gv-letter${cls}">${esc(ch)}</span>`;
+      }).join("");
+    }
+
+    function paint(keepFocus = false) {
+      const p = pair();
+      const active = keepFocus && document.activeElement && document.activeElement.dataset
+        ? document.activeElement.dataset.i : null;
+      headEl.textContent = `Pora ${at + 1} iš ${pairs.length}`;
+      emojiA.textContent = p.emojiA;
+      emojiB.textContent = heardB.has(at) ? p.emojiB : "?";
+      capB.textContent = heardB.has(at) ? "antras žodis" : "dar negirdėjai";
+
+      wordEl.innerHTML = p.A.map((ch, k) => {
+        const cls = solved.has(at) && k === p.diff[0] ? " gv-right" : "";
+        return `<button class="gv-letter${cls}" type="button" data-i="${k}"
+          aria-label="${k + 1} raidė: ${esc(ch)}. Bakstelk, jei čia pasikeitė garsas.">${esc(ch)}</button>`;
+      }).join("");
+      wordEl.querySelectorAll("[data-i]").forEach((b) => {
+        b.addEventListener("click", () => place(Number(b.dataset.i)));
+      });
+
+      paintB(true);
+      paintDots();
+      statusEl.textContent = status;
+
+      if (active != null) {
+        const again = wordEl.querySelector(`[data-i="${active}"]`);
+        if (again) again.focus({ preventScroll: true });
+      }
+      api.readout(solved.has(at) ? say("solved") : say("ask"));
+      api.note(status && !solved.has(at) ? status : "");
+    }
+
+    function revealB() {
+      heardB.add(at);
+      paint();
+      api.speak(pair().b, { rate: .8 });
+    }
+
+    function place(k) {
+      const p = pair();
+      if (solved.has(at)) {
+        status = say("solved");
+        paint();
+        api.note(say("solved"));
+        api.speak(say("solved"));
+        api.speak(p.a, { rate: .8 });
+        return;
+      }
+      /* Pirmas žodis dar negirdėtas arba antras negirdėtas — atsakymas
+         neturėtų prasmės. Vietoj tylios užrakto pranešama, ką daryti (LL-04). */
+      if (!heardB.has(at)) {
+        status = say("wait");
+        heardB.add(at);
+        paint();
+        api.note(say("wait"));
+        api.speak(say("wait"));
+        api.speak(p.b, { rate: .8 });
+        return;
+      }
+
+      const right = k === p.diff[0];
+      if (right) {
+        solved.add(at);
+        status = say("right");
+        paint();
+        api.note(`${p.a} → ${p.b}`);
+        api.readout(`${say("right")} ${p.a} → ${p.b}`);
+        api.speak(say("right"));
+        api.speak(p.b, { rate: .8 });
+        if (solved.size === pairs.length && !reported) {
+          reported = true;
+          api.progress({ pairs: pairs.length });
+          api.readout(say("done"));
+          api.speak(say("done"));
+        }
+        return;
+      }
+
+      /* Klaida — ne nuosprendis (P3). Pasakoma, kad ŠIOJE vietoje garsai
+         sutampa; kas yra teisinga, neįvardijama (T3.1). Po antro bandymo
+         parodomos antro žodžio raidės — tai modelio žingsnis, o ne atsakymo
+         paryškinimas (T3.2). */
+      const n = (tries.get(at) || 0) + 1;
+      tries.set(at, n);
+      status = n >= 2 ? say("help") : say("same");
+      paint(true);
+      api.note(status);
+      api.speak(status);
+      api.speak(p.a, { rate: .8 });
+    }
+
+    function next() {
+      at = (at + 1) % pairs.length;
+      status = "";
+      paint();
+      if (solved.size === pairs.length) {
+        status = say("done");
+        paint();
+        api.note(say("done"));
+        api.speak(say("done"));
+        return;
+      }
+      api.note(solved.has(at) ? say("solved") : "");
+    }
+
+    function restart() {
+      at = 0;
+      solved.clear();
+      tries.clear();
+      heardB.clear();
+      status = say("start");
+      paint();
+      api.note(say("start"));
+      api.readout(say("start"));
+      api.speak(say("start"));
+    }
+
+    firstBtn.addEventListener("click", () => {
+      const had = document.activeElement === firstBtn;
+      api.speak(pair().a, { rate: .8 });
+      status = `Pirmas žodis: ${pair().a}`;
+      paint();
+      if (had) firstBtn.focus({ preventScroll: true });
+    });
+    secondBtn.addEventListener("click", () => {
+      const had = document.activeElement === secondBtn;
+      revealB();
+      if (had) secondBtn.focus({ preventScroll: true });
+    });
+    nextBtn.addEventListener("click", () => {
+      const had = document.activeElement === nextBtn;
+      next();
+      if (had) nextBtn.focus({ preventScroll: true });
+    });
+    controls.querySelector("#gv-again").addEventListener("click", restart);
+
+    status = say("start");
+    paint();
+    api.readout(say("start"));
+    api.note(say("start"));
+    api.speak(say("start"));
+
+    return () => {};
+  },
+};
+
 export const SIMS = {
+  "garso-vieta": garsoVieta,
   "garso-raides": garsoRaides,
   "skiemenu-jungimas": skiemenuJungimas,
   "sakinio-zodziai": sakinioZodziai,

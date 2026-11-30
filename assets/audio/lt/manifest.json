@@ -691,6 +691,14 @@
   "n": "n/b362d42387b8961b-9efeff40.mp3",
   "s": "s/b362d42387b8961b-d22fb11c.mp3"
  },
+ "Antras žodis": {
+  "n": "n/8a7397ceacfe946f-af1d5a4c.mp3",
+  "s": "s/8a7397ceacfe946f-2ed35890.mp3"
+ },
+ "Antro žodžio raidės jau matomos. Palygink jas.": {
+  "n": "n/a939261f0946d207-95220fc0.mp3",
+  "s": "s/a939261f0946d207-bc6bb99c.mp3"
+ },
  "Antroji dalis nėra žodis.": {
   "n": "n/d4acd563a28731b9-131b8534.mp3",
   "s": "s/d4acd563a28731b9-70e27f26.mp3"
@@ -2139,6 +2147,10 @@
   "n": "n/9fe59ebe8741d907-4bfffc49.mp3",
   "s": "s/9fe59ebe8741d907-80e0fc08.mp3"
  },
+ "Kita pora": {
+  "n": "n/e7f40294e62f5e5b-079858f3.mp3",
+  "s": "s/e7f40294e62f5e5b-131342d3.mp3"
+ },
  "Kitas žodis": {
   "n": "n/ef09cee90b709c37-70eb381f.mp3",
   "s": "s/ef09cee90b709c37-82118aee.mp3"
@@ -2362,6 +2374,10 @@
  "Kurioje pusėje segamas atšvaitas?": {
   "n": "n/9a7fa5b59a3baa59-be1f99eb.mp3",
   "s": "s/9a7fa5b59a3baa59-bfbbaced.mp3"
+ },
+ "Kurioje vietoje garsas pasikeitė?": {
+  "n": "n/6221a9f0e5ce8957-a77d2009.mp3",
+  "s": "s/6221a9f0e5ce8957-b225bd1f.mp3"
  },
  "Kuris daiktas per savaitę pasikeis? Spėk.": {
   "n": "n/aaf67528a54f74ec-60d13c72.mp3",
@@ -3347,6 +3363,10 @@
   "n": "n/3d3a2c308b28eb3e-b22cba38.mp3",
   "s": "s/3d3a2c308b28eb3e-3555d8e9.mp3"
  },
+ "Pirma paklausyk antro žodžio.": {
+  "n": "n/b111fb6c1870ee6d-2d9effa5.mp3",
+  "s": "s/b111fb6c1870ee6d-feffea13.mp3"
+ },
  "Pirma pasakyk savo spėjimą, tada keisk tempą.": {
   "n": "n/d6ca84a09d5b0c9b-ea95feac.mp3",
   "s": "s/d6ca84a09d5b0c9b-6f41c3f0.mp3"
@@ -3478,6 +3498,14 @@
  "Pirmas skaičius jau dešimtuke, o antras laukia ant stalo.": {
   "n": "n/be1b948182521b61-abb7ba9c.mp3",
   "s": "s/be1b948182521b61-4c74d3a7.mp3"
+ },
+ "Pirmas žodis": {
+  "n": "n/f892c6dc4ca2cd60-3c743214.mp3",
+  "s": "s/f892c6dc4ca2cd60-5c7a0c83.mp3"
+ },
+ "Pirmas žodis jau parašytas. Spausk ir paklausyk.": {
+  "n": "n/3e3144e4be7637a5-795ec97e.mp3",
+  "s": "s/3e3144e4be7637a5-cbeca339.mp3"
  },
  "Pirmoji dalis nėra žodis.": {
   "n": "n/0a74e8a4474855ff-aec7834e.mp3",
@@ -4463,6 +4491,10 @@
   "n": "n/b25f7c90a96e3c04-e7eda441.mp3",
   "s": "s/b25f7c90a96e3c04-ea201f1b.mp3"
  },
+ "Taip! Šioje vietoje garsas pasikeitė.": {
+  "n": "n/4d08a02c4e7a8362-181e8999.mp3",
+  "s": "s/4d08a02c4e7a8362-5a1f885d.mp3"
+ },
  "Taip. Ieva yra Adomo mama.": {
   "n": "n/bf349a8354439b17-d5dda648.mp3",
   "s": "s/bf349a8354439b17-25ebd31d.mp3"
@@ -5171,6 +5203,10 @@
   "n": "n/24fb489a61fc2cef-f72f98f9.mp3",
   "s": "s/24fb489a61fc2cef-5f1ae3c3.mp3"
  },
+ "Visas poras išsprendei. Garsas keičia žodį.": {
+  "n": "n/05031bd962231b1a-5f396feb.mp3",
+  "s": "s/05031bd962231b1a-e66aa8df.mp3"
+ },
  "Visas vietas bandei. Taisyklė viena.": {
   "n": "n/daefa9d960b4a7a1-a518fe7c.mp3",
   "s": "s/daefa9d960b4a7a1-0cb5f638.mp3"
@@ -5323,6 +5359,10 @@
   "n": "n/4692b382f2112197-063e43c6.mp3",
   "s": "s/4692b382f2112197-7aff5664.mp3"
  },
+ "avis": {
+  "n": "n/010a4e39b015b568-de82d763.mp3",
+  "s": "s/010a4e39b015b568-01f4cadf.mp3"
+ },
  "aš": {
   "n": "n/25ba2bde7741d9db-598982d9.mp3",
   "s": "s/25ba2bde7741d9db-ea9e76c2.mp3"
@@ -5431,6 +5471,10 @@
   "n": "n/81c42d85b584e023-2053372f.mp3",
   "s": "s/81c42d85b584e023-59574aca.mp3"
  },
+ "gėlė": {
+  "n": "n/24aea1588b73e220-036fc427.mp3",
+  "s": "s/24aea1588b73e220-fb8ffc43.mp3"
+ },
  "h": {
   "n": "n/aaa9402664f1a41f-54aec787.mp3",
   "s": "s/aaa9402664f1a41f-ed6e281a.mp3"
@@ -5519,6 +5563,10 @@
   "n": "n/aafe1b4524f72b01-f584bea1.mp3",
   "s": "s/aafe1b4524f72b01-fec2d8fa.mp3"
  },
+ "lėlė": {
+  "n": "n/46a981ac9e6fbff1-a129414b.mp3",
+  "s": "s/46a981ac9e6fbff1-09efc8d7.mp3"
+ },
  "m": {
   "n": "n/62c66a7a5dd70c31-6d3aa6f2.mp3",
   "s": "s/62c66a7a5dd70c31-e26c3ad1.mp3"
@@ -5534,6 +5582,10 @@
  "medis": {
   "n": "n/b419bcf82fa62b4f-c7daee08.mp3",
   "s": "s/b419bcf82fa62b4f-e582c165.mp3"
+ },
+ "medus": {
+  "n": "n/ee2cc1209de19aa6-c37ce162.mp3",
+  "s": "s/ee2cc1209de19aa6-a7eac887.mp3"
  },
  "mes": {
   "n": "n/f1308241eb024180-2cc8c532.mp3",
@@ -5923,6 +5975,10 @@
   "n": "n/12d7fec90973ad46-516bb3fa.mp3",
   "s": "s/12d7fec90973ad46-14d53011.mp3"
  },
+ "Ši pora jau išspręsta.": {
+  "n": "n/da3759b4b41bce53-da3da478.mp3",
+  "s": "s/da3759b4b41bce53-37ccc26a.mp3"
+ },
  "Ši pora tariama vienu balsu, todėl ribos joje nėra.": {
   "n": "n/435d286d49c9be7c-6feefd21.mp3",
   "s": "s/435d286d49c9be7c-e503dc76.mp3"
@@ -5962,6 +6018,10 @@
  "Šilta, daug lapų, obuoliai noksta, bitės dūzgia.": {
   "n": "n/d37d19f4b16ea501-556a5c3f.mp3",
   "s": "s/d37d19f4b16ea501-3edceabe.mp3"
+ },
+ "Šioje vietoje garsai sutampa. Klausyk dar kartą.": {
+  "n": "n/2a57bd395bc403fd-25017d1d.mp3",
+  "s": "s/2a57bd395bc403fd-1e10cade.mp3"
  },
  "Šioje vietoje žodis nesustoja. Skaičiuok, kiek skiemenų girdi.": {
   "n": "n/030eef6ef6dfa717-f45bee2e.mp3",

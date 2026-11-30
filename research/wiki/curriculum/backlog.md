@@ -11,7 +11,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **47**
-- Modulių dabar: **99**
+- Modulių dabar: **100**
 - Padengta / iš dalies / nėra: **44 / 3 / 0**
 
 ## Ko dar nėra (prioritetas)

@@ -132,6 +132,14 @@
           "file": "grade-01/lietuviu-kalba/17-kalbos-srautas.json",
           "minutes": 9,
           "sim": "kalbos-srautas"
+        },
+        {
+          "id": "18-garso-vieta",
+          "title": "Garsas turi savo vietą",
+          "subtitle": "Pakeisk vieną garsą — pasikeis ir žodis",
+          "file": "grade-01/lietuviu-kalba/18-garso-vieta.json",
+          "minutes": 9,
+          "sim": "garso-vieta"
         }
       ]
     },

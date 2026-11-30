@@ -1,0 +1,157 @@
+{
+  "id": "18-garso-vieta",
+  "grade": 1,
+  "strand": "lietuviu-kalba",
+  "title": "Garsas turi savo vietą",
+  "subtitle": "Pakeisk vieną garsą — pasikeis ir žodis",
+  "minutes": 9,
+  "outcomes": [
+    "Išgirstu, kurioje žodžio vietoje garsas pasikeitė.",
+    "Pasakau, kad pasikeitęs garsas keičia visą žodį.",
+    "Parodau pasikeitusią vietą ant raidžių eilutės."
+  ],
+  "concept": {
+    "title": "Viena vieta keičia žodį",
+    "big_idea": "Žodyje kiekvienas garsas turi savo vietą. Pakeisk garsą toje vietoje — pasikeis žodis ir daiktas.",
+    "steps": [
+      "Paklausyk pirmo žodžio ir pažiūrėk į paveikslėlį.",
+      "Spausk „Antras žodis“ ir išgirsk žodį, kuris skiriasi vienu garsu.",
+      "Bakstelk raidę toje vietoje, kur žodžiai išsiskiria.",
+      "Atsirado antras daiktas: kiti garsai liko savo vietose."
+    ],
+    "example": "Sakyk „medis“. Toje pačioje vietoje pasakyk u. Išgirsi „medus“, o vietoj medžio atsiras medus."
+  },
+  "sim": {
+    "component": "garso-vieta",
+    "config": {
+      "pairs": [
+        {
+          "first": {
+            "word": "gėlė",
+            "emoji": "🌷"
+          },
+          "second": {
+            "word": "lėlė",
+            "emoji": "🪆"
+          }
+        },
+        {
+          "first": {
+            "word": "akis",
+            "emoji": "👁️"
+          },
+          "second": {
+            "word": "avis",
+            "emoji": "🐑"
+          }
+        },
+        {
+          "first": {
+            "word": "medis",
+            "emoji": "🌳"
+          },
+          "second": {
+            "word": "medus",
+            "emoji": "🍯"
+          }
+        }
+      ],
+      "sentences": {
+        "start": "Pirmas žodis jau parašytas. Spausk ir paklausyk.",
+        "first": "Pirmas žodis",
+        "second": "Antras žodis",
+        "next": "Kita pora",
+        "again": "Iš naujo",
+        "ask": "Kurioje vietoje garsas pasikeitė?",
+        "wait": "Pirma paklausyk antro žodžio.",
+        "same": "Šioje vietoje garsai sutampa. Klausyk dar kartą.",
+        "help": "Antro žodžio raidės jau matomos. Palygink jas.",
+        "right": "Taip! Šioje vietoje garsas pasikeitė.",
+        "solved": "Ši pora jau išspręsta.",
+        "done": "Visas poras išsprendei. Garsas keičia žodį."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Mokytoja sako „kasa“, o paskui „kasė“. Kas pasikeitė?",
+      "options": [
+        "Paskutinis garsas",
+        "Pats pirmas garsas",
+        "Niekas nepasikeitė"
+      ],
+      "answer": 0,
+      "hint": "Pasakyk abu žodžius garsiai ir klausykis jų pabaigos.",
+      "why": "Keitėsi tik paskutinis garsas, o pirmieji trys liko savo vietose."
+    },
+    {
+      "q": "Žodis „gėlė“ virto „lėlė“. Kurioje vietoje pasikeitė garsas?",
+      "options": [
+        "Antroje",
+        "Trečioje",
+        "Pačioje pradžioje"
+      ],
+      "answer": 2,
+      "hint": "Pasakyk abu žodžius ir klausykis, nuo ko jie skiriasi.",
+      "why": "Pats pirmas garsas virto kitu garsu, o kiti liko vietoje."
+    },
+    {
+      "q": "Kodėl „medis“ ir „medus“ yra du skirtingi žodžiai?",
+      "options": [
+        "Nes juos sako skirtingi žmonės",
+        "Nes vienoje vietoje skiriasi garsas",
+        "Nes antras žodis ilgesnis"
+      ],
+      "answer": 1,
+      "hint": "Suskaičiuok raidžių skaičių abiejuose žodžiuose.",
+      "why": "Abu žodžiai vienodo ilgio: skiriasi tik vienas garsas."
+    },
+    {
+      "q": "Draugas sako „pienas“, o tu norėjai „šienas“. Ką girdėjai kitaip?",
+      "options": [
+        "Antrą garsą",
+        "Paskutinį garsą",
+        "Pirmąjį garsą"
+      ],
+      "answer": 2,
+      "hint": "Pasakyk abu žodžius ir klausykis, kuris garsas kitas.",
+      "why": "Pirmasis garsas yra kitoks, o likę garsai tie patys."
+    },
+    {
+      "q": "Sugalvok du žodžius, kurie skiriasi vienu garsu. Kur jis pasikeitė?",
+      "options": [
+        "Pasakysiu suaugusiam garsiai",
+        "Pasakysiu, kad tokių žodžių nėra",
+        "Parašysiu ilgiausią žodį"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į daiktus aplinkui. Gal jų vardai skiriasi vienu garsu?",
+      "why": "Savas pavyzdys rodo, kad garsas turi vietą ir keičia žodį.",
+      "optional": true
+    }
+  ],
+  "reflect": "Pasakyk du draugų vardus, kurie skiriasi vienu garsu. Kur tas garsas?",
+  "teacher": {
+    "goal": "Lietuvių kalbos D.1.1 pirmoji dalis: „Skiria lietuvių kalbos garsus kalbos sraute.“ Modelis prašo išgirsti, kurioje žodžio vietoje garsas pasikeitė: pirmas žodis parašytas, antrasis grojamas ir iš pradžių neparodomas raidėmis, tad skirtumą galima rasti tik klausantis. Skirtumo vieta išvedama iš raidžių, o ne įrašyta JSON lauke, todėl du šaltiniai negali išsiskirti. Trys poros skirtumą turi pirmoje, antroje ir ketvirtoje vietoje, todėl taisyklė „visada skiriasi pradžia“ griūna nuo antros poros. Kas yra garsas ir raidė — `01-garsas-ir-raide`; srauto dalijimas į žodžius — `17-kalbos-srautas`.",
+    "prompt": "Pasakyk „akis“ ir „avis“. Kurioje vietoje garsas pasikeitė? Ką dabar reiškia žodis?",
+    "offline": "Pasakykite du daiktų pavadinimus, kurie skiriasi vienu garsu (pvz., „kasa“ ir „kava“). Vaikas pasako, kurioje vietoje tas garsas. Tada pasakykite žodį su pakeistu garsu ir tegul vaikas ant popieriaus parodyti, kuri raidė turi keistis, kad daiktas vėl būtų tas pats.",
+    "misconceptions": [
+      "„Skiriasi tik pirmas garsas, nes jį išgirsti pirmą.“ Modelis duoda poras, kuriose skirtumas yra pirmoje („gėlė“/„lėlė“), antroje („akis“/„avis“) ir ketvirtoje („medis“/„medus“) vietoje, todėl taisyklė „visada pradžia“ griūna nuo antros poros.",
+      "„Ilgesnis žodis turi daugiau garsų, todėl skirtumas gale.“ Visos modelio poros yra VIENODO ilgio, tad ilgis skirtumo nepaaiškina — reikia klausytis vietos.",
+      "„Antro žodžio raidės pačios parodys atsakymą.“ Raidės atsiranda tik po dviejų nepavykusių bandymų, o paveikslėlis — tik po to, kai vaikas paspaudžia „Antras žodis“; iki tol modelis jų nerodo, kad vaikas lygintų garsus, o ne raides.",
+      "„Jei nepataikiau, vieta neteisinga ir žodis be prasmės.“ Grįžtamasis ryšys pasako, kad šioje vietoje garsai sutampa, o ne kad vaikas klydo; bandymų skaičius niekur neįskaitomas ir klaida nėra galutinė."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, 1–2 kl. pasiekimas D.1.1: „Skiria lietuvių kalbos garsus kalbos sraute, užrašo juos atitinkamomis raidėmis; paaiškina, kuo raidė skiriasi nuo garso“ (sources/pradinio-bp-rekomendacijos-2024.txt:379–386).",
+    "Ten pat, 1–2 kl. turinys: „įsiklausys į kalbos garsus ir mokės juos išgirsti kalbos sraute, garso ar vaizdo įraše“ (sources/pradinio-bp-rekomendacijos-2024.txt:14488–14494).",
+    "Ten pat, oficiali 1 kl. veikla: „Tarp daiktų, gamtos, muzikos garsų mokomasi atskirti kalbos garsus“ (sources/pradinio-bp-rekomendacijos-2024.txt:395–400).",
+    "Lietuvių kalbos ir literatūros bendroji programa (2022), pasiekimų sritis D — kalbos pažinimas, 1–2 kl. pasiekimas D.1.1.",
+    "Liberman, I. Y., Shankweiler, D., Fischer, F. W., & Carter, B. (1974). Explicit syllable and phoneme segmentation in the young child. Journal of Experimental Child Psychology, 18(2), 201–212 — garso skyrimas vaikams sunkiausias, todėl modelis prašo rasti garsą su išorine atspara (raidžių eilute), o ne vien iš ausies (research/wiki/foundations/garsas-ir-laikas.md:22–24)."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (garsas turi vietą ir keičia žodį), o ne garsų klasifikacija; raidės ir garso skirtumas lieka modulyje „Garsas ir raidė“.",
+    "3 žingsnis — pagalba laiku: pirmas nepavykęs bandymas pasako, kad šioje vietoje garsai sutampa; po dviejų bandymų parodomos antro žodžio raidės (modelio žingsnis), o teisinga vieta neįvardijama automatiškai.",
+    "5 žingsnis — grįžtamasis ryšys apie veiksmą, ne apie vaiką; klaida neįskaitoma, veikla be ekrano atliekama su daiktais ir veikia be interneto."
+  ]
+}

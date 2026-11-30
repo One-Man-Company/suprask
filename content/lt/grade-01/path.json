@@ -1,6 +1,6 @@
 {
   "grade": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "note": "Rekomenduojamas kelias: kalbiniai ir matematiniai moduliai kaitaliojami, kad viena sritis neišnaudotų vaiko dėmesio. Tvarką gali keisti dizainerio agentas, jei tai pagrindžia priklausomybėmis.",
   "sequence": [
     "01-garsas-ir-raide",
@@ -101,6 +101,7 @@
     "41-kiekis-ir-skaitavimo-tvarka",
     "42-kiek-vienu-daugiau",
     "06-garso-isgavimas",
-    "12-kieta-dar-nereiskia-tvirta"
+    "12-kieta-dar-nereiskia-tvirta",
+    "18-garso-vieta"
   ]
 }

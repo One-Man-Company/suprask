@@ -5,12 +5,12 @@
  "type": "tema",
  "title": "D:medziagu-savybes — Medžiagų savybės",
  "body": "1 klasės programos pozicija D:medziagu-savybes — Medžiagų savybės. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 01-garso-aukstis, 02-medziagu-bandymas, 08-metu-laikai. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
- "target": "content/lt/grade-01/technologijos/13-minksta-dar-nereiskia-plastiska.json",
+ "target": "content/lt/grade-01/technologijos/14-blizgi-dar-nereiskia-sviesi.json",
  "priority": "low",
- "status": "new",
+ "status": "done",
  "evidence": [
   "research/wiki/curriculum/1-klases-temų-žemėlapis.md:75 — programos pozicija D:medziagu-savybes",
   "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 43/47"
  ],
- "note": "Kūrėjas #644: modulis sukurtas kaip `13-minksta-dar-nereiskia-plastiska.json`. Numeris 13, o ne 12, nes technologijų sraute 12 jau užimtas (`12-kieta-dar-nereiskia-tvirta`). Failo vardas atspindi vieną didelę idėją (minkštumas vs plastiškumas), o ne programos pozicijos pavadinimą „Medžiagų savybės“: pozicija yra skėtinė, o modulis moko vieno skirtumo, todėl `topic` pavadinimas būtų žadėjęs daugiau, negu modelyje yra."
+ "note": "Kūrėjas #645: #70267 buvo įgyvendintas #644 (`13-minksta-dar-nereiskia-plastiska`). Kontrakto kelias `12-medziagu-savybes.json` neįmanomas: technologijų sraute NN 12 jau užimtas `12-kieta-dar-nereiskia-tvirta`, o standartas §1 sako, kad NN yra eilės numeris kryptyje (nė vienoje 1 kl. kryptyje NN nesikartoja). Todėl uždaryta paskutinė pozicijos savybė, kuriai nebuvo nė vieno modulio — blizgesys (23.3.1: „kieti, minkšti, plastiški, blizgūs“), ir pozicija perkelta iš partial į covered."
 }

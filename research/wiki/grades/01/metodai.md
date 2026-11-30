@@ -2000,6 +2000,131 @@ Pirmoji juodraščio versija davė **du tikrus radinius** ir abu pataisyti, o ne
 
 **Įgyvendinta 2026-11-26 (#562, pasiūlymas #54788).** Modulis įrašytas `content/lt/grade-01/index.json` (matematika, po `34-dvizenklis-plius-dvizenklis`) ir `path.json` pabaigoje. Vartai: `validate_content --grade 1 --strict` 0/0, `check_language --grade 1 --strict` 0 klaidų, `check_registry` 83/83 · 364 užduotys · našlaičiai 0, `check_audio` 1236 tekstų / 2472 įrašų, `check_docs_facts` 0 klaidų, `check_view --module 36-… --viewports desktop,phone,small --sim-font-strict` → `problems 0, sim_font_problems 0, min 15,2 px`, `--text-scale 200` → 0 problemų, `check_svg_fit` → 0 apkarpymų, `scripts/probe_kruva_ir_buriai.py` → 20/20 lūkesčių.
 
+### M-20 — Tekstas atsako ne į visus klausimus: žodis tekste dar nėra atsakymas
+
+**Data:** 2026-11-30 · **Tema:** `agents/proposals/backlog-gap-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json` (programos pozicija `gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p`, `research/wiki/curriculum/lietuviu-kalba-1-klase.md:145`) · **Tikslas:** `content/lt/grade-01/lietuviu-kalba/19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json` · **Šaltinis:** `research/wiki/foundations/nera-ir-neirodyta.md`
+
+**Viena didelė idėja.** Tekstas atsako tik į tai, kas jame parašyta. Tas pats tekstas į vieną klausimą atsako, į kitą ne, o trečias klausimas atrodo atsakomas, nes jame minimas tas pats daiktas — bet atsakymo nėra. Todėl atsakymo ieškoma ne žodyje, o sakinyje, ir kai jo nėra, taip ir sakoma.
+
+**Ką programuojama.** B.1.2.1 (slenkstinis) prašo „rasti tekste **bent dalį** aiškiai pateiktos informacijos“ (`sources/pradinio-bp-rekomendacijos-2024.txt:32449–32452`), B.1.2.2 (patenkinamas) — „rasti tekste aiškiai pateiktą informaciją“ (`:32463–32467`). Nė vienoje formuluotėje nėra „atsakyti į visus klausimus“. Atvirkščiai — „bent dalis“ reiškia, kad dalies gali nelikti. Programos pavyzdyje prie to paties pasiekimo (`:32468–32472`) klausiama „Koks garsas sklido iš urvo?“ ir pateikiami keturi variantai, kurių nė vienas nėra „tekstas nesako“; tai ne prieštaravimas, o iliustracija: oficialus pavyzdys tikrina **radimą**, o ne **nebuvimo atpažinimą**. Mūsų modulis prideda būtent tai, ko pavyzdyje nėra, ir tai lieka tame pačiame slenksčio–patenkinamo lygyje, nes neigiamas atvejis yra ta pati tiesioginė informacija, tik su priešingu atsakymu.
+
+**Kodėl tai nauja pozicija, o ne `11-teksto-supratimas` kartojimas.** `11-teksto-supratimas` jau duoda penkių sakinių tekstą „Rytas prie mokyklos“ ir šešis klausimus. Visi šeši turi `answer` (0, 1, 2, 3, 0, 4) — **nė vienas klausimas neatsakomas**, o užduotyse atsakymas visada yra vienas iš trijų sakinių. Tai reiškia, kad modulis moko taisyklės „atsakymas visada yra“, nors programa to nežada. `12-zinute-skaitytojui` turi penkis variantus su „neparašyta“, bet jie kalba apie **žinutės turinį** (kam, kada, kur), o ne apie teksto skaitymą su klausimu. Platformos 453 užduotyse tokių variantų yra lygiai 5 ir visi tame pačiame faile — tad pozicija „klausimas, į kurį tekstas neatsako“ platformoje neegzistuoja.
+
+**Kodėl modelis, o ne sakinys.** Sakinys „jei tekste nėra, sakyk, kad nėra“ yra tuščias tol, kol vaikas pats nepamato, kad tas pats tekstas su tuo pačiu klausimu duoda skirtingą atsakymą, kai tekstas pasikeičia vienu sakiniu. Ir dar svarbiau: **nebuvimo negalima nupiešti**. Paveikslėlis rodo tai, kas yra; tuštumos jis nerodo. Todėl modelis negali iliustruoti „nėra“ — jis gali tik parodyti visą tekstą ir leisti įsitikinti, kad žodis nepasirodė nė viename sakinyje (žr. [[../../foundations/nera-ir-neirodyta|nera ir neįrodyta]]). Tai ir yra interaktyvumo argumentas: paveikslėlis negali duoti vaikui būdo patikrinti, kad jis nepraleido.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Jei klausia, vadinasi, tekste atsakymas yra.“** Tai ne vaiko išmislas, o modelio, kuriame jis mokėsi, pasekmė: `11-teksto-supratimas` visus šešis klausimus padaro atsakomus. Paneigiama tuo, kad tame pačiame tekste du klausimai lieka be atsakymo, ir tai matoma ne iš paaiškinimo, o iš to, kad po visų keturių sakinių vardas nepasirodė. Markman (1979) rodo, kad prieštaravimo pastebėjimas nėra savaiminis: reikia užkoduoti abi dalis, padaryti išvadą ir palyginti darbinėje atmintyje. Todėl modelis neverčia vaiko „atkreipti dėmesio“ — jis duoda veiksmą, po kurio nebuvimas tampa tikrinamas.
+2. **„Sakinys, kuriame minimas tas pats daiktas, yra atsakymas.“** Pavojingiausia klaida, nes jos nepaneigia nei žodis, nei intuicija. Trečia kortelė („Tomo striukė buvo mėlyna“) mini Tomą, bet nė vieno klausimo neatsako; antras sakinys mini draugą, bet vardo neduoda. Paneigiama tuo, kad vaikas gali įdėti kortelę, palaukti, kad atsakymas atsirastų, ir pamatyti, kad nepasirodė. Tai skiriasi nuo „nėra“ be priežasties: modelis parodo, kad žodis yra, o atsakymo nėra — ir tai yra du skirtingi dalykai.
+3. **„Kai tekste nėra, reikia spėti.“** Barnes, Dennis ir Haefele-Kalvaitis (1996) rodo, kad vaikai atsakymą ima iš lengviau pasiekiamų žinių, o ne iš teksto. Paneigiama trečiu lygiaverčiu variantu („Tekstas to nesako“), kuris nėra „kita“ parinktis ir nėra baudžiamas. Užduotyje 4 klausiama ne „ką jis turi“, o „kuo remtis“, ir teisingas atsakymas yra „tuo, kas parašyta“ — ne „tuo, kuris teisus“.
+4. **„Nėra“ yra tas pats, kas „nežinau“.** Modelis šios nuostatos nepaneigia žodžiais, o neleidžia jai atsirasti: tekstas lieka ekrane po atsakymo, todėl vaikas gali peržiūrėti ir pasitikrinti. Skirtumas tarp „aš nepamenu“ ir „tekste nėra“ yra ne žinojimo, o peržiūros klausimas, ir jį parodo tik tekstas, ne paaiškinimas.
+
+**Seka (konkretumas → modelis → simbolis → perkėlimas).**
+
+1. **Klasė be ekrano.** Mokytojas ant lentos užrašo keturis sakinius apie vieną įvykį ir užduoda klausimą, į kurį atsakymas yra. Tada užduoda klausimą, į kurį atsakymo nėra („Kokia buvo berniuko kuprinė?“). Vaikai ieško ir neranda. Mokytojas nepasako „teisingai“ — jis klausia: „Ar tikrai nėra, ar tu nepastebėjai?“ Vaikai peržiūri sakinius po vieną. Tikslas: pajusti, kad nebuvimas tikrinamas peržiūra, o ne atmintimi.
+2. **Ekranas, tekstas be kortelės.** Ekrane keturi sakiniai. Klausimas „Kada Tomas išėjo į kiemą?“ — vaikas baksteli pirmą sakinį ir pamato, kad atsakymas ten. Klausimas „Kaip vadinosi Tomo draugas?“ — vaikas peržiūri visus keturis, neranda ir spaudžia „Tekstas to nesako“. Tikslas: pamatyti, kad tame pačiame tekste vienas klausimas turi atsakymą, kitas ne.
+3. **Kortelė į tekstą.** Vaikas pasirenka vieną iš trijų kortelių ir įterpia ją į tekstą. Su vardo kortele antras klausimas tampa atsakomas, su amžiaus kortele — trečias, su striukės kortele — nė vienas. Tikslas: pamatyti, kad atsakymas ateina su **sakiniu**, o ne su klausimu, ir kad kortelė, kuri mini tą patį žmogų, vis tiek neatsako.
+4. **Simbolis.** Po kiekvieno klausimo atsiranda eilutė su trimis žymėmis: `parašyta` (žalias taškas prie sakinio), `neparašyta` (tuščias kontūras) ir `tekstas to nesako` (mygtukas, kurį vaikas paspaudė). Žymės nėra spalvų semaforas: `neparašyta` žymima ne raudonai, o tuščiu kontūru, ir šalia visada yra žodžiai. Tikslas: atskirti tris būsenas atskirai.
+5. **Perkėlimas.** Kiti trys tekstai be modelio: pyragas (kiek obuolių?), dviratis (kokio amžiaus?), katinas ir brolio šuo (kuo remtis?). Tikslas: taikyti taisyklę ten, kur modelio nebėra ir kiekvienas tekstas trumpesnis už pirmą.
+
+**Privalomas spėjimo žingsnis prieš pirmą klausimą.** `api.readout`: „Ar šis tekstas atsakys į visus klausimus? Pasakyk, tada ieškok.“ Vaikas pasirenka „Į visus“ arba „Ne į visus“, ir spėjimas palyginamas vieną kartą — tik tada, kai jis perėjęs du neatsakomus klausimus. Palyginimas sako abu atvejus: „Taip ir yra. Du klausimai liko be atsakymo.“ arba „Tu sakei, kad į visus. Du klausimai liko be atsakymo.“ Spėjimas niekada nevadinamas klaida ir niekada neištrinamas (LL-15, T5.1). Be spėjimo modelis virstų klausimų sąrašu, kuriame vaikas atsakinėja tol, kol pasirenka „nesako“ — tas pats pavojus kaip M-01–M-19 (`foundations/sujungti-dydziai.md`).
+
+**Simuliacijos specifikacija.** Komponentas `kas-parasyta-tekste`, failas `assets/js/sims/calba.js` (ten, kur jau importuojamas `art.js` ir kur gyvena `teksto-klausimas`; registracija `SIMS` bloke eilute `"kas-parasyta-tekste": kasParasytaTekste,`). `config`:
+
+```json
+{ "title": "Sniego senis",  "noLine": "Tekstas to nesako",
+  "lines": [ { "id": "l1", "text": "…" }, … 4 eilutės ],
+  "questions": [
+    { "id": "kada",   "ask": "Kada Tomas išėjo į kiemą?", "control": true, "quote": "Po pietų" },
+    { "id": "vardas", "ask": "Kaip vadinosi Tomo draugas?",              "quote": "Jokūbas" },
+    { "id": "metai",  "ask": "Kiek metų Tomui?",                         "quote": "septyneri" },
+    { "id": "nosis",  "ask": "Iš ko jie padarė seniui nosį?", "control": true, "quote": "morką" }
+  ],
+  "cards": [
+    { "id": "vardas", "text": "Kieme jis statė senį su draugu vardu Jokūbas.",
+      "mentions": "draugu", "answers": "vardas", "note": "…" },
+    { "id": "amzius", "text": "Tomui septyneri metai.",
+      "mentions": "Tomui", "answers": "metai", "note": "…" },
+    { "id": "spalva", "text": "Tomo striukė buvo mėlyna.",
+      "mentions": "Tomo", "absent": ["vardu","vardas","metų","septynerių"], "answers": null, "note": "…" }
+  ],
+  "sentences": { "start": "…", "predict": "…", "allYes": "…", "allNo": "…",
+                 "found": "…", "notHere": "…", "nothing": "…", "same": "…",
+                 "rightPred": "…", "wrongPred": "…", "inserted": "…", "done": "…", "again": "…" } }
+```
+
+**Dviejų `noLine` negalima turėti:** viršutinis `noLine` („Tekstas to nesako“) yra **mygtuko etiketė** — tą patį žodį vaikas perskaito ekrane ir pasirenka; `sentences.nothing` („Nė vienas sakinys to nepasako.“) yra **tariama eilutė** po pasirinkimo. Jei abu vadinami `noLine`, komponentas ims vieną, o ekrane atsiras kitas — LL-23 šeima (reikšmė du kartu, skirtinguose šaltiniuose). Skirtingi raktai yra privalomi, o ne stiliaus pasirinkimas.
+
+**Trylika `sentences` raktų** (juodraštyje patikrinta: 13, ne 14). Kiekvienas turi savo būseną lentelėje: `start`/`predict` — pradžia ir spėjimas, `allYes`/`allNo` — spėjimo mygtukai, `found`/`notHere` — atsakymo radimas ir nepataikymas, `nothing` — neatsakomas klausimas, `same` — po pasirinkimo, `rightPred`/`wrongPred` — palyginimas, `inserted` — kortelė įdėta, `done`/`again` — pabaiga ir atstatymas.
+
+| Būsena | Ką rodo | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia (be kortelės) | 4 sakiniai, 4 klausimai, spėjimo mygtukai; kortelių juosta neaktyvi, bet matoma su užrašu | „Ar šis tekstas atsakys į visus klausimus? Pasakyk, tada ieškok.“ | „Pirma spėk. Tada rinkis klausimą.“ |
+| spėjimas pasirinktas | tas pats vaizdas, vienas spėjimo mygtukas `aria-pressed="true"` | „Dabar ieškok sakinio, kuris atsako.“ | „Spėjai, kad atsakys į visus.“ (arba „…ne į visus.“) |
+| atsakomas klausimas (be kortelės) | pasirinktas sakinys pažymėtas, po tekstu eilutė „parašyta“ + citata | „Štai kur tai parašyta: „Po pietų“.“ | „Atsakymas yra sakinyje, ne galvoje.“ |
+| neatsakomas klausimas (be kortelės) | visi 4 sakiniai peržiūrėti, tuščias kontūras prie kiekvieno | „Nė vienas sakinys to nepasako.“ | „Tekstas to nesako. Tai irgi atsakymas.“ |
+| kortelė „vardas“ įdėta | 5 sakiniai, 2-as pakeistas; antras klausimas atsakomas | „Kortelė įdėta. Pažiūrėk, ar klausimas dabar atsakomas.“ | „Kortelė pasakė vardą. Dabar tekstas atsako.“ |
+| kortelė „amzius“ įdėta | 5 sakiniai; trečias klausimas atsakomas | tas pats sakinys | „Kortelė pasakė amžių. Šį klausimą tekstas atsako.“ |
+| kortelė „spalva“ įdėta | 5 sakiniai; **nė vienas** klausimas nepasikeitė | tas pats sakinys | „Kortelė kalba apie Tomą, bet nė vieno klausimo neatsako.“ |
+| palyginimas (po dviejų neatsakomų) | spėjimas ir rezultatas vienu metu | „Taip ir yra. Du klausimai liko be atsakymo.“ | „Palygink savo spėjimą su tuo, ką radai.“ |
+
+Septynios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** kuri kortelė yra tekste (`null`, `vardas`, `amzius`, `spalva`). Klausimai, sakiniai ir kortelių tekstai nekeičiami nė karto. Trys kortelės yra mažiausias rinkinys, kuriame yra ir atsakanti, ir neatsakanti, ir „mini, bet neatsako“.
+- **Atsakomas klausimas 4 (`nosis`) egzistuoja tam, kad vaikas turėtų kontrolę:** be jo modelis reikštų „šiame tekste nieko nėra“, o tai netiesa ir mokytų priešingos nuostatos.
+- **Būsena išvedama, o ne įrašyta.** `answered(qid, card)` = `q.control || card.answers === qid`. Jei `sim.config` sako kitaip, komponentas nepiešia klaidingos būsenos, o `console.error` — ta pati taisyklė kaip M-07 (`kiekis = board.px / unit.px`) ir M-19 (`pairTogether(id)`).
+- **Geometrija 360 px:** scena `viewBox="0 0 328 260"`, `max-width:328px`; sakinio eilutė `min-height:44px`, 16 px tekstas, tarpas 6 px; 4–5 sakiniai × 50 px = 250 px, telpa; kortelių juosta 3 × 100 px + 2 × 10 px = 320 px iš 328 px, aukštis 56 px. Jokio horizontalaus slinkimo; ilgesnis kortelės tekstas vyniojamas, ne kerpamas (LL-30).
+- **Įėjimai ir klaviatūra:** sakiniai — `<button>` su `aria-label` („Sakinys 2: …“), klausimai — `<button>`; kortelės — trys `<button>` su `aria-pressed`; „Tekstas to nesako“ — atskiras `<button>`, ne trečias variantas sąraše su mažesniu šriftu (T5.1, P3); `Tab` per visus, `Enter`/`Space` aktyvuoja. Fokusas po atsakymo perkeliamas į „Kitas klausimas“, o ne išnyksta (LL-32).
+- **Grįžtamasis ryšys:** `readout` įvardija būseną, `api.note` — **kodėl**, ir niekada „neteisingai“; neigiamas atsakymas nėra baudžiamas, o paaiškinamas tuo pačiu sakiniu, kurį vaikas palietė (LL-33). `api.progress({correct:true})` — vieną kartą, kai peržiūrėti **visi keturi** klausimai **ir** įdėtos **visos trys** kortelės, o ne po pirmo teisingo (LL-17, LL-29).
+- **Garsas:** trylika nustatytų frazių iš `config.sentences` (ne iš kodo — LL-42), kad `scripts/generate_audio.py` jas matytų. Klausimai tariami atskirai (vaikas jų dar neskaito sklandžiai), bet atsakymo sakinys **netariamas automatiškai** — jį skaito vaikas arba mokytojas (LL-11). Generuojant reikia abiejų variantų (`n`, `s`).
+- **Be laikmačių, be ėjimų limito, be „game over“.** Neteisingas spėjimas ir neatsakytas klausimas yra informacija; kortelę galima keisti be galo, „Iš naujo“ netrina pažangos (LL-16).
+
+**Kortelių invariantai — ką inžinierius turi patikrinti skaičiuotuvu, ne akimis.** Modelyje teiginys „tekstas to nesako“ yra teiginys apie **visumą**, o visumos akimis nepatikrinsi. Todėl `scripts/probe_kas_parasyta.py` (jau įrašytas šiame paleidime, pagal `probe_deme_ir_fonas.py` pavyzdį) tikrina devynis lūkesčius: (1) kiekvieno klausimo `quote` yra lygiai viename tekste (baziniame, jei `control: true`; vienoje kortelėje, jei ne); (2) frazė, esanti dviejuose tekstuose, yra klaida, ne įspėjimas; (3) `cards[].answers` yra klausimo id arba `null`; (4) kortelė su `answers: null` turi `absent`, ir nė vienas jo kamienas nėra baziniame tekste ar toje kortelėje; (5) kiekviena kortelė turi `mentions` žodį savo tekste; (6) be kortelės bent vienas klausimas atsakomas ir bent vienas ne; (7) kiekvienas ne kontrolinis klausimas turi lygiai vieną atsakančią kortelę; (8) kiekvienas ne kontrolinis klausimas mato abi būsenas; (9) `control: true` klausimo įrodymas yra baziniame tekste, ne kortelėje. Neigiamos kontrolės, visos keturios turi kirsti zondą: vardas įrašytas į bazinį tekstą (T1, T9, T4), dvi kortelės atsako į tą patį klausimą (T7), frazė dviejuose tekstuose (T2), visi klausimai kontroliniai (T6).
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Tekstas: „Rytą Ilzė padėjo močiutei virtuvėje. Jiedvi kepė obuolių pyragą. Pyragas iškepė prieš pietus.“ Ką jos kepė?“ — Pyragą / Sriubą / Tekstas to nesako | Pyragą (0) | „Tekstas to nesako“ — paviršutinis neigiamas atsakymas ten, kur atsakymas yra | „Perskaityk sakinį apie darbą virtuvėje ir pažiūrėk, kas ten pavadinta.“ |
+| 2 | atpažinimas (neigiamas) | „Tas pats tekstas. Kiek obuolių buvo pyrage?“ — Tris obuolius / Daug obuolių / Tekstas to nesako | Tekstas to nesako (2) | „Tris obuolius“ — ima skaičių iš galvos, nes žodis „obuolių“ tekste yra | „Ar kuriame nors sakinyje yra skaičius apie obuolius?“ |
+| 3 | taikymas | „Tekstas: „Vaidas turi dviratį. Dviratis raudonas. Vaidas juo važiuoja į treniruotę.“ Kokio amžiaus Vaidas?“ — Tekstas to nesako / Septynerių metų / Dvylikos metų | Tekstas to nesako (0) | „Septynerių metų“ — amžius atrodo natūralus, nors jo nėra | „Ar sakinyje yra skaičius, kuris pasakytų amžių?“ |
+| 4 | perkėlimas (turinys, ne forma) | „Tekste parašyta, kad berniukas turi dvi kates. Brolis sako, kad yra ir šuo. Kuo remtis?“ — Tuo, ką sako brolis / Tuo, kas parašyta tekste / Tuo, ką žinome apie kates | Tuo, kas parašyta (1) | „Tuo, ką sako brolis“ — garsus žmogus laikomas šaltiniu | „Kas parašyta, o kas tik pasakyta?“ |
+| 5 | praplėtimas (`optional: true`) | „Tekstas: „Boružė ropojo lapu. Boružė turėjo septynis taškus.“ Kur boružė įlipo?“ — Į lapą / Nieko nepasakyta / Į gėlę | Nieko nepasakyta (1) | „Į lapą“ — ropojimas ant lapo painiojamas su įlipimu į jį; arba „Į gėlę“ — spėjimas iš pasaulio žinių apie boružėles | „Ar sakinys pasako, kad ji kur nors įlipo?“ |
+
+Atsakymų indeksai 0 / 2 / 0 / 1 / 1 — trys skirtingi indeksai (0, 1, 2), pasiskirstymas patenkina `validate_content.py` atsakymų vienodumo patikrą. Nė viena užuomina nekartoja teisingo varianto žodžių ir nepasako atsakymo.
+
+`why` sakiniai (patikrinti `check_language.py`, visi iki 10 žodžių — kopijuok juos, o ne rašyk iš naujo): 1 — „Antrame sakinyje parašyta, kad jos kepė obuolių pyragą.“; 2 — „Tekstas pasako, kad pyragas obuolių, bet kiek jų, neparašyta.“; 3 — „Tekste yra dviratis ir treniruotė, o amžiaus nėra.“; 4 — „Tekstas apie šunį nepasako, todėl remtis galima tik tekstu.“; 5 — „Sakinys sako, kad ji ropojo lapu. Kad įlipo, neparašyta.“
+
+**Refleksija.** „Kaip supratai, kad tekstas ko nors nepasako? Pasakyk, ką darei su akimis.“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — perskaičiau visus sakinius, neradau, pažiūrėjau dar kartą. Tai atsakymo į „nėra“ įrodymo aprašymas, ne sąrašas to, ko nėra.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **„Nėra“ tekste priklauso nuo teksto ilgio.** Keturi sakiniai — tiek, kiek vaikas 6–7 metais gali laikyti galvoje ir peržiūrėti. Ilgesniame tekste nebuvimas tampa įrodomas tik grįžtant prie pradžios, o tam reikia kito įgūdžio, ne šio modelio. Todėl modelis sąmoningai trumpas ir to neslepia.
+2. **Tekstas — vieno įvykio, be laiko ir vietos nebūtina žinoti.** Veikėjas Tomas, draugas be vardo, senis su morkos nosimi. Tai ne bandymas parašyti „gerą literatūrą“ — tai tekstas, kuriame atsakymų skaičius būtų tikrinamas. Teksto kokybė yra modelio riba, ne tikslas.
+3. **Trys kortelės yra visos galimybės.** Modelis neturi „ketvirtos kortelės, kuri atsako dvejus klausimus“ — tai jau dviejų kintamųjų modelis. Kortelių skaičius fiksuotas, jų turinys konfigūracijoje.
+4. **Nežinojimo ir nebuvimo skirtumas parodomas, bet neįrodomas.** Modelis leidžia vaikui pasitikrinti, ar jis nepraleido; jis neįrodo, kad vaikas tikrai peržiūrėjo, o ne spėjo. Tai pasakoma mokytojo bloke ir yra tikrojo pokalbio dalis, ne simuliacijos teiginys.
+5. **„Neatsako“ yra vienodai teisingas atsakymas, ne „nieko nežinau“.** Užduotis 2 ir 3 rodo, kad pasirinkti „nesako“ ten, kur atsakymas yra, yra klaida — kaip ir nespėti, kai atsakymas yra. Simetrija yra sąmoninga: be jos modelis mokytų neigti viską (LL-18 šeima atvirkščia kryptimi).
+6. **Garso takelis netaria teksto automatiškai.** Vaikas skaito pats, net ir su garsu; tai skirta tam, kad modelis netaptų klausymo užduotimi (LL-11, [[../../foundations/garsas-ir-rasytas-tekstas|garsas ir rašytas tekstas]]).
+
+**Ką tai reiškia modulio autoriui.** `title` — „Tekstas atsako ne į visus klausimus“ (35 simboliai); `subtitle` — „Atsakymą randi ten, kur parašyta. Ko nėra, to nesakai“ (53); `minutes` — 9; trys `outcomes`; `concept.title` — „Tekstas liudija, o ne žino viską“ (32); `concept.big_idea` — 149 simboliai (žr. pateiktą juodraštį); `concept.steps` — keturi žingsniai; `concept.example` — 120 simbolių (senis ir draugas be vardo); `teacher.offline` — keturios popieriaus juostelės ir tuščia kortelė „Neparašyta“; `teacher.misconceptions` — trys nuostatos iš šio skyriaus; `sim` — `{ "component": "kas-parasyta-tekste", "config": { … } }`. Numeris `19-` laisvas (lietuvių kalboje aukščiausias `18`). Modulį įrašius, jis turi būti įtrauktas į `content/lt/grade-01/index.json` ir `path.json` (kūrėjo darbas, ne metodo dalis); siūloma vieta kelyje — iškart po `11-teksto-supratimas`, nes tai ta pati užduotis su priešingu atsakymu, o po jos `13-pasakojimo-vidurys` jau reikalauja vidurinio įvykio.
+
+**Skaičiuotuvas jau yra:** `scripts/probe_kas_parasyta.py` (šis paleidimas). Numatytasis kelias — būtent `19-…json`; kol modulio nėra, jis baigiasi `rc=2` su pranešimu „NĖRA KO TIKRINTI“, o ne tyliai žaliu 0 (LL-37). Patikrinti config be modulio: `python3 scripts/probe_kas_parasyta.py --config <failas>.json`. Juodraščio config → `rc=0`, 0 problemų. Visos keturios neigiamos kontrolės → `rc=1`: vardas baziniame tekste 3 problemos, dvi kortelės į tą patį klausimą 4, frazė dviejuose tekstuose 1, visi klausimai kontroliniai 3.
+
+**Šaltiniai.** Markman, E. M. (1979). Realizing that you don't understand: Elementary school children's awareness of inconsistencies. *Child Development, 50*(3), 643–655. https://doi.org/10.2307/1128929 · Paris, S. G., & Myers, M. (1981). Comprehension monitoring, memory, and study strategies of good and poor readers. *Journal of Reading Behavior, 13*(1), 5–22. https://doi.org/10.1080/10862968109547390 · Cain, K., & Oakhill, J. V. (1999). Inference making ability and its relation to comprehension failure in young children. *Reading and Writing, 11*, 489–503. https://doi.org/10.1023/A:1008084120205 · Evans, M. A., & Saint-Aubin, J. (2005). What children are looking at during shared storybook reading. *Psychological Science, 16*(11), 913–920. https://doi.org/10.1111/j.1467-9280.2005.01636.x · Barnes, M. A., Dennis, M., & Haefele-Kalvaitis, J. (1996). The effects of knowledge availability and knowledge accessibility on coherence and elaborative inferencing in children from six to fifteen years of age. *Journal of Experimental Child Psychology, 61*(3), 216–241. https://doi.org/10.1006/jecp.1996.0015 · NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, B.1.2.1–B.1.2.2 (`sources/pradinio-bp-rekomendacijos-2024.txt:32449–32452`, `:32463–32467`).
+
+**Patikra (tikra išvestis, juodraštis laikinai įrašytas ir po patikros ištrintas).**
+
+```
+validate_content.check_module   -> 0 klaidų, 1 įspėjimas (komponento kūno nėra — LL-61)
+check_language.check_module     -> 0 radinių
+```
+
+Pirmoji versija davė du TIKRUS radinius, abu pataisyti, ne apeiti: `why` 11 žodžių („Tekste yra dviratis ir treniruotė, o amžiaus nėra.“) ir antras tos pačios užduoties `why`. Modelis suklijuotu sakiniu buvo 16 žodžių — tas sakinys buvo performuluotas į tris trumpesnius, o ne apeitas.
+
+Skaičiuotuvas `scripts/probe_kas_parasyta.py` lūkesčiai (juodraščio versija, 9 lūkesčiai): 4 klausimai (2 kontroliniai, 2 neigiami), 3 kortelės; būsenos be kortelės `kada=atsako, vardas=nesako, metai=nesako, nosis=atsako`; po `vardas` — `vardas=atsako`; po `amzius` — `metai=atsako`; po `spalva` — niekas nepasikeičia. Problemų 0. **Neigiamos kontrolės (4/4 raudonos):** vardas įrašytas į antrą sakinį → „kortelė spalva: „vardu“ vis dėlto yra line:l2 — „neatsako“ netiesa“ ir du `control` lūkesčiai; dvi kortelės atsako į tą patį klausimą → „klausimas vardas: atsakančių kortelių 2, o turi būti lygiai 1“; frazė dviejuose tekstuose → „atsakymo šaltinis dviprasmis“; visi klausimai kontroliniai → „visi klausimai atsakomi jau be kortelės — modelis neturi ką parodyti“.
+
+**Svarbiausias šio paleidimo matavimas.** Su tuo pačiu defektu (vardas įrašytas į bazinį tekstą, o modelis vis dar teigia „nesako“) **tikri vartai lieka žali**: `validate_content` → 0 klaidų, `check_language` → 0 radinių. Tai reiškia, kad modelio teiginys apie visumą neturi nė vieno varto — tą mato tik skaičiuotuvas. Ši pamoka įrašyta kaip LL-272.
+
 ## Šaltiniai
 
 - Oficiali programa: `research/wiki/curriculum/`

@@ -932,6 +932,14 @@
           "file": "grade-01/daile/04-deme-ir-fonas.json",
           "minutes": 9,
           "sim": "deme-ir-fonas"
+        },
+        {
+          "id": "05-rasta-kuria-zingsnis",
+          "title": "Dailė: raštas iš žingsnio",
+          "subtitle": "Raštą kuria tolygus žingsnis, o motyvai gali būti skirtingi",
+          "file": "grade-01/daile/05-rasta-kuria-zingsnis.json",
+          "minutes": 9,
+          "sim": "rasto-zingsnis"
         }
       ]
     }

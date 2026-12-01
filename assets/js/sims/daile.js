@@ -1203,9 +1203,369 @@ const demeIrFonas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Raštas iš žingsnio (1 klasės dailė)                                 */
+/*                                                                    */
+/* Modelis: juostoje guli KETURI skirtingi motyvai, o vaikas keičia    */
+/* TIK jų žingsnį. Todėl pamatoma, kad juostą laiko atstumas, o ne     */
+/* motyvo grožis ar vienodumas: keturi skirtingi motyvai tolygiu       */
+/* žingsniu skaitosi kaip vienas raštas, o tas pats rinkinys su        */
+/* pastumtu motyvu subyra.                                            */
+/*                                                                    */
+/* Sprendimas „raštas / subyra“ NĖRA įrašytas kode: jis apskaičiuoja-  */
+/* mas iš tikrų tarpų tarp nupieštų motyvų (LL-17 — sąlyga skaitoma iš */
+/* tos pačios būsenos, kuri matoma ekrane). Todėl ir ateities redakci- */
+/* ja, pakeitusi motyvų vietas, negalės palikti žalio teiginio apie     */
+/* būseną, kurios nebėra.                                             */
+/*                                                                    */
+/* Klaidinga nuostata turi priešingą pavyzdį tame pačiame modelyje     */
+/* (LL-28): perjungus „Vienodi motyvai“ atstumai NEPASIKeičia — taigi   */
+/* vienodumas nebuvo priežastis, dėl kurios juosta skaitėsi.            */
+/* ------------------------------------------------------------------ */
+
+const RZ_PAPER = { x: 12, y: 40, w: 304, h: 132 };
+const RZ_CY = 106;
+/* Žymeklis brėžiamas JUOSTOS viduje, po motyvais (150), o ne virš jos:
+   virš juostos kabantis brūkšnelis atrodė kaip atskira legenda ir vertė
+   vaiką spėti, ką jis žymi. Po motyvais jis skaitosi kaip to paties
+   piešinio dalis (LL-13 — iliustracija, ne dekoracija). */
+const RZ_GAP_Y = 150;
+/* Trys juostos būsenos, surištos su `sim.config.steps[]` ID, o NE su eilės
+   numeriu: jei JSON'e žingsniai bus perstatyti, geometrija vis tiek liks
+   prie savo vardo (LL-33 — paaiškinimas negali likti pririštas prie pirmo
+   pavyzdžio). `null` — motyvo toje vietoje nėra.
+   Tarpai: 72/72/72 · 72/40/104 · 72/144. */
+const RZ_PLACE = {
+  tolygus: [48, 120, 192, 264],
+  perstumtas: [48, 120, 160, 264],
+  tarpas: [48, 120, null, 264],
+};
+
+/** Motyvo piešinys. Forma (ne spalva) skiria motyvus, o mastelis parinktas
+ *  taip, kad VISI keturi užimtų panašų plotį (~26 px). Tai ne puošmena:
+ *  jei paukštis būtų dvigubai platesnis už lapą, tuščia vieta tarp jų
+ *  atrodytų mažesnė, nors centrų atstumas lygus — ir paveikslas prieštarautų
+ *  sakiniui „tarpai vienodi“ (LL-13, LL-33).
+ */
+function rzMotif(shape, cx, cy) {
+  if (shape === "lapas") return art.leaf(cx - 12.3, cy, 12, 1, false, "#4c9a45");
+  if (shape === "paukštis") return art.bird(cx, cy + 7, 0.47);
+  if (shape === "drugelis") return art.butterfly(cx, cy, 0.37);
+  return art.flower(cx, cy, 1.1);
+}
+
+/* Žingsnio matuoklis: brūkšnelis nuo vieno motyvo centro iki kito, juostos
+   apačioje. Motyvų neuždengia ir nuo jų neatsiskiria (LL-24, LL-13). Vienodo
+   ilgio brūkšneliai ir yra tai, ką vaikas palygina be skaičių. */
+function rzBrackets(xs) {
+  const y = RZ_GAP_Y;
+  return xs.slice(1).map((x, i) => {
+    const a = xs[i];
+    const b = x;
+    return `<g class="rz-gap" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85">`
+      + `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}"/>`
+      + `<line x1="${a}" y1="${y - 6}" x2="${a}" y2="${y + 6}"/>`
+      + `<line x1="${b}" y1="${y - 6}" x2="${b}" y2="${y + 6}"/></g>`;
+  }).join("");
+}
+
+const rastoZingsnis = {
+  mount({ stage, controls, api, config = {} }) {
+    const SENT = config.sentences || {};
+    const NOTES = config.notes || {};
+    const MOTIFS = Array.isArray(config.motifs) ? config.motifs.filter((m) => m && m.id) : [];
+    const STEPS = Array.isArray(config.steps) ? config.steps.filter((s) => s && s.id) : [];
+    const SETS = Array.isArray(config.sets) ? config.sets.filter((s) => s && s.id) : [];
+    const GUESS = Array.isArray(config.guess) ? config.guess.filter((g) => g && g.id && g.label) : [];
+    const TRUTH = String(config.truth || "").trim();
+
+    if (!MOTIFS.length || !STEPS.length || !SETS.length) {
+      stage.innerHTML = `<p class="strand-meta">Juosta dar nesukonfigūruota.</p>`;
+      return () => {};
+    }
+
+    const startStep = (STEPS.find((s) => s.id === config.start) || STEPS[0]).id;
+
+    let guess = "";          // "" | spėjimo id — kol tuščias, žingsnis nekeičiamas
+    /* `step` ir `set` laiko ID, ne eilės numerį: jei modulio JSON'e
+       žingsniai bus perstatyti, geometrija ir sakiniai liks prie savo
+       vardo, o ne prie pirmos eilutės (LL-33). */
+    let step = startStep;
+    let set = SETS[0].id;
+    /* „Ar vaikas kada nors matė, kaip juosta subyra“ — SĄMONINGAI praeitis,
+       ir tik ji. Pavadinimas sako, kad tai istorija, o ne dabartis (LL-17):
+       dabartinė būsena tikrinama atskirai, iš nupieštų tarpų. Be šios
+       vėliavėlės vaikas, įsitikinęs „raštas = vienodi motyvai“, galėtų
+       laimėti nueidamas vienodi → skirtingi ir nė karto nepamatęs
+       prieštaraujančio pavyzdžio (LL-28). */
+    let everSawBroken = false;
+    let reported = false;
+    let said = "";
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.5rem;justify-items:center;width:100%;min-width:0">
+        <svg id="rz-scene" viewBox="0 0 328 200" width="100%" role="img"
+             style="display:block;max-width:328px;height:auto" aria-label=""></svg>
+        <p style="margin:0;font-size:var(--fs-s);font-weight:800;color:var(--ink-soft);text-align:center">${config.legend || ""}</p>
+      </div>`;
+
+    const scene = stage.querySelector("#rz-scene");
+
+    let stepBtns = [];
+    let setBtns = [];
+
+    /* Valdikliai perstatomi po „Iš naujo“: spėjimo mygtukai grąžinami į
+       vietą, o ne tik atlaisvinami. `hidden` nenaudojamas — `.btn` turi
+       autorinę `display`, kuri naršyklės `[hidden]` nuslopina (LL-32). */
+    function buildControls() {
+      controls.innerHTML = `
+        <div id="rz-guess" role="group" aria-label="${SENT.guessGroup || "Spėk"}"
+             style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+          ${GUESS.map((g) => `
+            <button class="btn secondary" type="button" data-guess="${g.id}" aria-pressed="false"
+              style="min-width:min(9.5rem,100%);min-height:48px;font-size:var(--fs-s);line-height:1.2">${g.label}</button>`).join("")}
+        </div>
+        <div role="group" aria-label="${SENT.stepGroup || "Žingsnis"}"
+             style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+          ${STEPS.map((s) => `
+            <button class="btn secondary" type="button" data-step="${s.id}" aria-pressed="false"
+              style="min-width:min(9rem,100%);min-height:48px;font-size:var(--fs-s);line-height:1.2">${s.label}</button>`).join("")}
+        </div>
+        <div role="group" aria-label="${SENT.setGroup || "Motyvai"}"
+             style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+          ${SETS.map((s) => `
+            <button class="btn secondary" type="button" data-set="${s.id}" aria-pressed="false"
+              style="min-width:min(9rem,100%);min-height:48px;font-size:var(--fs-s);line-height:1.2">${s.label}</button>`).join("")}
+        </div>
+        <button class="btn secondary" type="button" id="rz-reset"
+          style="min-width:7rem;min-height:48px;font-size:var(--fs-s)">${SENT.reset || "Iš naujo"}</button>`;
+      stepBtns = Array.from(controls.querySelectorAll("[data-step]"));
+      setBtns = Array.from(controls.querySelectorAll("[data-set]"));
+    }
+
+    const placed = () => (RZ_PLACE[step] || RZ_PLACE[STEPS[0].id] || [])
+      .map((x, i) => (typeof x === "number" && MOTIFS[i] ? { x, i } : null))
+      .filter(Boolean);
+    const gapsOf = (list) => list.slice(1).map((p, k) => p.x - list[k].x);
+    /* Tolygus žingsnis — visi tarpai vienodi. Skaičiuojama iš piešinyje
+       naudojamų koordinačių, o ne iš mygtuko, kurį vaikas paspaudė. */
+    const isEven = (gaps) => gaps.length > 0 && gaps.every((g) => Math.abs(g - gaps[0]) < 0.51);
+
+    function sceneLabel(even) {
+      /* Vardai imami iš TŲ motyvų, kurie tikrai nupiešti: būsenoje
+         „Vienas išimtas“ trečias motyvas yra drugelis, o ne paukštis —
+         jei vardai būtų imami iš eilės, ekrano skaitytuvas pasakytų
+         paveikslą, kurio juostoje nėra (LL-03, LL-34). „Vienodi motyvai“
+         atpažįstami iš to, kad tas pats vardas kartojasi, o ne iš atskiro
+         sakinio — todėl nereikia nė vieno naujo teksto. */
+      const list = placed();
+      const names = list
+        .map(({ i }) => (MOTIFS[set === SETS[0].id ? i : 0].label || "").toLowerCase())
+        .join(", ");
+      const verdict = even ? SENT.rastas : SENT.suyra;
+      return `${names}. ${verdict}`;
+    }
+
+    function render() {
+      const list = placed();
+      const gaps = gapsOf(list);
+      const even = isEven(gaps);
+      scene.innerHTML = art.strip("popierius", RZ_PAPER.x, RZ_PAPER.y, RZ_PAPER.w, RZ_PAPER.h)
+        + list.map(({ x, i }) => {
+          /* „Vienodi motyvai“ — ta pati forma visose vietose; kuri forma,
+             sprendžia `motifs[0]`, o ne atskira kodo konstanta. */
+          const shape = set === SETS[0].id ? MOTIFS[i].shape : MOTIFS[0].shape;
+          return `<g class="rz-motif" data-cx="${x}">${rzMotif(shape, x, RZ_CY)}</g>`;
+        }).join("")
+        + rzBrackets(list.map((p) => p.x));
+      /* Motyvo rašalas dažnai ne centre savo brėžinio langelio (gėlės
+         žiedas platesnis į dešinę, paukščio uodega — į kairę). Todėl
+         paveikslas centruojamas pagal IŠMATUOTĄ rašalo centrą, o ne pagal
+         tą `x`, kuriuo buvo iškviesta. Be šio žingsnio sakinys „tarpai
+         vienodi“ būtų teisingas apie centrus ir neteisingas apie tai, ką
+         vaikas mato (matuota: tarpai 44,1 / 46,5 / 45,9 px) — tai ta pati
+         šeima, kaip LL-13 (iliustracija turi sutarti su užrašu), bet
+         pjūvis kitas: sutaria paveikslo TURINYS, o nesutaria MATAS. */
+      scene.querySelectorAll("g.rz-motif").forEach((g) => {
+        const box = g.getBBox();
+        const shift = Number(g.dataset.cx) - (box.x + box.width / 2);
+        g.setAttribute("transform", `translate(${shift.toFixed(2)} 0)`);
+      });
+      scene.setAttribute("aria-label", sceneLabel(even));
+      return even;
+    }
+
+    function renderBlank() {
+      scene.innerHTML = art.strip("popierius", RZ_PAPER.x, RZ_PAPER.y, RZ_PAPER.w, RZ_PAPER.h);
+      scene.setAttribute("aria-label", SENT.empty || "");
+    }
+
+    function say(text) {
+      if (!text || text === said) return;
+      said = text;
+      api.speak(text, { rate: 0.95 });
+    }
+
+    function paintPressed() {
+      stepBtns.forEach((b) => {
+        const on = b.dataset.step === step;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+      });
+      setBtns.forEach((b) => {
+        const on = b.dataset.set === set;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+      });
+    }
+
+    function showGuessChip() {
+      const group = controls.querySelector("#rz-guess");
+      const picked = GUESS.find((g) => g.id === guess);
+      if (!group || !picked) return;
+      const chip = document.createElement("p");
+      chip.id = "rz-picked";
+      chip.style.cssText = "margin:0;font-size:var(--fs-s);font-weight:800;color:var(--ink-soft);text-align:center";
+      chip.textContent = `${SENT.guessGroup || "Spėjimas"}: ${picked.label}`;
+      group.replaceWith(chip);
+    }
+
+    /* Spėjimas yra SĄLYGA, o ne pasirinkimas (LL-110): kol jo nėra, nei
+       žingsnis, nei motyvai nekeičiami — ir tai pasakoma, o ne tylima.
+       Fokusas perkeliamas į spėjimo mygtukus (LL-04). */
+    function lockedNote() {
+      api.readout(SENT.locked || "");
+      api.note(NOTES.guess || "");
+      say(SENT.locked || "");
+      const first = controls.querySelector("[data-guess]");
+      if (first) first.focus();
+    }
+
+    function checkDone() {
+      if (reported || !guess || !everSawBroken) return;
+      /* Tikroji sąlyga — DABARTINĖ būsena: motyvai skirtingi ir tarpai
+         vienodi. Praeities vėliavėlė (`everSawBroken`) tik įrodo, kad vaikas
+         matė ir priešingą atvejį, todėl yra su kuo palyginti (LL-17). */
+      if (set !== SETS[0].id) return;
+      if (!isEven(gapsOf(placed()))) return;
+      reported = true;
+      /* Readout papildomas atradimu, o `note` NEKARTOJA to paties sakinio:
+         po paaiškinimo eina tai, ką vaikas gali daryti toliau (T2.3 trečias
+         žingsnis — „ką daryti toliau“). Dvigubas tekstas dviejuose
+         kanaluose atrodo kaip viena mintis, pasakyta du kartus, ir vaikas
+         nustoja skirti, kuris kanalas ką sako. */
+      api.readout(`${SENT.rastas} ${SENT.done || ""}`.trim());
+      api.note(SENT.doneNext || SENT.done || "");
+      say(SENT.done || "");
+      api.progress({ correct: true });
+    }
+
+    function chooseGuess(id) {
+      if (guess) return;
+      guess = id;
+      showGuessChip();
+      const even = render();
+      paintPressed();
+      const line = id === TRUTH ? SENT.guessRight : SENT.guessWrong;
+      api.readout(line);
+      api.note(NOTES.after || "");
+      say(line);
+      if (!even) everSawBroken = true;
+      if (stepBtns[0]) stepBtns[0].focus();
+    }
+
+    function chooseStep(id) {
+      if (!guess) { lockedNote(); return; }
+      if (!STEPS.some((s) => s.id === id)) return;
+      if (id === step) { api.note(SENT.same || ""); return; }
+      step = id;
+      const even = render();
+      paintPressed();
+      /* Sakinys įvardija POKYTĮ (kas nutiko tarpams), o po jo ateina tai,
+         ką juosta dabar daro. Be pirmos dalies du skirtingi veiksmai
+         („pastumtas“ ir „išimtas“) skambėtų kaip vienas sakinys, ir vaikas
+         negirdėtų, ką jis pats pakeitė (T5.1 — grįžtamasis ryšys apie
+         veiksmą). */
+      const changed = SENT[`${id}Line`] || "";
+      const line = `${changed} ${even ? SENT.rastas : SENT.suyra}`.trim();
+      api.readout(line);
+      api.note(NOTES[id] || "");
+      say(line);
+      if (!even) everSawBroken = true;
+      checkDone();
+    }
+
+    function chooseSet(id) {
+      if (!guess) { lockedNote(); return; }
+      if (id === set) { api.note(SENT.sameSet || ""); return; }
+      set = id;
+      const even = render();
+      paintPressed();
+      /* Sakinys įvardija TIK tai, kas pasikeitė (motyvai), o tarpų
+         sprendimas pridedamas toks, koks jis dabar yra. Būtent todėl
+         vaikas mato, kad vienodumas nieko nepakeitė. */
+      const which = id === SETS[0].id ? SENT.skirtingi : SENT.vienodi;
+      const line = `${which || ""} ${even ? SENT.rastas : SENT.suyra}`.trim();
+      api.readout(line);
+      api.note(NOTES.setChanged || "");
+      say(line);
+      checkDone();
+    }
+
+    function reset() {
+      guess = "";
+      step = startStep;
+      set = SETS[0].id;
+      everSawBroken = false;
+      reported = false;
+      said = "";
+      buildControls();
+      renderBlank();
+      paintPressed();
+      const first = controls.querySelector("[data-guess]");
+      api.readout(SENT.start || "");
+      api.note(NOTES.guess || "");
+      say(SENT.start || "");
+      if (first) first.focus();
+    }
+
+    controls.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-guess]");
+      const s = e.target.closest("[data-step]");
+      const m = e.target.closest("[data-set]");
+      if (g) { chooseGuess(g.dataset.guess); return; }
+      if (s) { chooseStep(s.dataset.step); return; }
+      if (m) { chooseSet(m.dataset.set); return; }
+      if (e.target.closest("#rz-reset")) reset();
+    });
+
+    controls.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const active = document.activeElement;
+      const inSteps = stepBtns.indexOf(active);
+      const inSets = setBtns.indexOf(active);
+      const list = inSteps >= 0 ? stepBtns : inSets >= 0 ? setBtns : null;
+      const from = inSteps >= 0 ? inSteps : inSets;
+      if (!list) return;
+      e.preventDefault();
+      list[(from + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length].focus();
+    });
+
+    buildControls();
+    renderBlank();
+    paintPressed();
+    api.readout(SENT.start || "");
+    api.note(NOTES.guess || "");
+    say(SENT.start || "");
+
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "deme-ir-spalvos": demeIrSpalvos,
   "linijos-storis": linijosStoris,
   "raide-is-daliu": raideIsDaliu,
   "deme-ir-fonas": demeIrFonas,
+  "rasto-zingsnis": rastoZingsnis,
 };

@@ -1039,6 +1039,10 @@
   "n": "n/1bf21b92f902e136-f5b3f3be.mp3",
   "s": "s/1bf21b92f902e136-cd3acac4.mp3"
  },
+ "Bus raštas": {
+  "n": "n/bfc211e842f1bdaf-fa82b4cc.mp3",
+  "s": "s/bfc211e842f1bdaf-35f79980.mp3"
+ },
  "Butelis": {
   "n": "n/a882a17d10ebf195-b455bf5f.mp3",
   "s": "s/a882a17d10ebf195-8bd6a260.mp3"
@@ -1138,6 +1142,10 @@
  "Dabar spausk „Rodyk rytą“.": {
   "n": "n/884b4c7076e26aba-f5aa5a91.mp3",
   "s": "s/884b4c7076e26aba-2176801a.mp3"
+ },
+ "Dabar visi motyvai vienodi.": {
+  "n": "n/f7c1384908ac4740-c32ac608.mp3",
+  "s": "s/f7c1384908ac4740-88d190c5.mp3"
  },
  "Daigas": {
   "n": "n/e9ebf47dd9afa46f-0377d56d.mp3",
@@ -1382,6 +1390,10 @@
  "Diena 9": {
   "n": "n/9857ee5f9d20326c-986364ea.mp3",
   "s": "s/9857ee5f9d20326c-11bba99c.mp3"
+ },
+ "Drugelis": {
+  "n": "n/a21d0461d5fe2170-7ef1f90f.mp3",
+  "s": "s/a21d0461d5fe2170-ac709bb6.mp3"
  },
  "Du jungikliai, viena lempa ir kortelė.": {
   "n": "n/0a4141edba1b52f0-a55a4ff3.mp3",
@@ -1866,6 +1878,10 @@
  "Jungiklis liko nuspaustas. Šviesa dega toliau.": {
   "n": "n/f1f4516e7e26cf7b-bca12ddc.mp3",
   "s": "s/f1f4516e7e26cf7b-f549127c.mp3"
+ },
+ "Juosta dar tuščia. Pirma spėk.": {
+  "n": "n/c0ac2ac8f84df8ac-3d91dea3.mp3",
+  "s": "s/c0ac2ac8f84df8ac-2a5d3afe.mp3"
  },
  "Juosta pilna. Šį garsą gali tempti.": {
   "n": "n/860d84e6e8b491e5-906f8e15.mp3",
@@ -2903,6 +2919,14 @@
   "n": "n/8049a7991ecef952-53cd647e.mp3",
   "s": "s/8049a7991ecef952-c148f242.mp3"
  },
+ "Motyvai": {
+  "n": "n/aa867b5c830d4634-ba1698b5.mp3",
+  "s": "s/aa867b5c830d4634-5d414ab9.mp3"
+ },
+ "Motyvai vėl skirtingi: gėlė, lapas, paukštis, drugelis.": {
+  "n": "n/be0d5dbf128f9b00-cdfc1fa0.mp3",
+  "s": "s/be0d5dbf128f9b00-28ceef29.mp3"
+ },
  "Močiutė atpažįstama iš ryšio, o ne iš plaukų.": {
   "n": "n/2eeef62caabfcd5d-c1838a8b.mp3",
   "s": "s/2eeef62caabfcd5d-e115c8f2.mp3"
@@ -2966,6 +2990,10 @@
  "Ne šitaip. Pagalvok, kas šiam gyvūnui duoda maistą.": {
   "n": "n/beb4970f59e8dc3c-a6653abf.mp3",
   "s": "s/beb4970f59e8dc3c-5b3fa734.mp3"
+ },
+ "Nebus rašto": {
+  "n": "n/cde0b14c955794d4-4d5f9cc3.mp3",
+  "s": "s/cde0b14c955794d4-8d8f6b85.mp3"
  },
  "Nepažymėjai nė vieno daikto.": {
   "n": "n/163cf2eac22f1bab-6cc5f5b0.mp3",
@@ -3118,6 +3146,10 @@
  "Pabandyk ir kitą vietą.": {
   "n": "n/755781779155b4c7-d78eab3a.mp3",
   "s": "s/755781779155b4c7-7cfbb64f.mp3"
+ },
+ "Pabandyk išimti vieną motyvą ir pažiūrėk į tarpus.": {
+  "n": "n/03f9894f099d1310-0637345a.mp3",
+  "s": "s/03f9894f099d1310-b2273120.mp3"
  },
  "Pabandyk kitą vaiką.": {
   "n": "n/824c24dca2e1a564-25aa0d24.mp3",
@@ -3326,6 +3358,14 @@
  "Paspausk „Žiema“ ir pažiūrėk, kas pasikeis.": {
   "n": "n/f15934ed90402479-a2480633.mp3",
   "s": "s/f15934ed90402479-7c530199.mp3"
+ },
+ "Pats atradai: raštą laiko tolygus žingsnis.": {
+  "n": "n/2730b70b1d182bbb-1675857d.mp3",
+  "s": "s/2730b70b1d182bbb-d1999c9b.mp3"
+ },
+ "Paukštis": {
+  "n": "n/cc6e30f922c1c0fa-37361acd.mp3",
+  "s": "s/cc6e30f922c1c0fa-901518fa.mp3"
  },
  "Paukščiai": {
   "n": "n/162823dad7e1d13f-50a376d7.mp3",
@@ -3647,6 +3687,10 @@
   "n": "n/99bab1d18f71938b-bf127f46.mp3",
   "s": "s/99bab1d18f71938b-20a6908b.mp3"
  },
+ "Pirma spėk. Tada keisk žingsnį.": {
+  "n": "n/9b76d5fdcb61660c-a3b0b49f.mp3",
+  "s": "s/9b76d5fdcb61660c-62f85cd7.mp3"
+ },
  "Pirma spėk. Tada rinkis klausimą.": {
   "n": "n/58af89ab25a878c7-ee802349.mp3",
   "s": "s/58af89ab25a878c7-1949a00c.mp3"
@@ -3658,6 +3702,10 @@
  "Pirma spėk: ar geltonas trikampis bus kartu su raudonu?": {
   "n": "n/d4d9e4beff8ef53f-86713b08.mp3",
   "s": "s/d4d9e4beff8ef53f-09ca5774.mp3"
+ },
+ "Pirma spėk: ar skirtingi motyvai vienodu žingsniu sudarys raštą?": {
+  "n": "n/b816c0c230daf71e-c30d4f25.mp3",
+  "s": "s/b816c0c230daf71e-bc59301a.mp3"
  },
  "Pirma sudėk raidę, tada ją puošk.": {
   "n": "n/1920c09d6c2ad121-c8ec22b1.mp3",
@@ -4307,6 +4355,10 @@
   "n": "n/f3111ced0efc488e-20600217.mp3",
   "s": "s/f3111ced0efc488e-40cc4e29.mp3"
  },
+ "Skirtingi motyvai": {
+  "n": "n/6424c01af97e5639-d1e1f40d.mp3",
+  "s": "s/6424c01af97e5639-44275368.mp3"
+ },
  "Skirtumą rodo vaikai be porų. Jų du.": {
   "n": "n/46268b1d5751e92d-11961488.mp3",
   "s": "s/46268b1d5751e92d-8730ff8a.mp3"
@@ -4442,6 +4494,10 @@
  "Spėjai šešis. Šeši yra visi vaikai, o ne skirtumas.": {
   "n": "n/18b085ee6ad1a480-07e3fec3.mp3",
   "s": "s/18b085ee6ad1a480-d8289b99.mp3"
+ },
+ "Spėjai, kad rašto nebus. Pažiūrėk į tarpus: jie vienodi.": {
+  "n": "n/b48d97190165501e-22b533a6.mp3",
+  "s": "s/b48d97190165501e-a3bd105e.mp3"
  },
  "Spėjai. Dabar spausk Žemyn.": {
   "n": "n/85a21a4e577216e8-d185d6bc.mp3",
@@ -4739,6 +4795,10 @@
   "n": "n/ba8cb74f673436c8-53fc588c.mp3",
   "s": "s/ba8cb74f673436c8-5c89699d.mp3"
  },
+ "Taip ir yra: tarpai vienodi, tad juosta jau raštas.": {
+  "n": "n/f025b2d3d3488fc2-1e9246b3.mp3",
+  "s": "s/f025b2d3d3488fc2-c2e971ad.mp3"
+ },
  "Taip pat ne vienas langelis. Dabar pridėk raidę.": {
   "n": "n/b25f7c90a96e3c04-e7eda441.mp3",
   "s": "s/b25f7c90a96e3c04-ea201f1b.mp3"
@@ -4791,6 +4851,14 @@
   "n": "n/c095a5efbdb25987-f3759fe9.mp3",
   "s": "s/c095a5efbdb25987-432ddd29.mp3"
  },
+ "Tarpai nevienodi, tad juosta subyra į atskirus paveikslus.": {
+  "n": "n/d2091b098fdf055f-3330a34c.mp3",
+  "s": "s/d2091b098fdf055f-47cfe886.mp3"
+ },
+ "Tarpai vienodi, tad juosta skaitosi kaip raštas.": {
+  "n": "n/a9d0a06f906802c2-7db5b825.mp3",
+  "s": "s/a9d0a06f906802c2-c7ee6902.mp3"
+ },
  "Tas pats daiktas, trys veiksmai. Ar garsas bus vienodas?": {
   "n": "n/54ea77be9729d3b6-101db9da.mp3",
   "s": "s/54ea77be9729d3b6-63c0315c.mp3"
@@ -4810,6 +4878,10 @@
  "Tas pats vaikas, ta pati vieta.": {
   "n": "n/eef975578b01cddd-169acc39.mp3",
   "s": "s/eef975578b01cddd-935f0df5.mp3"
+ },
+ "Tavo spėjimas": {
+  "n": "n/23031df5276b5de6-411c940f.mp3",
+  "s": "s/23031df5276b5de6-c59e5864.mp3"
  },
  "Tavo taisyklė kartoja tris grupes.": {
   "n": "n/f0a180c64eb22ebe-ba06fa48.mp3",
@@ -4894,6 +4966,10 @@
  "Tolygiai. Ši melodija žygiuoja kaip maršas.": {
   "n": "n/5a881f15d18746c1-c9b28440.mp3",
   "s": "s/5a881f15d18746c1-64238965.mp3"
+ },
+ "Tolygus žingsnis": {
+  "n": "n/78f912a152c2c815-ec1fe0a3.mp3",
+  "s": "s/78f912a152c2c815-d3b2fa6e.mp3"
  },
  "Tomas": {
   "n": "n/86c496b088a575d6-c0860daf.mp3",
@@ -5439,6 +5515,10 @@
   "n": "n/6c9af7476a67ef8e-d77aaffc.mp3",
   "s": "s/6c9af7476a67ef8e-9cef0004.mp3"
  },
+ "Vienas išimtas": {
+  "n": "n/dd8a280108a7c5ae-930907b3.mp3",
+  "s": "s/dd8a280108a7c5ae-b7b196ae.mp3"
+ },
  "Vienas kamienas, todėl medis.": {
   "n": "n/330d940dd22db73f-8d103bf3.mp3",
   "s": "s/330d940dd22db73f-bd8be029.mp3"
@@ -5454,6 +5534,10 @@
  "Vienas lapas. Perlenk jį pusiau.": {
   "n": "n/137124f99ec1f1ba-f47056df.mp3",
   "s": "s/137124f99ec1f1ba-edabb656.mp3"
+ },
+ "Vienas pastumtas": {
+  "n": "n/e83f5c91ec9b5cba-1e1805cb.mp3",
+  "s": "s/e83f5c91ec9b5cba-32062518.mp3"
  },
  "Vienas petys laiko visą kuprinės svorį.": {
   "n": "n/ee6c6227d0f68c5e-eca930d9.mp3",
@@ -5471,6 +5555,14 @@
   "n": "n/4ff50897e38bbad7-0f09fcdc.mp3",
   "s": "s/4ff50897e38bbad7-932166e7.mp3"
  },
+ "Vienas tarpas dvigubai ilgesnis.": {
+  "n": "n/600a5ec068c57b0c-9e517208.mp3",
+  "s": "s/600a5ec068c57b0c-90131063.mp3"
+ },
+ "Vienas tarpas trumpesnis.": {
+  "n": "n/d5a84d2f142b32d2-2bd6e135.mp3",
+  "s": "s/d5a84d2f142b32d2-90a3717c.mp3"
+ },
  "Vienas trintukas": {
   "n": "n/99f866719c8f932d-00938715.mp3",
   "s": "s/99f866719c8f932d-4bd92e02.mp3"
@@ -5482,6 +5574,10 @@
  "Vieno kamuoliuko eilėje nebėra. Skaičiuok likusius.": {
   "n": "n/67e4d0469276c3b4-9b724c52.mp3",
   "s": "s/67e4d0469276c3b4-a19467bc.mp3"
+ },
+ "Vienodi motyvai": {
+  "n": "n/ca1b5d39cabb97e4-3863e50e.mp3",
+  "s": "s/ca1b5d39cabb97e4-2335670c.mp3"
  },
  "Viršutinis laidas yra. Apatinio nėra, todėl kelias neužsidaro.": {
   "n": "n/4523bd23cb838fb1-fe805551.mp3",
@@ -6331,6 +6427,10 @@
   "n": "n/a27fc186df0a75d0-57a176db.mp3",
   "s": "s/a27fc186df0a75d0-298e99d5.mp3"
  },
+ "Šie motyvai jau rodomi.": {
+  "n": "n/43c17229ddee189e-c9d985fd.mp3",
+  "s": "s/43c17229ddee189e-5f5bfbcd.mp3"
+ },
  "Šilta, daug lapų, obuoliai noksta, bitės dūzgia.": {
   "n": "n/d37d19f4b16ea501-556a5c3f.mp3",
   "s": "s/d37d19f4b16ea501-3edceabe.mp3"
@@ -6370,6 +6470,10 @@
  "Šis luitas jau pasirinktas. Spausk jį.": {
   "n": "n/38871743d519d3ba-fb5e2810.mp3",
   "s": "s/38871743d519d3ba-13531bea.mp3"
+ },
+ "Šis pasirinkimas jau įjungtas.": {
+  "n": "n/6ae01ebeaa6aa64d-d63d53bf.mp3",
+  "s": "s/6ae01ebeaa6aa64d-3c030ca4.mp3"
  },
  "Šis požymis jau parodytas. Rinkis kitą.": {
   "n": "n/da3e0402a231c340-f4d28b6f.mp3",
@@ -6511,9 +6615,17 @@
   "n": "n/ddf119334452b7c6-973e39a3.mp3",
   "s": "s/ddf119334452b7c6-8531271a.mp3"
  },
+ "Žingsnis": {
+  "n": "n/3eda86903360c616-939699e3.mp3",
+  "s": "s/3eda86903360c616-83106faf.mp3"
+ },
  "Žingsnis atšauktas. Daiktas vėl ant lentynos.": {
   "n": "n/f80162ef0057fe10-dd6f58d7.mp3",
   "s": "s/f80162ef0057fe10-c832d410.mp3"
+ },
+ "Žingsnis vėl tolygus.": {
+  "n": "n/4227a03392f48010-38d632ec.mp3",
+  "s": "s/4227a03392f48010-94a34dc7.mp3"
  },
  "Žirklės": {
   "n": "n/29108178601c894d-99c88dea.mp3",

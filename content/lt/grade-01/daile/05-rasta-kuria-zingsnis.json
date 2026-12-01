@@ -1,0 +1,153 @@
+{
+  "id": "05-rasta-kuria-zingsnis",
+  "grade": 1,
+  "strand": "daile",
+  "title": "Dailė: raštas iš žingsnio",
+  "subtitle": "Raštą kuria tolygus žingsnis, o motyvai gali būti skirtingi",
+  "minutes": 9,
+  "outcomes": [
+    "Sudedu juostą ir pasakau, ar ji skaitosi kaip raštas.",
+    "Parodau, kad skirtingi motyvai tolygiu žingsniu sudaro raštą.",
+    "Paaiškinu, kodėl nelygus žingsnis juostą suardo."
+  ],
+  "concept": {
+    "title": "Raštas — tai tolygus žingsnis",
+    "big_idea": "Raštą laiko tolygus žingsnis. Motyvai gali būti visai skirtingi. Juosta vis tiek atrodo kaip vienas raštas.",
+    "steps": [
+      "Ant juostos padėk gėlę, lapą, paukštį ir drugelį.",
+      "Tarpai tarp jų bus vienodi. Juosta atrodys kaip raštas.",
+      "Dabar vieną motyvą pastumk arčiau kito.",
+      "Tarpai pasidarys skirtingi, ir juosta subyra."
+    ],
+    "example": "Tavo megztinio rankogalis: gėlės ir lapai skirtingi, o tarpai vienodi."
+  },
+  "sim": {
+    "component": "rasto-zingsnis",
+    "config": {
+      "start": "tolygus",
+      "legend": "Tarpai tarp motyvų",
+      "guess": [
+        { "id": "taip", "label": "Bus raštas" },
+        { "id": "ne", "label": "Nebus rašto" }
+      ],
+      "truth": "taip",
+      "steps": [
+        { "id": "tolygus", "label": "Tolygus žingsnis" },
+        { "id": "perstumtas", "label": "Vienas pastumtas" },
+        { "id": "tarpas", "label": "Vienas išimtas" }
+      ],
+      "sets": [
+        { "id": "skirtingi", "label": "Skirtingi motyvai" },
+        { "id": "vienodi", "label": "Vienodi motyvai" }
+      ],
+      "motifs": [
+        { "id": "gele", "shape": "žiedas", "label": "Gėlė" },
+        { "id": "lapas", "shape": "lapas", "label": "Lapas" },
+        { "id": "paukstis", "shape": "paukštis", "label": "Paukštis" },
+        { "id": "drugelis", "shape": "drugelis", "label": "Drugelis" }
+      ],
+      "sentences": {
+        "start": "Pirma spėk: ar skirtingi motyvai vienodu žingsniu sudarys raštą?",
+        "empty": "Juosta dar tuščia. Pirma spėk.",
+        "locked": "Pirma spėk. Tada keisk žingsnį.",
+        "guessGroup": "Tavo spėjimas",
+        "stepGroup": "Žingsnis",
+        "setGroup": "Motyvai",
+        "reset": "Iš naujo",
+        "guessRight": "Taip ir yra: tarpai vienodi, tad juosta jau raštas.",
+        "guessWrong": "Spėjai, kad rašto nebus. Pažiūrėk į tarpus: jie vienodi.",
+        "rastas": "Tarpai vienodi, tad juosta skaitosi kaip raštas.",
+        "suyra": "Tarpai nevienodi, tad juosta subyra į atskirus paveikslus.",
+        "skirtingi": "Motyvai vėl skirtingi: gėlė, lapas, paukštis, drugelis.",
+        "vienodi": "Dabar visi motyvai vienodi.",
+        "tolygusLine": "Žingsnis vėl tolygus.",
+        "perstumtasLine": "Vienas tarpas trumpesnis.",
+        "tarpasLine": "Vienas tarpas dvigubai ilgesnis.",
+        "same": "Šis pasirinkimas jau įjungtas.",
+        "sameSet": "Šie motyvai jau rodomi.",
+        "done": "Pats atradai: raštą laiko tolygus žingsnis.",
+        "doneNext": "Pabandyk išimti vieną motyvą ir pažiūrėk į tarpus."
+      },
+      "notes": {
+        "guess": "Pasirink vieną atsakymą.",
+        "after": "Dabar keisk žingsnį ir žiūrėk į tarpus.",
+        "tolygus": "Tarpai vėl lygūs. Palygink juos su ankstesniais.",
+        "perstumtas": "Kuris tarpas pasikeitė?",
+        "tarpas": "Kuris tarpas liko ilgiausias?",
+        "sameSet": "Motyvai tie patys. Pasirink kitus.",
+        "setChanged": "Tarpai liko tokie patys. Žiūrėk į juos."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Ant juostos gėlė, lapas, paukštis ir drugelis. Tarpai vienodi. Ar juosta raštas?",
+      "options": [
+        "Taip, tarpai vienodi",
+        "Ne, motyvai skirtingi",
+        "Ne, motyvų per mažai"
+      ],
+      "answer": 0,
+      "hint": "Žiūrėk ne į paveikslėlius, o į atstumus tarp jų.",
+      "why": "Juostą laiko tolygus žingsnis, o ne vienodi motyvai."
+    },
+    {
+      "q": "Tie patys motyvai, bet vienas pastumtas arčiau kito. Kas pasikeitė?",
+      "options": [
+        "Niekas nepasikeitė",
+        "Paveikslėliai",
+        "Tarpai"
+      ],
+      "answer": 2,
+      "hint": "Palygink, kaip toli stovi pirmas motyvas, o kaip — trečias.",
+      "why": "Motyvai liko tie patys, pasikeitė tik jų žingsnis."
+    },
+    {
+      "q": "Močiutė mezgė šaliką iš vienodų eglučių, vieną paliko toliau. Kaip atrodo šalikas?",
+      "options": [
+        "Vieta su dideliu tarpu išsiskiria",
+        "Kaip vienas raštas",
+        "Eglutės pasidarė skirtingos"
+      ],
+      "answer": 0,
+      "hint": "Kur šalike eglutės būtų toli viena nuo kitos?",
+      "why": "Nelygus žingsnis išskiria vietą, todėl juosta subyra."
+    },
+    {
+      "q": "Vaikas sako, kad juosta ne raštas, nes motyvai skirtingi. Ką jam parodytum?",
+      "options": [
+        "Kad motyvai turi būti vienodi",
+        "Kad tolygus žingsnis jau daro raštą",
+        "Kad reikia daugiau motyvų"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, kas juostoje buvo vienoda, nors motyvai skyrėsi.",
+      "why": "Raštą laiko žingsnis, ne motyvų vienodumas.",
+      "optional": true
+    }
+  ],
+  "reflect": "Ką darytum, kad tavo juosta atrodytų kaip raštas?",
+  "teacher": {
+    "goal": "Atskleisti, kad raštą (ritmą) kuria tolygus motyvų žingsnis, o ne motyvų vienodumas ar grožis.",
+    "prompt": "Kodėl ši juosta atrodo kaip raštas, nors visi motyvai skirtingi?",
+    "offline": "Iškirpkite ilgą popieriaus juostą. Iš spalvoto popieriaus iškirpkite keturis skirtingus motyvus: gėlę, lapą, paukštį ir drugelį. Padėkite juos ant juostos vienodu atstumu ir paklauskite vaiko, ar tai raštas. Paskui vieną motyvą pastumkite arčiau kaimyno ir vėl paklauskite. Trečią kartą pakeiskite motyvus į keturias vienodas gėles, bet atstumą palikite nelygų. Aptarkite, kas kiekvieną kartą laikė juostą kartu: paveikslėliai ar atstumas tarp jų.",
+    "misconceptions": [
+      "„Raštas — tai daug vienodų paveikslėlių.“ Modelis rodo keturis skirtingus motyvus tolygiu žingsniu, ir juosta vis tiek skaitosi kaip raštas.",
+      "„Jei motyvai skirtingi, juosta — ne raštas.“ Tie patys motyvai su nelygiu žingsniu subyra, o grąžinus tolygų žingsnį vėl susijungia.",
+      "„Raštą atpažįstu tik tada, kai motyvai vienodos spalvos.“ Gėlė, lapas, paukštis ir drugelis skiriasi ir forma, ir spalva, o tolygus žingsnis vis tiek laiko juostą kaip vieną raštą."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), dailė, 1–2 klasių reikšminiai žodžiai: „ritmas (pasikartojimas)“, „Kompozicija: simetriška, ornamentinė ir figūrinė, horizontali ir vertikali“.",
+    "Dailės bendroji programa (2022), 1–2 klasė, pasiekimas A3: „Išgauna savitą ritmą ir nuotaiką, horizontaliame ir vertikaliame lape“; B1: „Trumpai paaiškina išmoktas dailės sąvokas, vartoja jas apibūdindamas dailės kūrinius“.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), 1 pavyzdys 1 klasei „Dekoruotos ir erdvinės raidės“: „Kuria savitas pieštas, tapytas ir erdvines raides, ornamentines ir figūrines kompozicijas“.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), 2 pavyzdys 1 klasei „Kaip susikūrė pasaulis“: mokiniai „tyrinėja ir apibūdina skirtingas spalvų ir dėmių sukuriamas nuotaikas, ritmą“.",
+    "Gombrich, E. H. (1979). The Sense of Order: A Study in the Psychology of Decorative Art. Phaidon. — ornamentikoje ritmą kuria pasikartojantis intervalas, o ne atskiro motyvo grožis."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (raštą laiko tolygus žingsnis), o ne ornamentų rūšių apžvalga.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo atpažinti žingsnį naujoje situacijoje (šalikas, kito vaiko nuostata), o ne atkartoti sakinį.",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, modelis nebaudžia ir leidžia bandyti dar kartą; praplėtimo užduotis skirta greitesniems.",
+    "T3.4 — praplėtimas: papildoma užduotis, kurioje reikia atsakyti į kito vaiko klaidingą nuostatą."
+  ]
+}

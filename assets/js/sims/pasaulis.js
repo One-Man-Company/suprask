@@ -4157,8 +4157,10 @@ const traumosPriezastis = {
 
     const state = { causeKey: null, guess: null, walked: null };
     const rows = new Map();          // raktas -> „safe“ | „fall“ (lentelė)
-    let kidX = TP_X0;
-    let animating = false;
+    let kidX = TP_X0;                // PIEŠINYS: kur vaikas nupieštas
+    let kidTarget = TP_X0;           // PIEŠINYS: kur baigsis šis ėjimas
+    let walkKey = null;              // SPRENDIMAS: kuri kliūtis einama
+    let animating = false;           // tik piešinio būsena (ne sprendimo)
     let raf = 0;
     let reported = false;
 
@@ -4274,7 +4276,11 @@ const traumosPriezastis = {
     function sceneLabel() {
       const c = state.causeKey ? causeOf(state.causeKey) : null;
       const what = c ? `Kelyje: ${c.short}.` : "Kelyje nieko nėra.";
-      const end = !state.walked ? "Vaikas dar neėjo."
+      /* Trys būsenos: kol 700 ms judesys eina, vaikas dar NĖRA nei nuėjęs,
+         nei sustojęs. Dviejų būsenų aprašymas šiuo metu būtų neteisingas
+         (LL-25 — žodis turi sutarti su paveikslu). */
+      const moving = raf !== 0 && Math.abs(kidX - kidTarget) > 0.5;
+      const end = !state.walked ? (moving ? "Vaikas eina per koridorių." : "Vaikas dar neėjo.")
         : state.walked.outcome === "safe" ? "Ėjimas baigėsi saugiai." : "Ėjimas nutrūko ties kliūtimi.";
       return `${place}. ${what} ${end}`;
     }
@@ -4286,9 +4292,9 @@ const traumosPriezastis = {
         return `<li style="margin:.1rem 0;overflow-wrap:anywhere">`
           + `<strong>${esc(c.short)}</strong> — ${esc(word)}</li>`;
       }).join("");
-      return `<p style="margin:.4rem 0 .15rem;font-size:.8rem;font-weight:800;text-align:center;
+      return `<p style="margin:.4rem 0 .15rem;font-size:.9rem;font-weight:800;text-align:center;
           color:var(--ink-soft);overflow-wrap:anywhere">${esc(L.foundTitle)} · ${esc(place)}</p>`
-        + (items ? `<ul style="margin:0;padding-left:1.1rem;font-size:.86rem;line-height:1.3">${items}</ul>` : "");
+        + (items ? `<ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.3">${items}</ul>` : "");
     }
 
     function drawScene() {
@@ -4358,49 +4364,77 @@ const traumosPriezastis = {
 
     /* --- veiksmai ---------------------------------------------------- */
 
+    /* Ėjimo PABAIGA — vienintelė vieta, kuri įrašo rezultatą ir pažangą.
+       Kviečiama ir tada, kai animacija baigiasi pati, ir tada, kai vaikas
+       per 700 ms judesį paspaudžia kitą kortelę (`snapWalk()`). Anksčiau
+       trys veiksmai pradėdavo `if (animating || …) return`, tad kortelė
+       atrodė veikianti, o paspaudimas pranykdavo be žodžio (LL-04
+       atvirkštinė pusė): vaikas matydavo PIRMĄJĮ daiktą, nors bakstelėjo
+       antrą. Dabar animacija yra iliustracija, ne vartai. */
+    function finishWalk() {
+      if (!walkKey) return;
+      const key = walkKey;
+      walkKey = null;
+      animating = false;
+      kidX = kidTarget;
+      const outcome = outcomeOf(key);
+      state.walked = { key, outcome };
+      rows.set(key, outcome);
+      /* Sėkmės sąlyga — DABARTINĖ lentelės būsena (visos eilutės), o ne
+         prisiminimas, kad kažkas kadaise buvo įrašyta (LL-17). */
+      if (rows.size >= causes.length && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+      api.speak(outcome === "safe" ? S.safe : S.fall, { rate: 0.92 });
+      render("#tp-again");
+    }
+
+    /* Paspaudimas per judesį paveikslą PASIVEJA, o ne atmeta: judesys
+       nutrumpinamas, rezultatas įrašomas ta pačia tvarka kaip įprastai. */
+    function snapWalk() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      finishWalk();
+    }
+
     function chooseCause(key) {
-      if (animating || !causeOf(key)) return;
-      cancelAnimationFrame(raf);
+      if (!causeOf(key)) return;
+      if (raf) snapWalk();
       state.causeKey = key;
       state.guess = null;
       state.walked = null;
+      walkKey = null;
       kidX = TP_X0;
+      kidTarget = TP_X0;
+      animating = false;
       api.speak(S.guess, { rate: 0.92 });
       render("#tp-guess button");
     }
 
     function chooseGuess(value) {
-      if (animating || !state.causeKey || state.walked) return;
+      if (!state.causeKey) return;
+      /* Spėjimas keičiamas tik tada, kai ėjimas dar neįrašytas. Jei
+         animacija dar ėjo, ji pirmiau užbaigiama — kad rezultatas
+         nepradingtų (LL-17). */
+      if (raf) snapWalk();
+      if (state.walked) return;
       state.guess = value === "yes" ? "yes" : "no";
       render("#tp-walk");
     }
 
     function walk() {
-      if (animating || !state.causeKey || !state.guess || state.walked) return;
+      if (!state.causeKey || !state.guess || state.walked || raf) return;
       const c = causeOf(state.causeKey);
       const outcome = outcomeOf(c.key);
       const target = outcome === "safe" ? TP_XEND : TP_XSTOP;
-
-      const finish = () => {
-        animating = false;
-        kidX = target;
-        state.walked = { key: c.key, outcome };
-        rows.set(c.key, outcome);
-        /* Sėkmės sąlyga — DABARTINĖ lentelės būsena (visos eilutės), o ne
-           prisiminimas, kad kažkas kadaise buvo įrašyta (LL-17). */
-        if (rows.size >= causes.length && !reported) {
-          reported = true;
-          api.progress({ correct: true });
-        }
-        api.speak(outcome === "safe" ? S.safe : S.fall, { rate: 0.92 });
-        render("#tp-again");
-      };
+      walkKey = c.key;
+      kidTarget = target;
 
       const reduce = typeof window.matchMedia === "function"
         && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
         kidX = target;
-        finish();
+        finishWalk();
         return;
       }
 
@@ -4418,18 +4452,22 @@ const traumosPriezastis = {
         kidX = from + (target - from) * k;
         drawScene();
         if (k < 1) { raf = requestAnimationFrame(step); return; }
-        finish();
+        raf = 0;
+        finishWalk();
       };
       raf = requestAnimationFrame(step);
     }
 
     function reset() {
       cancelAnimationFrame(raf);
+      raf = 0;
       animating = false;
+      walkKey = null;
       state.causeKey = null;
       state.guess = null;
       state.walked = null;
       kidX = TP_X0;
+      kidTarget = TP_X0;
       api.speak(S.reset, { rate: 0.92 });
       /* Lentelė sąmoningai NEBEtuštinama (LL-16): „Iš naujo“ atstato sceną,
          o ne ištrina tai, ką vaikas jau sužinojo. */
@@ -4463,7 +4501,7 @@ const traumosPriezastis = {
     });
 
     render();
-    return () => { cancelAnimationFrame(raf); animating = false; };
+    return () => { cancelAnimationFrame(raf); raf = 0; animating = false; walkKey = null; };
   },
 };
 
@@ -4679,9 +4717,9 @@ const traumosApsauga = {
       const done = items.filter((g) => rows.has(g.key));
       const list = done.map((g) => `<li style="margin:.1rem 0;overflow-wrap:anywhere">`
         + `<strong>${esc(g.short)}</strong> — ${esc(rows.get(g.key) ? L.coveredWord : L.openWord)}</li>`).join("");
-      return `<p style="margin:.4rem 0 .15rem;font-size:.8rem;font-weight:800;text-align:center;
+      return `<p style="margin:.4rem 0 .15rem;font-size:.9rem;font-weight:800;text-align:center;
           color:var(--ink-soft);overflow-wrap:anywhere">${esc(L.foundTitle)} · ${esc(act.contactLabel)}</p>`
-        + (list ? `<ul style="margin:0;padding-left:1.1rem;font-size:.86rem;line-height:1.3">${list}</ul>` : "");
+        + (list ? `<ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.3">${list}</ul>` : "");
     }
 
     /* --- būsena ------------------------------------------------------ */
@@ -4736,40 +4774,56 @@ const traumosApsauga = {
 
     /* --- veiksmai ---------------------------------------------------- */
 
+    /* Kritimo PABAIGA — vienintelė vieta, kuri įrašo rezultatą ir pažangą.
+       Kviečiama ir pasibaigus animacijai, ir tada, kai vaikas per 420 ms
+       kritimą paspaudžia kitą kortelę (`snapFall()`). Iki 2026-12-01 (#690)
+       `chooseGear` prasidėdavo `if (state.animating || …) return`, o
+       kortelės likdavo `disabled = false` — valdiklis atrodė veikiantis, o
+       paspaudimas pranykdavo be žodžio (LL-04 atvirkštinė pusė). */
+    function finishFall() {
+      if (!state.gearKey || state.fallen) return;
+      const g = gearOf(state.gearKey);
+      if (!g) return;
+      const covered = coveredBy(g);
+      state.animating = false;
+      state.angle = TA_TILT;
+      state.fallen = true;
+      rows.set(g.key, covered);
+      /* Sėkmės sąlyga — DABARTINĖ lentelės būsena (visos eilutės), o ne
+         prisiminimas, kad kažkas kadaise buvo įrašyta (LL-17). */
+      if (rows.size >= items.length && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+      api.speak(covered ? S.covered : S.uncovered, { rate: 0.92 });
+      render("#ta-again");
+    }
+
+    function snapFall() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      finishFall();
+    }
+
     function chooseGear(key) {
-      if (state.animating || !gearOf(key)) return;
-      cancelAnimationFrame(raf);
+      if (!gearOf(key)) return;
+      /* Paspaudimas per kritimą paveikslą pasiveja, o ne atmetamas:
+         rezultatas įrašomas, tada keičiama vieta. */
+      if (raf) snapFall();
       state.gearKey = key;
       state.fallen = false;
       state.angle = 0;
+      state.animating = false;
       const g = gearOf(key);
       api.speak(notes[g.key], { rate: 0.92 });
       render("#ta-fall");
     }
 
     function fall() {
-      if (state.animating || !state.gearKey || state.fallen) return;
-      const g = gearOf(state.gearKey);
-      const covered = coveredBy(g);
-
-      const finish = () => {
-        state.animating = false;
-        state.angle = TA_TILT;
-        state.fallen = true;
-        rows.set(g.key, covered);
-        /* Sėkmės sąlyga — DABARTINĖ lentelės būsena (visos eilutės), o ne
-           prisiminimas, kad kažkas kadaise buvo įrašyta (LL-17). */
-        if (rows.size >= items.length && !reported) {
-          reported = true;
-          api.progress({ correct: true });
-        }
-        api.speak(covered ? S.covered : S.uncovered, { rate: 0.92 });
-        render("#ta-again");
-      };
+      if (!state.gearKey || state.fallen || raf) return;
 
       const reduce = typeof window.matchMedia === "function"
         && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) { finish(); return; }
+      if (reduce) { state.angle = TA_TILT; finishFall(); return; }
 
       /* Per kadrą keičiamas TIK piešinys: `readout` ir `aria-label`
          atnaujinami po kritimo, kad ekrano skaitytuvas nekalbėtų kiekvieno
@@ -4783,13 +4837,15 @@ const traumosApsauga = {
         state.angle = TA_TILT * k;
         drawScene();
         if (k < 1) { raf = requestAnimationFrame(step); return; }
-        finish();
+        raf = 0;
+        finishFall();
       };
       raf = requestAnimationFrame(step);
     }
 
     function reset() {
       cancelAnimationFrame(raf);
+      raf = 0;
       state.animating = false;
       state.gearKey = null;
       state.fallen = false;
@@ -4823,7 +4879,7 @@ const traumosApsauga = {
     });
 
     render();
-    return () => { cancelAnimationFrame(raf); state.animating = false; };
+    return () => { cancelAnimationFrame(raf); raf = 0; state.animating = false; };
   },
 };
 

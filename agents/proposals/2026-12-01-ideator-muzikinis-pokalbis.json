@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 671,
+  "created": "2026-12-01T08:44:00+02:00",
+  "type": "tema",
+  "title": "Muzikinis pokalbis: frazė-klausimas ir frazė-atsakymas",
+  "body": "Programa 1–2 klasei improvizavimą aprašo per „muzikinį pokalbį“: mokinys „į mokytojo (ar klasės draugo) muzikinę frazę-klausimą spontaniškai pateikia frazę-atsakymą“, o pradžia — „nuo paprasčiausių mėgdžiojimo pratimų… pamažu pereinant nuo frazių kartojimo prie originalių frazių kūrimo“. Platformoje šio modelio nėra: `02-ritmas-ir-perkusija` keičia korteles ant fiksuoto pulso ir groja du sluoksnius vienu metu, `04-dermes-garsai` perstato tris gaidas eilėje, `06-garso-isgavimas` keičia veiksmą su tuo pačiu daiktu — nė viename nėra dviejų pakaitomis kalbančių balsų. Siūlau modelį, kuriame ekrane dvi juostos su tuo pačiu keturių dūžių tinkleliu: viršutinė groja klausimą, apatinėje vaikas sudeda savo atsakymą iš tų pačių dviejų gaidų. Pirmas žingsnis — tikslus pakartojimas (programos „mėgdžiojimas“): vaikas girdi, kad pokalbis įvyko, bet antras sakinys toks pat kaip pirmas. Antras žingsnis — ta pati trukmė, bet pakeista paskutinė gaida: pokalbis juda toliau. Klaidinga nuostata, kurią modelis turi parodyti: „atsakyti reiškia tiksliai pakartoti, o kas kita — jau klaida“; trečias žingsnis parodo ir antrą klaidos pusę — atsakymas, prasidedantis anksčiau, užlipa ant klausimo ir abu susilieja į nebeatskiriamą garsą, o per ilgas palieka skylę tinklelyje. Modelyje vienas kintamasis — atsakymo frazė to paties tinklelio viduje; tembro nekeičiu ir garso savybių terminų nevartoju, todėl atviras klausimas `klausimai.md:15` neliečiamas. Nuo `16-pokalbio-eile` skiriasi medžiaga ir kintamasis: ten kalbama žodžiais ir keičiasi tai, ar du balsai persidengia (A sritis); čia žodžių nėra, o keičiasi natų seka toje pačioje laiko juostoje.",
+  "target": "content/lt/grade-01/muzika/07-muzikinis-pokalbis.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13807–13815 — „Muzikinis pokalbis. Tai į muzikavimo procesą orientuotas improvizavimo būdas. Mokiniai mokosi dalyvauti garsų pokalbyje, t. y. į mokytojo (ar klasės draugo) muzikinę frazę-klausimą spontaniškai pateikti frazę-atsakymą… Tai gali būti ritminis pokalbis (mokinys ritmo fraze atsako į mokytojo pateiktą ritmo frazę), ar melodinis pokalbis… Muzikinių pokalbių pradėti mokytis galima nuo paprasčiausių mėgdžiojimo pratimų… pamažu pereinant nuo frazių kartojimo prie originalių frazių kūrimo“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:3456–3470 — ta pati metodo formuluotė bendrojoje muzikos dalyje",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:36 — 1–2 kl. improvizavimo metodai: „eksperimentavimas garsais, į procesą orientuotas improvizavimas“",
+    "content/lt/grade-01/muzika/02-ritmas-ir-perkusija.json:9–11 — kintamasis yra kortelė ant fiksuoto pulso, ne antro balso frazė",
+    "content/lt/grade-01/muzika/06-garso-isgavimas.json — kintamasis yra veiksmas su daiktu, ne seka laiko juostoje",
+    "content/lt/grade-01/lietuviu-kalba/16-pokalbio-eile.json:9–11 — ten kintamasis yra žodinių frazių persidengimas (A.2.3), todėl tai ne tas pats supratimo uždavinys"
+  ]
+}

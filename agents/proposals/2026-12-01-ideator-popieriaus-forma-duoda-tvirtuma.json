@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 671,
+  "created": "2026-12-01T08:42:00+02:00",
+  "type": "tema",
+  "title": "Ta pati popieriaus juostelė: plokščia linksta, sulankstyta laiko",
+  "body": "Programa 1–2 klasei technologijų 23.3.1 srityje prašo popieriaus plastikos darbų (karpiniai, lankstiniai) ir tuo pačiu metu — medžiagų fizinių savybių bei jų tinkamumo darbeliui aptarimo, o 23.3.3 prideda konstravimą: „konstruoja įvairius konstrukcinius elementus (pvz. stogą, tiltą ir pan.)“. Platformoje lankstymas jau yra (`03-lankstymas-ir-karpiniai`), bet ten klostė keičia sluoksnių ir skylių skaičių, o ne laikomąją galią; `12-kieta-dar-nereiskia-tvirta` lygina keturias skirtingų medžiagų juosteles ir rodo, kad kieta medžiaga gali lūžti. Trūksta priešingos pusės: ta pati medžiaga, ta pati juostelė, keičiasi tik forma. Siūlau modelį, kuriame vienas popieriaus lapas guli ant dviejų knygų kaip tiltelis: vaikas pirma spėja, kiek monetų jis išlaikys, tada leidžia bandymą. Paskui tą patį lapą perlenkia pusiau, po to sulanksto harmonika — ir monetų skaičius auga, nors medžiaga ta pati ir popieriaus dvigubai daugiau neatsiranda. Klaidinga nuostata, kurią modelis turi parodyti: „tvirtumą lemia medžiaga (ir storis), o ne forma“ — ji griūva, kai ta pati popieriaus juostelė plokščia linksta nuo vienos monetos, o sulankstyta išlaiko visas. Antra užduotis atneša perkėlimą be antro kintamojo: gofruotas kartonas dėžutėje ir sulankstytas plonas lapas — abu tvirti todėl, kad forma, ne storis. Sąmoningai neliečiu klijavimo, kirpimo ir kitų medžiagų: tai atskiri moduliai, o modelyje vienas kintamasis — forma.",
+  "target": "content/lt/grade-01/technologijos/15-popieriaus-forma-duoda-tvirtuma.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2103–2111 — 23.3.1 „Konstrukcinės medžiagos aplink mus“: „Atliekamos praktinės veiklos (pvz. popieriaus plastikos gaminiai: karpiniai, lankstiniai), kurių metu aptariamos konstrukcinių medžiagų (pvz., popieriaus, kartono ir kt.) fizinės savybės ir (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.) ir jų tinkamumas pasirinktų darbelių gaminimui“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9766–9782 — 23.3.3 „Konstravimo ir gamybos technologijos“: „Susipažįsta su paprasčiausiomis konstrukcijomis… Praktiškai atlieka elementarias operacijas (kerpa, lanksto, glamžo, klijuoja, lipdo ir kt.)… ir konstruoja įvairius konstrukcinius elementus (pvz. stogą, tiltą ir pan.)“",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:63 — 23.3 lentelės eilutė 1–2 kl.: „daiktų medžiagiškumas, savybės (kieta, minkšta, plastiška, blizgi), popieriaus plastika (karpiniai, lankstiniai)“",
+    "content/lt/grade-01/technologijos/12-kieta-dar-nereiskia-tvirta.json:9–11, :22 — modelyje keturios skirtingos medžiagos (popierius, kartonas, mediena, kreidelė), forma visą laiką ta pati plokščia; forma kaip kintamasis nepanaudota",
+    "content/lt/grade-01/technologijos/03-lankstymas-ir-karpiniai.json:9–10 — klostė ten keičia sluoksnių ir skylių skaičių, ne laikomąją galią",
+    "Klaidingos nuostatos pagrindas — programos tekstas (fizinės savybės priskiriamos medžiagai, forma neminima); atskiro tyrimo citatos neturiu — žymima „nepatikrinta“"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "role": "ideator",
+  "run_id": 671,
+  "created": "2026-12-01T08:47:00+02:00",
+  "type": "tema",
+  "title": "Brėžinys sako, ką padaryti — piešinys sako, kaip atrodo",
+  "body": "Technologijų 23.3.2 srityje (1–2 kl.) programa, kalbėdama apie darbą su matavimo ir braižymo priemonėmis, prašo tiesiogiai: „paaiškinama, ką vadiname brėžiniu, kuo jis skiriasi nuo piešinio. Aptariama, kaip brėžinyje vaizduojamas taškas, tiesė, spindulys, atkarpa“. Pirmąją pusę platforma dengia (`18-taskas-tiese-spindulys-atkarpa` rodo tašką, tiesę, spindulį, atkarpą), antrosios — brėžinio ir piešinio skyrimo — nėra nė vieno modelio: paieška „brėžin|piešin“ visame grade-01 randa tik `18` užuominas apie lapo kraštą. Siūlau modelį, kuriame dirbtuvėje guli lenta ir lapas su dviem tos pačios lentos atvaizdais: viename nupieštas daiktas su spalvomis ir šešėliu, kitame — tik kraštinės ir brėžimo linijos. Vaikas pirma spėja, iš kurio atvaizdo kitas vaikas padarys tokią pačią lentą, tada stato. Piešinio atveju meistras padaro kitokio ilgio lentą (iš piešinio nebuvę kur paimti ilgio), brėžinio — tokią pačią. Antras žingsnis atskiria dvi klaidas po vieną: pakeitus piešinyje spalvą, lenta nepakinta; pailginus brėžinio liniją, lenta pailgėja. Klaidinga nuostata, kurią modelis turi parodyti: „brėžinys yra tiesiog prastesnis, negražus piešinys“, ir jos atvirkštinė — „piešinys tinka darbui, jei gražiai nupieštas“. Modelyje vienas kintamasis — kuris atvaizdas paduodamas meistrui; ilgio skaičiais nerašau (cm — 2 klasė), o ilgį rodo brėžimo linija, kurią galima uždėti ant lentos. Sąmoningai neliečiu kirpimo, lankstymo ir medžiagų savybių — tai atskiri moduliai.",
+  "target": "content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9744–9765 — 23.3.2 „Įrankiai, priemonės ir įranga“ (1–2 kl.): „Atlieka praktinius darbus su matavimo/braižymo priemonėmis… paaiškinama, ką vadiname brėžiniu, kuo jis skiriasi nuo piešinio. Aptariama, kaip brėžinyje vaizduojamas taškas, tiesė, spindulys, atkarpa“",
+    "research/wiki/curriculum/matematika-1-klase.md:110 — tie patys santykiai 1 kl. matematikoje: „taško, tiesės, spindulio, atkarpos – vaizdavimo brėžinyje“",
+    "content/lt/grade-01/matematika/18-taskas-tiese-spindulys-atkarpa.json:9–11 — modulyje nagrinėjami figūrų galai ir padėtis, o brėžinio ir piešinio skirtumas neužčiuoptas nė viena užduotimi",
+    "content/lt/grade-01/daile/04-deme-ir-fonas.json — dailėje piešinys nagrinėjamas kaip meninė raiška, ne kaip darbui skirta informacija, todėl temų sutapimo nėra",
+    "Paieška „grep -rn -i „brėžin|piešin“ agents/proposals/ research/wiki/guidelines/klausimai.md“ → 0 atsakymų apie brėžinio ir piešinio skyrimą"
+  ]
+}

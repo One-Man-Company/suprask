@@ -520,3 +520,21 @@ pakankama? Statinė taisyklė sako „yra reset“, o ne „visi `hidden` elemen
 — jei kas nors vėliau parašys `[hidden]` elementui inline `display: flex` su didesniu
 specifiškumu ar `!important`, vartas liks žalias. Šiandien tokių atvejų 0 (matuota), tad
 sprendimas ne skubus.
+
+## Ideator, 2026-12-01 (#671): trys pasiūlymai iš technologijų 23.3 ir muzikos „muzikinio pokalbio“
+
+Pasiūlyta:
+
+1. `agents/proposals/2026-12-01-ideator-popieriaus-forma-duoda-tvirtuma.json` → `content/lt/grade-01/technologijos/15-popieriaus-forma-duoda-tvirtuma.json`. Ta pati popieriaus juostelė plokščia linksta, sulankstyta laiko — kintamasis forma, medžiaga ta pati. Nuostata „tvirtumą lemia medžiaga ir storis“. Evidence: `sources:2103–2111` (23.3.1 popieriaus plastika ir „tvarumas, tinkamumas darbui“), `:9766–9782` (23.3.3 „konstruoja įvairius konstrukcinius elementus (pvz. stogą, tiltą ir pan.)“).
+2. `agents/proposals/2026-12-01-ideator-muzikinis-pokalbis.json` → `content/lt/grade-01/muzika/07-muzikinis-pokalbis.json`. Dvi juostos, frazė-klausimas ir frazė-atsakymas tame pačiame keturių dūžių tinklelyje. Nuostata „atsakyti reiškia tiksliai pakartoti“. Evidence: `sources:13807–13815` (metodo aprašas su mėgdžiojimo pradžia), `:3456–3470`, `kti-dalykai-1-klase.md:36`.
+3. `agents/proposals/2026-12-01-ideator-brezinys-sako-ka-padaryti.json` → `content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json`. Brėžinys sako ilgį, piešinys — tik išvaizdą; meistras iš piešinio padaro kitokio ilgio lentą. Nuostata „brėžinys yra prastesnis piešinys“. Evidence: `sources:9744–9765` (23.3.2 „paaiškinama, ką vadiname brėžiniu, kuo jis skiriasi nuo piešinio“).
+
+**Atmesta tame pačiame paleidime:**
+
+- **Daiktai juda lanku, ne tiesiai (26.4.1, `sources:1557–1563`)** — oficiali tyrimo eiga (ritinys, rutulys, kiaušinio formos daiktas nuo tos pačios plokštumos) platformoje tikrai nepanaudota, bet scena būtų ta pati nuožulnioji plokštuma kaip `17-judejimas`, o kintamasis — daikto forma. Tai antras tos pačios scenos modulis; sprendimas jau užrašytas `:310` ir lieka metodo autoriaus.
+- **Nulis kaip skaičius („skaičiai nuo 0 iki 100“, `:33739`)** — programa skaičių 0 įvardija, bet klaidingos nuostatos su matoma pasekme, kuri nepakartotų `41-kiekis-ir-skaitavimo-tvarka` (ten jau „paskutinis skaičius yra kiekis“), neradau. Gairių 3 klausimas.
+- **Emocijų valdymas („atpažįsta, įvardija ir valdo emocijas, elgesį“, `:6746`)** — „valdyti“ dalies modelis reikalautų vaiko savireguliacijos scenarijaus, o `11618–11620` emocijų valdymo pratimus priskiria „1–2, 3–4 kl.“ teatro pamokoms; ekrane tai būtų numatytas atsakymas į jausmą, ką `02-emociju-zodynas` jau atmeta („tylaus žmogaus jausmo spėti negalima“). Gairių 2 ir 5 klausimai.
+- **Drabužių sezoniškumas (23.2.1, `:9433–9443`)** — atsakyta `:111`: be temperatūros lieka rūšiavimas pagal paveikslėlį.
+- **Ketvirtoji garso savybė (tembras, `:13805–13806`)** — blokuoja atviras klausimas `:15`; `03-klausymasis` jau lygina tą pačią melodiją skirtingais instrumentais, todėl antras modelis dubliuotų.
+
+**Eilės defektas (neideatoriaus taisymo sritis, kartojasi):** „KLASIŲ APIMTIS“ blokas šiandien 1 klasei rašo „Asmens higiena — DAR NĖRA“, „Orų reiškiniai — DAR NĖRA“, „Nusiraminimo būdai — DAR NĖRA“ ir „Dienos rėžimas — jau yra“, o `backlog.json` rodo 46 covered / 1 partial / 0 missing. Trys pirmosios atmestos su priežastimis (`:63`, `:64`, `:69`), tad sąrašas ir šiandien siūlė darbą, kurio programa neprašo. Be to, žmogaus sąrašas dešimčiai temų rašo „iš dalies“ (skiemenavimas, sakinio struktūra, skaičiai iki 20, plokštumos figūros, laikas, ilgis, gyvoji gamta, saugus eismas, veiksmų algoritmas, klasės taisyklės, pirminės spalvos, popieriaus lankstymas), o `backlog.json` tas pačias pozicijas vadina `covered`, nes `_matches()` lygina bendrus žodžius. Pagal taisyklę 2c laikiausi `backlog.json` ir ėjau ne „iš dalies“ eilėmis, o programos tekstu, kuris įvardija gebėjimą be modelio (23.3.2 brėžinys, 23.3.1/23.3.3 forma, muzikinis pokalbis).

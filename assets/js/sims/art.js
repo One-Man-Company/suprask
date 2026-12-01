@@ -2113,4 +2113,86 @@ export const art = {
             stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
     </g>`;
   },
+
+  /**
+   * Moneta, gulinti plokščiai ant paviršiaus. `baseY` — apačia (tai ta linija,
+   * ant kurios moneta remiasi), `r` — spindulys. Moneta atpažįstama iš formos:
+   * šonas + apvalus viršus su žiedu, ne iš spalvos (prieinamumo taisyklė).
+   *
+   * Kodėl ne `ball()`: rutulys turi šviesos atspindį ir atrodo kaip kamuoliukas,
+   * o svorio bandyme monetos turi būti būtent monetos — kitaip vaikas skaičiuoja
+   * ne tai, ką mato (LL-13).
+   */
+  coin(cx, baseY, r = 11) {
+    const f = (v) => v.toFixed(1);
+    const ry = r * 0.34;
+    const top = baseY - r * 0.52;
+    return `<g class="mt-coin">
+      <path d="M${f(cx - r)} ${f(top)} A ${f(r)} ${f(ry)} 0 0 0 ${f(cx + r)} ${f(top)}
+               L${f(cx + r)} ${f(baseY - ry)} A ${f(r)} ${f(ry)} 0 0 1 ${f(cx - r)} ${f(baseY - ry)} Z"
+            fill="#e0b04e" stroke="#8d6a1f" stroke-width="1.7" stroke-linejoin="round"/>
+      <ellipse cx="${f(cx)}" cy="${f(top)}" rx="${f(r)}" ry="${f(ry)}"
+               fill="#f6d988" stroke="#8d6a1f" stroke-width="1.7"/>
+      <ellipse cx="${f(cx)}" cy="${f(top)}" rx="${f(r * 0.58)}" ry="${f(ry * 0.58)}"
+               fill="none" stroke="#bb9130" stroke-width="1.2"/>
+    </g>`;
+  },
+
+  /**
+   * Knygų krūvelė — atrama bandymui. `x` — kairys kraštas, `baseY` — apačia,
+   * `w` — plotis, `h` — visas aukštis, `n` — kiek knygų.
+   *
+   * Kodėl ne `solidBox()`: dėžė neturi nei nugarėlės, nei popieriaus bloko
+   * linijos, todėl vaikas matytų „dėžę“, o tekstas sakytų „knygos“ (LL-13).
+   * Knygos storis apskaičiuojamas iš `h / n`, todėl krūvelės viršus VISADA
+   * yra `baseY - h` — ant jo remiasi juostelė, o ne pakimba ore (LL-03).
+   */
+  bookStack(x, baseY, w, h, n = 3) {
+    const f = (v) => v.toFixed(1);
+    const t = h / n;
+    const covers = ["#7f9bb5", "#c08b6a", "#8fa87f", "#b08aa8"];
+    let out = "";
+    for (let i = 0; i < n; i += 1) {
+      const y = baseY - t * (i + 1);
+      const dx = i % 2 ? 2.5 : -2;   // krūvelė nelygi, bet viršus lieka tiesus
+      out += `<g class="mt-book">
+        <rect x="${f(x + dx)}" y="${f(y)}" width="${f(w)}" height="${f(t - 1.6)}" rx="2.2"
+              fill="${covers[i % covers.length]}" stroke="#4a5560" stroke-width="1.6"/>
+        <rect x="${f(x + dx + 3)}" y="${f(y + t - 5.2)}" width="${f(w - 6)}" height="3.2"
+              fill="#fbf7ec" stroke="#c9c1ad" stroke-width="0.9"/>
+      </g>`;
+    }
+    return out;
+  },
+
+  /**
+   * Popieriaus juostelės klostės. Piešiamos pagal TĄ PAČIĄ parabolę, kuria
+   * `strip()` lenkia juostelę (`4·sag·t·(1−t)`), todėl jos niekada „neplaukia“
+   * virš popieriaus ar po juo (LL-40: žymė matuojama tame pačiame ruože).
+   *
+   * `along = true` — viena klostė išilgai (juosta perlenkta pusiau).
+   * `along = false` — `n` skersinių klosčių (harmonika).
+   */
+  creases(x, y, w, h, sag = 0, n = 0, along = false) {
+    const f = (v) => v.toFixed(1);
+    const drop = (t) => 4 * Math.max(0, Number(sag) || 0) * t * (1 - t);
+    if (along) {
+      const pts = [];
+      for (let i = 0; i <= 12; i += 1) {
+        const t = i / 12;
+        pts.push(`${f(x + w * t)} ${f(y + h / 2 + drop(t))}`);
+      }
+      return `<polyline class="mt-crease" points="${pts.join(" ")}" fill="none"
+        stroke="#b0a894" stroke-width="1.4" stroke-dasharray="6 5"/>`;
+    }
+    let out = "";
+    for (let i = 1; i <= n; i += 1) {
+      const t = i / (n + 1);
+      const cx = x + w * t;
+      const cy = y + drop(t);
+      out += `<line class="mt-crease" x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx)}" y2="${f(cy + h)}"
+        stroke="#a89f8a" stroke-width="1.5" stroke-opacity=".85"/>`;
+    }
+    return out;
+  },
 };

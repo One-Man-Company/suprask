@@ -1,0 +1,151 @@
+{
+  "id": "15-popieriaus-forma-duoda-tvirtuma",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Ta pati juostelė: forma duoda tvirtumą",
+  "subtitle": "Plokščia linksta, sulenkta laiko tas pačias monetas",
+  "minutes": 9,
+  "outcomes": [
+    "Spėju, kiek monetų išlaikys juostelė.",
+    "Palyginu plokščią, perlenktą ir harmonika sulankstytą juostelę.",
+    "Paaiškinu, kodėl sulenkta forma laiko daugiau."
+  ],
+  "concept": {
+    "title": "Tas pats popierius, kita forma",
+    "big_idea": "Ta pati popieriaus juostelė plokščia linksta nuo vienos monetos. Sulenkta ji išlaiko kelias. Keitėsi ne popierius, o forma.",
+    "steps": [
+      "Padėk juostelę ant dviejų knygų.",
+      "Dėk monetas po vieną į vidurį ir žiūrėk.",
+      "Sulenk tą pačią juostelę kitaip ir bandyk vėl.",
+      "Skaičiuok, kol juostelė palinksta iki stalo."
+    ],
+    "example": "Gofruota dėžė laiko sunkų daiktą, nors jos popierius plonas."
+  },
+  "sim": {
+    "component": "popieriaus-forma",
+    "config": {
+      "labels": {
+        "group": "Juostelės forma",
+        "guessGroup": "Kiek monetų išlaikys?",
+        "place": "Dėk monetą",
+        "reset": "Iš naujo"
+      },
+      "forms": {
+        "plokscias": "Plokščia",
+        "pusiau": "Perlenkta pusiau",
+        "harmonika": "Harmonika"
+      },
+      "sentences": {
+        "pradzia": "Viena juostelė, trys formos. Kiek monetų ji išlaikys?",
+        "spejimas": "Spėjimas įrašytas. Dabar dėk monetas po vieną.",
+        "reikia-spejimo": "Pirma spėk, kiek monetų ji išlaikys.",
+        "spek-pries": "Spėk pirmiau, o paskui dėk monetas.",
+        "forma": "Juostelė sulenkta kitaip. Dabar spėk iš naujo.",
+        "tas-pats": "Ši forma jau parinkta. Dėk monetas.",
+        "laiko": "Juostelė dar laiko. Dėk kitą monetą.",
+        "palinko": "Juostelė palinko. Monetos nusirito ant stalo.",
+        "jau-palinko": "Juostelė jau palinkusi. Rinkis kitą formą.",
+        "visos": "Trys formos, tas pats popierius. Forma duoda tvirtumą.",
+        "is-naujo": "Pradedam iš naujo. Viena plokščia juostelė."
+      },
+      "notes": {
+        "pradzia": "Pirma pasirink formą, tada spėk.",
+        "spejimas": "Dabar spausk „Dėk monetą“.",
+        "reikia-spejimo": "Spėk, kol ant juostelės dar nėra monetų.",
+        "spek-pries": "Spėjimas įrašomas pirma, ne po bandymo.",
+        "forma": "Ta pati juostelė, tik kitaip sulenkta.",
+        "tas-pats": "Dėk monetas arba rinkis kitą formą.",
+        "laiko": "Kuo daugiau monetų, tuo labiau juostelė linksta.",
+        "palinko": "Juostelė palietė stalą. Ši forma daugiau nebeišlaikys.",
+        "jau-palinko": "Perlenk juostelę arba spausk „Iš naujo“.",
+        "visos": "Harmonikos forma aukščiausia, todėl laiko daugiausia.",
+        "is-naujo": "Vėl plokščia juostelė."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Plokščia juostelė linko nuo vienos monetos. Tą pačią juostelę perlenkei pusiau. Kiek ji laikys?",
+      "options": [
+        "Vieną monetą, kaip ir plokščia",
+        "Tris monetas",
+        "Nė vienos monetos"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, kad popierius liko tas pats, o pasikeitė jo forma.",
+      "why": "Perlenkta juostelė išlaiko tris monetas, nors popierius tas pats."
+    },
+    {
+      "q": "Sulenkus juostelę harmonika, ji išlaikė šešias monetas. Kas pasidarė tvirta?",
+      "options": [
+        "Pats popierius",
+        "Monetos",
+        "Juostelės forma"
+      ],
+      "answer": 2,
+      "hint": "Popieriaus lapas liko tas pats. Pagalvok, ką keitėme.",
+      "why": "Popierius liko tas pats, bet forma tapo aukšta ir sulenkta."
+    },
+    {
+      "q": "Gofruota dėžutė laiko sunkų daiktą, nors kartonas plonas. Kodėl ji tvirta?",
+      "options": [
+        "Nes viduje popierius banguotas",
+        "Nes kartonas labai storas",
+        "Nes dėžutė didelė"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į dėžutės sienelę iš šono: ji ne plokščia.",
+      "why": "Banguota siena yra aukšta, todėl linksta daug sunkiau."
+    },
+    {
+      "q": "Plokščia juostelė išlaikė vieną monetą. Kaip ją sulenkti, kad laikytų daugiau?",
+      "options": [
+        "Perlenkti pusiau ir palikti plokščią",
+        "Suglamžyti į rutulį",
+        "Sulankstyti harmonika"
+      ],
+      "answer": 2,
+      "hint": "Kuri forma duoda didžiausią aukštį per visą juostelės ilgį?",
+      "why": "Harmonika duoda aukštį visoje juostelėje, todėl laiko šešias monetas."
+    },
+    {
+      "q": "Tu turi vieną lapą ir dvi knygas. Iš ko padaryti tiltelį, kuris išlaikytų sunkų žaislą?",
+      "options": [
+        "Padėti lapą plokščiai ant knygų",
+        "Sulankstyti lapą harmonika",
+        "Perplėšti lapą pusiau"
+      ],
+      "answer": 1,
+      "hint": "Prisimink modelį: kuri forma laikė daugiausia monetų?",
+      "why": "Sulankstytas lapas turi aukštį, todėl laiko sunkų žaislą.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kuri juostelės forma tau pasirodė tvirčiausia?",
+  "teacher": {
+    "goal": "Suprasti, kad tvirtumą duoda FORMA, o ne didesnis medžiagos kiekis. Modelis laiko vieną kintamąjį — formą: ta pati juostelė, tos pačios knygos, tos pačios monetos. Plokščia juostelė neturi aukščio, todėl linksta nuo vienos monetos; perlenkta pusiau ji turi dvigubą sluoksnį ir laiko tris; harmonika duoda aukštį per visą ilgį ir laiko šešias. Modelio skaičiai yra modelio teiginys, o ne matavimas: realiame bandyme monetų skaičius priklauso nuo tarpo tarp knygų ir juostelės ilgio, todėl veikloje be ekrano skaičiuokite savo rezultatą. Sąmoningai nesakoma „standumas“, „įtempimas“ ar „atsparumas lenkimui“ — tai vyresnių klasių sąvokos (LL-23).",
+    "prompt": "Kodėl ta pati juostelė plokščia linko, o sulenkta laikė monetas?",
+    "offline": "Padėkite popieriaus juostelę (apie 20 cm ilgio, 3 cm pločio) ant dviejų vienodo aukščio knygų krūvelių. Vaikas deda ant juostelės vidurio vienodas monetas po vieną ir skaičiuoja, kol juostelė palinksta iki stalo. Tada išimkite monetas ir tą pačią juostelę perlenkite pusiau per ilgį, vėl dėkite monetas ir skaičiuokite. Galiausiai tą pačią juostelę sulankstykite „harmonika“: klostė kas 1–2 cm, visos klostės vienodos. Kiekvieną kartą klauskite: „Popierius tas pats — kodėl dabar laiko daugiau?“ Baigdami paprašykite vaiko pirštu parodyti, kuri forma turi aukštį. Saugumas: monetos smulkios, todėl dėkite jas tik kartu su suaugusiuoju ir po bandymo suskaičiuokite — jos neturi likti ant stalo.",
+    "misconceptions": [
+      "„Tvirtas gali būti tik storas popierius.“ Tai pagrindinė šio modulio klaida. Modelis rodo, kad popierius nesikeičia — kinta tik forma, o monetų skaičius auga nuo vienos iki šešių.",
+      "„Sulenkus popieriaus padaugėja.“ Lankstymas popieriaus kiekio nekeičia; pasikeičia, kaip tas pats lapas išsidėstęs. Todėl modelis visą laiką rodo tą pačią juostelę, o ne naujas.",
+      "„Reikia klijuoti, kad laikytų.“ Modelis nenaudoja klijų ir juostos. Tai sąmoninga riba: modulyje vienas kintamasis — forma.",
+      "„Bet kokia klostė padeda.“ Klostė turi eiti per visą juostelės ilgį ir duoti aukštį. Viena skersinė klostė viduryje padaro lankstą, o ne aukštį, todėl tokios formos modelis nesiūlo — apie tai verta pakalbėti veikloje be ekrano.",
+      "„Plokščia juostelė nieko nelaiko.“ Ji išlaiko vieną monetą, tik palinksta. Modelis įlinkio nebaudžia kaip klaidos — jis tik parodo, kada juostelė paliečia stalą."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.1 (turinio sričių skyrius): „Atliekamos praktinės veiklos (pvz. popieriaus plastikos gaminiai: karpiniai, lankstiniai), kurių metu aptariamos konstrukcinių medžiagų (pvz., popieriaus, kartono ir kt.) fizinės savybės ir (lengva, sunki, minkšta, kieta, tvari, lengvai apdirbama ir pan.) ir jų tinkamumas pasirinktų darbelių gaminimui“.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.3 „Konstravimo ir gamybos technologijos“: „Susipažįsta su paprasčiausiomis konstrukcijomis… Praktiškai atlieka elementarias operacijas (kerpa, lanksto, glamžo, klijuoja, lipdo ir kt.)… ir konstruoja įvairius konstrukcinius elementus (pvz. stogą, tiltą ir pan.)“.",
+    "Technologijų bendroji programa (2022), 23.3.1 „Konstrukcinės medžiagos aplink mus“: medžiagų fizinės savybės nagrinėjamos per praktinę veiklą, todėl savybė turi būti parodoma bandymu, ne aprašoma žodžiais.",
+    "Content/lt/grade-01/technologijos/12-kieta-dar-nereiskia-tvirta.json — toje pačioje kryptyje forma visą laiką plokščia, keičiasi medžiaga. Šis modulis laiko atvirkščiai: medžiaga ta pati, keičiasi forma.",
+    "Content/lt/grade-01/technologijos/03-lankstymas-ir-karpiniai.json — ten klostė keičia sluoksnių ir skylių skaičių, o ne laikomąją galią; todėl lankstymo modelis nekartojamas, o papildomas kitu klausimu.",
+    "Parkinson, E. (2001). Teacher Knowledge and Understanding of Design and Technology for Children in the 3–11 Age Group: A Study Focusing on Aspects of Structures. Journal of Technology Education, 13(1). https://scholar.lib.vt.edu/ejournals/JTE/v13n1/parkinson.html — struktūrų (formos) supratimas mokytojams pats savaime nėra savaiminis, todėl modelyje forma parodoma, o ne paaiškinama."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (tvirtumą duoda forma, ne medžiagos kiekis). Standumas, įtempimas ir profilio geometrija sąmoningai neįtraukti; jie lieka mokytojo bloke (T1.2).",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (gofruota dėžutė, tiltelis iš lapo), o ne modelio skaičių atkartojimą (T2.2).",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas prieš bandymą ir lieka matomas greta rezultato; klaida nebaudžiama, laikmačio nėra, yra praplėtimo užduotis (T3.1, T3.4).",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie veiksmą („juostelė palinko“), ne apie vaiką; taikiniai ≥48 px, veikia klaviatūra ir liečiamuoju ekranu (T5.1, T5.5)."
+  ]
+}

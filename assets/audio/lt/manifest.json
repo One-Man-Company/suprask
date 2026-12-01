@@ -1839,9 +1839,25 @@
   "n": "n/c8985d0ace345257-434e3ed1.mp3",
   "s": "s/c8985d0ace345257-998ad2d3.mp3"
  },
+ "Juostelė dar laiko. Dėk kitą monetą.": {
+  "n": "n/ff7d77ff8ffae2e9-3c5ed5ab.mp3",
+  "s": "s/ff7d77ff8ffae2e9-c2aeab17.mp3"
+ },
+ "Juostelė jau palinkusi. Rinkis kitą formą.": {
+  "n": "n/0cfc7117fcc5c8ba-48812112.mp3",
+  "s": "s/0cfc7117fcc5c8ba-eaec9c16.mp3"
+ },
  "Juostelė lūžo. Puodelis nukrito.": {
   "n": "n/b788890011fe1195-032d0f9a.mp3",
   "s": "s/b788890011fe1195-a97eb0d2.mp3"
+ },
+ "Juostelė palinko. Monetos nusirito ant stalo.": {
+  "n": "n/ca1e81b87f2fedc0-0a1b3061.mp3",
+  "s": "s/ca1e81b87f2fedc0-1a033c7b.mp3"
+ },
+ "Juostelė sulenkta kitaip. Dabar spėk iš naujo.": {
+  "n": "n/e6774280f8cd26b8-37ebb26e.mp3",
+  "s": "s/e6774280f8cd26b8-4aab3f9f.mp3"
  },
  "Juostelė įlinko ir puodelis nusileido žemyn.": {
   "n": "n/648ce94f11e4bfb1-81b0a70e.mp3",
@@ -3503,6 +3519,10 @@
   "n": "n/0668a58f6c61f2b4-c409d771.mp3",
   "s": "s/0668a58f6c61f2b4-9ef86eea.mp3"
  },
+ "Pirma spėk, kiek monetų ji išlaikys.": {
+  "n": "n/e0a0e43b16bef50a-d4003334.mp3",
+  "s": "s/e0a0e43b16bef50a-cb66ccdd.mp3"
+ },
  "Pirma spėk, tada atleisk.": {
   "n": "n/caea72e7630ffe19-43c476cb.mp3",
   "s": "s/caea72e7630ffe19-3e2f654e.mp3"
@@ -3738,6 +3758,10 @@
  "Pradedam iš naujo. Trys vienodo dydžio kaladėlės.": {
   "n": "n/5b1b1cb7703dc981-0d5edcfe.mp3",
   "s": "s/5b1b1cb7703dc981-e06bba54.mp3"
+ },
+ "Pradedam iš naujo. Viena plokščia juostelė.": {
+  "n": "n/aea564077943b673-a5a0477e.mp3",
+  "s": "s/aea564077943b673-ae5c91e4.mp3"
  },
  "Pradedam iš naujo. Vienas lapas.": {
   "n": "n/2189b66512ac0f1f-6ae070e1.mp3",
@@ -4331,6 +4355,10 @@
   "n": "n/124584c5355fcdcc-56ecbc6f.mp3",
   "s": "s/124584c5355fcdcc-5f5e9c43.mp3"
  },
+ "Spėjimas įrašytas. Dabar dėk monetas po vieną.": {
+  "n": "n/089f6bfecba25cc1-61a1478e.mp3",
+  "s": "s/089f6bfecba25cc1-ddfb6f0d.mp3"
+ },
  "Spėjimas įrašytas. Dabar eik atgal.": {
   "n": "n/a76bfadbd298abf8-0bd14893.mp3",
   "s": "s/a76bfadbd298abf8-d777be8d.mp3"
@@ -4394,6 +4422,10 @@
  "Spėjimas įrašytas. Įkerpk vieną skylę.": {
   "n": "n/56d006ecc3abcb62-e6b40008.mp3",
   "s": "s/56d006ecc3abcb62-657bb79b.mp3"
+ },
+ "Spėk pirmiau, o paskui dėk monetas.": {
+  "n": "n/31b724f7ccf97a60-864de50e.mp3",
+  "s": "s/31b724f7ccf97a60-06b5d917.mp3"
  },
  "Spėk, kiek skylių bus, kai atversi lapą.": {
   "n": "n/a92d81806c612f44-c23f37e9.mp3",
@@ -4827,6 +4859,10 @@
   "n": "n/829873ff3b26558a-8027e634.mp3",
   "s": "s/829873ff3b26558a-b2d78395.mp3"
  },
+ "Trys formos, tas pats popierius. Forma duoda tvirtumą.": {
+  "n": "n/4caad79385ddd2eb-15dc8d70.mp3",
+  "s": "s/4caad79385ddd2eb-17559ac2.mp3"
+ },
  "Trys gaidos. Kiek skirtingų eilių rasi?": {
   "n": "n/b7101cfc299170f4-9c2726c7.mp3",
   "s": "s/b7101cfc299170f4-ec84f209.mp3"
@@ -5246,6 +5282,10 @@
  "Viena dovana, du jausmai.": {
   "n": "n/9a42e38296157a8d-74837e91.mp3",
   "s": "s/9a42e38296157a8d-5d075e7d.mp3"
+ },
+ "Viena juostelė, trys formos. Kiek monetų ji išlaikys?": {
+  "n": "n/0b85b11684c3462f-4a9f6a73.mp3",
+  "s": "s/0b85b11684c3462f-8b25e68b.mp3"
  },
  "Viena krūva. Kol kas pažymėti visi daiktai.": {
   "n": "n/110d1b266fd999c9-9038d00d.mp3",
@@ -6098,6 +6138,10 @@
  "Ši dėžutė jau pasverta. Pasirink kitą.": {
   "n": "n/71197fbe692b362e-6c8c2c01.mp3",
   "s": "s/71197fbe692b362e-9308edb7.mp3"
+ },
+ "Ši forma jau parinkta. Dėk monetas.": {
+  "n": "n/84a59c2075f3cb26-7bf2b00c.mp3",
+  "s": "s/84a59c2075f3cb26-719fdcf4.mp3"
  },
  "Ši juosta jau padalyta.": {
   "n": "n/f8ae6c5566f4cb7f-d120030a.mp3",

@@ -4659,7 +4659,428 @@ const blizgus = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Ta pati juostelė: forma duoda tvirtumą                              */
+/*                                                                     */
+/* Ką sako programa. 23.3.1 prašo popieriaus plastikos darbų            */
+/* („karpiniai, lankstiniai“) ir TĄ PAČIĄ veiklą sieti su medžiagų       */
+/* fizinių savybių aptarimu, o 23.3.3 prideda konstravimą („stogą,       */
+/* tiltą“). Platformoje lankstymą jau rodo `03-lankstymas-ir-            */
+/* karpiniai`, bet ten klostė keičia sluoksnių ir skylių SKAIČIŲ;        */
+/* `12-kieta-dar-nereiskia-tvirta` keičia MEDŽIAGĄ, o forma visą laiką   */
+/* ta pati plokščia. Nė vienas neliečia to, ką programa vadina           */
+/* tinkamumu darbeliui, kai medžiaga ta pati.                          */
+/*                                                                     */
+/* Klaidinga nuostata. „Tvirtumą lemia medžiaga (ir storis), o forma    */
+/* tik puošia.“ 6–7 m. vaikas perlenkia lapą todėl, kad taip gražiau,    */
+/* o tiltelį stato iš to, kas storiausia. Modelis laiko NULĮ naujos      */
+/* medžiagos: ta pati juostelė, tie patys popieriaus gabalai, tos       */
+/* pačios knygos — keičiasi tik forma. Todėl monetų skaičius auga        */
+/* 1 → 3 → 6 be jokio kito kintamojo.                                   */
+/*                                                                     */
+/* LL-27 (dėmuo, kuris išgaruoja perkeliant dėmes). Knygos, tarpas ir    */
+/* monetų krūvelės vieta VISOSE formose toje pačioje vietoje: pakinta    */
+/* tik juostelės profilio aukštis ir įlinkis.                            */
+/*                                                                     */
+/* LL-21 (skaičius dokumente, kurio niekas neperskaičiuoja). Laikomoji   */
+/* galia yra `PF_FORMS[*].capacity` — iš ten imamas ir modelis, ir        */
+/* spėjimo mygtukai, ir verdiktas. Modulio tekste tie patys trys          */
+/* skaičiai (1, 3, 6) yra modelio teiginys, o ne iliustracija.          */
+/*                                                                     */
+/* Sąmoningai NĖRA „tvirtumo“, „stiprumo“, „įtempimų“ ir „profilių“:     */
+/* tai vyresnių klasių sąvokos (LL-23). Lieka tai, ką vaikas mato —       */
+/* monetų skaičius ir tai, kad juostelė linksta arba ne.                 */
+/* ------------------------------------------------------------------ */
+
+const PF_STYLE_ID = "cc-popieriaus-formos-style";
+
+/* Scena 320 × 200: 360 px ekrane piešiama beveik 1:1 (LL-06).
+   Knygos ir stalas yra VISOSE formose toje pačioje vietoje, todėl
+   skirtumą gali duoti tik juostelė (LL-27). */
+const PF_VIEW = "0 0 320 200";
+const PF_TABLE = 176;                       // stalo viršus
+const PF_BOOK_H = 54;                       // knygų krūvelės aukštis
+const PF_TOP = PF_TABLE - PF_BOOK_H;        // 122 — juostelės apačia ant knygų
+const PF_X0 = 56;                           // juostelė prasideda ant kairės krūvelės
+const PF_W = 208;
+const PF_CX = 160;                          // monetos — visada juostelės viduryje
+const PF_COIN_R = 9;
+const PF_COIN_STEP = 7.2;
+const PF_SAG_MAX = PF_TABLE - PF_TOP;       // 54 — tiek, kol juostelė paliečia stalą
+
+/* Modelio TIESA: tas pats popierius, trys formos. `perCoin` — kiek
+   scenos vienetų juostelė įlinksta nuo kiekvienos monetos. Skaičiai
+   skiriasi todėl, kad forma neša skirtingą svorį, o ne todėl, kad
+   popierius kitas. */
+const PF_FORMS = {
+  plokscias: { band: 7, perCoin: 26, capacity: 1 },
+  pusiau: { band: 11, perCoin: 4, capacity: 3 },
+  harmonika: { band: 18, perCoin: 0.7, capacity: 6 },
+};
+const PF_ORDER = ["plokscias", "pusiau", "harmonika"];
+
+/* Spėjimo variantai imami iš tų pačių `capacity`, o ne rašomi antrą
+   kartą: jei kada nors pasikeis modelis, mygtukai pasikeis kartu (LL-21). */
+const PF_GUESSES = PF_ORDER.map((k) => PF_FORMS[k].capacity).sort((a, b) => a - b);
+
+const PF_NAMES = { plokscias: "Plokščia", pusiau: "Perlenkta pusiau", harmonika: "Harmonika" };
+
+const PF_CSS = `
+.pf-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.pf-scene {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--sky) 6%, var(--paper-2));
+}
+.pf-row {
+  display: grid; gap: .45rem; width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf-form, .pf-guess {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: .1rem;
+  min-width: 0; min-height: 64px;
+  padding: .3rem .25rem .35rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.pf-form svg { display: block; width: 100%; max-width: 92px; height: auto; }
+.pf-form.is-on, .pf-guess.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.pf-form:focus-visible, .pf-guess:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pf-guess small { display: block; font-size: .95rem; font-weight: 700; color: var(--ink-soft); }
+.pf-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.pf-actions .btn { min-height: 48px; }
+.pf-verdict {
+  margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25;
+  text-align: center; color: var(--ink);
+}
+.pf-verdict[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .pf-form, .pf-guess { transition: none; } }
+`;
+
+const PF_SAY = {
+  pradzia: "Viena juostelė, trys formos. Kiek monetų ji išlaikys?",
+  spejimas: "Spėjimas įrašytas. Dabar dėk monetas po vieną.",
+  "reikia-spejimo": "Pirma spėk, kiek monetų ji išlaikys.",
+  "spek-pries": "Spėk pirmiau, o paskui dėk monetas.",
+  forma: "Juostelė sulenkta kitaip. Dabar spėk iš naujo.",
+  "tas-pats": "Ši forma jau parinkta. Dėk monetas.",
+  laiko: "Juostelė dar laiko. Dėk kitą monetą.",
+  palinko: "Juostelė palinko. Monetos nusirito ant stalo.",
+  "jau-palinko": "Juostelė jau palinkusi. Rinkis kitą formą.",
+  visos: "Trys formos, tas pats popierius. Forma duoda tvirtumą.",
+  "is-naujo": "Pradedam iš naujo. Viena plokščia juostelė.",
+};
+
+const PF_NOTES = {
+  pradzia: "Pirma pasirink formą, tada spėk.",
+  spejimas: "Dabar spausk „Dėk monetą“.",
+  "reikia-spejimo": "Spėk, kol ant juostelės dar nėra monetų.",
+  "spek-pries": "Spėjimas įrašomas pirma, ne po bandymo.",
+  forma: "Ta pati juostelė, tik kitaip sulenkta.",
+  "tas-pats": "Dėk monetas arba rinkis kitą formą.",
+  laiko: "Kuo daugiau monetų, tuo labiau juostelė linksta.",
+  palinko: "Juostelė palietė stalą. Ši forma daugiau nebeišlaikys.",
+  "jau-palinko": "Perlenk juostelę arba spausk „Iš naujo“.",
+  visos: "Harmonikos forma aukščiausia, todėl laiko daugiausia.",
+  "is-naujo": "Vėl plokščia juostelė.",
+};
+
+function ensurePfStyle() {
+  if (document.getElementById(PF_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = PF_STYLE_ID;
+  style.textContent = PF_CSS;
+  document.head.appendChild(style);
+}
+
+/* Monetų skaičius su daiktavardžiu. `acc` — galininkas („išlaikė
+   3 monetas“), be jo — vardininkas („ant juostelės 3 monetos“). */
+function pfCoins(n, acc = false) {
+  if (n === 1) return acc ? "1 monetą" : "1 moneta";
+  return acc ? `${n} monetas` : `${n} monetos`;
+}
+
+const popieriausForma = {
+  mount({ stage, controls, api, config }) {
+    ensurePfStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`
+       (LL-34), o kodas turi tik atsarginius variantus. */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const F = config.forms || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : PF_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : PF_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const NAME = {};
+    PF_ORDER.forEach((k) => { NAME[k] = typeof F[k] === "string" ? F[k] : PF_NAMES[k]; });
+
+    const st = {
+      form: PF_ORDER[0],
+      guess: null,        // spėjimas įrašomas PIRŠ dedant monetas (LL-15)
+      coins: 0,
+      failed: false,
+      results: {},        // formos → išlaikytų monetų skaičius
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `<svg class="pf-scene" id="pf-scene" viewBox="${PF_VIEW}" role="img" aria-label=""></svg>`;
+
+    controls.innerHTML = `
+      <div class="pf-row" role="group" aria-label="${label("group", "Juostelės forma")}">
+        ${PF_ORDER.map((k) => `
+          <button type="button" class="pf-form" id="pf-form-${k}" aria-pressed="false">
+            <svg viewBox="0 0 100 26" aria-hidden="true" focusable="false">
+              ${art.strip("popierius", 6, 10 - PF_FORMS[k].band / 2, 88, PF_FORMS[k].band)}
+              ${k === "harmonika" ? art.creases(6, 10 - PF_FORMS[k].band / 2, 88, PF_FORMS[k].band, 0, 12) : ""}
+              ${k === "pusiau" ? art.creases(6, 10 - PF_FORMS[k].band / 2, 88, PF_FORMS[k].band, 0, 0, true) : ""}
+            </svg>
+            <span>${NAME[k]}</span>
+          </button>`).join("")}
+      </div>
+      <div class="pf-row" role="group" aria-label="${label("guessGroup", "Kiek monetų išlaikys?")}">
+        ${PF_GUESSES.map((n) => `
+          <button type="button" class="pf-guess" id="pf-guess-${n}" aria-pressed="false">
+            <span>${n}</span><small>${n === 1 ? "moneta" : "monetos"}</small>
+          </button>`).join("")}
+      </div>
+      <div class="pf-actions">
+        <button type="button" class="btn" id="pf-place">${label("place", "Dėk monetą")}</button>
+        <button type="button" class="btn ghost" id="pf-reset">${label("reset", "Iš naujo")}</button>
+      </div>
+      <p class="pf-verdict" id="pf-verdict" hidden></p>`;
+
+    const scene = stage.querySelector("#pf-scene");
+    const verdict = controls.querySelector("#pf-verdict");
+    const placeBtn = controls.querySelector("#pf-place");
+    const formBtns = {};
+    const guessBtns = {};
+    PF_ORDER.forEach((k) => { formBtns[k] = controls.querySelector(`#pf-form-${k}`); });
+    PF_GUESSES.forEach((n) => { guessBtns[n] = controls.querySelector(`#pf-guess-${n}`); });
+
+    /* Kiek juostelė įlinksta dabar. Kol monetų nėra, ji beveik tiesi;
+       peržengus `capacity` ji nusileidžia iki stalo (LL-21: skaičius
+       skaičiuojamas iš tų pačių `PF_FORMS`, o ne rašomas scenoje). */
+    function pfSag() {
+      const f = PF_FORMS[st.form];
+      if (st.failed) return PF_SAG_MAX;
+      if (!st.coins) return 1.5;
+      return Math.min(PF_SAG_MAX - 2, st.coins * f.perCoin);
+    }
+
+    function paintScene() {
+      const f = PF_FORMS[st.form];
+      const sag = pfSag();
+      const top = PF_TOP - f.band;
+      let parts = art.plank(8, PF_TABLE + 14, 304, 14)
+        + art.bookStack(20, PF_TABLE, 62, PF_BOOK_H, 3)
+        + art.bookStack(238, PF_TABLE, 62, PF_BOOK_H, 3)
+        + art.strip("popierius", PF_X0, top, PF_W, f.band, { sag });
+
+      if (st.form === "harmonika") parts += art.creases(PF_X0, top, PF_W, f.band, sag, 11);
+      if (st.form === "pusiau") parts += art.creases(PF_X0, top, PF_W, f.band, sag, 0, true);
+
+      if (st.failed) {
+        /* Monetos nusirito ant stalo — po juostele, ten, kur jos tikrai
+           galėjo nukristi, o ne ant juostelės, kuri jau guli ant stalo.
+           Kiekis imamas iš `st.coins`, o ne rašomas fiksuotas: piešinys
+           negali rodyti daugiau monetų, negu vaikas padėjo (LL-21). */
+        [96, 112, 208, 224].slice(0, Math.min(st.coins, 4)).forEach((x, i) => {
+          parts += art.coin(x, PF_TABLE - (i % 2 ? 2 : 0), PF_COIN_R);
+        });
+      } else {
+        const base = top + sag;
+        for (let i = 0; i < st.coins; i += 1) {
+          parts += art.coin(PF_CX, base - i * PF_COIN_STEP, PF_COIN_R);
+        }
+      }
+
+      scene.innerHTML = parts;
+      const shape = `${NAME[st.form]}: ${f.band <= 7 ? "plona juostelė" : "sulenkta juostelė su aukščiu"}`;
+      const load = st.coins ? `Ant juostelės ${pfCoins(st.coins)}.` : "Ant juostelės monetų dar nėra.";
+      const outcome = st.failed
+        ? "Juostelė palinkusi iki stalo, monetos ant stalo."
+        : sag > 3 ? "Juostelė šiek tiek įlinkusi." : "Juostelė beveik tiesi.";
+      scene.setAttribute("aria-label", `Dvi knygų krūvelės ir tarp jų popieriaus juostelė. ${shape}. ${load} ${outcome}`);
+    }
+
+    function verdictText() {
+      const all = PF_ORDER.every((k) => st.results[k]);
+      if (all) {
+        return PF_ORDER.map((k) => `${NAME[k]} — ${pfCoins(PF_FORMS[k].capacity)}`).join(" · ");
+      }
+      if (st.guess && st.results[st.form]) {
+        return `Tu spėjai ${pfCoins(st.guess, true)}. Juostelė išlaikė ${pfCoins(st.results[st.form].held, true)}.`;
+      }
+      return "";
+    }
+
+    function paint() {
+      PF_ORDER.forEach((k) => {
+        const on = st.form === k;
+        formBtns[k].classList.toggle("is-on", on);
+        formBtns[k].setAttribute("aria-pressed", String(on));
+        const done = st.results[k];
+        formBtns[k].setAttribute(
+          "aria-label",
+          `${NAME[k]}. ${done ? `Jau išbandyta: išlaikė ${pfCoins(done.held, true)}.` : "Dar neišbandyta."}`,
+        );
+      });
+      PF_GUESSES.forEach((n) => {
+        const on = st.guess === n;
+        guessBtns[n].classList.toggle("is-on", on);
+        guessBtns[n].setAttribute("aria-pressed", String(on));
+      });
+      const text = verdictText();
+      verdict.hidden = !text;
+      verdict.textContent = text;
+      paintScene();
+    }
+
+    /* Balsas tik pasikeitus sakiniai (LL-14): tariamas tekstas imamas iš
+       `sim.config` rakto, o ne suklijuojamas su skaičiumi — tokio teksto
+       garso generatorius nesurenka ir vaikas girdėtų tylą. */
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey, speakKey) {
+      api.readout(text);
+      say(line(speakKey || noteKey || ""));
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    function settle() {
+      const cap = PF_FORMS[st.form].capacity;
+      if (!st.results[st.form] && (st.failed || st.coins >= cap)) {
+        st.results[st.form] = { guess: st.guess, held: st.failed ? Math.max(0, st.coins - 1) : st.coins };
+      }
+    }
+
+    /* Pažanga — tik kai išbandytos VISOS trys formos. Viena forma dar
+       neparodo skirtumo, nes nėra su kuo lyginti (LL-29). Grąžinamas
+       palyginimo sakinys, o SKELBIA jį `place()` viename sakinyje su
+       to bandymo rezultatu: atskiras `api.readout()` čia būtų perrašytas
+       iš karto po jo einančio pranešimo, ir vaikas su ekrano skaitytuvu
+       išgirstų „visos trys“ be nė vieno skaičiaus. */
+    function completion() {
+      if (st.reported || PF_ORDER.some((k) => !st.results[k])) return false;
+      st.reported = true;
+      paint();
+      api.progress({ correct: true });
+      return true;
+    }
+
+    function pickForm(key) {
+      if (!PF_FORMS[key]) return;
+      if (st.form === key) {
+        show(line("tas-pats"), "tas-pats");
+        placeBtn.focus();
+        return;
+      }
+      st.form = key;
+      st.guess = null;
+      st.coins = 0;
+      st.failed = false;
+      st.said = "";
+      paint();
+      show(`${NAME[key]}. Spėk, kiek monetų išlaikys.`, "forma");
+      PF_GUESSES.forEach((n) => { guessBtns[n].classList.remove("is-on"); });
+      guessBtns[PF_GUESSES[0]].focus();
+    }
+
+    function pickGuess(n) {
+      if (st.coins > 0 || st.failed) {
+        show(line("spek-pries"), "spek-pries");
+        return;
+      }
+      st.guess = n;
+      st.said = "";
+      paint();
+      show(`Tu spėjai ${pfCoins(n, true)}.`, "spejimas");
+      placeBtn.focus();
+    }
+
+    function place() {
+      if (!st.guess) {
+        show(line("reikia-spejimo"), "reikia-spejimo");
+        guessBtns[PF_GUESSES[0]].focus();
+        return;
+      }
+      if (st.failed) {
+        show(line("jau-palinko"), "jau-palinko");
+        return;
+      }
+      st.coins += 1;
+      const cap = PF_FORMS[st.form].capacity;
+      st.failed = st.coins > cap;
+      settle();
+      st.said = "";
+      paint();
+
+      /* Sakinys apie ŠĮ bandymą ir (jei tai buvo paskutinė forma) visų
+         trijų palyginimas — viename `api.readout()`, kad antrasis
+         neperrašytų pirmojo (LL-273). */
+      const base = st.failed
+        ? `${line("palinko")} Ji išlaikė ${pfCoins(st.results[st.form].held, true)}.`
+        : `Ant juostelės ${pfCoins(st.coins)}. ${line("laiko")}`;
+      const done = completion();
+      /* Palyginimas sudaromas TIK kai visos trys formos išbandytos: kitaip
+         `st.results[k]` dar nėra ir sakinys skaitytų `undefined`. */
+      const summary = done
+        ? PF_ORDER.map((k) => `${NAME[k]} — ${pfCoins(st.results[k].held, true)}`).join(", ")
+        : "";
+      /* Balsas turi vieną kanalą (`speak()` atšaukia ankstesnį įrašą), todėl
+         baigiantis bandymas TARIAMAS išvados sakiniu, o pilnas palyginimas
+         su skaičiais rašomas į `#sim-readout` (aria-live): suklijuoto
+         sakinio garso generatorius nesurenka, tad antruoju `speak()`
+         vaikas girdėtų tylą būtent ten, kur modelis daro išvadą. */
+      show(done ? `${base} ${line("visos")} ${summary}.` : base,
+        st.failed ? "palinko" : "laiko",
+        done ? "visos" : null);
+    }
+
+    function reset() {
+      st.form = PF_ORDER[0];
+      st.guess = null;
+      st.coins = 0;
+      st.failed = false;
+      st.results = {};
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      formBtns[PF_ORDER[0]].focus();
+    }
+
+    PF_ORDER.forEach((k) => formBtns[k].addEventListener("click", () => pickForm(k)));
+    PF_GUESSES.forEach((n) => guessBtns[n].addEventListener("click", () => pickGuess(n)));
+    placeBtn.addEventListener("click", place);
+    controls.querySelector("#pf-reset").addEventListener("click", reset);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return null;
+  },
+};
+
 export const SIMS = {
+  "popieriaus-forma": popieriausForma,
   "blizgi-medziaga": blizgus,
   "kieta-dar-nereiskia-tvirta": kietumas,
   "minksta-nereiskia-plastiska": minkstaIrPlastiska,

@@ -817,6 +817,14 @@
           "file": "grade-01/technologijos/14-blizgi-dar-nereiskia-sviesi.json",
           "minutes": 9,
           "sim": "blizgi-medziaga"
+        },
+        {
+          "id": "15-popieriaus-forma-duoda-tvirtuma",
+          "title": "Ta pati juostelė: forma duoda tvirtumą",
+          "subtitle": "Plokščia linksta, sulenkta laiko tas pačias monetas",
+          "file": "grade-01/technologijos/15-popieriaus-forma-duoda-tvirtuma.json",
+          "minutes": 9,
+          "sim": "popieriaus-forma"
         }
       ]
     },

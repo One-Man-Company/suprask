@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Zondas: ar užduočių tapatybės vartas tikrai kerta tai, ką numato.
+
+Kodėl šis failas egzistuoja
+---------------------------
+`scripts/check_task_identity.py` saugo sąlygą, kurios iki #683 niekas
+nematavo: vaiko pažanga saugoma užduoties **indeksu** (`assets/js/app.js:654`)
+ir „atlikta“ sprendžiama iš skaičiaus (`assets/js/progress.js:300`), o ne iš
+klausimų tapatybės. Modulio ID lygmenyje sutartis jau saugoma
+(`known_renames.json`, `known_path_order.json`), užduoties lygmenyje — ne.
+
+Zondas stato **tikrą laikiną repo** (ne mock) ir per tikrą `report()` /
+`accept()` kelią įrodo:
+
+  A1  dabartinė būsena → 0 problemų, `checked=True` (kontrolinė);
+  A2  užduotis įterpta į VIDURĮ → `changed`, įvardija modulį ir indeksus;
+  A3  klausimas perrašytas toje pačioje vietoje → `changed`;
+  A4  užduotis pridėta GALE → `appended`, **ne** klaida — saugus darbas
+      neturi tapti raudonas (LL-37 atvirkštinė pusė);
+  A5  užduotis nukirpta GALE → `truncated`, ne klaida;
+  A6  neigiama kontrolė be fiksavimo failo → `checked=False` (ne „0 problemų“);
+  A7  `main()` su fiksavimo failu ir be jo → rc 1 / rc 0 per tikrą kelią;
+  B1  `accept()` be `--run-id` atsisako;
+  B2  `accept()` su numeriu įrašo, ir būsena po jo vėl švari;
+  B3  `accept()` be `--apply` disko nekeičia;
+  C1  variantų perstatymas (`rebalance_answers.py`) → nekerta;
+  D1  istorinis defektas realus: tikras modulis `e2d18f5` → dabar = įterpimas.
+
+Naudojimas:
+    python3 scripts/probe_task_identity.py     # 0 — visi lūkesčiai išsipildė
+    (be tinklo, < 3 s; įsijungia į CI ciklą `for f in scripts/probe_*.py`)
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import check_task_identity as cti  # noqa: E402
+
+results: list[tuple[str, bool, str]] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    results.append((name, ok, detail))
+    print(f"{'OK    ' if ok else 'KLAIDA'} {name}" + (f" — {detail}" if detail else ""))
+
+
+def build_repo(base: pathlib.Path) -> pathlib.Path:
+    """Minimalus repo: viena klasė, trys moduliai po tris užduotis."""
+    g = base / "content" / "lt" / "grade-01"
+    (g / "kalba").mkdir(parents=True)
+    for mid, qs in {"01-pirmas": ["K1", "K2", "K3"],
+                    "02-antras": ["A1", "A2", "A3"],
+                    "03-trecias": ["T1", "T2", "T3"]}.items():
+        write_module(g, mid, qs, create=True)
+    return g
+
+
+def write_module(g: pathlib.Path, mid: str, qs: list[str],
+                 rotate: bool = False, create: bool = False) -> None:
+    path = g / "kalba" / f"{mid}.json"
+    if create:
+        data = {"id": mid, "title": mid, "subtitle": "", "minutes": 10, "tasks": []}
+    else:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    tasks = []
+    for i, q in enumerate(qs):
+        opts = ["x", "y", "z"]
+        if rotate:
+            # `rebalance_answers.py` poveikis: variantai pasukti, klausimas tas pats.
+            k = i % 3
+            opts = opts[k:] + opts[:k]
+        tasks.append({"q": q, "options": opts, "answer": 0, "hint": "h", "why": "w"})
+    data["tasks"] = tasks           # tvarka svarbi — tai ne rinkinys
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
+
+
+def fresh() -> tuple[pathlib.Path, pathlib.Path]:
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="ti-probe-"))
+    return tmp, build_repo(tmp)
+
+
+def paths(tmp: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path]:
+    return tmp / "content" / "lt", tmp / "scripts" / "known_task_identity.json"
+
+
+def pin(tmp: pathlib.Path, run: int = 1) -> dict:
+    content, base = paths(tmp)
+    return cti.accept(run, True, content_dir=content, baseline=base)
+
+
+def rep(tmp: pathlib.Path) -> dict:
+    content, base = paths(tmp)
+    return cti.report(content_dir=content, baseline=base)
+
+
+def module_of(rep: dict, kind: str, mid: str) -> dict | None:
+    for item in rep[kind]:
+        if item["module"].endswith("/" + mid):
+            return item
+    return None
+
+
+def main() -> int:
+    # ---------------------------------------------------------------- A1
+    real = cti.report()
+    check("A1 tikras repo: užfiksuota ir švaru",
+          real["checked"] and not real["changed"]
+          and real["pinned_modules"] == real["modules"],
+          f"{real['modules']} moduliai · {real['tasks']} užduočių · "
+          f"užfiksuota {real['pinned_modules']}")
+
+    tmp, g = fresh()
+    pin(tmp)
+
+    # ---------------------------------------------------------------- A2
+    write_module(g, "02-antras", ["A1", "NAUJAS", "A2", "A3"])   # įterpta į vidurį
+    r = rep(tmp)
+    hit = module_of(r, "changed", "02-antras")
+    check("A2 įterpta į VIDURĮ → changed su persikėlusiais klausimais",
+          bool(hit) and bool(hit["moved"]) and not r["appended"],
+          f"moved={len(hit['moved']) if hit else 0}")
+
+    # ---------------------------------------------------------------- A3
+    write_module(g, "02-antras", ["A1", "KITAS KLAUSIMAS", "A3"])
+    r = rep(tmp)
+    hit = module_of(r, "changed", "02-antras")
+    check("A3 klausimas perrašytas toje pačioje vietoje → changed",
+          bool(hit) and hit["indices"] == [1] and not hit["moved"],
+          f"indices={hit['indices'] if hit else None}")
+
+    # ---------------------------------------------------------------- A4
+    write_module(g, "02-antras", ["A1", "A2", "A3", "A4"])
+    r = rep(tmp)
+    check("A4 užduotis pridėta GALE → appended, ne klaida",
+          bool(module_of(r, "appended", "02-antras")) and not r["changed"],
+          f"appended={[m['module'].split('/')[-1] for m in r['appended']]}")
+
+    # ---------------------------------------------------------------- A5
+    write_module(g, "02-antras", ["A1", "A2"])
+    r = rep(tmp)
+    check("A5 užduotis nukirpta GALE → truncated, ne klaida",
+          bool(module_of(r, "truncated", "02-antras")) and not r["changed"],
+          f"truncated={[m['module'].split('/')[-1] for m in r['truncated']]}")
+
+    # ---------------------------------------------------------------- A6
+    tmp2, g2 = fresh()
+    r = rep(tmp2)
+    check("A6 nėra fiksavimo failo → checked=False (ne „0 problemų“)",
+          r["checked"] is False, r["note"])
+
+    # ---------------------------------------------------------------- A7
+    # Tikras CLI kelias: modulio globalūs katalogai perjungiami laikinai, o
+    # rc imamas iš `main()`, o ne iš savo formulės (LL-21: teiginys apie rc
+    # turi būti matuojamas ten, kur rc atsiranda).
+    old_content, old_base = cti.CONTENT, cti.BASELINE
+    old_argv = sys.argv
+    cti.CONTENT, cti.BASELINE = paths(tmp2)[0], paths(tmp2)[1]
+    try:
+        sys.argv = ["check_task_identity.py", "--json"]
+        rc_absent = cti.main()
+    finally:
+        cti.CONTENT, cti.BASELINE = old_content, old_base
+        sys.argv = old_argv
+    check("A7 be fiksavimo `main()` grąžina rc=1", rc_absent == 1, f"rc={rc_absent}")
+
+    # ---------------------------------------------------------------- B1
+    content2, base2 = paths(tmp2)
+    res = cti.accept(None, False, content_dir=content2, baseline=base2)
+    check("B1 accept be --run-id atsisako", res["ok"] is False, res.get("error", ""))
+
+    # ---------------------------------------------------------------- B3
+    dry = cti.accept(7, False, content_dir=content2, baseline=base2)
+    check("B3 sausa eiga disko nekeičia", dry["ok"] and not base2.exists(),
+          f"failas yra={base2.exists()}")
+
+    # ---------------------------------------------------------------- B2
+    res = cti.accept(7, True, content_dir=content2, baseline=base2)
+    r = rep(tmp2)
+    check("B2 accept su numeriu įrašo ir būsena vėl švari",
+          res["ok"] and base2.exists() and r["checked"] and not r["changed"],
+          f"accepted_at={res.get('accepted_at')} · run={res['data']['grades']['grade-01']['run']}")
+
+    # ---------------------------------------------------------------- C1
+    write_module(g2, "01-pirmas", ["K1", "K2", "K3"], rotate=True)
+    r = rep(tmp2)
+    saved = json.loads((g2 / "kalba" / "01-pirmas.json").read_text(encoding="utf-8"))
+    check("C1 variantų perstatymas (tas pats klausimas) → nekerta",
+          not r["changed"] and not r["truncated"] and not r["appended"],
+          f"pirmo varianto options={saved['tasks'][0]['options']} (pasukta)")
+
+    # ---------------------------------------------------------------- D1
+    real_mod = (ROOT / "content" / "lt" / "grade-01" / "lietuviu-kalba"
+                / "07-balsiai-ir-priebalsiai.json")
+    ok_d1, detail = False, "modulis arba git nėra"
+    if real_mod.exists():
+        blob = subprocess.run(
+            ["git", "show",
+             "e2d18f5:content/lt/grade-01/lietuviu-kalba/07-balsiai-ir-priebalsiai.json"],
+            cwd=ROOT, capture_output=True, text=True)
+        if blob.returncode == 0 and blob.stdout:
+            old = cti.module_signatures(json.loads(blob.stdout))
+            new = cti.module_signatures(json.loads(real_mod.read_text(encoding="utf-8")))
+            d = cti.diff_module(old, new)
+            ok_d1 = d["kind"] == "changed" and bool(d["moved"])
+            detail = f"e2d18f5 {len(old)} → dabar {len(new)}, kind={d['kind']}, moved={len(d['moved'])}"
+    check("D1 istorinis defektas realus (ne išgalvotas pavyzdys)", ok_d1, detail)
+
+    # ---------------------------------------------------------------- E1
+    # Ar `check_published.py` (publikavimo vaidmens vartas) tą patį defektą
+    # mato ir kerta per `verdict()`. Be šito įtraukimas galėtų tyliai nunykti:
+    # CI vartas liktų žalias, o publikavimo ataskaita skelbtų „sutampa“.
+    import check_published as cp  # noqa: PLC0415
+    old_cp_root = cp.ROOT
+    try:
+        # Defektas turi būti toje pačioje būsenoje, kurią matys `cp`: A5 žingsnis
+        # modulį sutrumpino (saugu), tad įterpiamas į vidurį dar kartą.
+        write_module(g, "02-antras", ["A1", "VIDURYS", "A2"])
+        cp.ROOT = tmp
+        bad = cp.task_identity(1)
+        # ta pati būsena, bet be pakeitimo: užfiksuojama iš naujo
+        pin(tmp, 8)
+        ok_case = cp.task_identity(1)
+    finally:
+        cp.ROOT = old_cp_root
+    check("E1 check_published.task_identity mato defektą ir švarią būseną",
+          bad["task_identity_checked"] and bad["task_identity_changed"]
+          and ok_case["task_identity_checked"] and not ok_case["task_identity_changed"],
+          f"defektas={len(bad['task_identity_changed'])} · "
+          f"po priėmimo={len(ok_case['task_identity_changed'])}")
+
+    # ---------------------------------------------------------------- E2
+    # Fixtūra turi visas „patikra įvyko“ vėliavas: kitaip `verdict()` raudonas
+    # dėl NEŠIO priežasties (neišsiųstų commit'ų patikra), ir zondas kaltintų
+    # ne tą vietą (LL-40 — matuok defekto ruože, o ne savo fixtūroje).
+    base_ok = {"scope_checked": True, "unpushed_checked": True, "behind_checked": True,
+               "published_measured": True, "live_measured": True, "bytes_checked": True,
+               "path_order_checked": True, "task_identity_checked": True}
+    v_bad = cp.verdict(dict(base_ok, task_identity_changed=bad["task_identity_changed"]))
+    v_ok = cp.verdict(dict(base_ok, task_identity_changed=[]))
+    check("E2 verdict: defektas raudonas, švari būsena žalia",
+          v_bad["ok"] is False and v_ok["ok"] is True,
+          f"bad={v_bad['ok']} ok={v_ok['ok']}")
+
+    # ---------------------------------------------------------------- E3
+    # Fiksavimo failo TRŪKUMAS yra klaida, bet ją kerta CI vartas
+    # (`check_task_identity.main()`), ne `check_published.verdict()`: pastarojo
+    # kelias turi likti žalias, kai nelyginama, kitaip fixtūros be `scripts/`
+    # taptų raudonos dėl įrankio, ne dėl svetainės, ir mokytų apeiti vartus.
+    old_content, old_base = cti.CONTENT, cti.BASELINE
+    old_argv = sys.argv
+    cti.CONTENT, cti.BASELINE = paths(tmp2)[0], paths(tmp2)[1]
+    removed = paths(tmp2)[1]
+    removed.unlink(missing_ok=True)
+    try:
+        sys.argv = ["check_task_identity.py", "--json"]
+        rc_gate = cti.main()
+    finally:
+        cti.CONTENT, cti.BASELINE = old_content, old_base
+        sys.argv = old_argv
+    check("E3 ištrintas fiksavimas: CI vartas rc=1, o verdict() nebaudžia fixtūros",
+          rc_gate == 1 and cp.verdict(dict(base_ok, task_identity_checked=False))["ok"] is True,
+          f"gate rc={rc_gate}")
+
+    for t in (tmp, tmp2):
+        shutil.rmtree(t, ignore_errors=True)
+
+    failed = [n for n, ok, _ in results if not ok]
+    print(f"\n{len(results) - len(failed)}/{len(results)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

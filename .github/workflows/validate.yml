@@ -65,6 +65,28 @@ jobs:
       - name: Vidaus nuorodos
         run: python3 scripts/check_refs.py
 
+      # Užduočių tapatybė. Vaiko pažanga saugoma užduoties **indeksu**
+      # (`assets/js/app.js` → `markTask({index})`), o „atlikta“ sprendžiama iš
+      # skaičiaus (`assets/js/progress.js` → `solved.length >= total`). Todėl
+      # įterpus užduotį į vidurį ar pakeitus klausimą toje pačioje vietoje,
+      # vaiko `solved` indeksai pradeda rodyti kitus klausimus: žalias
+      # langelis atsiduria prie neperskaityto klausimo, o krypties sąraše
+      # parašoma „atlikta“. Modulio ID lygmenyje ši sutartis jau saugoma
+      # (`known_path_order.json`, `known_renames.json`), užduoties — ne.
+      #
+      # Matuota 2026-12-01 (#683) tikrame repo: 105 moduliai, 60 su bent
+      # dviem revizijomis, 22 įterpimai į vidurį ir 66 pakeitimai toje
+      # pačioje vietoje. Įterpus užduotį į antrą vietą `07-balsiai-ir-priebalsiai`,
+      # `validate_content`, `check_registry`, `check_language` ir `check_audio`
+      # liko rc 0, o Chromium @360 rodė „atlikta“ prie neatsakyto klausimo.
+      #
+      # Naujos užduotys GALE ir variantų perstatymas (`rebalance_answers.py`)
+      # sąmoningai nekerta — kitaip vartas baustų teisingą darbą ir mokytų
+      # jį apeiti. Sąmoningas keitimas priimamas:
+      # `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`
+      - name: Užduočių tapatybė
+        run: python3 scripts/check_task_identity.py
+
       # Zondai. Kiekvienas `scripts/probe_*.py` yra paleidžiamas įrodymas, kad
       # vartai aukščiau tikrai tą būseną mato (LL-36). Bet įrodymas, kurio
       # nepaleidžia niekas, supūva taip pat tyliai, kaip docstringas: 2026-11-24

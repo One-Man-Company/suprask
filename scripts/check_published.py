@@ -3301,6 +3301,57 @@ def check_grade(grade: int, compare_bytes: bool = True) -> dict:
     # apie repo, ne apie tinklą.
     if files:
         out.update(sim_reachability(grade))
+        out.update(task_identity(grade))
+    return out
+
+
+def task_identity(grade: int) -> dict:
+    """Ar vaiko `solved` indeksai vis dar rodo tuos pačius klausimus.
+
+    Kodėl šis vartas gyvena **čia**, o ne tik `check_task_identity.py`.
+    Publikavimo agento sutartis su vaiku yra `localStorage`, o pažanga
+    saugoma užduoties **indeksu** (`app.js` → `markTask({index})`), ne
+    klausimu. Todėl „paskelbta ir sutampa“ gali būti tiesa apie failų baitus
+    ir netiesa apie vaiko žymą: jei `tasks[]` viduryje atsirado užduotis,
+    indeksas 2 ima reikšti kitą klausimą, o `progress.js` `isDone()` to
+    nepastebi (`solved.length >= total`). Toks deploy'as atrodo sėkmingas,
+    o vaikas gauna „atlikta“ prie neperskaityto klausimo.
+
+    Įrankis savo ontologijos nekuria: lyginama `check_task_identity.report()`
+    rezultatu, kad CI vartas ir šis kelias nematuotų skirtingų aibių
+    (LL-38). Grąžinama `{"task_identity_changed": [...],
+    "task_identity_checked": bool, "task_identity_note": str}`.
+
+    Pasidalijimas su CI vartu sąmoningas. `known_task_identity.json` **trynimas**
+    yra klaida, kurią kerta `check_task_identity.py` (rc 1, CI žingsnis
+    „Užduočių tapatybė“), o ne šis kelias: čia `checked=False` reiškia
+    „nelyginau“, ir raudona priežastis būtų apie įrankio fixtūrą, ne apie
+    svetainę. Zondai su minimaliomis fixtūromis (be `scripts/` failo) todėl
+    lieka žali — kitaip vartai mokytų juos apeiti, o tikrasis defektas liktų
+    nematomas (LL-37 atvirkštinė pusė, LL-286 precedentas: tuščia aibė yra
+    „įvykdyta tuščiai“, ne „neišmatuota sritis“).
+    """
+    out: dict = {"task_identity_changed": [], "task_identity_checked": False,
+                 "task_identity_note": ""}
+    try:
+        import check_task_identity as cti  # noqa: PLC0415
+    except ImportError as exc:
+        out["task_identity_note"] = f"check_task_identity neįkeltas ({exc})"
+        return out
+    # Katalogai vedami iš `ROOT`, o ne iš importo metu sustingusių konstantų:
+    # zondai perjungia `ROOT` į laikiną repo (ta pati klaida, kurią pagavo
+    # `sim_reachability()` zondas S3/S4).
+    content = ROOT / "content" / "lt"
+    baseline = ROOT / "scripts" / "known_task_identity.json"
+    report = cti.report(content_dir=content, baseline=baseline)
+    if not report["checked"]:
+        out["task_identity_note"] = report["note"]
+        return out
+    out["task_identity_checked"] = True
+    gd = grade_dir(grade)
+    for item in report["changed"]:
+        if item["module"].startswith(gd + "/"):
+            out["task_identity_changed"].append(item)
     return out
 
 
@@ -3552,6 +3603,15 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
                                         for g in per_grade),
         "sim_reachability_note": "; ".join(
             g["sim_reachability_note"] for g in per_grade if g.get("sim_reachability_note")),
+        # Užduočių tapatybė: vaiko pažanga saugoma užduoties **indeksu**, o ne
+        # klausimu, tad `tasks[]` viduje atsiradusi ar pakeista užduotis
+        # perkelia žymą ant kito klausimo. Failų baitai sutampa, o žyma —
+        # ne. Todėl tai atskiras raktas, ne „stale“ (`check_task_identity.py`).
+        "task_identity_changed": merge("task_identity_changed"),
+        "task_identity_checked": all(g.get("task_identity_checked", False)
+                                     for g in per_grade),
+        "task_identity_note": "; ".join(
+            g["task_identity_note"] for g in per_grade if g.get("task_identity_note")),
         "audio": audio,
         # Vardo maišo patikra — vietinė, be tinklo (#426/#428). `audio` sako
         # „failas svetainėje yra“, o šis laukas — „tas failas yra tie baitai,
@@ -3775,6 +3835,19 @@ def verdict(data: dict) -> dict:
         reasons.append("simuliacijų pasiekiamumo patikra neįvyko"
                        + (f": {data['sim_reachability_note']}"
                           if data.get("sim_reachability_note") else ""))
+    # LL-290 atmaina: `tasks[]` viduje atsiradusi ar pakeista užduotis perkelia
+    # vaiko `solved` indeksus ant kito klausimo. Skirtingai nei `stale`, failo
+    # baitai čia SUTAMPA — žalias „sutampa“ būtų teiginys apie failą, o ne apie
+    # vaiko žymą. Taisymas kitas: priimti sąmoningai (`--accept`) arba grąžinti
+    # užduočių tvarką.
+    if data.get("task_identity_changed"):
+        first = data["task_identity_changed"][0]
+        more = (f" (+{len(data['task_identity_changed']) - 1})"
+                if len(data["task_identity_changed"]) > 1 else "")
+        reasons.append(
+            f"{len(data['task_identity_changed'])} modulio užduočių tapatybė "
+            f"pasikeitė ({first['module']}: {first['was']}→{first['now']}) — "
+            f"vaiko `solved` indeksai rodo kitus klausimus{more}")
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
     if unexplained:
         reasons.append(f"{len(unexplained)} dingęs ID (pažanga liko be modulio)")
@@ -4248,6 +4321,14 @@ def main() -> int:
                   f"{item['why']}. Vaikas pamatys „dar neįdiegta“.")
     accepted = [v for v in data.get("vanished_ids", []) if v.get("resolved")]
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
+    if data.get("task_identity_changed"):
+        print(f"UŽDUOČIŲ TAPATYBĖ PASIKEITĖ ({len(data['task_identity_changed'])}):")
+        for item in data["task_identity_changed"]:
+            idx = ", ".join(str(i) for i in (item.get("indices") or [])[:6])
+            print(f"  - {item['module']} ({item['was']}→{item['now']} užduočių, "
+                  f"indeksai {idx or '—'}). Vaiko `solved` indeksai rodo kitus klausimus — "
+                  f"priimk sąmoningai: python3 scripts/check_task_identity.py "
+                  f"--accept --apply --run-id <nr.>")
     if unexplained:
         print(f"DINGĘ ID — vaiko pažanga liko be modulio ({len(unexplained)}):")
         for v in unexplained:

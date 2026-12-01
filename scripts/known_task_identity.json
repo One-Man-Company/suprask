@@ -1,0 +1,689 @@
+{
+  "note": "Užfiksuota užduočių tapatybė. Įrašas čia reiškia: kiekvieno modulio `tasks[]` klausimai šia tvarka yra sutartis su vaiko `localStorage` (`solved` saugo INDEKSUS, ne klausimus). Naršyklė šio failo neskaito — jis yra vartų etalonas. Įterpus užduotį į vidurį ar pakeitus klausimą toje pačioje vietoje, vaiko žyma ima rodyti kitą klausimą, todėl tokį pakeitimą reikia priimti sąmoningai: `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`. Naujos užduotys gale yra saugios ir priimamos be klausimų.",
+  "grades": {
+    "grade-01": {
+      "accepted_at": "2026-12-01T17:20:57+02:00",
+      "run": 683,
+      "modules": {
+        "01-dovana-ir-noras": [
+          "b580e97365",
+          "fa74e485ce",
+          "0b514de0b9",
+          "acbf04e85c"
+        ],
+        "01-elektros-grandine": [
+          "90e7b49dc6",
+          "3be76fa1bf",
+          "70cd08c9f6",
+          "3728205928"
+        ],
+        "01-garsas-ir-raide": [
+          "36affe9c19",
+          "1ed2b4dedc",
+          "7da6bfd88b",
+          "4e2d35981a"
+        ],
+        "01-garso-aukstis": [
+          "e6e0cfacd9",
+          "b046637b9d",
+          "09c5492962",
+          "79cf7db2e9"
+        ],
+        "01-spalva-ir-nuotaika": [
+          "d30757aa6f",
+          "ef3d664097",
+          "a326aa3e53",
+          "4b0cef346b"
+        ],
+        "01-susitarimas-ir-zaidimas": [
+          "31f22325fd",
+          "5e64a7cfc9",
+          "e47546bead",
+          "4ad9c1fb7e",
+          "25ade407e4"
+        ],
+        "02-emociju-zodynas": [
+          "bc24a5d236",
+          "8785af7d95",
+          "3ed8290085",
+          "f757699cf5"
+        ],
+        "02-erdvines-raides": [
+          "e9392fed1e",
+          "20b74a8661",
+          "3e266aa67b",
+          "60cfc1ef52"
+        ],
+        "02-medziagu-bandymas": [
+          "e2b447e314",
+          "491a1adb2f",
+          "37b2b67c57",
+          "c5fa76b3b5"
+        ],
+        "02-ritmas-ir-perkusija": [
+          "ac2b39d081",
+          "219746b0a4",
+          "6b8515079a",
+          "7204d61df3",
+          "fef8fc677f"
+        ],
+        "02-skiemenu-jungimas": [
+          "2022723951",
+          "74f8c7bad5",
+          "f5b042e653",
+          "dec99e6e55"
+        ],
+        "02-virtualumas": [
+          "4ef6a36117",
+          "937d4644b9",
+          "95555dda4e",
+          "37f620cb15",
+          "802300bc9f"
+        ],
+        "03-klausymasis": [
+          "c5d4a9cacf",
+          "c7b425bc85",
+          "3aa49b3397",
+          "a740bed803",
+          "3333559b2c"
+        ],
+        "03-lankstymas-ir-karpiniai": [
+          "0ecd6b137b",
+          "69d51da597",
+          "ea7045f494",
+          "4576f973d1",
+          "4782ba91ae"
+        ],
+        "03-piesimo-priemones": [
+          "dbc4d6e887",
+          "a6e3711f0a",
+          "748883bef0",
+          "d6cd5f9bcb"
+        ],
+        "03-sakinio-zodziai": [
+          "d673561f12",
+          "e0853c9262",
+          "dcf3ae4861",
+          "875d635504"
+        ],
+        "04-deme-ir-fonas": [
+          "19a8ae0eb7",
+          "2bdbff3df4",
+          "35e943d6b1",
+          "8477d0f18a"
+        ],
+        "04-dermes-garsai": [
+          "af420a767d",
+          "7dbf69bd3f",
+          "77053df55a",
+          "0e1a507007",
+          "bfc6385241"
+        ],
+        "04-kaip-zmones-sveikinasi": [
+          "b35293d990",
+          "2ed1806fe9",
+          "4fe66d53f8",
+          "f1088f9ffe"
+        ],
+        "04-skaiciu-tiese": [
+          "03fc83e143",
+          "3c3b0354e5",
+          "bd85da1e8c",
+          "a75d8ff647",
+          "db2f2899d0"
+        ],
+        "05-desimtukas": [
+          "1f0542ead5",
+          "7e057e5840",
+          "73e2b81c85",
+          "a25d7afb37"
+        ],
+        "05-lopsine-marsas-sokis": [
+          "3b0451a2c0",
+          "4c5701c0dd",
+          "b2bbc10a22",
+          "5edd82d6a1",
+          "807bb6fe18"
+        ],
+        "05-plakatas-ir-informacija": [
+          "fec4bd1bf4",
+          "7f00744ec4",
+          "e4f1a82ed3",
+          "1df595e0e5"
+        ],
+        "06-drabuziu-prieziura": [
+          "34c2b842f3",
+          "b586e153d4",
+          "0e5c15de62",
+          "d4be8db98d"
+        ],
+        "06-figuros": [
+          "d839d0dd4d",
+          "d20af01cd1",
+          "86bf3893f5",
+          "da3faf836e",
+          "cfd1c3105e"
+        ],
+        "06-garso-isgavimas": [
+          "671a878fd5",
+          "336a93478b",
+          "00dd432926",
+          "150bd9d977"
+        ],
+        "06-garso-trukme": [
+          "12d12d3b18",
+          "b2895d8d9d",
+          "14df195c9a",
+          "7cf50ee9a5"
+        ],
+        "07-balsiai-ir-priebalsiai": [
+          "f0387a32dc",
+          "191734c748",
+          "574c14f2ca",
+          "bd7e3ced6e",
+          "1010141e84"
+        ],
+        "07-desningumai": [
+          "e8513d56c9",
+          "3ef38e8522",
+          "dc50226b30",
+          "f29aa8895f"
+        ],
+        "07-elektronika": [
+          "324378ec1d",
+          "3af244b793",
+          "7c40048edd",
+          "c0f90a4959"
+        ],
+        "08-avalynes-dziovinimas": [
+          "4aee248383",
+          "b41f6850a1",
+          "092c3605ff",
+          "ccde8e00da"
+        ],
+        "08-metu-laikai": [
+          "e2dff02c4d",
+          "0fa25f775f",
+          "15762f956c",
+          "2a92171eca",
+          "deabca3957"
+        ],
+        "09-augalo-gyvenimas": [
+          "bee2b5ffa3",
+          "4205c25578",
+          "4a56030cbd",
+          "db808cf8cb"
+        ],
+        "09-austinis-ir-megztas-audinys": [
+          "06a78ac5ac",
+          "046746ed7f",
+          "7cdd600238",
+          "8e8865d4b6"
+        ],
+        "10-garsine-sandara": [
+          "49a10ad7ae",
+          "1b9b0c678e",
+          "611e90ca1b",
+          "dae73b8a49"
+        ],
+        "10-gyvunu-grupes": [
+          "98266810ae",
+          "ede26b9523",
+          "00f631ce63",
+          "bb386fcae7",
+          "2243fb9708"
+        ],
+        "10-maisto-laikymas": [
+          "1dc30508c7",
+          "ea09d9066d",
+          "bb76c979f2",
+          "b8fc0a5774"
+        ],
+        "11-ikraunama-ar-vienkartine": [
+          "f817b9b68b",
+          "070b6ee049",
+          "0d6f4ce8b5",
+          "7f28e8518b"
+        ],
+        "11-saziningas-dalijimasis": [
+          "cd49efd233",
+          "e4fcbd2c2a",
+          "813f9f2a89",
+          "dbfeda4ed3"
+        ],
+        "11-teksto-supratimas": [
+          "459787067e",
+          "c48d815392",
+          "2f032ec321",
+          "e059e10f0a",
+          "05c3ec2922"
+        ],
+        "12-bendradarbiavimo-tiltas": [
+          "765587be3b",
+          "973d6fe522",
+          "83ec2589ce",
+          "93a325c693"
+        ],
+        "12-kieta-dar-nereiskia-tvirta": [
+          "275cee5d70",
+          "f4cb5ae2df",
+          "b3b742ac2e",
+          "40f6bd6826"
+        ],
+        "12-zinute-skaitytojui": [
+          "8389c5c046",
+          "c41f9d985f",
+          "7e7e142c1d",
+          "871835dab4",
+          "853543b5c1"
+        ],
+        "13-akmenelis-popierius": [
+          "5b0bf53250",
+          "36279fc8e6",
+          "fdc31c29c3",
+          "aac77021a7",
+          "e4556c1014"
+        ],
+        "13-minksta-dar-nereiskia-plastiska": [
+          "22183f7ffb",
+          "07f8b3596b",
+          "7ac7f39fc6",
+          "3173283292"
+        ],
+        "13-pasakojimo-vidurys": [
+          "1f4c9bb7e5",
+          "43f21da744",
+          "84d3f98d21",
+          "7d30d7f712"
+        ],
+        "14-blizgi-dar-nereiskia-sviesi": [
+          "1fc5d77f0a",
+          "14fd34e6c4",
+          "21d1fcb2e6",
+          "69647d6f2e"
+        ],
+        "14-pinigai": [
+          "4c3881f3b1",
+          "399321ae22",
+          "06a0f3194c",
+          "bc4882b27d",
+          "19fd1e4fd7"
+        ],
+        "14-veikejas-pagal-teksta": [
+          "ae1c729aa3",
+          "5739f88202",
+          "dd5e9cc2b5",
+          "15f95afc49"
+        ],
+        "15-laikas": [
+          "a54567a302",
+          "288375fbc9",
+          "2bcc41a072",
+          "633766d051"
+        ],
+        "15-nezinomas-zodis": [
+          "e3481e2eb2",
+          "fff755f4e3",
+          "8efa574d90",
+          "f6eef06adc"
+        ],
+        "15-popieriaus-forma-duoda-tvirtuma": [
+          "b9f811de18",
+          "495bb955c3",
+          "e89d10f49b",
+          "ee45026cb5",
+          "16d7afc76b"
+        ],
+        "16-brezinys-sako-ka-padaryti": [
+          "77fd43a177",
+          "1213a1d46e",
+          "ee1cbe3fbd",
+          "5cf125e294",
+          "582d8c5f20"
+        ],
+        "16-lygybe-svarstykles": [
+          "58869efe4a",
+          "7786efee38",
+          "cc0976702c",
+          "58b716b881"
+        ],
+        "16-pokalbio-eile": [
+          "4af2c66dd7",
+          "5a2c999a55",
+          "3463115bfb",
+          "6edf2ced67"
+        ],
+        "16-vandens-busenos": [
+          "abd66495c2",
+          "85b231d1e7",
+          "835e5122dd",
+          "83f8245d73"
+        ],
+        "17-judejimas": [
+          "4aa71263cc",
+          "8963c2d8c9",
+          "54120252a7",
+          "13ce587ddb"
+        ],
+        "17-kalbos-srautas": [
+          "0f3a5431da",
+          "be7d0a2a47",
+          "e8e8adea3e",
+          "d068dd0daa"
+        ],
+        "17-kryptys-ir-vieta": [
+          "cc849f6391",
+          "7a9ece2309",
+          "c8ba46d8da",
+          "f84165c76c",
+          "229302aa43"
+        ],
+        "18-garso-vieta": [
+          "edb54b94e3",
+          "1f87e0155e",
+          "93b7d7e147",
+          "fa8746b228",
+          "92ccb3913c"
+        ],
+        "18-kuprine-ir-kuno-dalys": [
+          "d051175ee0",
+          "e2c2e580bc",
+          "e5c5562b8a",
+          "a2e89af4d1",
+          "20577320fc"
+        ],
+        "18-taskas-tiese-spindulys-atkarpa": [
+          "9cc7186c10",
+          "c80403ab96",
+          "ea13a30d8a",
+          "b3859fa23a",
+          "c4619c1c73"
+        ],
+        "19-dumai-ir-isejimas": [
+          "24a01e1582",
+          "ea233b4fe7",
+          "8fe1e355a7",
+          "59ec108b2e",
+          "166746ecc7"
+        ],
+        "19-simto-skaiciu-lentele": [
+          "9f735e6aed",
+          "b3628cc9b0",
+          "6ee8ad3da5",
+          "4f3075b14a",
+          "9f3915d8cd"
+        ],
+        "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p": [
+          "c10bd0af69",
+          "c2384eba06",
+          "26d0e002bf",
+          "a8a73b33c7",
+          "d40f623442"
+        ],
+        "20-kas-gyvas": [
+          "08056b0192",
+          "4bc2ec5445",
+          "4510785c96",
+          "d79a7661df"
+        ],
+        "20-laikas-12-ir-24-val": [
+          "730a458706",
+          "774bd589d7",
+          "22c1d4f137",
+          "e58c7b5e3b"
+        ],
+        "21-erdvines-figuros": [
+          "3ac2fbd2ae",
+          "8710f1ddbd",
+          "9595473e12",
+          "394cd2b9c4",
+          "f7b3eb42c2"
+        ],
+        "21-kas-sukure-dailka": [
+          "6e175310d4",
+          "c5e4256eec",
+          "6d0c2b5be3",
+          "67dd84f9a5"
+        ],
+        "22-medziai-krumai-zoles": [
+          "29b167a98f",
+          "c1c543eadf",
+          "c7e3b16c92",
+          "68734ed2c9",
+          "b8859426f0"
+        ],
+        "22-sudetis-per-desimti": [
+          "ca5991ea35",
+          "6f38999c71",
+          "5416337c1d",
+          "9229bcdc84",
+          "24b2f2710e"
+        ],
+        "23-ismestas-daiktas-nedingsta": [
+          "0be933da41",
+          "cdf039f794",
+          "b461d65be0",
+          "adc1b69721"
+        ],
+        "23-piktograma-ir-stulpelis": [
+          "d17f92e8fc",
+          "525ba9803f",
+          "b69a7128b8",
+          "fd7ab97c76",
+          "e69067588b"
+        ],
+        "24-kieta-vandens-forma": [
+          "2a539c14a6",
+          "e77bea868a",
+          "4760a29a1a",
+          "be2a7e47d6",
+          "d4fbe414f6"
+        ],
+        "24-komandu-seka": [
+          "a35c2c74d1",
+          "f39dd0c915",
+          "0394f7e7d0",
+          "9b0da26f36"
+        ],
+        "25-ilgis-ir-vienetas": [
+          "cf18569efd",
+          "8c5ae1a09f",
+          "6d0e82e075",
+          "ddee5fadff"
+        ],
+        "25-traumu-prevencija": [
+          "ae76b9da60",
+          "cf4d8f2e5b",
+          "8066102640",
+          "48e0cb19f9"
+        ],
+        "26-mase-ir-kilogramas": [
+          "0cfe6f3e24",
+          "7c468b91c1",
+          "b549a1f999",
+          "42f314de0f"
+        ],
+        "27-skaicius-ir-skaitmuo": [
+          "0c7b1ebe2a",
+          "f6032de786",
+          "43be1573e1",
+          "684bda283c",
+          "4b3832b916"
+        ],
+        "28-uzdavinio-klausimas": [
+          "5273eef380",
+          "11f4c33abb",
+          "b258f92221",
+          "0d3a0ccc9d",
+          "f1ea7739ad"
+        ],
+        "29-atimtis-per-desimti": [
+          "b0661975fa",
+          "d2ed48b0c9",
+          "b6e2fa62b3",
+          "44d585a9c4"
+        ],
+        "30-dienos-rezimas-mityba": [
+          "bc21800503",
+          "5c29115f0d",
+          "71571c8d99",
+          "22ae6f1fcf"
+        ],
+        "30-skaiciavimas-atgal-per-desimti": [
+          "a280be7ef9",
+          "2730f52c13",
+          "7e5539243a",
+          "9246e2b9ae"
+        ],
+        "32-transformacijos-konstravimas": [
+          "0e59ff2336",
+          "cad5c6000d",
+          "a02ce6e96e",
+          "af6c7aa2b7",
+          "f8ff0b633d"
+        ],
+        "33-stebejimas": [
+          "37e17b1dc1",
+          "bc4de293d7",
+          "37de9e5a67",
+          "20ffd66750",
+          "83b498e80e"
+        ],
+        "33-trukstamas-demuo": [
+          "23bd92a43f",
+          "e84872c5e9",
+          "14cb144793",
+          "4b39680db7"
+        ],
+        "34-bendruomenes": [
+          "0a29eef298",
+          "01abd87dad",
+          "600d4c33cc",
+          "99edf9c47a",
+          "72afefa6b7"
+        ],
+        "34-dvizenklis-plius-dvizenklis": [
+          "459a00b3ba",
+          "5e4e71c6bf",
+          "8b1364ee4f",
+          "28fe393961",
+          "1c3cb0f7a6"
+        ],
+        "35-gamtos-istekliai-tarsa-tausojimas": [
+          "9dd0205e6b",
+          "e0f8b3ad30",
+          "926678c58d",
+          "5a031e9560",
+          "263b873765"
+        ],
+        "35-logines-operacijos-ir-arba-ne": [
+          "75b3a8a1cf",
+          "21744ee38e",
+          "2677ce7eec",
+          "29339f5657"
+        ],
+        "36-grupavimas-pagal-pozymi": [
+          "644d433bf2",
+          "2248189f1c",
+          "c7e7cc49a6",
+          "1879e62a78",
+          "576ab1461e"
+        ],
+        "36-zmoniu-ivairove": [
+          "b24537675b",
+          "8f821cc68b",
+          "20d41f6116",
+          "2f1e8ec2a3"
+        ],
+        "37-energijos-reikia-visiems": [
+          "153205f640",
+          "dfef5905f5",
+          "7d9c598cb4",
+          "10c5d20da4",
+          "0de8dd4a04"
+        ],
+        "37-tinklelio-adresas": [
+          "d80b6bacf7",
+          "ce2a2f12b2",
+          "756a629278",
+          "398b5a11de",
+          "c6ac14be84"
+        ],
+        "38-du-pozymiai-paieska": [
+          "f39b6ba756",
+          "4881710d7f",
+          "424d73fd00",
+          "e09dd2326a",
+          "6bbe92e1b2"
+        ],
+        "38-traumu-prevencija": [
+          "2285947ae9",
+          "849384ae47",
+          "0464fa3643",
+          "e0d382a789"
+        ],
+        "39-bendri-gyvu-organizmu-pozymiai": [
+          "d4bad3552c",
+          "30d11df71c",
+          "6e70a282eb",
+          "1fbfc4c0fd",
+          "c73916b451"
+        ],
+        "39-seka-pagal-taisykle": [
+          "fd0dd575ab",
+          "cdac883cac",
+          "2e4560b790",
+          "a451cc518a"
+        ],
+        "40-as-ir-mano-seima": [
+          "54ea1155a7",
+          "27978eafad",
+          "c069c7f232",
+          "3ac8df5f54"
+        ],
+        "40-skaicius-vardas-ar-kiekis": [
+          "e651b380b6",
+          "07a90484da",
+          "f2fed37e65",
+          "e359da56e9",
+          "7b9c4277a5"
+        ],
+        "41-augalo-dalys": [
+          "1d371b76f0",
+          "fe8107147b",
+          "900a2a80b0",
+          "488d8290fd",
+          "cbea67ff0a"
+        ],
+        "41-kiekis-ir-skaitavimo-tvarka": [
+          "ec227a24e5",
+          "2d2dbefd40",
+          "d8b1161545",
+          "c3a2d61f18",
+          "d285882f54"
+        ],
+        "42-kiek-vienu-daugiau": [
+          "6ad39ea9da",
+          "8b8ee510da",
+          "6a0da7361a",
+          "ea04c2bca5",
+          "74ad1f7a66"
+        ],
+        "42-transporto-priemone-marsrutui": [
+          "32d9611c64",
+          "c489f67043",
+          "7832de3fc3",
+          "0a96890927",
+          "9037fbe071"
+        ],
+        "43-pagalba-prasideda-nuo-saugios-vietos": [
+          "df943a4cc2",
+          "f8a87bd0c9",
+          "02b6f5af0e",
+          "bcfdc85a1e",
+          "214e86cbf5"
+        ]
+      }
+    }
+  }
+}

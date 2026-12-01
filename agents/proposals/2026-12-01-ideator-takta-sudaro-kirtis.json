@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 672,
+  "created": "2026-12-01T09:44:00+02:00",
+  "type": "tema",
+  "title": "Taktą sudaro kirtis, o ne dūžių skaičius",
+  "body": "Programa 1–2 klasei tiesiogiai įvardija sąvokas „ritminis pulsas ir taktas; stiprioji takto dalis“ (:13927–13929) ir duoda 2 val. ritmo dariniams su kūno perkusija (:19884–19886). Platformoje pulsas modeliuojamas (`02-ritmas-ir-perkusija`), o taktas ir stiprioji dalis — ne: to modulio kintamasis yra kortelė ant fiksuoto pulso, t. y. ritmas, o grupavimas į taktus lieka tik etiketėse. Siūlau modelį, kuriame vaikas turi tuos pačius šešis dūžius tolygiu tempu ir vienodu garsumu, o perstumia vieną kirtį: šeši dūžiai lieka šeši, bet jie pradeda skaitytis kaip du trejetai arba trys dvejetai. Klaidinga nuostata: „taktas — tai kiek plojimų iš viso, o stiprioji dalis yra pirmas plojimas, nes skaičiuojame nuo vieneto“; modelis parodo, kad dūžių skaičius nekinta, o grupė persirikiuoja, kai kirtis atsiduria kitoje vietoje. Antras žingsnis prideda antrą kirčio vietą tame pačiame šešete ir parodo, kad grupė gali byrėti ir kitaip. Nuo `02-ritmas-ir-perkusija` skiriasi kintamasis: ten keičiama, ką ploji ant pulso (ritmas), čia — kur krinta kirtis tame pačiame ritme (grupavimas). Sąmoningai neimu „metras“ ir „3/4“ žymėjimo — tai būtų vyresnės klasės abstrakcija (LL-23).",
+  "target": "content/lt/grade-01/muzika/08-takta-sudaro-kirtis.json",
+  "priority": "normal",
+  "status": "new",
+  "numbering_note": "Muzikoje dabar `01`–`06`, todėl `08` laisvas. `07` yra rezervuotas atviram pasiūlymui #76858 (`07-muzikinis-pokalbis`), tad jei jis neįgyvendinamas, šis modulis lieka `08` ir spraga neuždaroma — numerį sprendžia kūrėjas pagal `path.json`, ne šis failas (žr. `klausimai.md` #653 apie numerio kaitą).",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13926–13929 — „1-2 klasės. … Rekomenduojama su mokiniais nagrinėti ir vartoti šias sąvokas: … ritmas ir metras; ritminis pulsas ir taktas; stiprioji takto dalis“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:19884–19886 — 1–2 kl. ilgalaikis planas, „Ritmo dariniai. 2 Tiriamoji veikla. … Tyrinėja kūno perkusijos galimybes, skiemenavimą. Išbandomi mokykliniai mušamieji instrumentai“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:3513–3519 — „Ritmo dėlionė“: 4-ių taktų ritminė kompozicija iš ritmo kortelių",
+    "content/lt/grade-01/muzika/02-ritmas-ir-perkusija.json:8–13 — kintamasis yra kortelė ant fiksuoto pulso (ritmas), o „taktas“ pasirodo tik simuliacijos `aria-label` (assets/js/sims/muzika.js:300, :376), ne kaip mokymosi objektas",
+    "content/lt/grade-01/muzika/01-garso-aukstis.json, 03-klausymasis.json, 04-dermes-garsai.json, 05-lopsine-marsas-sokis.json, 06-garso-isgavimas.json — nė viename kintamasis nėra kirčio vieta dūžių eilėje"
+  ]
+}

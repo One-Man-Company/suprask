@@ -232,6 +232,43 @@ def check_mixes(manifest: dict) -> list[str]:
     return problems
 
 
+def displayed_task_texts() -> set[str]:
+    """Užduočių tekstai, kuriuos `mountTasks()` (assets/js/app.js) rodo ir taria.
+
+    Aibė imama tiesiai iš turinio JSON, o NE iš `generate_audio.collect()`.
+    Skirtumas principinis (#680, LL-292): vartas, kuris tikrina tą patį
+    rinktuvą, kuris gamina įrašus, atsako tik į klausimą „ar rinktuvas sutinka
+    su savimi“. 2026-12-01 būtent taip atsitiko: 468 klausimai, 468 užuominos
+    ir 467 paaiškinimai neturėjo nė vieno įrašo, o „Garsas pilnas“ skambėjo
+    žaliai, nes rinktuvas jų nė nežiūrėjo. Todėl sąrašas čia sudaromas iš to,
+    kas patenka į ekraną, ir lyginamas su manifestu atskirai.
+    """
+    out: set[str] = set()
+    for path in sorted((ROOT / "content" / "lt").glob("grade-*/**/*.json")):
+        if path.name == "index.json":
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        for task in data.get("tasks") or []:
+            if not isinstance(task, dict):
+                continue
+            q = task.get("q")
+            if isinstance(q, str) and q.strip():
+                out.add(q.strip())
+            hint = task.get("hint")
+            if isinstance(hint, str) and hint.strip():
+                out.add(hint.strip())
+            for option in task.get("options") or []:
+                if isinstance(option, str) and option.strip():
+                    out.add(option.strip())
+            why = task.get("why")
+            if isinstance(why, str) and why.strip():
+                out.add(f"Teisingai! {why.strip()}")
+    return out
+
+
 def check(probe_engine: bool = True) -> dict:
     manifest_path = AUDIO / "manifest.json"
     if not manifest_path.exists():
@@ -277,6 +314,12 @@ def check(probe_engine: bool = True) -> dict:
                     wrong_engine.append(f"{text} [{variant}] → {out} Hz")
 
     orphans = sorted(disk - refs)
+    # Penkta kryptis: RODOMA, bet netariama. `missing` eina per rinktuvą, tad
+    # tekstas, kurio rinktuvas neima (būtent taip atsitiko su užduotimis,
+    # LL-292), į jį nepatenka ir vartai lieka žali. Čia aibė imama iš ekrano
+    # šaltinio (`mountTasks()` → JSON `tasks[]`) ir lyginama su manifestu.
+    displayed = displayed_task_texts()
+    task_gap = sorted(t for t in displayed if not isinstance(manifest.get(t), dict))
     # Ketvirta kryptis: dvibalsiai įrašai. `missing` tikrina, ar TEKSTAS turi
     # įrašą; čia klausiama, ar įrašas tikrai yra dvibalsis (LL-225, #64266).
     mix_problems = check_mixes(manifest)
@@ -290,7 +333,7 @@ def check(probe_engine: bool = True) -> dict:
     used = len(refs & disk)
 
     return {
-        "ok": not missing and not wrong_engine and not dangling and not mix_problems,
+        "ok": not missing and not wrong_engine and not dangling and not mix_problems and not task_gap,
         "texts": len(texts),
         "literals": len(literals),
         "referenced": len(refs),
@@ -301,6 +344,8 @@ def check(probe_engine: bool = True) -> dict:
         "missing": missing,
         "wrong_engine": wrong_engine,
         "mix_problems": mix_problems,
+        "displayed_tasks": len(displayed),
+        "task_gap": task_gap,
     }
 
 
@@ -331,7 +376,14 @@ def main() -> int:
         print(json.dumps(data, ensure_ascii=False))
         return 0 if data["ok"] else 1
 
-    if data["missing"] or data["wrong_engine"] or data["dangling"] or data["mix_problems"]:
+    if data["missing"] or data["wrong_engine"] or data["dangling"] or data["mix_problems"] or data.get("task_gap"):
+        if data.get("task_gap"):
+            print(f"KLAIDA: {len(data['task_gap'])} rodomų užduočių tekstų neturi garso įrašo "
+                  f"(rodoma, bet netariama; LL-292):")
+            for t in data["task_gap"][:20]:
+                print("  -", t)
+            print("  Užduočių tekstus renka generate_audio.collect() iš `tasks[]`; "
+                  "sugeneruok: env -u PYTHONPATH .venv/bin/python scripts/generate_audio.py --engine piper")
         if data["missing"]:
             print(f"KLAIDA: {len(data['missing'])} tekstų be garso įrašo:")
             for m in data["missing"][:40]:
@@ -370,6 +422,9 @@ def main() -> int:
     print(f"✔ Garsas pilnas: {data['texts']} tekstų (iš jų {data['literals']} — tiesioginės "
           f"api.speak eilutės simuliacijų kode), {used} įrašų, visi iš Piper balso, "
           f"naudojama {used} iš {total} mp3.")
+    gap = data.get("displayed_tasks", 0)
+    print(f"✔ Užduočių blokas: {gap} rodomų tekstų (klausimai, variantai, užuominos, "
+          f"grįžtamasis ryšys) — visi turi įrašą (LL-292).")
     # Abi aibės lygios — tada teiginys „naudojama visi“ yra teisingas, o ne
     # apvalintas (LL-100: manifestas tikrinamas abiem kryptimis).
     if used != data["referenced"]:

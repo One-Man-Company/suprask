@@ -504,9 +504,24 @@ main { display: block; max-width: var(--maxw); margin: 0 auto; padding: clamp(1r
    (WCAG 1.4.10 reflow); be jo žodis liktų neišlaužtas ir vėl stumtų puslapį.
    Įprastu šriftu abi deklaracijos neturi poveikio — matuota @360/16 ir
    @390/16: teksto plotis toks pat, lūžta tik tarp žodžių. */
-.task-q { font-weight: 800; margin-bottom: .7rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; }
+.task-q { font-weight: 800; margin-bottom: .7rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; align-items: start; }
 .task-q > span:not(.task-num) { min-width: 0; overflow-wrap: anywhere; }
 .task-num { color: var(--ink-faint); }
+/* Garsiakalbio mygtukas prie klausimo ir prie kiekvieno varianto (garsas +
+   vaizdas 1–2 klasei, `docs/SVIETIMAS-1-GAIRES.md:89`). Jis yra atskiras
+   `button`, o ne ikona varianto viduje: mygtukas mygtuko viduje yra neteisėtas
+   HTML ir klaviatūra į jį nepatektų. Taikinys ≥48 px (`--tap`). */
+.listen {
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+  min-width: var(--tap); min-height: var(--tap); padding: 0;
+  font-size: 1.1rem; line-height: 1; font-family: var(--font);
+  background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-s);
+  color: var(--ink); cursor: pointer; transition: border-color .12s, background .12s;
+}
+.listen:hover { border-color: var(--sky); background: var(--paper-2); }
+.listen:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.choice-row { display: flex; gap: .4rem; align-items: stretch; min-width: 0; }
+.choice-row .choice { flex: 1 1 auto; min-width: 0; }
 /* Atsakymų variantai. `1fr` takelio minimumas yra `auto` (min-content), todėl
    grid vaikas `.choice` negalėjo susitraukti žemiau ilgiausio varianto žodžio:
    matuota @320/32 (32 px šaknis) — `.choices` turinio juosta 175,2 px,

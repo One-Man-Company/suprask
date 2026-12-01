@@ -259,6 +259,27 @@ def collect() -> list[str]:
         for sent in config.get("sentences") or []:
             if isinstance(sent, list) and all(isinstance(w, str) for w in sent):
                 texts.add(" ".join(sent).strip())
+        # Užduočių blokas „Pasitikrink“ irgi kalbamas (`assets/js/app.js`,
+        # `mountTasks`): 1–2 klasei skaitymo našta „labai maža, garsas +
+        # vaizdas“ (gairių 5 skyrius), o iki šiol šios eilutės manifeste
+        # neturėjo nė vieno įrašo — vaikas, dar neskaitantis, negalėjo
+        # atsakyti nė į vieną klausimą. Surenkama LYGIAI ta forma, kokia
+        # rodoma ir tariama: klausimas, variantai, užuomina ir grįžtamasis
+        # ryšys su priekiu „Teisingai! “ (tai vienas sakinys ekrane, tad ir
+        # vienas įrašas).
+        for task in data.get("tasks") or []:
+            if not isinstance(task, dict):
+                continue
+            for key in ("q", "hint"):
+                value = task.get(key)
+                if isinstance(value, str) and value.strip() and len(value.strip()) <= 400:
+                    texts.add(value.strip())
+            for option in task.get("options") or []:
+                if isinstance(option, str) and option.strip() and len(option.strip()) <= 400:
+                    texts.add(option.strip())
+            why = task.get("why")
+            if isinstance(why, str) and why.strip():
+                texts.add(f"Teisingai! {why.strip()}")
     return sorted(t for t in texts if t.strip())
 
 

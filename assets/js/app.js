@@ -649,6 +649,20 @@ function coreTasks(tasks) {
   return { total, ordinal };
 }
 
+/* Užduočių blokas „Pasitikrink“.
+ *
+ * 1–2 klasei gairės skaitymo naštą vadina „labai maža, garsas + vaizdas“
+ * (`docs/SVIETIMAS-1-GAIRES.md:89`), o simuliacijose kiekvienas žodis turi
+ * įrašą. Užduotys iki šiol buvo vienintelė sąsajos dalis be balso: vaikas,
+ * dar neskaitantis, negalėjo atsakyti nė į vieną klausimą — nors tai vienintelė
+ * modulio atlikimo sąlyga (`progress.isDone()` skaito tik `solved`).
+ * Todėl kiekvienas užduoties tekstas turi savo garsiakalbio mygtuką, o
+ * grįžtamasis ryšys („why“ / „hint“) perskaitomas iškart po atsakymo.
+ * Garsas lieka PASIRINKIMAS: `speak()` tyliai nieko nedaro, kai garsas
+ * išjungtas, o tekstas ekrane lieka visavertis (T5.5).
+ */
+const TASK_RATE = 0.85; // ≤ 0.85 → `speech.js` ima lėtesnį „s“ variantą
+
 function mountTasks(mod) {
   const host = document.getElementById("tasks");
   const tasks = Array.isArray(mod.tasks) ? mod.tasks : [];
@@ -658,16 +672,41 @@ function mountTasks(mod) {
 
   host.innerHTML = tasks.map((t, i) => {
     const extra = t && t.optional === true;
+    const qid = `task-q-${i}`;
     return `
     <div class="task${extra ? " task-optional" : ""}" data-task="${i}"${extra ? ' data-optional="true"' : ""}>
       ${extra ? `<p class="task-tag"><span aria-hidden="true">★</span> Papildoma užduotis — gali rinktis</p>` : ""}
-      <div class="task-q"><span class="task-num">${i + 1}.</span><span>${esc(t.q)}</span></div>
-      <div class="choices">
-        ${t.options.map((o, j) => `<button class="choice" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}
+      <div class="task-q">
+        <span class="task-num">${i + 1}.</span>
+        <span id="${qid}">${esc(t.q)}</span>
+        <button class="listen" type="button" data-listen="q" data-i="${i}"
+          aria-label="Paklausyk klausimo" aria-describedby="${qid}"><span aria-hidden="true">🔊</span></button>
       </div>
-      <p class="task-feedback" aria-live="polite"></p>
+      <div class="choices">
+        ${t.options.map((o, j) => `
+          <div class="choice-row">
+            <button class="choice" data-i="${i}" data-j="${j}" aria-describedby="${qid}">${esc(o)}</button>
+            <button class="listen" type="button" data-listen="o" data-i="${i}" data-j="${j}"
+              aria-label="Paklausyk varianto ${j + 1}"><span aria-hidden="true">🔊</span></button>
+          </div>`).join("")}
+      </div>
+      <p class="task-feedback" aria-live="polite" tabindex="-1"></p>
     </div>`;
   }).join("");
+
+  // Klausimai ir paaiškinimai įkeliami iš anksto, kad pirmas palietimas
+  // negrotų tuščiai (tas pats principas kaip simuliacijoje).
+  prime(tasks.flatMap((t) => [t.q, t.why, t.hint]).filter((s) => typeof s === "string"));
+
+  host.querySelectorAll(".listen").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.i);
+      const task = tasks[i];
+      if (!task) return;
+      const text = btn.dataset.listen === "q" ? task.q : (task.options || [])[Number(btn.dataset.j)];
+      if (text) speak(text, { rate: TASK_RATE });
+    });
+  });
 
   host.querySelectorAll(".choice").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -694,6 +733,12 @@ function mountTasks(mod) {
         fb.textContent = task.hint || "Ne visai. Pagalvok dar ir pabandyk kitą atsakymą — klysti yra dalis mokymosi.";
         if (ord !== undefined) progress.markTask(mod.id, false, { index: ord, total: core.total });
       }
+
+      // Paspaustas variantas išsijungia, o naršyklė išjungtam mygtukui fokuso
+      // nepalieka (LL-32). Todėl fokusas perkeliamas į grįžtamąjį ryšį, kuris
+      // perskaitomas ir balsu — klaviatūra naudojantis vaikas nepasimeta.
+      speak(fb.textContent, { rate: TASK_RATE });
+      fb.focus({ preventScroll: true });
     });
   });
 }

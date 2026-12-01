@@ -1371,6 +1371,33 @@ def lost_grades(current_live: list[int]) -> dict:
     return {"items": items, "note": note, "checked": checked}
 
 
+def rename_migration(grade: int) -> dict:
+    """Ar naršyklė **tikrai** perkelia žymą po pervadinimo (LL-295).
+
+    `vanished()` žemiau palygina du duomenų failus: `index.json`
+    `renamed_from` ir `scripts/known_renames.json`. Iš to iki šiol buvo
+    daroma išvada „žyma perkeliama, progress.js migruoja“ — teiginys apie
+    vaiko darbą, kurio **nė viena `progress.js` eilutė neįvykdė**. Jei kas
+    nors išimtų `if (migrate(data)) changed = true;` iš `progress.js:219`,
+    vartai toliau būtų žali, o žyma liktų našlaite (LL-36: įrodymas, kurio
+    faile nebeliko).
+
+    Matavimas gyvena `scripts/probe_pervadinimo_zema.py::verify()` — viename
+    šaltinyje, nes tą patį kelią tikrina ir CI zondų ciklas. Dvi kopijos
+    išsiskirtų taip tyliai, kaip anksčiau išsiskyrė importų raštai (LL-260).
+
+    `measured=False` reiškia „neišmatuota“ (nėra `node`, nėra `renamed_from`,
+    modulis neužsikrovė), o ne „žalia“. Grąžinama visada, nes pranešimas
+    privalo skirti tris būsenas: įvykdyta / krito / nematuota.
+    """
+    try:
+        import probe_pervadinimo_zema as probe  # noqa: PLC0415
+    except ImportError as exc:  # pragma: no cover — failo nėra
+        return {"measured": False, "ok": False,
+                "detail": f"zondo modulis neįkeltas ({type(exc).__name__})"}
+    return probe.verify(grade)
+
+
 def vanished(grade: int, current_ids: list[str]) -> dict:
     """Dingę ID su įpėdiniu, jei pervadinimas priimtas ir užregistruotas.
 
@@ -3183,6 +3210,17 @@ def check_grade(grade: int, compare_bytes: bool = True) -> dict:
     out["vanished_ids"] = gone["items"]
     out["history_note"] = gone["note"]
     out["history_checked"] = gone["checked"]
+    # Ar naršyklė TIKRAI perkelia žymą — vykdoma, o ne palyginama (LL-295).
+    # Tik tada, kai yra ką perkelti: be `renamed_from` vykdyti nėra ko, ir
+    # `measured=False` būtų klaidinantis (tuščia aibė, ne neišmatuota sritis).
+    if any(v.get("alias_ok") for v in out["vanished_ids"]):
+        mig = rename_migration(grade)
+        out["rename_migration"] = mig
+        # Kiekvienam priimtam įrašui pridedama ta pati matavimo būsena, kad
+        # pranešimas galėtų kalbėti apie TĄ įrašą, o ne apskritai (LL-21).
+        for v in out["vanished_ids"]:
+            if v.get("alias_ok"):
+                v["migration"] = mig
 
     try:
         local_seq = list(json.loads((CONTENT / gd / "path.json").read_text(encoding="utf-8")).get("sequence", []))
@@ -3878,6 +3916,17 @@ def verdict(data: dict) -> dict:
               if v.get("resolved") and not v.get("alias_ok")]
     if orphan:
         reasons.append(f"{len(orphan)} pervadintas ID be alias (žyma liktų našlaite)")
+    # Migracija išmatuota ir krito — tai nebe „mechanizmo nėra“, o lūžęs
+    # mechanizmas: `renamed_from` yra, o `progress.js` žymos neperkelia.
+    # Iki #685 ši būsena buvo nematoma, nes vartai tikrino du JSON failus
+    # (LL-295, LL-36).
+    mig_bad = [g for g in (data.get("grades") or [])
+               if (g.get("rename_migration") or {}).get("measured")
+               and not (g.get("rename_migration") or {}).get("ok")]
+    if mig_bad:
+        items = ", ".join(f"grade-{g['grade']:02d}: {g['rename_migration'].get('detail', '')}"
+                          for g in mig_bad)
+        reasons.append(f"pervadinimo migracija krito ({items})")
     if data.get("history_unchecked"):
         # Įvardijama ir klasė: be jos priežastis nesiunčia prie failo, o
         # „neįvyko“ be vietos yra tas pats kaip „nežinau kur“ (LL-21).
@@ -4337,11 +4386,26 @@ def main() -> int:
         print(f"Pervadinti ID, priimta ir užregistruota ({len(accepted)}):")
         for v in accepted:
             succ = v["successor"]
-            if v.get("alias_ok"):
-                # Teiginys apie vaiko pažangą — iš duomenų, ne iš atminties:
-                # `index.json` `renamed_from` + `progress.js` migracija (LL-21).
+            # Trys būsenos, ne dvi (LL-295). `alias_ok` yra palyginimas
+            # DUOMENŲ FAILŲ, o ne įvykdyta migracija; todėl tekstas apie
+            # vaiko žymą remiasi `rename_migration` matavimu, o ne tuo, kad
+            # sutampa du JSON failai.
+            mig = v.get("migration") or {}
+            if v.get("alias_ok") and mig.get("ok"):
                 state = (f"žyma perkeliama — index.json „{succ}“ turi "
-                         f"renamed_from, progress.js migruoja")
+                         f"renamed_from, o migracija įvykdyta ({mig.get('detail', '')})")
+            elif v.get("alias_ok"):
+                # Skirti „krito“ nuo „neišmatuota“: pirmasis yra faktas,
+                # antrasis — ne (LL-37). „NEPERKELTA“ be matavimo būtų
+                # teiginys apie vaiko darbą, kurio niekas nepatikrino.
+                if mig.get("measured"):
+                    state = (f"DĖMESIO: žyma NEPERKELTA — index.json „{succ}“ turi "
+                             f"renamed_from, bet migracija krito"
+                             f"{': ' + mig['detail'] if mig.get('detail') else ''}")
+                else:
+                    state = (f"NEPATIKRINTA: ar žyma perkeliama — index.json "
+                             f"„{succ}“ turi renamed_from, bet migracijos įvykdyti "
+                             f"nepavyko ({mig.get('detail') or 'priežastis neįvardyta'})")
             elif v.get("alias"):
                 state = (f"DĖMESIO: žyma NEBUS perkelta — index.json rodo į "
                          f"„{v['alias']}“, o known_renames.json — į „{succ}“")

@@ -2,8 +2,11 @@
  * Pažanga saugoma tik vartotojo naršyklėje (localStorage).
  * Nėra registracijos, nėra serverio, nėra duomenų siuntimo.
  *
- * Svarbu: modulis laikomas atliktu tada, kai kiekviena užduotis atsakyta
- * teisingai bent kartą. Klaidingi bandymai nieko neatima ir neblokuoja.
+ * Svarbu: modulis laikomas atliktu tada, kai kiekviena PRIVALOMA (ne
+ * `optional`) užduotis atsakyta teisingai bent kartą. Praplėtimo užduotis
+ * yra pasirinkimas greitesniam vaikui (standartas §3, gairės T1.3), todėl
+ * atlikimo sąlygos negali pailginti. Klaidingi bandymai nieko neatima ir
+ * neblokuoja.
  *
  * Du pažymėjimai, ir jie nėra tas pats dalykas:
  *   `solved` / `total` — užduotys („Pasitikrink“). Tai modulio atlikimo sąlyga.
@@ -28,7 +31,7 @@ const KEY = "suprask:progress:v1";
 /* Abu tekstai sako, KĄ vaikas padarė ir KĄ daryti toliau — ne kaip sekasi
  * (T5.1). Antrasis pasirodo tik tada, kai atsakytos ir užduotys. */
 const MARK_NEXT = "Modelis įveiktas. Atsakyk klausimus žemiau.";
-const MARK_DONE = "Modelis įveiktas. Visos užduotys atsakytos.";
+const MARK_DONE = "Modelis įveiktas. Visos privalomos užduotys atsakytos.";
 
 const empty = () => ({ modules: {}, updated: null });
 

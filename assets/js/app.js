@@ -486,7 +486,13 @@ async function viewModule(grade, strandId, moduleId) {
   const mod = await loadModule(entry.file);
   document.title = `${mod.title} — Suprask!`;
   const tasks = Array.isArray(mod.tasks) ? mod.tasks : [];
-  progress.markVisited(mod.id, tasks.length);
+  // `optional: true` — praplėtimo užduotis greitesniam vaikui (standartas §3,
+  // gairės T1.3), ne būtinoji branduolio dalis. Todėl į atlikimo sąlygą ji
+  // neįskaitoma: kitaip vaikas, įveikęs viską, ko mokomasi, likdavo „pradėk“
+  // vien todėl, kad neatsakė praplėtimo (LL-20 atvirkštinė pusė: modulis
+  // atrodė trumpesnis, nei yra iš tikrųjų). Užduočių numeriai ekrane
+  // nesikeičia, bet pažangoje branduolys numeruojamas 0…n-1.
+  progress.markVisited(mod.id, coreTasks(tasks).total);
 
   /* Kur toliau — imama iš `path.json`, kad vaikas eitų tuo pačiu keliu,
    * kurį rodo „Tęsk nuo čia" ir numeriai klasės puslapyje. Sąrašo tvarka ir
@@ -624,40 +630,69 @@ function mountSim(mod) {
   }
 }
 
+/* Branduolio užduotys ir jų tvarka pažangoje. Grąžina:
+ *   total   — kiek būtinųjų užduočių (be `optional`);
+ *   ordinal — žemėlapis „užduoties indeksas masyve → eilės numeris branduolyje“.
+ * Praplėtimo užduoties žemėlapyje nėra, todėl ji niekada neįrašoma į `solved`:
+ * `progress.js` saugo indeksus 0…total-1 ir ilgesnius išmeta (`tidySolved`),
+ * o jei praplėtimas stovi masyvo viduryje, be šio žemėlapio po jo einančios
+ * branduolio užduotys gautų indeksą ≥ total ir dingtų.
+ */
+function coreTasks(tasks) {
+  const ordinal = new Map();
+  let total = 0;
+  tasks.forEach((t, i) => {
+    if (t && t.optional === true) return;
+    ordinal.set(i, total);
+    total += 1;
+  });
+  return { total, ordinal };
+}
+
 function mountTasks(mod) {
   const host = document.getElementById("tasks");
   const tasks = Array.isArray(mod.tasks) ? mod.tasks : [];
   if (!host || !tasks.length) { if (host) host.innerHTML = "<p class='strand-meta'>Užduotys ruošiamos.</p>"; return; }
 
-  host.innerHTML = tasks.map((t, i) => `
-    <div class="task" data-task="${i}">
+  const core = coreTasks(tasks);
+
+  host.innerHTML = tasks.map((t, i) => {
+    const extra = t && t.optional === true;
+    return `
+    <div class="task${extra ? " task-optional" : ""}" data-task="${i}"${extra ? ' data-optional="true"' : ""}>
+      ${extra ? `<p class="task-tag"><span aria-hidden="true">★</span> Papildoma užduotis — gali rinktis</p>` : ""}
       <div class="task-q"><span class="task-num">${i + 1}.</span><span>${esc(t.q)}</span></div>
       <div class="choices">
         ${t.options.map((o, j) => `<button class="choice" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}
       </div>
       <p class="task-feedback" aria-live="polite"></p>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 
   host.querySelectorAll(".choice").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const task = tasks[Number(btn.dataset.i)];
+      const i = Number(btn.dataset.i);
+      const task = tasks[i];
       const j = Number(btn.dataset.j);
       const wrap = btn.closest(".task");
       const fb = wrap.querySelector(".task-feedback");
       const correct = j === task.answer;
+      // Praplėtimo užduotis grįžtamąjį ryšį duoda, bet branduolio atlikimo
+      // nekeičia ir į `solved` nepatenka (jos indekso `core.ordinal` neturi).
+      const ord = core.ordinal.get(i);
 
       if (correct) {
         wrap.querySelectorAll(".choice").forEach((b) => { b.disabled = true; b.classList.remove("wrong"); });
         btn.classList.add("correct");
         fb.className = "task-feedback ok";
         fb.textContent = task.why ? `Teisingai! ${task.why}` : "Teisingai! Puiku, kad pabandei.";
-        progress.markTask(mod.id, true, { index: Number(btn.dataset.i), total: tasks.length });
+        if (ord !== undefined) progress.markTask(mod.id, true, { index: ord, total: core.total });
       } else {
         btn.classList.add("wrong");
         btn.disabled = true;
         fb.className = "task-feedback try";
         fb.textContent = task.hint || "Ne visai. Pagalvok dar ir pabandyk kitą atsakymą — klysti yra dalis mokymosi.";
-        progress.markTask(mod.id, false, { index: Number(btn.dataset.i), total: tasks.length });
+        if (ord !== undefined) progress.markTask(mod.id, false, { index: ord, total: core.total });
       }
     });
   });

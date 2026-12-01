@@ -13,9 +13,11 @@ agents/runs.db-shm
 agents/.run.lock
 agents/.run.*.lock
 agents/.git.lock
-# Laukimo žymės (#516): `run.py` įrašo `.wait.<role>`, kol laukia užrakto, kad
-# eilės vaidmuo galėtų užleisti vietą. Tai vykdymo būsena, ne turinys.
+# Laukimo žymės-bilietai (#516, #688): `run.py` įrašo `agents/.wait/<role>`,
+# kol laukia užrakto, kad eilės vaidmuo galėtų užleisti vietą, o užraktas būtų
+# dalijamas atėjimo tvarka. Tai vykdymo būsena, ne turinys.
 agents/.wait.*
+agents/.wait/
 agents/work/
 # Agentų ataskaitos — audito pėdsakas, todėl JOS ĮTRAUKIAMOS į repo (#484).
 # Iki 2026-11-08 čia buvo `agents/log/*`, tad `git ls-files agents/log/` rodė

@@ -42,7 +42,8 @@ LOG_DIR = AGENTS / "log"
 WORK_DIR = AGENTS / "work"
 PROPOSALS = AGENTS / "proposals"
 STATE_FILE = AGENTS / "state.json"
-LOCK_FILE = AGENTS / ".run.lock"      # bendras (istorinis) – nebeimamas
+LOCK_FILE = AGENTS / ".run.lock"      # bendras rašymo užraktas (flock)
+WAIT_DIR = AGENTS / ".wait"           # eilės tvarka: viena eilutė vienam laukiančiajam
 GIT_LOCK = AGENTS / ".git.lock"       # trumpas: git operacijos
 
 def role_lock_file(role: str) -> Path:
@@ -199,11 +200,24 @@ LOCK_WAIT_QUEUE = 2700
 # pasiekia retai (jis skirtas biudžetui, ne trukmei), todėl lubos yra
 # `HOLDER_DEADLINE_MAX`, o rezervas dengia commit'o + push'o likutį.
 HOLDER_DEADLINE_SLACK = 120
-HOLDER_DEADLINE_MAX = 7200
+# Lubos NĖRA „kiek trunka darbas“ — jos yra SAUGIKLIS nuo amžino laukimo, kai
+# laikytojo eilutės `runs.db` nėra (pvz. procesas žuvo palikęs `running`).
+# `HOLDER_DEADLINE_MAX` — vieno laikytojo indėlio lubos; `LOCK_WAIT_TOTAL_MAX` —
+# VISOS eilės lubos, kad keičiantis laikytojams laukimas neliktų beribis.
+# 2026-12-01 išmatuota (diskrečiųjų įvykių modelis, 146 realūs paleidimai
+# atkartoti 1:1): kai užraktą ima TIK eilės tvarka (FIFO), ilgiausias būtinas
+# laukimas yra 19189 s, todėl 6 h luba išgelbsti visus 45 prarastus paleidimus,
+# o 4,5 h — 41/45, 2 h — tik 21/45.
+HOLDER_DEADLINE_MAX = 21600
+LOCK_WAIT_TOTAL_MAX = 21600
 
-# Kiek laiko žymė `agents/.wait.<role>` laikoma galiojančia. Žymė atnaujinama
-# kas 10 s, kol paleidimas laukia; pasenusi (lūžusio proceso) ignoruojama.
+# Kiek laiko žymė `agents/.wait/<role>` laikoma galiojančia. Žymė atnaujinama
+# kas `WAIT_POLL_S`, kol paleidimas laukia; pasenusi (lūžusio proceso) ignoruojama.
 WAIT_MARKER_FRESH_S = 300
+# Kaip dažnai laukiantysis tikrina eilę ir užraktą. 10 s yra kompromisas:
+# dažniau — bereikalingas `/proc/locks` skaitymas, rečiau — prarastas laikas
+# tarp atleidimo ir paėmimo (FIFO tvarka tai nebekeičia, tik trukmę).
+WAIT_POLL_S = 10
 
 # Dokumentai, kuriuose kiekvienas modulis keičia skaičių (#5400). Juos perrašo
 # `scripts/sync_docs_facts.py`; bėgiklis prideda juos prie publikuojamų failų,
@@ -823,7 +837,7 @@ def parse_porcelain(text: str) -> list[str]:
     return files
 
 
-RUNTIME_RE = re.compile(r"^agents/\.(?:git\.lock|run[^/]*\.lock|wait\.[^/]+)$")
+RUNTIME_RE = re.compile(r"^agents/\.(?:git\.lock|run[^/]*\.lock|wait(?:[./][^/]+)?)$")
 
 
 def is_runtime_artifact(rel: str) -> bool:
@@ -1720,15 +1734,122 @@ def queue_roles() -> set[str]:
 
 
 def role_wait_marker(role: str) -> Path:
-    """Žymė `agents/.wait.<role>`: šis vaidmuo šiuo metu laukia užrakto.
+    """Žymė `agents/.wait/<role>`: šis vaidmuo šiuo metu laukia užrakto.
 
     Reikalinga tam, kad eilės vaidmuo (kuris laiko užraktą ilgiausiai) galėtų
-    UŽLEISTI kelią grafikiniui vaidmeniui. Be šios žymės abu procesai lenktyniauja
+    UŽLEISTI kelią grafikiniam vaidmeniui. Be šios žymės abu procesai lenktyniauja
     `flock(LOCK_NB)` kas 10 s ir laimi tas, kuris anksčiau paklausė — taip
     `kritikas` (14:00) pralaimėdavo `kalbu-redaktorius` eilės darbams, o po
     900 s būdavo paleidžiamas kaip `skipped` (2026-11-24 #511, 2026-11-20 #408).
+
+    Nuo 2026-12-01 žymė yra ir **eilės bilietas**: jos TURINYS yra laukimo
+    pradžios laikas (mikrosekundėmis), todėl pagal jį galima nustatyti, kas
+    atėjo pirmiau (žr. `lock_turn()`). Anksčiau lenktyniavo kas 10 s
+    paklausiantis procesas, todėl vėliau atėjęs laimėdavo prieš seniai
+    laukiantį — 7 iš 45 `skipped` paleidimų (11-24…12-01) įvyko būtent taip.
     """
-    return AGENTS / f".wait.{role}"
+    return WAIT_DIR / role
+
+
+def mark_waiting(role: str, since: float | None = None) -> None:
+    """Įrašo/atnaujina laukimo žymę-bilietą (kviečiama kas 10 s, kol laukiama).
+
+    Turinys — NUSTATYTAS laukimo pradžios laikas, o ne „dabar“: jei žymė
+    atnaujinama kiekvieną ciklą, bilieto numeris keistųsi ir laukiantysis
+    amžinai atsidurtų eilės gale (LL-266 šeima: būsena, kuri grįžta atgal).
+    Todėl `since` perduodamas pirmą kartą ir nebekeičiamas.
+    """
+    try:
+        WAIT_DIR.mkdir(parents=True, exist_ok=True)
+        path = role_wait_marker(role)
+        stamp = since
+        if stamp is None:
+            try:
+                stamp = float(path.read_text(encoding="utf-8").strip())
+            except (OSError, ValueError):
+                stamp = time.time()
+        if path.exists():
+            # Atnaujinam tik mtime (šviežumui), turinio (eilės numerio) NE.
+            os.utime(path, None)
+            return
+        path.write_text(f"{stamp:.6f}", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def clear_waiting(role: str) -> None:
+    try:
+        role_wait_marker(role).unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def waiting_tickets(exclude: str = "") -> list[tuple[float, str]]:
+    """Visi DABAR laukiantys vaidmenys su savo bilieto laiku (seniausias pirmas).
+
+    Pasenusi žymė (procesas lūžo, kol laukė) ignoruojama — kitaip eilė amžinai
+    užleistų kelią vaidmeniui, kurio nebėra. Bilieto laikas imamas iš TURINIO;
+    jei turinys nesuprantamas (sena žymė be laiko), atsargiai naudojamas
+    `mtime`, kad elgsena liktų teisinga ir pereinamuoju laikotarpiu.
+    """
+    now = dt.datetime.now().timestamp()
+    found: list[tuple[float, str]] = []
+    try:
+        entries = list(WAIT_DIR.iterdir())
+    except OSError:
+        entries = []
+    for path in entries:
+        role = path.name
+        if role == exclude or role not in ROLES:
+            continue
+        try:
+            if now - path.stat().st_mtime > WAIT_MARKER_FRESH_S:
+                continue
+            raw = path.read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+        try:
+            stamp = float(raw)
+        except ValueError:
+            stamp = path.stat().st_mtime
+        found.append((stamp, role))
+    found.sort()
+    return found
+
+
+def waiting_roles(exclude: str = "") -> list[str]:
+    """Kiti vaidmenys, kurie DABAR laukia užrakto (seniausias pirmas)."""
+    return [role for _, role in waiting_tickets(exclude)]
+
+
+def lock_turn(role: str) -> tuple[bool, list[str]]:
+    """Ar `role` dabar eilės galva? (FIFO teisingumas užrakto dalybai)
+
+    Kodėl to reikia (2026-12-01 matavimas). Užraktas imamas
+    `flock(LOCK_EX | LOCK_NB)` kas 10 s, t. y. laimi tas, kuris pirmas paklausė
+    po atleidimo — ne tas, kuris laukia ilgiausiai. Iš 45 `skipped` paleidimų
+    (11-24…12-01) **7** įvyko būtent taip: seniai laukiantis procesas pralaimėjo
+    vėliau atėjusiam, kuris po to laikė užraktą ilgiau nei laukiančiajam liko
+    biudžeto (pvz. #678 `dizaineris` laukė nuo 12:30, o 12:53 užraktą paėmė
+    #675 `simuliaciju-inzinierius` ir laikė iki 13:49 — abu prarado langą).
+
+    Diskrečiųjų įvykių modelis (146 realūs paleidimai atkartoti 1:1) rodo, kad
+    VIEN eilės tvarka sumažina prarastus paleidimus 45 → 13, o ilgesnis
+    kantrybės biudžetas be eilės tvarkos — nė vieno (45 → 45). Todėl taisoma
+    ne luba, o dalybos tvarka.
+
+    Grąžina `(ar_šis_vaidmuo_pirmas, laukiančių_vardai)`. Jei savo bilieto
+    sąraše nėra (žymė dar neįrašyta), laukiama — kitaip pirmas ciklas
+    aplenktų jau laukiančiuosius (LL-17: sąlyga turi tikrinti dabartį, o ne
+    tai, ko tikimasi).
+    """
+    tickets = waiting_tickets()
+    names = [r for _, r in tickets]
+    if not tickets:
+        return True, []
+    if role not in names:
+        return False, names
+    return names[0] == role, names
 
 
 def holder_deadline_wait(role: str, now: dt.datetime | None = None) -> int | None:
@@ -1759,8 +1880,9 @@ def holder_deadline_wait(role: str, now: dt.datetime | None = None) -> int | Non
     return max(0, min(int(need), HOLDER_DEADLINE_MAX))
 
 
-def lock_wait_budget(env_wait: str | None, holders: list[str], current: int) -> int:
-    """Kiek sekundžių laukti užrakto, atsižvelgiant į tai, KAS jį laiko.
+def lock_wait_budget(env_wait: str | None, holders: list[str], current: int,
+                     elapsed: float = 0) -> int:
+    """Kiek sekundžių VISAI laukti užrakto, atsižvelgiant į tai, KAS jį laiko.
 
     Gryna funkcija (be laiko ir būsenos), kad būtų išbandoma zonde: taisyklė
     „eilės laužiamas užraktas laikomas ilgiau“ turi turėti įrodymą, o ne likti
@@ -1771,56 +1893,28 @@ def lock_wait_budget(env_wait: str | None, holders: list[str], current: int) -> 
     laikytojo eilutė `runs.db` randama, biudžetas yra „liko iki jo termino +
     rezervas“ (lubos `HOLDER_DEADLINE_MAX`). Statinės ribos lieka atsargai,
     kai eilutės nėra arba jų kelias nesutampa.
+
+    Nuo 2026-12-01 (#688) biudžetas yra VISOS eilės, o ne vieno laikytojo:
+    `elapsed` (kiek jau laukta) pridedamas prie laikytojo likučio. Be to
+    kiekvienas naujas laikytojas NUNULINDYDavo skaitiklį — procesas, laukęs
+    4 h ir sulaukęs kito 4 h laikytojo, būdavo praleidžiamas iš karto, nors su
+    eilės tvarka jo langas jau artėjo (LL-17: sąlyga turi matuoti dabartį, o
+    ne vien paskutinį įvykį).
     """
     if env_wait:
         try:
             return int(env_wait)
         except ValueError:
             return current
+    elapsed = max(0, int(elapsed))
     for holder in holders:
         if holder in ROLES:
             need = holder_deadline_wait(holder)
             if need is not None:
-                return max(current, need)
+                return min(max(current, elapsed + need), max(current, LOCK_WAIT_TOTAL_MAX))
     if any(h in queue_roles() for h in holders):
-        return max(current, LOCK_WAIT_QUEUE)
+        return min(max(current, elapsed + LOCK_WAIT_QUEUE), max(current, LOCK_WAIT_TOTAL_MAX))
     return current
-
-
-def mark_waiting(role: str) -> None:
-    """Įrašo/atnaujina laukimo žymę (kviečiama kas 10 s, kol laukiama)."""
-    try:
-        role_wait_marker(role).write_text(dt.datetime.now().isoformat(timespec="seconds"),
-                                          encoding="utf-8")
-    except OSError:
-        pass
-
-
-def clear_waiting(role: str) -> None:
-    try:
-        role_wait_marker(role).unlink(missing_ok=True)
-    except OSError:
-        pass
-
-
-def waiting_roles(exclude: str = "") -> list[str]:
-    """Kiti vaidmenys, kurie DABAR laukia užrakto (žymė šviežia).
-
-    Pasenusi žymė (procesas lūžo, kol laukė) ignoruojama — kitaip eilė amžinai
-    užleistų kelią vaidmeniui, kurio nebėra.
-    """
-    now = dt.datetime.now().timestamp()
-    found: list[str] = []
-    for other in sorted(ROLES):
-        if other == exclude:
-            continue
-        path = role_wait_marker(other)
-        try:
-            if now - path.stat().st_mtime <= WAIT_MARKER_FRESH_S:
-                found.append(other)
-        except OSError:
-            continue
-    return found
 
 
 def yield_to_waiting(role: str, max_wait_s: int = 1800,
@@ -2242,31 +2336,43 @@ def main() -> int:
     notified = False
     wait_s = int(env_wait) if env_wait else LOCK_WAIT_DEFAULT
     while True:
-        try:
-            fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            clear_waiting(args.role)
-            break
-        except BlockingIOError:
-            others = active_role_locks(args.role)
-            wait_s = lock_wait_budget(env_wait, others, wait_s)
-            # Žymė leidžia eilės vaidmeniui sąmoningai užleisti vietą tarp
-            # savo darbų — kitaip grafinis vaidmuo pralaimi lenktynes kas kartą.
-            mark_waiting(args.role)
-            if not notified:
-                print(f"{args.role}: laukia, kol baigs {', '.join(others) or 'kitas agentas'}"
-                      f" (iki {wait_s} s)")
-                notified = True
-            if time.time() - started_wait > wait_s:
+        # `flock` bandomas TIK tada, kai šis procesas yra eilės galva. Būtent
+        # čia ir buvo defektas: anksčiau kiekvienas laukiantysis kas 10 s
+        # bandydavo `flock(LOCK_NB)`, todėl po atleidimo užraktą gaudavo tas,
+        # kuris atsitiktinai paklausė pirmas, o ne tas, kuris laukia ilgiausiai.
+        # Išmatuota (11-24…12-01): 7 iš 45 `skipped` paleidimų pralaimėjo
+        # vėliau atėjusiam ir neteko savo lango.
+        my_turn, names = lock_turn(args.role)
+        if my_turn:
+            try:
+                fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 clear_waiting(args.role)
-                holders = ", ".join(others) or "nežinomas"
-                run_id = db.start_run(args.role, args.trigger, f"hermes:{cfg['profile']}", "skipped: lock")
-                db.finish_run(run_id, "skipped", None, int(time.time() - started_wait), "",
-                              f"Užraktas užimtas ilgiau nei {wait_s} s ({holders}).",
-                              detail=f"Užraktą laikė: {holders}")
-                print(f"{args.role}: užraktas užimtas ilgiau nei {wait_s} s — praleista")
-                lock_handle.close()
-                return 0
-            time.sleep(10)
+                break
+            except BlockingIOError:
+                pass
+        others = active_role_locks(args.role)
+        elapsed = time.time() - started_wait
+        wait_s = lock_wait_budget(env_wait, others, wait_s, elapsed=elapsed)
+        # Žymė yra ir EILĖS BILIETAS (turinys — laukimo pradžia), todėl
+        # rašoma PIRMĄ kartą ir neperrašoma: kitaip laukiantysis kiekvieną
+        # ciklą atsidurtų eilės gale ir niekada nepatektų į priekį.
+        mark_waiting(args.role, since=started_wait)
+        if not notified:
+            waiters = f", laukia: {', '.join(names)}" if names else ""
+            print(f"{args.role}: laukia, kol baigs {', '.join(others) or 'kitas agentas'}"
+                  f" (iki {wait_s} s){waiters}")
+            notified = True
+        if time.time() - started_wait > wait_s:
+            clear_waiting(args.role)
+            holders = ", ".join(others) or "nežinomas"
+            run_id = db.start_run(args.role, args.trigger, f"hermes:{cfg['profile']}", "skipped: lock")
+            db.finish_run(run_id, "skipped", None, int(time.time() - started_wait), "",
+                          f"Užraktas užimtas ilgiau nei {wait_s} s ({holders}).",
+                          detail=f"Užraktą laikė: {holders}")
+            print(f"{args.role}: užraktas užimtas ilgiau nei {wait_s} s — praleista")
+            lock_handle.close()
+            return 0
+        time.sleep(WAIT_POLL_S)
 
     run_id = begin_run(args.role, args.trigger, f"hermes:{cfg['profile']}", args.note)
 

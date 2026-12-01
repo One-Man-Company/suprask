@@ -14,7 +14,7 @@ Environment="SUPRASK_HERMES_BIN=/home/zoltanas/.local/bin/hermes"
 ExecStart=/usr/bin/python3 /home/zoltanas/workspace/suprask/agents/run.py %i
 # Ilgiausias vaidmens biudžetas + laukimas užrakto + rezervas publikavimui.
 # Skaičius skaičiuojamas žemiau iš ROLES ir LOCK_WAIT_QUEUE — ne rašomas ranka.
-TimeoutStartSec=22200
+TimeoutStartSec=36600
 Nice=10
 StandardOutput=journal
 StandardError=journal

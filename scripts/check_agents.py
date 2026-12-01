@@ -146,7 +146,8 @@ def main() -> int:
             else:
                 limit = int(found.group(1))
                 need = max((int(c["timeout"]) for c in roles.values() if not c.get("queue")),
-                           default=0) + int(getattr(_runner, "LOCK_WAIT_QUEUE", 0))
+                           default=0) + int(getattr(_runner, "LOCK_WAIT_TOTAL_MAX",
+                                                    getattr(_runner, "LOCK_WAIT_QUEUE", 0)))
                 if limit < need:
                     problems.append(
                         f"suprask-agent@.service: TimeoutStartSec={limit} < {need} "

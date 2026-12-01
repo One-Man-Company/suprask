@@ -22,14 +22,21 @@ pakeitimus (taip atsitiko commit'e `5b58476`). Todėl:
 
 - `agents/.run.lock` imamas **visiems vaidmenims** viso paleidimo metu;
 - antrasis agentas **laukia**, o ne praleidžia — kitaip jis tyliai praranda
-  savo dienos paleidimą. Laukimo riba priklauso nuo to, kas užraktą laiko:
-  paprastas vaidmuo — `LOCK_WAIT_DEFAULT` (900 s), **eilės vaidmuo**
-  (`kurejas`, `kalbu-redaktorius`) — `LOCK_WAIT_QUEUE` (2700 s), nes vienas
-  eilės darbas trunka iki 2098 s (p95). `SUPRASK_LOCK_WAIT` visada laimi.
-  Riba iki 2026-11-24 buvo viena (900 s), todėl grafinis vaidmuo, atėjęs eilės
-  lango metu, dūsdavo po 15 min (`kritikas` neteko 2 iš 7 paleidimų);
-- laukdamas vaidmuo rašo žymę `agents/.wait.<role>` (šviežumas 300 s), o eilės
-  procesas tarp savo darbų ją pamato ir **sąmoningai užleidžia vietą**
+  savo dienos paleidimą. Užraktas dalijamas **atėjimo tvarka (FIFO)**: laukdamas
+  vaidmuo rašo bilietą `agents/.wait/<role>` (turinys — laukimo pradžia), o
+  `flock` bando TIK eilės galva. Nuo 2026-12-01 tai pakeitė lenktynes, kuriose
+  laimėdavo tas, kuris atsitiktinai paklausė pirmas po atleidimo: iš 45
+  `skipped` paleidimų (11-24…12-01) **7** pralaimėjo vėliau atėjusiam ir neteko
+  savo lango, nors buvo laukę ilgiau. Diskrečiųjų įvykių modelis (146 realūs
+  paleidimai atkartoti 1:1) rodo, kad vien eilės tvarka mažina prarastus
+  paleidimus 45 → 13, o ilgesnė kantrybė be eilės tvarkos — nė vieno (45 → 45);
+- kantrybė matuojama VISAI eilei, ne paskutiniam laikytojui: biudžetas =
+  `jau laukta` + `liko iki laikytojo termino` + 120 s rezervas, lubos
+  `LOCK_WAIT_TOTAL_MAX` (6 h). Anksčiau naujas laikytojas nunulindydavo
+  skaitiklį, todėl 4 h laukęs procesas galėjo būti praleistas iškart.
+  `SUPRASK_LOCK_WAIT` visada laimi (rankinis paleidimas turi savo ribą);
+- laukiantis vaidmuo eilės procesui matomas per tą pačią žymę, todėl `kurejas`
+  ar `kalbu-redaktorius` tarp savo darbų **sąmoningai užleidžia vietą**
   (`yield_to_waiting()`): eilė turi daug langų, grafinis vaidmuo — vieną;
 - kas laiko užraktą, nustatoma iš `/proc/locks` (PID) ir
   `/proc/<pid>/cmdline` (vaidmuo) — `lock_holder_role()`. Nuo 2026-11-08 iki

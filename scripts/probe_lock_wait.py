@@ -56,17 +56,21 @@ def expect_near(name: str, got: int, want: int, tol: int = 2) -> None:
 
 
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="probe-lock-"))
+_orig_dir = runner.WAIT_DIR
+runner.WAIT_DIR = tmp  # type: ignore[assignment]
 _orig_marker = runner.role_wait_marker
-runner.role_wait_marker = lambda role: tmp / f".wait.{role}"  # type: ignore[assignment]
+runner.role_wait_marker = lambda role: tmp / role  # type: ignore[assignment]
 _orig_lock = runner.LOCK_FILE
 
 
-def marker(role: str, age_s: float = 0.0) -> None:
+def marker(role: str, age_s: float = 0.0, since: float | None = None) -> None:
+    """Sukuria laukimo bilietą; `since` — kiek sekundžių atgal jis „įrašytas“."""
     path = runner.role_wait_marker(role)
-    path.write_text("x", encoding="utf-8")
+    stamp = time.time() - (since if since is not None else 0.0)
+    path.write_text(f"{stamp:.6f}", encoding="utf-8")
     if age_s:
-        stamp = time.time() - age_s
-        os.utime(path, (stamp, stamp))
+        old = time.time() - age_s
+        os.utime(path, (old, old))
 
 
 def main() -> int:
@@ -101,9 +105,10 @@ def main() -> int:
     fake_started("kritikas", 300)
     want = min(int(runner.ROLES["kritikas"]["timeout"] - 300 + runner.HOLDER_DEADLINE_SLACK),
                runner.HOLDER_DEADLINE_MAX)
-    expect("Z17 biudžetas iš laikytojo termino",
-           runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT), want)
-
+    # `want` skaičiuojamas iš kito `now()`, todėl ±2 s yra matavimo, ne
+    # taisyklės, reikalas (`expect_near`).
+    expect_near("Z17 biudžetas iš laikytojo termino",
+                runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT), want)
     # Terminas arti → pagal terminą laukiama trumpai. Numatytasis startas 900 s
     # yra APATINĖ riba (Z4: biudžetas niekada nemažėja), todėl ši taisyklė
     # matoma tik tada, kai paleidimas pradeda nuo mažesnio biudžeto — kitaip
@@ -117,11 +122,15 @@ def main() -> int:
            runner.lock_wait_budget(None, ["publikavimo-agentas"], runner.LOCK_WAIT_DEFAULT),
            runner.LOCK_WAIT_DEFAULT)
 
-    # Luba: terminas toli → biudžetas nukerpamas iki `HOLDER_DEADLINE_MAX`.
+    # Luba: terminas toli → biudžetas = „liko iki termino + rezervas“, bet ne
+    # daugiau už `HOLDER_DEADLINE_MAX`. Nuo #688 tas pats skaičius yra ir
+    # `LOCK_WAIT_TOTAL_MAX`, todėl viršutinę ribą varžo VISOS eilės lubos
+    # (Z29), o čia tikrinama, kad vieno laikytojo indėlis neapkerpamas žemiau.
     fake_started("sistemos-architektas", 0)
-    expect("Z19 biudžetas nukerpamas iki lubos",
-           runner.lock_wait_budget(None, ["sistemos-architektas"], runner.LOCK_WAIT_DEFAULT),
-           runner.HOLDER_DEADLINE_MAX)
+    expect_near("Z19 biudžetas ne didesnis už visos eilės lubas",
+                runner.lock_wait_budget(None, ["sistemos-architektas"], runner.LOCK_WAIT_DEFAULT),
+                min(int(runner.ROLES["sistemos-architektas"]["timeout"]) + runner.HOLDER_DEADLINE_SLACK,
+                    runner.LOCK_WAIT_TOTAL_MAX))
 
     # ENV laimi ir prieš termino taisyklę (rankinis paleidimas turi savo ribą).
     expect("Z20 ENV laimi ir prieš terminą",
@@ -132,6 +141,19 @@ def main() -> int:
     expect("Z21 praėjęs terminas — biudžetas nesumažėja",
            runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT),
            runner.LOCK_WAIT_DEFAULT)
+
+    # #688: biudžetas yra VISOS eilės, ne paskutinio laikytojo. Senoji taisyklė
+    # grąžindavo `max(current, need)` — naujas laikytojas NUNULINDYDavo
+    # skaitiklį, todėl procesas, jau laukęs 3 h, po kito laikytojo atėjimo
+    # būdavo praleidžiamas iškart (LL-17: sąlyga matavo įvykį, ne dabartį).
+    fake_started("kritikas", 300)
+    expect_near("Z28 jau laukta trukmė pridedama prie likučio",
+                runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT, elapsed=3600),
+                3600 + min(runner.ROLES["kritikas"]["timeout"] - 300 + runner.HOLDER_DEADLINE_SLACK,
+                           runner.HOLDER_DEADLINE_MAX))
+    expect("Z29 visos eilės lubos laikosi ir su elapsed",
+           runner.lock_wait_budget(None, ["kritikas"], runner.LOCK_WAIT_DEFAULT, elapsed=10 ** 6),
+           runner.LOCK_WAIT_TOTAL_MAX)
 
     runner.db.running_since = _orig_running  # type: ignore[assignment]
 
@@ -144,9 +166,42 @@ def main() -> int:
     expect("Z7 pasenusi žymė ignoruojama",
            runner.waiting_roles(exclude="kurejas"), ["kritikas"])
 
+    # ── Eilės tvarka (FIFO, #688) ──────────────────────────────────────────
+    # Tai ŠIANDIENOS taisymas, todėl turi turėti paleidžiamą įrodymą. Taisyklė:
+    # užraktą ima tas, kieno bilietas SENIAUSIAS, o ne tas, kuris atsitiktinai
+    # paklausė pirmas. Senoji elgsena (`waiting_roles()` grąžina abėcėlės
+    # tvarka) yra neigiama kontrolė: Z22 su ja duotų `False`.
+    for f in tmp.glob("*"):
+        f.unlink(missing_ok=True)
+    marker("sistemos-architektas", since=600)   # atėjo pirmas
+    marker("kritikas", since=60)                # atėjo antras
+    marker("kurejas", since=0)                  # atėjo trečias
+    expect("Z22 eilė — seniausias pirmas (ne abėcėlė)",
+           runner.waiting_roles(), ["sistemos-architektas", "kritikas", "kurejas"])
+    expect("Z23 seniausias gauna eilę",
+           runner.lock_turn("sistemos-architektas"), (True, ["sistemos-architektas", "kritikas", "kurejas"]))
+    expect("Z24 vėliau atėjęs laukia",
+           runner.lock_turn("kurejas"), (False, ["sistemos-architektas", "kritikas", "kurejas"]))
+    # Seniausiasis paima užraktą → jo bilietas išnyksta, eilė juda į priekį.
+    runner.clear_waiting("sistemos-architektas")
+    expect("Z25 eilė juda po paėmimo",
+           runner.lock_turn("kritikas"), (True, ["kritikas", "kurejas"]))
+    # Savo bilieto dar nėra: negalima aplenkti jau laukiančių (LL-17).
+    expect("Z26 be savo bilieto — ne pirmas",
+           runner.lock_turn("dizaineris"), (False, ["kritikas", "kurejas"]))
+    # Bilieto turinys NEGALI keistis atnaujinant žymę, antraip laukiantysis
+    # kaskart atsidurtų eilės gale ir niekada nepatektų į priekį.
+    before = runner.role_wait_marker("kritikas").read_text(encoding="utf-8")
+    runner.mark_waiting("kritikas", since=time.time())
+    after = runner.role_wait_marker("kritikas").read_text(encoding="utf-8")
+    expect("Z27 bilietas nepersirašo atnaujinant", after, before)
+    for f in tmp.glob("*"):
+        f.unlink(missing_ok=True)
+
     # ── Eilė užleidžia vietą ───────────────────────────────────────────────
     # Z8–Z9: laukiantis vaidmuo atpažįstamas, o eilė NEGAIŠTA laukdama amžinai —
     # lubos (max_wait_s) grąžina tekstą su kaltuoju, o ne tildo įvykį.
+    marker("kritikas")
     started = time.time()
     msg = runner.yield_to_waiting("kurejas", max_wait_s=1, step_s=0.05, give_s=0)
     results.append(("Z8 laukiantis atpažintas ir pavadintas",
@@ -172,13 +227,13 @@ def main() -> int:
 
     # ── Žymė nėra turinys ──────────────────────────────────────────────────
     expect("Z11 RUNTIME_RE pažįsta žymę",
-           runner.is_runtime_artifact("agents/.wait.kritikas"), True)
+           runner.is_runtime_artifact("agents/.wait/kritikas"), True)
     expect("Z12 RUNTIME_RE nepažįsta modulio",
            runner.is_runtime_artifact("content/lt/grade-01/matematika/14-pinigai.json"),
            False)
     ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
     expect("Z13 .gitignore ignoruoja žymes",
-           any(line.strip() == "agents/.wait.*" for line in ignored.splitlines()), True)
+           any(line.strip() == "agents/.wait/" for line in ignored.splitlines()), True)
 
     # ── Kas laiko užraktą (#516) ───────────────────────────────────────────
     # Z14–Z16: iki šio pakeitimo `active_role_locks()` skaitė
@@ -229,6 +284,7 @@ def main() -> int:
         work.rmdir()
 
     runner.role_wait_marker = _orig_marker  # type: ignore[assignment]
+    runner.WAIT_DIR = _orig_dir  # type: ignore[assignment]
     for leftover in tmp.glob("*"):
         leftover.unlink(missing_ok=True)
     tmp.rmdir()

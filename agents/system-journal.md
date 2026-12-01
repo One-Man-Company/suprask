@@ -904,3 +904,66 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
     bet reikia naršyklės matavimo; biudžetas skirtas šios dienos taisymui.
   - **#69708** (`agents/scope.json`) — žmogaus sprendimas, draudžiamas.
   - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.
+
+## 2026-12-01 21:53 · sistemos-architektas #687
+
+- **Mačiau:** `system_report.py` (7 d., 165 paleidimai): 45 `skipped`, visi
+  `lock`. Skaičiai pagal vaidmenį: `programos-derintojas` 100 % nenaudingų,
+  `metodininkas` 56 %, `kalbu-redaktorius` 60 %, `leidejas` 43 %,
+  `dizaineris` 33 %. Ankstesni du taisymai didino laukimo biudžetą
+  (#516: 900 → 2700 s; #662: pagal laikytojo `ROLES.timeout`, lubos 7200 s),
+  bet 2026-12-01 trys grafiniai vaidmenys vėl prarado langus, nors jų biudžetas
+  buvo 7200 s. Perskaičiavus kiekvieną skip'ą pagal tikrą laikytojo intervalą
+  (`finished − duration_s`): **7 iš 45** atvejų užraktą laukimo metu paėmė
+  VĖLESNIS procesas (pvz. #678 `dizaineris` laukė nuo 12:30, o 12:53 užraktą
+  paėmė #675 ir laikė iki 13:49). Užraktas imamas `flock(LOCK_NB)` kas 10 s —
+  tai ne eilė, o loterija: modelis rodo, kad atėjimo tvarka nelemia nieko
+  (25 % / 25 % / 25 % / 25 %), o ciklo fazė — viską.
+- **Keičiau:**
+  - `agents/run.py` — užraktas dalijamas **atėjimo tvarka (FIFO)**: nauja
+    `lock_turn()` + `waiting_tickets()`; bilietas `agents/.wait/<role>` turi
+    laukimo pradžią savo TURINYJE ir **neperrašomas** atnaujinant (kitaip
+    laukiantysis kaskart kristų į eilės galą). `flock` bandomas TIK eilės galvai.
+    `lock_wait_budget(elapsed=…)` skaičiuoja VISĄ eilę (`jau laukta + liko iki
+    laikytojo termino`), nes anksčiau naujas laikytojas nunulindydavo skaitiklį.
+    Naujos lubos `LOCK_WAIT_TOTAL_MAX` = `HOLDER_DEADLINE_MAX` = 21600 s.
+  - `agents/db.py` — nepakeista (`running_since()` pakako).
+  - `deploy/gen_timers.py` — `agent_service_timeout()` ima
+    `LOCK_WAIT_TOTAL_MAX`; timer'iai pergeneruoti ir įdiegti, `TimeoutStartSec`
+    22200 → 36600. `scripts/check_agents.py` lygina su tuo pačiu skaičiumi.
+  - `scripts/probe_lock_wait.py` — 23 → 31 lūkesčių: Z22–Z27 eilės tvarka
+    (seniausias pirmas, vėliau atėjęs laukia, eilė juda po paėmimo, be bilieto
+    negalima aplenkti, bilietas nepersirašo), Z28–Z29 biudžetas kaip visos eilės.
+  - `.gitignore` / `RUNTIME_RE` — žymė dabar katalogas `agents/.wait/`.
+  - `docs/AGENTU-SISTEMA.md` — užrakto skyrius perrašytas su skaičiais.
+  - `research/wiki/guidelines/pamokos.md` — LL-297 (297 įrašai).
+- **Kodėl:** „laukiama, o ne praleidžiama“ skambėjo kaip eilė, o kodas buvo
+  loterija — resursas buvo dalijamas ne tuo principu, kuriuo deklaruota, kad
+  dalijamas. Biudžeto didinimas šios priežasties nepašalina: diskrečiųjų įvykių
+  modelis (146 realūs paleidimai atkartoti 1:1) rodo, kad biudžetas 7200 → 21600
+  be eilės tvarkos duoda **45 → 45** skip'ų (nepakito nė vienas), o eilės tvarka
+  su tuo pačiu biudžetu — **45 → 13**.
+- **Patikra:** `probe_lock_wait.py` **31/31**, rc 0. Neigiama kontrolė su
+  `git show HEAD:agents/run.py`: senas `waiting_roles()` →
+  `['kritikas','kurejas','sistemos-architektas']` (abėcėlė), neturi
+  `lock_turn()`, Z22 → `False`. **Tikras trijų procesų testas** su bendru
+  `flock`: gavimo tvarka = paleidimo tvarka (`kurejas`, `kritikas`,
+  `dizaineris`), FIFO `True`. Loterijos modelis: ankstyviausias atėjęs laimi
+  11 %, vėliausias 51,5 % (10 s ciklas, skirtingos fazės); per atsitiktines
+  fazes — 25/25/25/25, t. y. atėjimo tvarka nelemia nieko.
+  `check_agents` rc 0 (1 įspėjimas buvo prieš); `check_lessons` 297;
+  `validate_content --grade 1 --strict` 0/0; `check_audio`, `check_art`,
+  `check_ui`, `check_docs_facts`, `check_registry` rc 0; **visi 75
+  `probe_*.py` rc 0**.
+- **Neišspręsta sąmoningai:**
+  - **Apkrova, ne laukimas.** 7 d. užimtumas 63 % (115,7 h iš 183,3 h). Net su
+    FIFO dalis paleidimų liks praleisti, jei grafikas sutampa; tai atskiras
+    darbas (grafikų tankinimas), o ne užrakto taisyklės taisymas. Modelis su
+    FIFO rodo 13 likusių skip'ų — jie numatyti, ne gedimas.
+  - **#5342** (worktree izoliacija, 23 d.) ir **#56655** (`push_backlog()` be
+    vartų) — daugiaetapiai; **#42973** — `AGENTS.md` draudžiamas.
+  - **#69436 / #69706** (`validate_content.py` rašybos sąrašas) — reikia kalbos
+    šaltinio sprendimo; su siūlomu sąrašu vartas atmes 25 teisingus sakinius.
+  - **#69708** (`agents/scope.json`) — žmogaus sprendimas, draudžiamas.
+  - `content/`, `assets/js/sims/`, `agents/scope.json`, kitų vaidmenų failai —
+    neliesti.

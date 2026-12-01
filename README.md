@@ -9,14 +9,14 @@ Ne įsiminti — suprasti. Simuliacijos, modeliai ir žaidimai, kurie paaiškina
 
 ## Kas yra viduje (šiandien)
 
-**1 klasė — 9 kryptys, 107 modulių, 107 interaktyvių simuliacijų:**
+**1 klasė — 9 kryptys, 108 modulių, 108 interaktyvių simuliacijų:**
 
 | Kryptis | Moduliai |
 |---|---|
 | 🔤 Lietuvių kalba | Garsas ir raidė · Skiemenų jungimas · Kas? Ką veikia? · Kaip žmonės sveikinasi · Plakatas: kur ieškoti atsakymo · Atsakymas: kuriame sakinyje? · Garsas, kurį gali tempti · Kas garsui užstoja kelią · Du balsiai, vienas balsas · Pasakojimo vidurys · Žinutė, kurią skaitytojas supranta · Koks veikėjas? Ką sako sakinys · Nežinomas žodis: kuri pagalba padeda? · Kol vienas kalba, kitas laukia · Kalba be tarpų: kur baigiasi žodis · Garsas turi savo vietą · Tekstas atsako ne į visus klausimus |
 | 🔢 Matematika | Skaičių tiesė · Dešimtukas · Sudėtis per dešimtį · Atimtis per dešimtį · Po 30 eina 29, o ne 20 · Uždavinys: klausimas pasako, ką daryti · Šimto lentelė · Skaičius ir skaitmuo · Figūros · Dėsningumai · Pinigai · Laikas: vienas ratas · Laikas: 2 val. ir 14:00 · Lygybė · Tas pats 18, keli užrašai · Kryptys · Taškas, tiesė, spindulys, atkarpa · Ilgis · Masė · Erdvinės figūros · Piktograma ir stulpelis · Komandų seka · Kortelė pasako, kada degs lempa · Pasisukimas pagal laikrodžio rodyklę · Dviženklis plius dviženklis · Ta pati krūva, kitas požymis · Tinklelio adresas: du ženklai · Du požymiai iš karto · Seka pagal taisyklę · Skaičius ant daikto: vardas ir kiekis · Paskutinis skaičius yra kiekis · Skirtumas: kiek vienu daugiau |
 | 🌍 Pasaulio pažinimas | Metų laikai · Augalo gyvenimas · Kas gyvas: auga ir reaguoja, ne tik juda · Kas sukūrė šį daiktą: kelias iki gamtos · Medžiai, krūmai, žolės: grupę rodo stiebas · Augalo dalys: vieta, o ne išvaizda · Išmestas daiktas nedingsta · Kas lieka pievoje po metų · Vienas vanduo, trys formos · Kas gyvena tvarte? · Kur dingsta vanduo · Nuožulnioji plokštuma · Kuprinė: tas pats svoris · Dūmai: žemai ir lauk · Trauma turi priežastį · Apsauga dengia tik savo vietą · Vėliau keltis — trumpesni pusryčiai · Kas priklauso bendruomenei? · Kiekvienas moka ką nors · Ką pastebėjau kieme? · Kas kam giminė? · Kiekvienas turi savo energijos šaltinį · Tie patys penki ženklai · Transporto priemonė maršrutui · Pagalba prasideda nuo saugios vietos |
-| 🎵 Muzika | Aukštas garsas ne visada garsus · Ritmas: plojimai ant pulso · Ta pati melodija, kitas atlikėjas · Trys gaidos, šešios eilės · Lopšinė, maršas ar šokis · Tas pats daiktas, trys veiksmai · Klausimas ir atsakymas pokalbyje |
+| 🎵 Muzika | Aukštas garsas ne visada garsus · Ritmas: plojimai ant pulso · Ta pati melodija, kitas atlikėjas · Trys gaidos, šešios eilės · Lopšinė, maršas ar šokis · Tas pats daiktas, trys veiksmai · Klausimas ir atsakymas pokalbyje · Taktą pradeda kirtis |
 | 🤝 Sąžiningumas ir žaidimai | Sąžiningas dalijimasis · Tiltas: kai dirbame kartu · Akmenėlis, žirklės, popierius |
 | 🔌 Technologijos | Elektra: kelias turi būti vientisas · Medžiagos: tinkamumą parodo bandymas · Vienas kirpimas — kelios skylės · Balti skalbsis atskirai nuo spalvotų · Batas išdžius toks, koks džiūsta · Mygtukas grįžta, jungiklis lieka · Kodėl kojinė pabyra, o džinsai ne · Maistas: vieta sprendžia, ne tik laikas · Baterija: įkraunama ar vienkartinė · Kieta dar nereiškia tvirta · Minkšta dar nereiškia plastiška · Blizgi dar nereiškia šviesi · Ta pati juostelė: forma duoda tvirtumą · Brėžinys sako, ką padaryti |
 | 💛 Gyvenimo įgūdžiai | Dovana: kodėl vienas džiaugiasi, kitas ne · Jausmas turi savo vardą |
@@ -109,7 +109,7 @@ HTTP prieiga ribojama Tailscale tinklu — jokio prisijungimo ekrano. Žr. [`das
 
 ## Garsas
 
-Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė: 1672 tekstų, ir kiekvienas įrašytas du kartus — tempu 0,72× ir lėčiau, 0,58×. Tai ne du skirtingi tekstai (pavyzdžiui, sakinys ir jo skaidymas skiemenimis), o tas pats tekstas dviem tempais: lėtesnis įrašas grojamas tada, kai simuliacija prašo skaityti lėčiau. Iš viso 3344 įrašai, ~125 MB. Numatytasis variklis yra Piper (`lt_LT-reginute1`), nes jis kirtį ima iš 189 262 formų kirčio žodyno, o ne spėlioja; lietuvių kalboje kirtis keičia reikšmę. Azure/Edge balsas (`--engine edge`) paliktas atsarginiam perklausos variantui, o naršyklės balsas naudojamas tik tada, kai teksto nėra manifests ir yra lietuviškas balsas. Generavimas — `scripts/generate_audio.py`, pilnumas tikrinamas `scripts/check_audio.py`.
+Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė: 1683 tekstų, ir kiekvienas įrašytas du kartus — tempu 0,72× ir lėčiau, 0,58×. Tai ne du skirtingi tekstai (pavyzdžiui, sakinys ir jo skaidymas skiemenimis), o tas pats tekstas dviem tempais: lėtesnis įrašas grojamas tada, kai simuliacija prašo skaityti lėčiau. Iš viso 3366 įrašai, ~127 MB. Numatytasis variklis yra Piper (`lt_LT-reginute1`), nes jis kirtį ima iš 189 262 formų kirčio žodyno, o ne spėlioja; lietuvių kalboje kirtis keičia reikšmę. Azure/Edge balsas (`--engine edge`) paliktas atsarginiam perklausos variantui, o naršyklės balsas naudojamas tik tada, kai teksto nėra manifests ir yra lietuviškas balsas. Generavimas — `scripts/generate_audio.py`, pilnumas tikrinamas `scripts/check_audio.py`.
 
 ## Licencijos
 
@@ -122,6 +122,6 @@ Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė
 | | |
 |---|---|
 | Versija | 0.1 (2026-11) |
-| Parengta | 1 klasė — 9 kryptys, 107 modulių, 107 simuliacijų, 477 užduočių |
+| Parengta | 1 klasė — 9 kryptys, 108 modulių, 108 simuliacijų, 482 užduočių |
 | Toliau | 2 klasė, tada 3–4 |
 | Kalbos | lietuvių (struktūra paruošta kitoms) |

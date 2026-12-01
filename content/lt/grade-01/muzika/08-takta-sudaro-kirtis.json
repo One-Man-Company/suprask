@@ -1,0 +1,134 @@
+{
+  "id": "08-takta-sudaro-kirtis",
+  "grade": 1,
+  "strand": "muzika",
+  "title": "Taktą pradeda kirtis",
+  "subtitle": "Šeši dūžiai lieka šeši, o kirtis juos suskirsto",
+  "minutes": 10,
+  "outcomes": [
+    "Parodau, kuris dūžys stiprus, ir suskirstau šešis dūžius į taktus.",
+    "Paaiškinu, kodėl perstūmus kirtį dūžių nepadaugėja.",
+    "Sugrupuoju tuos pačius dūžius po du ir po tris."
+  ],
+  "concept": {
+    "title": "Kirtis ir taktas",
+    "big_idea": "Taktas — tai dūžių grupė, kuri prasideda nuo kirčio. Kirtis neprideda dūžių, o tik parodo, kur taktas prasideda.",
+    "steps": [
+      "Spausk dūžį ir perstumk kirtį į kitą vietą.",
+      "Paleisk ir klausyk: dūžiai skamba taip pat, o kirtis — kitur.",
+      "Perjunk grupę po du, paskui po tris ir pažiūrėk.",
+      "Šeši dūžiai lieka šeši, o taktų ribos keičiasi."
+    ],
+    "example": "Būgnininkas muša šešis dūžius. Vieną muša garsiau — ir taktas prasideda ten."
+  },
+  "sim": {
+    "component": "taktas-ir-kirtis",
+    "config": {
+      "beats": 6,
+      "groupSizes": [
+        2,
+        3
+      ],
+      "startBeat": 1,
+      "sentences": {
+        "start": "Šeši dūžiai. Paspausk dūžį ir perstumk kirtį.",
+        "play": "Klausyk: šeši dūžiai, o tarp jų vienas kirtis.",
+        "playNote": "Pulsas teka tolygiai, o kirtis girdisi viename dūžyje.",
+        "doneNote": "Girdėjai ir po du, ir po tris. Dūžiai liko šeši.",
+        "moved": "Kirtis persikėlė. Dūžių skaičius liko tas pats.",
+        "group2": "Grupė po du. Dūžiai liko šeši.",
+        "group3": "Grupė po tris. Dūžiai liko šeši.",
+        "moveHint": "Dabar perstumk kirtį į kitą dūžį ir paleisk.",
+        "otherGroup": "Perjunk grupę ir paleisk dar kartą.",
+        "stop": "Sustabdyta.",
+        "stoppedForEdit": "Sustabdžiau. Dabar keisk kirtį.",
+        "reset": "Vėl pradžia: kirtis ant pirmo dūžio.",
+        "nosound": "Garsas išjungtas. Įjunk garsą viršuje ir paleisk dar kartą.",
+        "nosupport": "Šiame įrenginyje garso groti nepavyko."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Šeši dūžiai grupuojami po tris. Kiek taktų išeina?",
+      "options": [
+        "Tris",
+        "Du",
+        "Šešis"
+      ],
+      "answer": 1,
+      "hint": "Suskaičiuok grupes, ne atskirus dūžius.",
+      "why": "Šeši dūžiai telpa į dvi grupes po tris."
+    },
+    {
+      "q": "Perstūmei kirtį į trečią dūžį. Kiek dūžių liko?",
+      "options": [
+        "Trys",
+        "Penki",
+        "Šeši"
+      ],
+      "answer": 2,
+      "hint": "Kirtis tik pažymi dūžį, o jo neprideda.",
+      "why": "Kirtis pasislenka į kitą dūžį, o jų skaičius nepakinta."
+    },
+    {
+      "q": "Kirtis ant antro dūžio, grupė po du. Kur prasideda pirmas taktas?",
+      "options": [
+        "Antrame dūžyje",
+        "Pirmame dūžyje",
+        "Trečiame dūžyje"
+      ],
+      "answer": 0,
+      "hint": "Takto pradžia yra ten, kur kirtis.",
+      "why": "Taktas prasideda nuo kirčio, o ne nuo pirmo eilės dūžio."
+    },
+    {
+      "q": "Aštuoni vaikai ploja ratu. Kirtis ant pirmo dūžio, grupė po du. Kurie dūžiai stiprūs?",
+      "options": [
+        "Pirmas, trečias, penktas, septintas",
+        "Antras, ketvirtas, šeštas, aštuntas",
+        "Tik pirmas"
+      ],
+      "answer": 0,
+      "hint": "Skaičiuok nuo kirčio: pirmas takto dūžys yra stiprus.",
+      "why": "Kas antras dūžys atsiduria takto pradžioje, kai grupė po du."
+    },
+    {
+      "q": "Šeši dūžiai, kirtis ant ketvirto dūžio, grupė po tris. Kiek taktų išeina?",
+      "options": [
+        "Vienas",
+        "Du",
+        "Trys"
+      ],
+      "answer": 1,
+      "hint": "Nuo kirčio trys dūžiai, paskui vėl trys.",
+      "why": "Nuo ketvirto dūžio trys dūžiai sudaro taktą, likę trys — kitą.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip paaiškintum draugui, kur prasideda taktas?",
+  "teacher": {
+    "goal": "Suteikti patirtį, kad taktas yra dūžių grupė, kurią pradeda kirtis, o ne dūžių skaičius iš viso. Modelyje dūžių skaičius nekeičiamas nė vienu veiksmu: vaikas perstumia kirtį ir perjungia grupę po du arba po tris, o kinta tik taktų ribos ir stiprioji dalis. Todėl priežastis matoma, o ne išvedama iš paaiškinimo.",
+    "prompt": "Kodėl vaikas, skaičiuodamas dūžius nuo vieneto, kirtį visada priskiria pirmam dūžiui?",
+    "offline": "Atsisėskite ratu ir plokite šešis dūžius tolygiai, kaip laikrodis. Vienas vaikas yra kirtis: jis ploja garsiau vieną pasirinktą dūžį, o ne pirmą. Klasė suskirsto dūžius po du ir pasako, kiek taktų gavosi; tada tą patį padaro po tris. Perstumkite kirtį į kitą dūžį ir paklausykite, kas pasikeitė. Pabaigoje paklauskite, ar dūžių padaugėjo; kol vaikai sako „ne“, modelis suprastas.",
+    "misconceptions": [
+      "„Taktas — tai kiek plojimų iš viso.“ Modelyje šeši dūžiai lieka šeši ir tada, kai taktai grupuojami po du, ir tada, kai po tris; keičiasi tik taktų skaičius.",
+      "„Stiprioji dalis visada yra pirmas plojimas, nes skaičiuojame nuo vieneto.“ Kirtį galima perkelti į bet kurį dūžį, ir taktas tada prasideda ten, o ne pirmame eilės dūžyje.",
+      "„Kirtis prideda dūžių.“ Paleidus skambantį modelį kiekvieną kartą girdisi lygiai šeši dūžiai: kirtis yra tik garsesnis vienas iš jų.",
+      "„Kirtis ir taktas yra tas pats.“ Kirtis yra vienas dūžys, o taktas — grupė: kiekviename takte modelyje matomi du arba trys dūžiai, iš kurių stiprus tik pirmas."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), muzikos sąvokos 1–2 klasei: „Rekomenduojama su mokiniais nagrinėti ir vartoti šias sąvokas: … ritmas ir metras; ritminis pulsas ir taktas; stiprioji takto dalis“ (failas sources/pradinio-bp-rekomendacijos-2024.txt, 13926–13929 eil.). Todėl modulyje vartojamos būtent šios trys sąvokos, o „metras“ ir takto žymėjimas sąmoningai neįvedami.",
+    "NŠA. Tos pačios rekomendacijos, 1–2 kl. ilgalaikis planas, „Ritmo dariniai“ (2 val.): „Atlieka ritmo darinius. Tyrinėja kūno perkusijos galimybes, skiemenavimą. Išbandomi mokykliniai mušamieji instrumentai“ (19884–19886 eil.). Veikla be ekrano remiasi būtent kūno perkusija.",
+    "NŠA. Tos pačios rekomendacijos, komponavimo užduotis 1–2 klasei: „Ritmo dėlionė. … Mokiniams siūloma sukurti 4-ių taktų ritminę kompoziciją, sudėliojant ją iš pateiktų ritmo kortelių“ (3513–3519 eil.) — taktas čia yra skaičiuojamas vienetas, todėl jo ribos turi būti suprantamos, ne vien įsimenamos.",
+    "Muzikos bendroji programa (2022), pasiekimų sritis A (Muzikavimas): 1–2 klasėje mokinys atlieka ritmą kūno perkusija ir skiria ritminį pulsą nuo takto; modulio modelis šį skyrimą daro matomą.",
+    "Háden, G. P., & Honing, H. (2026). Critical Review on the Development and Evolution of Beat Perception. Annals of the New York Academy of Sciences. https://pmc.ncbi.nlm.nih.gov/articles/PMC13560103/ — apžvalga rodo, kad jaunesniame amžiuje pulsą vaikai atpažįsta, bet sinchronizacija nepastovi; todėl modelis duoda išorinį tolygų pulsą visą laiką ir neklausia vaiko, o rodo, kas pasikeitė."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena nauja sąvoka (taktas kaip nuo kirčio prasidedanti grupė), o pulsas ir ritmas lieka žinomi dydžiai iš 02 modulio; „metras“ ir 3/4 žymėjimas neįvedami, nes tai vyresnės klasės abstrakcija.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo pritaikyti taisyklę naujoje situacijoje (perstumtas kirtis, aštuoni plojantys vaikai, grupė po tris nuo ketvirto dūžio), o ne pakartoti modulio sakinį.",
+    "3 žingsnis — pagalba laiku: modelis pirmiausia prašo perstumti kirtį, kiekviena klaida turi užuominą, pažanga žymima tik išgirdus abi grupes ir perstūmus kirtį, o praplėtimo užduotis atskirta žyma „optional“.",
+    "P2 / T3.4 / T5.5: veiksmas prieš paaiškinimą (pirma statai kirtį, tada skaitai), praplėtimo užduotis su grupe po tris nuo ketvirto dūžio, 48 px dūžių taikiniai; kirtis žymimas ir garsu, ir tamsiu dūžiu, ir grupės pirmo dūžio vieta, ne vien spalva."
+  ]
+}

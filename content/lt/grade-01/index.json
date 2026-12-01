@@ -687,6 +687,14 @@
           "file": "grade-01/muzika/07-muzikinis-pokalbis.json",
           "minutes": 10,
           "sim": "muzikinis-pokalbis"
+        },
+        {
+          "id": "08-takta-sudaro-kirtis",
+          "title": "Taktą pradeda kirtis",
+          "subtitle": "Šeši dūžiai lieka šeši, o kirtis juos suskirsto",
+          "file": "grade-01/muzika/08-takta-sudaro-kirtis.json",
+          "minutes": 10,
+          "sim": "taktas-ir-kirtis"
         }
       ]
     },

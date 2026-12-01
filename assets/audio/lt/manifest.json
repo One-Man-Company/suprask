@@ -1115,6 +1115,10 @@
   "n": "n/4089bb79fcaa54ee-87f0f69d.mp3",
   "s": "s/4089bb79fcaa54ee-fc2e32df.mp3"
  },
+ "Dabar perstumk kirtį į kitą dūžį ir paleisk.": {
+  "n": "n/a97b4a8021ff0a10-40250bfe.mp3",
+  "s": "s/a97b4a8021ff0a10-1a25468d.mp3"
+ },
  "Dabar rinkis kitą tikslą.": {
   "n": "n/02f4c218b1e7d131-e09e600e.mp3",
   "s": "s/02f4c218b1e7d131-bb1066c2.mp3"
@@ -1663,6 +1667,10 @@
   "n": "n/19d1eea1a206a851-0640e233.mp3",
   "s": "s/19d1eea1a206a851-e0c8001a.mp3"
  },
+ "Girdėjai ir po du, ir po tris. Dūžiai liko šeši.": {
+  "n": "n/e7a02b7f59432648-3ac0137b.mp3",
+  "s": "s/e7a02b7f59432648-bb85400c.mp3"
+ },
  "Grandinė čia nenueina.": {
   "n": "n/ec096faf23873b85-8c8770cb.mp3",
   "s": "s/ec096faf23873b85-b1414db0.mp3"
@@ -1690,6 +1698,14 @@
  "Groja vienas atlikėjas. Seki vieną liniją.": {
   "n": "n/dd5e5458a76b27a3-65e1e5c6.mp3",
   "s": "s/dd5e5458a76b27a3-72e110e1.mp3"
+ },
+ "Grupė po du. Dūžiai liko šeši.": {
+  "n": "n/cbb84c2ba611045f-09daacf8.mp3",
+  "s": "s/cbb84c2ba611045f-d2a025ff.mp3"
+ },
+ "Grupė po tris. Dūžiai liko šeši.": {
+  "n": "n/a17087188b83f587-78539be8.mp3",
+  "s": "s/a17087188b83f587-c2a19084.mp3"
  },
  "Grupę parodo maistas, o ne vieta.": {
   "n": "n/87fad9ed599afa28-f0c56435.mp3",
@@ -2239,6 +2255,10 @@
   "n": "n/c389148e9a16a404-f24e910b.mp3",
   "s": "s/c389148e9a16a404-ebbe8d82.mp3"
  },
+ "Kirtis persikėlė. Dūžių skaičius liko tas pats.": {
+  "n": "n/9bb52b69a4f0f060-143b9c2d.mp3",
+  "s": "s/9bb52b69a4f0f060-2aa80e29.mp3"
+ },
  "Kita juosta": {
   "n": "n/9fe59ebe8741d907-4bfffc49.mp3",
   "s": "s/9fe59ebe8741d907-80e0fc08.mp3"
@@ -2306,6 +2326,10 @@
  "Klausyk visos eilės iš eilės.": {
   "n": "n/34ddcfeb07154fa1-56f02a5b.mp3",
   "s": "s/34ddcfeb07154fa1-97b02d06.mp3"
+ },
+ "Klausyk: šeši dūžiai, o tarp jų vienas kirtis.": {
+  "n": "n/60764055c0cc6ecf-f075b7c3.mp3",
+  "s": "s/60764055c0cc6ecf-5491fbd8.mp3"
  },
  "Klevas": {
   "n": "n/da9e105ea0b55dd0-6bd09a18.mp3",
@@ -3455,6 +3479,10 @@
   "n": "n/e8b8a3e4cfd450eb-02291da8.mp3",
   "s": "s/e8b8a3e4cfd450eb-90fc5625.mp3"
  },
+ "Perjunk grupę ir paleisk dar kartą.": {
+  "n": "n/045fbc265725a5d8-8b624f93.mp3",
+  "s": "s/045fbc265725a5d8-8ebe1f4c.mp3"
+ },
  "Perkelk kubelį ir rask kitus užrašus.": {
   "n": "n/7e639dbefe9f2d6f-a4f2ba2e.mp3",
   "s": "s/7e639dbefe9f2d6f-8e77b5f8.mp3"
@@ -3994,6 +4022,10 @@
  "Pulsas skamba kas vieną. Kortelė sako, ką ploji.": {
   "n": "n/8cb40e77fabc001c-6835215e.mp3",
   "s": "s/8cb40e77fabc001c-49150e1b.mp3"
+ },
+ "Pulsas teka tolygiai, o kirtis girdisi viename dūžyje.": {
+  "n": "n/e8490543c3686662-a22ffa4d.mp3",
+  "s": "s/e8490543c3686662-0317c61b.mp3"
  },
  "Pulsas ėjo tolygiai, o ritmas keitėsi.": {
   "n": "n/8ba043b79326a2ca-00e11e9f.mp3",
@@ -4726,6 +4758,10 @@
  "Sustabdžiau pokalbį. Dabar keisk atsakymą.": {
   "n": "n/ec5b47023c3e3ea0-d1d8f18f.mp3",
   "s": "s/ec5b47023c3e3ea0-2b066600.mp3"
+ },
+ "Sustabdžiau. Dabar keisk kirtį.": {
+  "n": "n/d8f63dc25ab861f5-f5acab21.mp3",
+  "s": "s/d8f63dc25ab861f5-9c4cbf86.mp3"
  },
  "Sutapo. Dešimtis sumažėjo, vienetai prasidėjo nuo devynių.": {
   "n": "n/58f048973b988347-eb6c87ca.mp3",
@@ -5699,6 +5735,10 @@
   "n": "n/029ea144fdfd320f-bd5f167a.mp3",
   "s": "s/029ea144fdfd320f-94a28949.mp3"
  },
+ "Vėl pradžia: kirtis ant pirmo dūžio.": {
+  "n": "n/96dc3cf69e5a1c48-7983da09.mp3",
+  "s": "s/96dc3cf69e5a1c48-9deb0129.mp3"
+ },
  "Vėl pradžia: sol, mi, re.": {
   "n": "n/ba89e2861be34d4f-a9fa3835.mp3",
   "s": "s/ba89e2861be34d4f-e334e4b9.mp3"
@@ -6334,6 +6374,10 @@
  "Šerkšnas": {
   "n": "n/4f3df3baa4843a89-8e50d9b1.mp3",
   "s": "s/4f3df3baa4843a89-e13e03de.mp3"
+ },
+ "Šeši dūžiai. Paspausk dūžį ir perstumk kirtį.": {
+  "n": "n/62f09a95f9984f34-8c2d4845.mp3",
+  "s": "s/62f09a95f9984f34-488efb35.mp3"
  },
  "Šeši vaikai laukia kamuolių. Kamuolių keturi.": {
   "n": "n/b9302b0eb1cba1ca-0b68d403.mp3",

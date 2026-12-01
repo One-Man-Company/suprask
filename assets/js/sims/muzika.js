@@ -2777,6 +2777,441 @@ const muzikinisPokalbis = {
   },
 };
 
+/* ---------- taktas ir kirtis: grupė prasideda nuo kirčio ---------- */
+/*
+ * Kodėl būtent šis modelis. Programa 1–2 klasei tiesiogiai įvardija sąvokas
+ * „ritminis pulsas ir taktas; stiprioji takto dalis“
+ * (sources/pradinio-bp-rekomendacijos-2024.txt:13926–13929) ir duoda 2 val.
+ * „Ritmo dariniams“ su kūno perkusija (19884–19886). Platformoje pulsas jau
+ * modeliuojamas (`02-ritmas-ir-pulsas`), bet ten kintamasis yra KORTELĖ ant
+ * fiksuoto pulso, t. y. ritmas; „taktas“ liko tik simuliacijos `aria-label`,
+ * ne mokymosi objektas.
+ *
+ * Kintamasis modelis turi VIENĄ: kuris dūžys stiprus. Dūžių skaičius
+ * nekeičiamas jokiu veiksmu — visada šeši dūžiai tolygiu tempu. Vaikas
+ * perkelia kirtį ir perjungia grupę (po du / po tris), o kinta TIK taktų
+ * ribos. Todėl klaidinga nuostata „taktas — tai kiek plojimų iš viso, o
+ * stiprioji dalis yra pirmas plojimas, nes skaičiuojame nuo vieneto“
+ * parodoma prieštaraujančiu pavyzdžiu tame pačiame kadre (LL-28): perstūmęs
+ * kirtį į 4 dūžį vaikas mato tuos pačius šešis langelius, bet pirmas taktas
+ * prasideda ketvirtame. Pažanga žymima tik išgirdus abi grupes PO to, kai
+ * kirtis pajudėjo (LL-29).
+ *
+ * Kodėl schema, o ne scena: čia nėra dangaus, žemės ar veikėjų, kuriems
+ * reikėtų `art.js` dalių — rodomas dūžių sąrašas su grupėmis (LL-13).
+ * Be garso modelis lieka prasmingas: kirtis žymimas trikampiu, storesne
+ * briauna ir kietesniu rėmeliu, o taktų skaičius parašytas žodžiu ir
+ * skaičiumi. Spalva niekada nėra vienintelė nešėja (T5.5).
+ */
+const TK_BEAT_MS = 520;          // vienas dūžys ≈ 115 dūžių per minutę
+const TK_COUNT_MS = 260;         // kvėptelėjimas prieš pirmą garsą
+const TK_PULSE_HZ = 196;         // žemas „tuk“ — paprastas pulsas
+const TK_ACCENT_HZ = 392;        // aukštas „tam“ — kirčiuotas dūžys
+const TK_NUM = { 2: "Du", 3: "Trys", 4: "Keturi", 5: "Penki", 6: "Šeši", 7: "Septyni", 8: "Aštuoni" };
+const TK_ORD = ["Pirmas", "Antras", "Trečias", "Ketvirtas", "Penktas", "Šeštas", "Septintas", "Aštuntas"];
+
+const taktasIrKirtis = {
+  mount({ stage, controls, api, config }) {
+    /* Dūžių skaičius imamas iš config, bet modelis privalo likti sąžiningas:
+       grupė, kuri nedalija dūžių į lygias grupes, mestų „pusę takto“, todėl
+       tokie dydžiai atmetami, o ne parodomi pusiau (LL-17: būsena turi
+       reikšti tai, ką sako tekstas). */
+    const BEATS = Number.isInteger(config.beats) && config.beats >= 4 && config.beats <= 8
+      ? config.beats
+      : 6;
+    const SIZES = (Array.isArray(config.groupSizes) ? config.groupSizes : [])
+      .map((g) => Number(g))
+      .filter((g) => Number.isInteger(g) && g >= 2 && g < BEATS && BEATS % g === 0);
+    const GROUPS = SIZES.length ? SIZES : [2, 3];
+    const START_RAW = Number(config.startBeat);
+    const START = Number.isInteger(START_RAW) && START_RAW >= 1 && START_RAW <= BEATS ? START_RAW - 1 : 0;
+    const SENT = config.sentences || {};
+
+    let accent = START;          // pirmo takto pirmas dūžys (0 pagrindu)
+    let group = GROUPS[0];       // dūžių takte
+    let playing = false;
+    let moved = false;
+    let reported = false;
+    let timers = [];
+    let ctx = null;
+    const heard = new Set();
+    const live = new Set();
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.55rem;width:100%;min-width:0">
+        <div id="tk-lane" role="group" aria-label="Šeši dūžiai tolygiu tempu"
+          style="display:grid;grid-template-columns:repeat(${BEATS},minmax(0,1fr));gap:.15rem;min-width:0"></div>
+        <p id="tk-sum" style="margin:0;font-size:.95rem;font-weight:800;color:var(--ink-soft);text-align:center">
+          Šeši dūžiai
+        </p>
+        <div id="tk-bars" role="group" aria-label="Taktai"
+          style="display:flex;flex-wrap:wrap;gap:.4rem;min-width:0"></div>
+      </div>`;
+
+    const lane = stage.querySelector("#tk-lane");
+    const sum = stage.querySelector("#tk-sum");
+    const bars = stage.querySelector("#tk-bars");
+
+    const CELL_CSS = "display:grid;justify-items:center;align-content:center;gap:.1rem;"
+      + "min-height:48px;min-width:0;padding:.3rem .1rem;border:2px solid var(--line);"
+      + "border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer";
+
+    const cells = [];
+    for (let i = 0; i < BEATS; i += 1) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.beat = String(i);
+      btn.style.cssText = CELL_CSS;
+      btn.innerHTML = '<span class="tk-mark" aria-hidden="true" style="display:block;width:.55rem;height:.55rem;'
+        + 'border-radius:50%;background:var(--ink-soft)"></span>'
+        + `<span class="tk-num" aria-hidden="true" style="font-size:.95rem;font-weight:900">${i + 1}</span>`;
+      btn.addEventListener("click", () => moveAccent(i));
+      lane.appendChild(btn);
+      cells.push(btn);
+    }
+
+    controls.innerHTML = `
+      <button class="btn secondary" type="button" id="tk-g2" aria-pressed="false"
+        style="min-width:min(6rem,100%)">Po du</button>
+      <button class="btn secondary" type="button" id="tk-g3" aria-pressed="false"
+        style="min-width:min(6rem,100%)">Po tris</button>
+      <button class="btn" type="button" id="tk-play" aria-label="Paleisk šešis dūžius su kirčiu"
+        style="min-width:min(8rem,100%)">Paleisk</button>
+      <button class="btn secondary" type="button" id="tk-reset" aria-label="Grąžink kirtį į pirmą dūžį"
+        style="min-width:min(6.5rem,100%)">Iš naujo</button>`;
+
+    const gBtns = [];
+    GROUPS.forEach((size) => {
+      const btn = controls.querySelector(`#tk-g${size}`);
+      if (btn) {
+        btn.addEventListener("click", () => setGroup(size));
+        gBtns.push(btn);
+      }
+    });
+    /* Mygtukai, kurių `config.groupSizes` nepalaiko, paslepiami — ne
+       paliekami neveikiantys valdikliai (LL-04). */
+    ["#tk-g2", "#tk-g3"].forEach((sel) => {
+      const btn = controls.querySelector(sel);
+      const size = Number(sel.slice(5));
+      if (btn && !GROUPS.includes(size)) {
+        btn.hidden = true;
+        btn.disabled = true;
+      }
+    });
+
+    const playBtn = controls.querySelector("#tk-play");
+    const resetBtn = controls.querySelector("#tk-reset");
+
+    function after(ms, fn) {
+      timers.push(setTimeout(fn, ms));
+    }
+
+    function clearTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+    }
+
+    function ensureCtx() {
+      if (ctx) return ctx;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+
+    function speak(key) {
+      const text = SENT[key];
+      if (text) api.speak(text, { rate: 0.95 });
+    }
+
+    /* Taktų pradžios apskaičiuojamos iš kirčio vietos, o ne saugomos atskirai:
+       tai ta pati taisyklė, kurią vaikas girdi, todėl jos negalima pamiršti
+       atnaujinti (LL-17: būsena tikrinama dabartyje, ne iš praeities). */
+    function barStarts() {
+      const out = [];
+      const count = Math.floor(BEATS / group);
+      for (let k = 0; k < count; k += 1) out.push((accent + k * group) % BEATS);
+      return out;
+    }
+
+    function resultSentence() {
+      const count = Math.floor(BEATS / group);
+      const beatsWord = TK_NUM[BEATS] || String(BEATS);
+      const barsWord = (TK_NUM[count] || String(count)).toLowerCase();
+      const groupText = group === 2 ? "po du" : group === 3 ? "po tris" : `po ${group}`;
+      return `${beatsWord} dūžiai, ${barsWord} taktai ${groupText}.`;
+    }
+
+    function paintLane() {
+      const starts = new Set(barStarts());
+      cells.forEach((btn, i) => {
+        const strong = starts.has(i);
+        const first = i === accent;
+        btn.style.background = strong ? "var(--paper-2)" : "var(--paper)";
+        btn.style.borderColor = strong ? "var(--accent-press)" : "var(--line)";
+        btn.style.boxShadow = first ? "inset 0 0 0 3px var(--accent-press)" : "none";
+        const mark = btn.querySelector(".tk-mark");
+        /* Taktų skaičių vaikas skaičiuoja iš to, KIEK dūžių tarp pažymėtųjų:
+           todėl stiprūs dūžiai žymimi trikampiu, o ne vien spalva (T5.5). */
+        mark.style.width = strong ? "0" : ".55rem";
+        mark.style.height = strong ? "0" : ".55rem";
+        mark.style.background = strong ? "transparent" : "var(--ink-soft)";
+        mark.style.borderLeft = strong ? ".34rem solid transparent" : "none";
+        mark.style.borderRight = strong ? ".34rem solid transparent" : "none";
+        mark.style.borderBottom = strong ? ".5rem solid var(--ink)" : "none";
+        btn.setAttribute(
+          "aria-label",
+          strong
+            ? `${i + 1} dūžys, ${first ? "pirmo takto pradžia" : "takto pradžia"}. Spausk, kad kirtis būtų čia.`
+            : `${i + 1} dūžys. Spausk, kad kirtis būtų čia.`,
+        );
+        btn.setAttribute("aria-pressed", first ? "true" : "false");
+      });
+      sum.textContent = resultSentence();
+      gBtns.forEach((btn) => {
+        const size = Number(btn.id.slice(5));
+        btn.setAttribute("aria-pressed", size === group ? "true" : "false");
+        btn.style.background = size === group ? "var(--paper-2)" : "";
+        btn.style.borderColor = size === group ? "var(--accent-press)" : "";
+      });
+    }
+
+    function paintBars() {
+      bars.innerHTML = "";
+      const starts = barStarts();
+      starts.forEach((start, b) => {
+        const box = document.createElement("div");
+        box.style.cssText = "flex:1 1 6.5rem;min-width:0;display:grid;gap:.2rem;padding:.35rem .4rem;"
+          + "border:2px solid var(--line);border-radius:12px;background:var(--paper-2)";
+        const members = [];
+        for (let k = 0; k < group; k += 1) members.push(((start + k) % BEATS) + 1);
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", `${b + 1} taktas: ${members.join(", ")} dūžiai, pirmas stiprus`);
+
+        const cap = document.createElement("p");
+        cap.textContent = `${b + 1} taktas`;
+        cap.setAttribute("aria-hidden", "true");
+        cap.style.cssText = "margin:0;font-size:.95rem;font-weight:800;color:var(--ink-soft)";
+        box.appendChild(cap);
+
+        const row = document.createElement("div");
+        row.style.cssText = `display:grid;grid-template-columns:repeat(${group},minmax(0,1fr));gap:.2rem;min-width:0`;
+        members.forEach((num, k) => {
+          const cell = document.createElement("span");
+          cell.setAttribute("aria-hidden", "true");
+          cell.style.cssText = "display:grid;justify-items:center;align-content:center;gap:.1rem;min-height:2.4rem;"
+            + `min-width:0;border-radius:8px;border:2px solid ${k === 0 ? "var(--accent-press)" : "var(--line)"};`
+            + "background:var(--paper);font-size:.95rem;font-weight:900";
+          cell.innerHTML = (k === 0 ? '<span style="display:block;width:0;height:0;border-left:.3rem solid transparent;'
+            + 'border-right:.3rem solid transparent;border-bottom:.45rem solid var(--ink)"></span>' : "")
+            + `<span>${num}</span>`;
+          row.appendChild(cell);
+        });
+        box.appendChild(row);
+        bars.appendChild(box);
+      });
+    }
+
+    function paint() {
+      paintLane();
+      paintBars();
+    }
+
+    function paintPlay() {
+      playBtn.textContent = playing ? "Sustabdyk" : "Paleisk";
+      playBtn.setAttribute(
+        "aria-label",
+        playing ? "Sustabdyk grojimą" : "Paleisk šešis dūžius su kirčiu",
+      );
+    }
+
+    function light(i, on, strong) {
+      const btn = cells[i];
+      if (!btn) return;
+      btn.style.transform = on ? "translateY(-2px)" : "none";
+      btn.style.outline = on && strong ? "3px solid var(--accent-press)" : "none";
+      btn.style.outlineOffset = "2px";
+    }
+
+    function clearVisuals() {
+      cells.forEach((btn) => {
+        btn.style.transform = "none";
+        btn.style.outline = "none";
+      });
+      paintLane();
+    }
+
+    function tone(when, freq, peak, dur, wave) {
+      const c = ctx;
+      if (!c) return;
+      let osc = null;
+      let gain = null;
+      try {
+        osc = c.createOscillator();
+        gain = c.createGain();
+        osc.type = wave || "triangle";
+        osc.frequency.setValueAtTime(freq, when);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(peak, when + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(when);
+        osc.stop(when + dur + 0.03);
+      } catch {
+        return;
+      }
+      live.add(osc);
+      osc.onended = () => {
+        live.delete(osc);
+        try { osc.disconnect(); gain.disconnect(); } catch { /* jau atjungta */ }
+      };
+    }
+
+    function stop(byUser) {
+      clearTimers();
+      live.forEach((osc) => { try { osc.stop(); } catch { /* jau sustabdytas */ } });
+      live.clear();
+      clearVisuals();
+      playing = false;
+      paintPlay();
+      if (byUser) {
+        api.readout(SENT.stop || "Sustabdyta.");
+        api.note(SENT.stoppedForEdit || "Sustabdžiau. Dabar keisk kirtį.");
+        speak("stoppedForEdit");
+      }
+    }
+
+    function finish() {
+      clearTimers();
+      clearVisuals();
+      playing = false;
+      paintPlay();
+
+      heard.add(group);
+      api.readout(resultSentence());
+
+      const allGroups = GROUPS.every((g) => heard.has(g));
+      if (moved && allGroups) {
+        api.note(SENT.doneNote || "Girdėjai ir po du, ir po tris. Dūžiai liko šeši.");
+        speak("doneNote");
+        if (!reported) {
+          reported = true;
+          api.progress({ correct: true });
+        }
+        return;
+      }
+      if (!moved) {
+        api.note(SENT.moveHint || "Dabar perstumk kirtį į kitą dūžį ir paleisk.");
+        speak("moveHint");
+        return;
+      }
+      api.note(SENT.otherGroup || "Perjunk grupę ir paleisk dar kartą.");
+      speak("otherGroup");
+    }
+
+    function play() {
+      if (playing) {
+        stop(true);
+        return;
+      }
+      stop(false);
+      const c = ensureCtx();
+      const useSound = !!c && soundEnabled();
+      if (c && c.state === "suspended" && typeof c.resume === "function") c.resume().catch(() => {});
+      playing = true;
+      paintPlay();
+
+      const starts = new Set(barStarts());
+      const baseMs = TK_COUNT_MS;
+      const baseAudio = useSound ? c.currentTime + baseMs / 1000 : 0;
+      const beatS = TK_BEAT_MS / 1000;
+
+      for (let i = 0; i < BEATS; i += 1) {
+        const at = baseMs + i * TK_BEAT_MS;
+        const strong = starts.has(i);
+        after(at, () => light(i, true, strong));
+        after(at + TK_BEAT_MS * 0.55, () => light(i, false, strong));
+        if (useSound) {
+          if (strong) tone(baseAudio + i * beatS, TK_ACCENT_HZ, 0.14, 0.13);
+          else tone(baseAudio + i * beatS, TK_PULSE_HZ, 0.05, 0.07, "sine");
+        }
+      }
+
+      after(baseMs + BEATS * TK_BEAT_MS + 240, finish);
+
+      api.readout(SENT.play || "Klausyk: šeši dūžiai, o tarp jų kirtis.");
+      if (!useSound) api.note(c ? (SENT.nosound || "") : (SENT.nosupport || ""));
+      else api.note(SENT.playNote || "Pulsas teka tolygiai, o kirtis girdisi viename dūžyje.");
+      speak("play");
+    }
+
+    function moveAccent(i) {
+      if (playing) {
+        stop(true);
+      }
+      accent = i;
+      if (i !== START) moved = true;
+      paint();
+      api.readout(`${TK_ORD[i] || String(i + 1)} dūžys dabar stiprus.`);
+      api.note("Perstūmei kirtį. Dūžių skaičius liko tas pats.");
+      speak("moved");
+    }
+
+    function setGroup(size) {
+      if (!GROUPS.includes(size)) return;
+      if (playing) {
+        stop(true);
+      }
+      group = size;
+      paint();
+      api.readout(resultSentence());
+      api.note(size === 2 ? "Grupė po du. Dūžiai liko šeši." : "Grupė po tris. Dūžiai liko šeši.");
+      speak(size === 2 ? "group2" : "group3");
+    }
+
+    function reset() {
+      stop(false);
+      accent = START;
+      group = GROUPS[0];
+      moved = false;
+      heard.clear();
+      paint();
+      api.readout(SENT.reset || "Vėl pradžia: kirtis ant pirmo dūžio.");
+      api.note("Dūžiai vis dar šeši. Pabandyk perstumti kirtį.");
+      speak("reset");
+    }
+
+    playBtn.addEventListener("click", play);
+    resetBtn.addEventListener("click", reset);
+
+    lane.addEventListener("keydown", (e) => {
+      const i = cells.indexOf(document.activeElement);
+      if (i < 0) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (i + 1) % BEATS;
+      else if (e.key === "ArrowLeft") next = (i - 1 + BEATS) % BEATS;
+      if (next >= 0) {
+        e.preventDefault();
+        cells[next].focus();
+      }
+    });
+
+    paint();
+    paintPlay();
+    api.readout(SENT.start || "Šeši dūžiai. Paspausk dūžį ir perstumk kirtį.");
+    api.note("Paspausk dūžį — kirtis ten ir bus.");
+    speak("start");
+
+    return () => {
+      clearTimers();
+      live.forEach((osc) => { try { osc.stop(); } catch { /* jau sustabdytas */ } });
+      live.clear();
+      if (ctx && typeof ctx.close === "function") { try { ctx.close(); } catch { /* jau uždarytas */ } }
+      ctx = null;
+    };
+  },
+};
+
 export const SIMS = {
   "garso-aukstis": garsoAukstis,
   "ritmas-ir-pulsas": ritmasIrPulsas,
@@ -2785,5 +3220,7 @@ export const SIMS = {
   "melodija-ir-tempas": melodijosTempas,
   "garso-isgavimas": garsoIsgavimas,
   "muzikinis-pokalbis": muzikinisPokalbis,
+  "taktas-ir-kirtis": taktasIrKirtis,
 };
+
 

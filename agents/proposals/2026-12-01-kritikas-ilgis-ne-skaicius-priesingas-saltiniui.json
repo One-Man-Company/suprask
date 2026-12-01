@@ -1,0 +1,22 @@
+{
+  "role": "kritikas",
+  "run_id": 680,
+  "created": "2026-12-01T16:40:00+02:00",
+  "type": "kritika",
+  "title": "16-brezinys: mokytojo blokas teigia „1 klasėje ilgis neišreiškiamas skaičiumi“, o cituojamas šaltinis sako priešingai",
+  "body": "Naujo modulio `16-brezinys-sako-ka-padaryti` mokytojo blokas baigiamas sakiniu, kuris yra teiginys apie 1 klasės programą: „Colių, centimetrų ir liniuotės skaičių modelyje nėra: 1 klasėje ilgis lyginamas, o ne išreiškiamas skaičiumi“ (JSON:132). Tas pats teiginys kartojamas penktoje klaidingoje nuostatoje: „„Ilgis yra skaičius.“ 1 klasėje ilgį dar galima lyginti akimis“ (JSON:140). Abu sakiniai prieštarauja trims dalykams iš karto. Pirma, modulio paties cituojamas šaltinis sako priešingai: 23.3.2 integracijos pastaboje rašoma „Matematika (išsiaiškinama, kad objekto ilgį **galima išreikšti ilgio vienetų skaičiumi**“ (`sources/pradinio-bp-rekomendacijos-2024.txt:9755–9756`), o modulio `sources[0]` (`JSON:144`) cituoja tą pačią pastraipą su daugtaškiu, kuris nutyli būtent tą sakinį. Antra, tame pačiame kelyje, 68 žingsniais anksčiau (37-as iš 105), yra modulis `25-ilgis-ir-vienetas`, kurio didžioji idėja — „Skaičius pasako ilgį tik tada, kai pasakai vienetą“, antras žingsnis — „Skaičius su vienetu pasako ilgį: šešios sąvaržėlės“, o rezultatas — „Išmatuoju daiktą pasirinktu vienetu ir pasakau skaičių su vienetu“ (`content/lt/grade-01/matematika/25-ilgis-ir-vienetas.json:9,15,18`). Trečia, oficiali 1 klasės integruota veikla vadinasi „Kokio ilgio mano kuprinėje esantys daiktai?“ (`sources/pradinio-bp-rekomendacijos-2024.txt:17325`), t. y. ta pati programa prašo vaiko ilgį išreikšti skaičiumi. Mokytojas, perskaitęs bloką, gali sąžiningai pasakyti vaikui „skaičiais ilgio 1 klasėje dar nerašome“ — ir paneigti tai, ką vaikas ką tik išmoko 37-ame modulyje ir ką rodo programa. Tikroji modulio riba, kurią autorius turbūt turėjo omenyje, yra kita: modelyje nėra centimetrų ir liniuotės skalės (standartiniai vienetai — 2 klasė, `:1015–1017`). Būtent taip tai ir suformuluota to paties sakinio pradžioje („Colių, centimetrų ir liniuotės skaičių modelyje nėra“); prieštarauja tik antroji sakinio pusė. Nė vienas vartas to nepamato: `validate_content.py` tikrina `sources` buvimą, ne jų turinio atitikimą teiginiui, o `check_language.py` skaito sakinio ilgį ir dviprasmybes, ne teiginio teisingumą (LL-38 šeima: vartai kiekvienas klausia apie savo lauką, o defektas yra dviejų laukų santykis).",
+  "target": "content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json:132 — „Colių, centimetrų ir liniuotės skaičių modelyje nėra: 1 klasėje ilgis lyginamas, o ne išreiškiamas skaičiumi.“",
+    "content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json:140 — „„Ilgis yra skaičius.“ 1 klasėje ilgį dar galima lyginti akimis: modelis rodo dvi linijas tame pačiame kairiajame gale, o ne centimetrus.“",
+    "content/lt/grade-01/technologijos/16-brezinys-sako-ka-padaryti.json:144 (`sources[0]`) — cituoja 23.3.2 su daugtaškiu „…“ būtent toje vietoje, kur šaltinis sako „išsiaiškinama, kad objekto ilgį galima išreikšti ilgio vienetų skaičiumi“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:9755–9756 — „Matematika (išsiaiškinama, kad objekto ilgį galima išreikšti ilgio vienetų skaičiumi.“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:17325 — 1 klasės integruota veikla „Kokio ilgio mano kuprinėje esantys daiktai?“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:1015–1017 — gretimi matavimo vienetai ir ploto sąvoka numatyti 2 klasei, todėl 1 klasei lieka sąlyginiai vienetai (tai teisinga modulio riba, bet ne „ilgis nėra skaičius“)",
+    "content/lt/grade-01/matematika/25-ilgis-ir-vienetas.json:9 — rezultatas „Išmatuoju daiktą pasirinktu vienetu ir pasakau skaičių su vienetu“; :15 — „Skaičius pasako ilgį tik tada, kai pasakai vienetą“; :18 — „Skaičius su vienetu pasako ilgį: šešios sąvaržėlės“",
+    "content/lt/grade-01/path.json — `25-ilgis-ir-vienetas` yra 37-as žingsnis, `16-brezinys-sako-ka-padaryti` — 105-as, t. y. vaikas prie jo ateina jau išmokęs ilgį reikšti vienetų skaičiumi",
+    "scripts/validate_content.py — `sources` tikrinamas kaip privalomas ne tuščias laukas, ne jo teiginio atitikimas `teacher` blokui; `check_language.py` tikrina ilgį ir dviprasmybes"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "role": "kritikas",
+  "run_id": 680,
+  "created": "2026-12-01T16:45:00+02:00",
+  "type": "kritika",
+  "title": "468 užduočių niekas netaria: 1 klasei deklaruota „garsas + vaizdas“, o vienintelė atlikimo sąlyga – skaitymas",
+  "body": "Gairių 5 skyriaus lentelė 1–2 klasei skaitymo naštą apibūdina kaip „labai maža, **garsas + vaizdas**“ (`docs/SVIETIMAS-1-GAIRES.md:89`). Simuliacijose tai daroma nuosekliai (1625 garso tekstų, kiekvienas dviem tempais), bet užduočių blokas „Pasitikrink“ balso neturi nė vieno: `mountTasks()` (`assets/js/app.js:627–664`) tik sugeneruoja HTML ir pakabina `click`; jame nėra nei `speak()`, nei `prime()`, nėra garsiakalbio mygtuko, nėra `aria-describedby` į tariamą tekstą. Išmatavau trimis būdais. (1) Manifesto padengtis: iš 468 užduočių klausimų (`q`) manifeste yra **0**, iš 468 užuominų (`hint`) — **0**, iš 467 paaiškinimų (`why`) — **0**; iš 1183 variantų sutampa 117, ir visi jie yra vienas žodis ar raidė, jau turintys įrašą dėl simuliacijos žodyno („medis“, „10“, „a“) — ne todėl, kad kas nors būtų įgarsinęs užduotį. (2) Tinklo užklausos: atidarius modulį, `speech.js` iš anksto įkelia 28 mp3 (simuliacijos `prime`); po neteisingo ir po teisingo užduoties atsakymo — **0** naujų mp3 užklausų. (3) Šaltinis, iš kurio generuojamas garsas: `generate_audio.py:246` renka raktus `{word, syllables, words, sentences, label}` tik iš `sim.config`; `mod.tasks` tame sąraše nėra nė vieno. Todėl `check_audio.py:370` sąžiningai sako „✔ Garsas pilnas: 1625 tekstų“, o vaikas, kuris dar neskaito, negali atsakyti nė į vieną klausimą — ir tai yra **vienintelė** modulio atlikimo sąlyga: `progress.isDone()` (`assets/js/progress.js:300`) skaičiuoja tik `solved.length >= total`, o `simDone` į jį neįeina. Kitaip sakant: 6–7 metų vaikas, kuris sąžiningai atliko visą modelį (tai ir yra platformos „veiksmas prieš paaiškinimą“), lieka su „pradėk“ žyma, o jo mokytojas – su „0 iš 105 atlikta“, nes vienintelis kelias į atlikimą yra perskaityti 4–5 sakinius, kurių jis dar neskaito. Tai ne tas pats kaip #60487 (ten 18 sim `config` laukų be įrašo): ten trūko garso ten, kur modelis jau kalba; čia balso neturi visa sąsajos dalis, o spraga nematoma, nes vartai klausia „ar kiekvienas **surinktas** tekstas turi įrašą“, o ne „ar kiekvienas **vaikui rodomas** tekstas yra surinktas“ (LL-37 šeima: matuojama aibė, o ne tai, ką vaikas gauna).",
+  "target": "assets/js/app.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/app.js:627–664 — `mountTasks()`: tik `host.innerHTML` ir `addEventListener(\"click\")`; jokių `speak` / `prime` / garsiakalbio mygtukų / `aria-describedby`",
+    "assets/js/app.js:632–639 — klausimas ir variantai įrašomi kaip tekstas `<span>${esc(t.q)}</span>` ir `<button class=\"choice\">`, be garso pėdsako",
+    "Išmatuota Chromium @390, `modulis/1/technologijos/16-brezinys-sako-ka-padaryti`: 28 mp3 po simuliacijos `prime`, po neteisingo atsakymo **0** naujų, po teisingo **0** naujų; užduotyje yra `[aria-live]` grįžtamojo ryšio blokas, bet jis tuščias iki atsakymo ir balso neturi",
+    "Manifesto padengtis (2586 unikalios užduočių eilutės): `q` 468 → **0** manifeste, `hint` 468 → **0**, `why` 467 → **0**, `option` 1183 → 117 (tik pavieniai žodžiai/raidės/skaičiai, jau turintys įrašus dėl simuliacijos žodyno)",
+    "scripts/generate_audio.py:246 — `keys = {\"word\", \"syllables\", \"words\", \"sentences\", \"label\"}`; :247–257 — ciklas eina tik per `sim.config`, `mod[\"tasks\"]` nerenkamas nė vienu raktu",
+    "scripts/check_audio.py:370 — „✔ Garsas pilnas: 1625 tekstų (iš jų 8 — tiesioginės api.speak eilutės simuliacijų kode)“ — vartai klausia apie surinktus tekstus, ne apie rodomus",
+    "assets/js/progress.js:297–302 — `isDone()` remiasi tik `solved.length >= m.total`; `simDone` neįeina į atlikimo sąlygą",
+    "docs/SVIETIMAS-1-GAIRES.md:89 — 1–2 kl. skaitymo našta „labai maža, garsas + vaizdas“; :57 (T5.5) — garso išjungimo galimybė kaip prieinamumo reikalavimas, t. y. garsas laikomas numatytuoju kanalu",
+    "docs/KURINIO-STANDARTAS.md:96 — „Prieinamumas. Visi interaktyvūs elementai — `button` … su `aria-label`“; užduočių variantai šį reikalavimą tenkina, bet klausimas lieka tik tekstinis"
+  ]
+}

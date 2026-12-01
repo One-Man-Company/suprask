@@ -1,0 +1,23 @@
+{
+  "role": "kritikas",
+  "run_id": 680,
+  "created": "2026-12-01T16:35:00+02:00",
+  "type": "kritika",
+  "title": "`optional` užduotis yra privaloma ir niekuo nepažymėta: vaikas, įveikęs branduolį, mato „pradėk“",
+  "body": "Standartas `optional: true` apibūdina kaip „praplėtimo užduotį greitesniems mokiniams“ (KURINIO-STANDARTAS.md:60), o gairės T1.3 (SVIETIMAS-1-GAIRES.md:29) — kaip „užduotį, kurią gali rinktis greitesnis vaikas“, priešingą būtinajam branduoliui. Platformos kodas šios priešpriešos neturi nė vienoje vietoje. `mountTasks()` piešia visas užduotis vienodai (`class=\"task\"`, be jokios žymos, be `aria`), o `markVisited(mod.id, tasks.length)` ir `markTask(..., total: tasks.length)` į `total` įskaičiuoja ir praplėtimą; `progress.isDone()` grąžina `solved.length >= total`, todėl modulis laikomas atliktu tik atsakius ir praplėtimo užduotį. Išmatuota Chromium @390 su moduliu `16-brezinys-sako-ka-padaryti` (5 užduotys, `optional` — 5-a): atsakius visas 4 privalomas, `localStorage` įrašas yra `solved [0,1,2,3]`, `total 5`, `.sim-goal` lieka „Modelis įveiktas. Atsakyk klausimus žemiau.“, krypties sąraše eilutė tebera „pradėk“, o pradžioje — „0 iš 105 atlikta“; žyma „atlikta“ ir „Visos užduotys atsakytos“ atsiranda tik po penktos (praplėtimo) užduoties. Puslapio tekste nėra nė vieno žodžio, kuris skirtų praplėtimą nuo branduolio (`document.body.innerText` neturi „praplėt“ / „papildom“). Tai reiškia, kad 6–7 metų vaikas, sąžiningai įveikęs visą būtinąjį branduolį, gauna „neatlikta“ be jokio paaiškinimo, o mokytojas tame pačiame sąraše mato tą patį — nors standartas praplėtimą skyrė būtent tam, kad branduolys liktų įveikiamas visiems. Visi vartai žali, nes `validate_content.py` tikrina tik tai, ar `optional: true` yra bent vienoje užduotyje (`check_registry.py` net spausdina „optional 105“), o nelygina deklaruotos reikšmės su tuo, ką kodas iš jos daro (LL-61 šeima, bet objektas — ne sim `config`, o užduočių rinkinio sutartis). Duomenų pjūvis: 105 moduliai / 468 užduotys; `optional` visada paskutinė — 57 moduliuose su 4 užduotimis (4-a), 45 su 5 užduotimis (5-a) ir 3 su 5 užduotimis, kur praplėtimas yra 4-a.",
+  "target": "assets/js/app.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/app.js:489 — `progress.markVisited(mod.id, tasks.length)` — `total` imamas iš VISŲ užduočių, įskaitant `optional`",
+    "assets/js/app.js:654 ir :660 — `progress.markTask(mod.id, …, { total: tasks.length })` — tas pats skaičius abiem atvejais",
+    "assets/js/app.js:632–639 — užduoties šablonas neturi jokio `optional` žymens: `<div class=\"task\" data-task=\"${i}\">`, mygtukai `<button class=\"choice\">`; nėra klasės, `aria-label` ar užrašo, kuris skirtų praplėtimą",
+    "assets/js/progress.js:300 — `if (m.total > 0) return m.solved.length >= m.total;` — atlikimas reikalauja visų įskaičiuotų užduočių",
+    "assets/js/app.js:341–347 — `moduleRow()` žymą skaičiuoja tik iš `progress.isDone()`: „atlikta“ / „tęsk“ / „pradėk“, jokios tarpinės būsenos „branduolys įveiktas, praplėtimas liko“",
+    "Išmatuota Chromium @390, `modulis/1/technologijos/16-brezinys-sako-ka-padaryti`, atsakius tik 4 privalomas: `{seen:1, attempts:4, total:5, solved:[0,1,2,3]}`; `.sim-goal` = „Modelis įveiktas. Atsakyk klausimus žemiau.“; krypties sąraše `chip` = „pradėk“; pradžioje „0 iš 105 atlikta“; po 5-os (optional) užduoties — `solved [0..4]`, `.sim-goal` = „Modelis įveiktas. Visos užduotys atsakytos.“, `chip` = „atlikta“",
+    "`document.body.innerText` neturi „praplėt“ / „papildom“ / „aukštesnysis“ — 5-oji užduotis ekrane niekuo nesiskiria nuo privalomų",
+    "docs/KURINIO-STANDARTAS.md:60 — „`optional: true` — praplėtimo užduotis greitesniems mokiniams“; :108–109 — „pagrindinis … visos privalomos užduotys“, „aukštesnysis … `optional` užduotis + refleksija“",
+    "docs/SVIETIMAS-1-GAIRES.md:29 (T1.3) — „būtinąjį branduolį (tai, ką privalo suprasti visi) ir praplėtimą (užduotis, kurią gali rinktis greitesnis vaikas)“; :47 (T3.4)",
+    "scripts/validate_content.py — vartas tikrina `optional` buvimą (kiekviename modulyje bent viena), o ne jo pasekmę atlikimo sąlygai; `check_registry.py` spausdina „užduotys 468 (optional 105)“ ir „PROBLEMŲ: 0“"
+  ]
+}

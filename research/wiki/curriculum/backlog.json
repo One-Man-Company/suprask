@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-12-01T15:07:36",
+ "generated": "2026-12-01T19:02:26",
  "source_hash": "d47255889f499bb2",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -16,7 +16,7 @@
   "partial": 1,
   "missing": 0
  },
- "modules_now": 105,
+ "modules_now": 106,
  "rows": [
   {
    "key": "26.2.3",
@@ -93,7 +93,7 @@
     "37-energijos-reikia-visiems",
     "01-susitarimas-ir-zaidimas",
     "02-emociju-zodynas",
-    "09-augalo-gyvenimas"
+    "07-muzikinis-pokalbis"
    ],
    "status": "covered",
    "target": "",

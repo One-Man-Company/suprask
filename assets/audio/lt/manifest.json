@@ -571,6 +571,10 @@
   "n": "n/ba743292d674eedb-b6b15df4.mp3",
   "s": "s/ba743292d674eedb-509cf0ad.mp3"
  },
+ "Abu drauge: dvi frazės susiliejo į vieną garsą.": {
+  "n": "n/4a57d3c83161e185-b80dd427.mp3",
+  "s": "s/4a57d3c83161e185-226bf75d.mp3"
+ },
  "Abu išjungti. Lempa dega.": {
   "n": "n/555282b2e2b2c549-b4b1ca3a.mp3",
   "s": "s/555282b2e2b2c549-39f71d96.mp3"
@@ -630,6 +634,10 @@
  "Adomas yra vaikas. Virš jo — mama Ieva.": {
   "n": "n/8527fa2f25a90ec5-825a8ef8.mp3",
   "s": "s/8527fa2f25a90ec5-3516e048.mp3"
+ },
+ "Aidas: tavo frazė tokia pati kaip klausimas.": {
+  "n": "n/e05e75b2cc9b4118-62975139.mp3",
+  "s": "s/e05e75b2cc9b4118-9f43ac17.mp3"
  },
  "Ajus": {
   "n": "n/dff4410a694c9eb0-3574ee0c.mp3",
@@ -790,6 +798,14 @@
  "Atkarpa per visą lapą. Ji vis tiek turi du galus.": {
   "n": "n/850358511b12a071-dbb36792.mp3",
   "s": "s/850358511b12a071-5964052b.mp3"
+ },
+ "Atsakymas įvyko: dūžiai tie patys, frazė tavo.": {
+  "n": "n/c896161652f682b0-330115ef.mp3",
+  "s": "s/c896161652f682b0-c049d179.mp3"
+ },
+ "Atsakymas: tavo frazė kita, o dūžiai tie patys keturi.": {
+  "n": "n/aa97b173914513b0-cd6e2242.mp3",
+  "s": "s/aa97b173914513b0-ab5f9a8f.mp3"
  },
  "Atsirado ryškus taškas. Ši medžiaga blizgi.": {
   "n": "n/75f3f35c563f9fb1-b84059be.mp3",
@@ -1070,6 +1086,10 @@
  "Dabar aišku. Šiandien po pietų einu į kiemą.": {
   "n": "n/cdaf44a71351d012-b03275c3.mp3",
   "s": "s/cdaf44a71351d012-1a0890a3.mp3"
+ },
+ "Dabar atsakyk: pakeisk dūžius ir spausk „Pokalbis“.": {
+  "n": "n/3470bcd5a7fc5f94-0c9b07ac.mp3",
+  "s": "s/3470bcd5a7fc5f94-75effd31.mp3"
  },
  "Dabar du ženklai rodo vieną langelį.": {
   "n": "n/a4c66409b38942d0-89b49326.mp3",
@@ -1771,6 +1791,10 @@
   "n": "n/e15be8824941b070-e497dde9.mp3",
   "s": "s/e15be8824941b070-62b3565b.mp3"
  },
+ "Išgirdai abu: aidą ir savo atsakymą. Dūžiai liko keturi.": {
+  "n": "n/456e4e026fd354ff-b0362c24.mp3",
+  "s": "s/456e4e026fd354ff-7fdb6ba0.mp3"
+ },
  "Išklausei pokalbį pakaitomis. Išbandyk ir „Kartu“.": {
   "n": "n/3510a41f24bad0bc-7fcbe0bc.mp3",
   "s": "s/3510a41f24bad0bc-7412e886.mp3"
@@ -2091,6 +2115,10 @@
   "n": "n/22397a64c1d1443e-c83e755f.mp3",
   "s": "s/22397a64c1d1443e-1818e017.mp3"
  },
+ "Keturi dūžiai lieka. Keičiasi tik tai, ką groji.": {
+  "n": "n/a5aa8d4d66e4315c-ca400f57.mp3",
+  "s": "s/a5aa8d4d66e4315c-4e15ef87.mp3"
+ },
  "Keturi trintukai": {
   "n": "n/3eb66ac94d4b6d16-02bc7d41.mp3",
   "s": "s/3eb66ac94d4b6d16-43105f01.mp3"
@@ -2219,9 +2247,25 @@
   "n": "n/4c89ae541063c565-791092b6.mp3",
   "s": "s/4c89ae541063c565-f10dc8f8.mp3"
  },
+ "Klausimas ir atsakymas telpa į tuos pačius keturis dūžius.": {
+  "n": "n/b7caad3d22f8a56b-afde7b1a.mp3",
+  "s": "s/b7caad3d22f8a56b-72f35cb2.mp3"
+ },
+ "Klausimas liko be atsakymo. Pakeisk bent vieną dūžį.": {
+  "n": "n/62156fc1151800fa-44f54bbb.mp3",
+  "s": "s/62156fc1151800fa-1124651d.mp3"
+ },
+ "Klausimas: keturi dūžiai.": {
+  "n": "n/452c04b5f1cfd120-b925fd11.mp3",
+  "s": "s/452c04b5f1cfd120-3669e8bb.mp3"
+ },
  "Klausk atvirkščiai": {
   "n": "n/dc792ab11415c216-12adb169.mp3",
   "s": "s/dc792ab11415c216-83d0865d.mp3"
+ },
+ "Klausyk abiejų frazių vienu metu.": {
+  "n": "n/d3359533257a4186-53a84383.mp3",
+  "s": "s/d3359533257a4186-bfdb45d3.mp3"
  },
  "Klausyk abiejų: pulsas žemai, plojimai aukštai.": {
   "n": "n/2b053f0b8f2c5df5-ed72ef17.mp3",
@@ -2234,6 +2278,10 @@
  "Klausyk juostos ir rask, kur baigiasi pirmas žodis.": {
   "n": "n/41b3dfe738b3addb-53bc9ea3.mp3",
   "s": "s/41b3dfe738b3addb-97b037e0.mp3"
+ },
+ "Klausyk klausimo. Tada atsakyk savo fraze.": {
+  "n": "n/28280bbdb280fac0-fd8335be.mp3",
+  "s": "s/28280bbdb280fac0-bc9cd343.mp3"
  },
  "Klausyk melodijos ir pulso.": {
   "n": "n/2a02abedd57e6fb6-12ec7205.mp3",
@@ -3459,6 +3507,10 @@
   "n": "n/aebd7828d9486977-111a08df.mp3",
   "s": "s/aebd7828d9486977-77bdea99.mp3"
  },
+ "Pirma klausimas, paskui tavo atsakymas.": {
+  "n": "n/af59d04b8d721455-8f5602d1.mp3",
+  "s": "s/af59d04b8d721455-97910a0e.mp3"
+ },
  "Pirma nueik į saugią vietą, tada kviesk.": {
   "n": "n/5893ecb8ca774a12-35835152.mp3",
   "s": "s/5893ecb8ca774a12-79864a07.mp3"
@@ -3474,6 +3526,10 @@
  "Pirma paklausyk antro žodžio.": {
   "n": "n/b111fb6c1870ee6d-2d9effa5.mp3",
   "s": "s/b111fb6c1870ee6d-feffea13.mp3"
+ },
+ "Pirma paklausyk. Mokytojas groja klausimą.": {
+  "n": "n/dc1adeb1d0f835ac-55d18d58.mp3",
+  "s": "s/dc1adeb1d0f835ac-ec409bf2.mp3"
  },
  "Pirma pasakyk savo spėjimą, tada keisk tempą.": {
   "n": "n/d6ca84a09d5b0c9b-ea95feac.mp3",
@@ -4611,6 +4667,10 @@
   "n": "n/06988fc50cfab3d9-83dbbf11.mp3",
   "s": "s/06988fc50cfab3d9-ceb10e90.mp3"
  },
+ "Sustabdžiau pokalbį. Dabar keisk atsakymą.": {
+  "n": "n/ec5b47023c3e3ea0-d1d8f18f.mp3",
+  "s": "s/ec5b47023c3e3ea0-2b066600.mp3"
+ },
  "Sutapo. Dešimtis sumažėjo, vienetai prasidėjo nuo devynių.": {
   "n": "n/58f048973b988347-eb6c87ca.mp3",
   "s": "s/58f048973b988347-d0c1dece.mp3"
@@ -4683,6 +4743,10 @@
   "n": "n/b25f7c90a96e3c04-e7eda441.mp3",
   "s": "s/b25f7c90a96e3c04-ea201f1b.mp3"
  },
+ "Taip pokalbis prasideda. Pakeisk vieną gaidą.": {
+  "n": "n/d116f674d79f3539-4494085f.mp3",
+  "s": "s/d116f674d79f3539-fa789288.mp3"
+ },
  "Taip! Šioje vietoje garsas pasikeitė.": {
   "n": "n/4d08a02c4e7a8362-181e8999.mp3",
   "s": "s/4d08a02c4e7a8362-5a1f885d.mp3"
@@ -4730,6 +4794,10 @@
  "Tas pats daiktas, trys veiksmai. Ar garsas bus vienodas?": {
   "n": "n/54ea77be9729d3b6-101db9da.mp3",
   "s": "s/54ea77be9729d3b6-63c0315c.mp3"
+ },
+ "Tas pats keturių dūžių laukas, tik abi frazės vienu metu.": {
+  "n": "n/2e29a87d4993523a-e4ab05c2.mp3",
+  "s": "s/2e29a87d4993523a-4d7a7d3c.mp3"
  },
  "Tas pats požymis abiem — todėl jie kartu.": {
   "n": "n/7677b2f120ea7108-197913f2.mp3",
@@ -5151,6 +5219,10 @@
   "n": "n/ea7f02c0ca090085-e978a36e.mp3",
   "s": "s/ea7f02c0ca090085-7809cb8d.mp3"
  },
+ "Tyla: atsakymo nebuvo.": {
+  "n": "n/69894a086ce2b379-65294faf.mp3",
+  "s": "s/69894a086ce2b379-87769a24.mp3"
+ },
  "Tyliai": {
   "n": "n/253f3d445a88ec00-81462d24.mp3",
   "s": "s/253f3d445a88ec00-f45fffad.mp3"
@@ -5526,6 +5598,10 @@
  "Vėl mėlyna. Paveikslas toks pat.": {
   "n": "n/fc293c945c8bbe85-c16d0ef9.mp3",
   "s": "s/fc293c945c8bbe85-aa31561d.mp3"
+ },
+ "Vėl pradžia: atsakymas toks pat kaip klausimas.": {
+  "n": "n/029ea144fdfd320f-bd5f167a.mp3",
+  "s": "s/029ea144fdfd320f-94a28949.mp3"
  },
  "Vėl pradžia: sol, mi, re.": {
   "n": "n/ba89e2861be34d4f-a9fa3835.mp3",

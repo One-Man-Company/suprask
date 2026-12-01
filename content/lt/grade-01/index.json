@@ -679,6 +679,14 @@
           "file": "grade-01/muzika/06-garso-isgavimas.json",
           "minutes": 10,
           "sim": "garso-isgavimas"
+        },
+        {
+          "id": "07-muzikinis-pokalbis",
+          "title": "Klausimas ir atsakymas pokalbyje",
+          "subtitle": "Dvi frazės po keturis dūžius: klausimas, tada atsakymas",
+          "file": "grade-01/muzika/07-muzikinis-pokalbis.json",
+          "minutes": 10,
+          "sim": "muzikinis-pokalbis"
         }
       ]
     },

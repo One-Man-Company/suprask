@@ -2287,6 +2287,496 @@ const garsoIsgavimas = {
   },
 };
 
+/* ---------- muzikinis pokalbis: frazė-klausimas ir frazė-atsakymas ---------- */
+/*
+ * Kodėl būtent šis modelis. Programa 1–2 klasei improvizavimą aprašo kaip
+ * „muzikinį pokalbį“: į mokytojo muzikinę frazę-klausimą mokinys pateikia
+ * frazę-atsakymą, o pradedama nuo mėgdžiojimo pratimų
+ * (sources/pradinio-bp-rekomendacijos-2024.txt:13807–13815). Platformoje
+ * dviejų PAKAITOMIS kalbančių balsų nebuvo: `02-ritmas-ir-pulsas` keičia
+ * korteles ant fiksuoto pulso, o `04-dermes-garsai` perstato gaidas viename
+ * balse.
+ *
+ * Kintamasis modelis turi VIENĄ — atsakymo frazę keturių dūžių aikštėje.
+ * Klausimas nejuda, todėl vaikas girdi, kad skirtumą padarė jis, o ne
+ * mokytojas. Atsakymas pradeda kaip klausimo kopija (programos
+ * „mėgdžiojimas“), tad pirmas pokalbis būna aidas — ir tai NĖRA klaida
+ * (LL-18): aidas yra pirmas žingsnis, o modulis moko skirti aidą nuo
+ * atsakymo, o ne uždraudžia kartoti. Pažanga žymima tik išgirdus ABU
+ * (LL-29) — vienas pokalbis dar ne ciklas.
+ *
+ * Be garso modelis lieka prasmingas: dūžiai šviečia iš eilės, o frazės
+ * parašytos gaidų vardais, tad skirtumą galima pamatyti, ne tik išgirsti.
+ */
+const MP_BEATS = 4;              // klausimas ir atsakymas — po keturis dūžius
+const MP_BEAT_MS = 520;          // vienas dūžys ≈ 115 dūžių per minutę
+const MP_BEAT_S = MP_BEAT_MS / 1000;
+const MP_GAP_MS = 260;           // kvėptelėjimas tarp klausimo ir atsakymo
+const MP_SILENCE = "tyla";
+const MP_DEFAULT_NOTES = [
+  { id: "sol", label: "Sol", hz: 392 },
+  { id: "mi", label: "Mi", hz: 329.63 },
+];
+
+const muzikinisPokalbis = {
+  mount({ stage, controls, api, config }) {
+    const NOTES = Array.isArray(config.notes) && config.notes.length >= 2 ? config.notes : MP_DEFAULT_NOTES;
+    const BY_ID = new Map(NOTES.map((n) => [n.id, n]));
+    const IDS = NOTES.map((n) => n.id);
+    const CYCLE = [...IDS, MP_SILENCE];
+    const SENT = config.sentences || {};
+
+    /* Klausimas imamas iš config; jei jis trumpesnis ar ilgesnis, dūžių
+       skaičius lieka keturi — aikštė yra modelio dalis, ne turinio smulkmena. */
+    const declared = (Array.isArray(config.question) ? config.question : [])
+      .slice(0, MP_BEATS)
+      .map((id) => (BY_ID.has(id) ? id : MP_SILENCE));
+    const Q = declared.length === MP_BEATS
+      ? declared
+      : Array.from({ length: MP_BEATS }, (_, i) => IDS[i % IDS.length]);
+    /* Atsakymas pradeda kaip klausimo kopija — taip vaikas pirmą kartą
+       išgirsta mėgdžiojimą, kaip ir programa siūlo. */
+    const A = Q.slice();
+
+    let playing = false;
+    let heardEcho = false;
+    let heardAnswer = false;
+    let reported = false;
+    let timers = [];
+    let ctx = null;
+    const live = new Set();
+
+    const lo = Math.min(...NOTES.map((n) => n.hz));
+    const hi = Math.max(...NOTES.map((n) => n.hz));
+    const barH = (id) => 0.75 + ((BY_ID.get(id).hz - lo) / Math.max(1, hi - lo)) * 0.75;
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:26rem;min-width:0">
+        <div id="mp-ruler" aria-hidden="true"
+          style="display:grid;grid-template-columns:repeat(${MP_BEATS},minmax(0,1fr));gap:.4rem;padding:0 .2rem"></div>
+        <div style="display:grid;gap:.25rem;min-width:0">
+          <p class="mp-title" style="margin:0;font-size:.9rem;font-weight:800;color:var(--ink-soft)">Klausimas — mokytojas</p>
+          <div id="mp-q" role="group" aria-label="Klausimo frazė: keturi dūžiai"
+            style="display:grid;grid-template-columns:repeat(${MP_BEATS},minmax(0,1fr));gap:.4rem;min-width:0"></div>
+        </div>
+        <div style="display:grid;gap:.25rem;min-width:0">
+          <p class="mp-title" style="margin:0;font-size:.9rem;font-weight:800;color:var(--ink-soft)">Atsakymas — tu</p>
+          <div id="mp-a" role="group" aria-label="Tavo atsakymo frazė: keturi dūžiai"
+            style="display:grid;grid-template-columns:repeat(${MP_BEATS},minmax(0,1fr));gap:.4rem;min-width:0"></div>
+        </div>
+      </div>`;
+
+    const ruler = stage.querySelector("#mp-ruler");
+    const qLane = stage.querySelector("#mp-q");
+    const aLane = stage.querySelector("#mp-a");
+
+    for (let i = 0; i < MP_BEATS; i += 1) {
+      const num = document.createElement("span");
+      num.textContent = String(i + 1);
+      num.style.cssText = "text-align:center;font-size:.9rem;font-weight:800;color:var(--ink-soft)";
+      ruler.appendChild(num);
+    }
+    ruler.setAttribute("aria-hidden", "true");
+
+    /* Dūžio turinys: gaidos vardas + stulpelis, kurio aukštis atskiria Sol nuo
+       Mi. Spalva niekada nėra vienintelė nešėja (T5.5) — yra ir vardas, ir
+       aukštis. Tyla žymima brūkšniuotu lankeliu, ne tuščia vieta: tuščia
+       vieta atrodytų kaip nerodytas dūžys, o ne kaip sąmoninga tyla. */
+    function face(id) {
+      if (id === MP_SILENCE) {
+        return '<span aria-hidden="true" style="display:block;width:1.1rem;height:.35rem;'
+          + 'border:2px dashed var(--ink-soft);border-radius:999px"></span>'
+          + '<span class="mp-name" style="font-size:.95rem;font-weight:800;color:var(--ink-soft)">Tyla</span>';
+      }
+      const note = BY_ID.get(id);
+      return `<span aria-hidden="true" style="display:block;width:.6rem;height:${barH(id).toFixed(2)}rem;`
+        + `border-radius:999px;background:var(--ink)"></span>`
+        + `<span class="mp-name" style="font-size:.95rem;font-weight:800;color:var(--ink)">${note.label}</span>`;
+    }
+
+    const CELL_CSS = "display:flex;flex-direction:column;align-items:center;justify-content:flex-end;"
+      + "gap:.25rem;min-height:56px;min-width:0;padding:.35rem .2rem;border:2px solid var(--line);"
+      + "border-radius:12px;background:var(--paper);color:var(--ink);font:inherit";
+
+    const qCells = [];
+    Q.forEach((id, i) => {
+      const cell = document.createElement("div");
+      cell.dataset.q = String(i);
+      cell.style.cssText = CELL_CSS;
+      cell.innerHTML = face(id);
+      cell.setAttribute("aria-hidden", "true");
+      qLane.appendChild(cell);
+      qCells.push(cell);
+    });
+
+    const aCells = [];
+    A.forEach((id, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.a = String(i);
+      btn.style.cssText = `${CELL_CSS};cursor:pointer`;
+      btn.addEventListener("click", () => cycle(i));
+      aLane.appendChild(btn);
+      aCells.push(btn);
+    });
+
+    controls.innerHTML = `
+      <button class="btn" type="button" id="mp-play" aria-label="Paleisk pokalbį: klausimas, tada atsakymas"
+        style="min-width:min(9rem,100%)">Pokalbis</button>
+      <button class="btn secondary" type="button" id="mp-ask" aria-label="Pakartok tik klausimą"
+        style="min-width:min(7.5rem,100%)">Klausimas</button>
+      <button class="btn secondary" type="button" id="mp-together" aria-pressed="false"
+        aria-label="Grok abi frazes vienu metu" style="min-width:min(8rem,100%)">Abu drauge</button>
+      <button class="btn secondary" type="button" id="mp-reset" aria-label="Grąžink atsakymą į klausimo kopiją"
+        style="min-width:min(6.5rem,100%)">Iš naujo</button>`;
+
+    const playBtn = controls.querySelector("#mp-play");
+    const askBtn = controls.querySelector("#mp-ask");
+    const togetherBtn = controls.querySelector("#mp-together");
+    const resetBtn = controls.querySelector("#mp-reset");
+
+    function after(ms, fn) {
+      timers.push(setTimeout(fn, ms));
+    }
+
+    function clearTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+    }
+
+    function ensureCtx() {
+      if (ctx) return ctx;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+
+    function speak(key) {
+      const text = SENT[key];
+      if (text) api.speak(text, { rate: 0.95 });
+    }
+
+    function paintCell(btn, id, i) {
+      btn.innerHTML = face(id);
+      const label = id === MP_SILENCE ? "tyla" : BY_ID.get(id).label;
+      btn.setAttribute(
+        "aria-label",
+        `${i + 1} dūžys: ${label}. Spausk, kad keistum į kitą.`,
+      );
+    }
+
+    function paintAnswer() {
+      aCells.forEach((btn, i) => paintCell(btn, A[i], i));
+    }
+
+    function highlight(lane, i, on) {
+      const cell = lane === "q" ? qCells[i] : aCells[i];
+      if (!cell) return;
+      cell.style.borderColor = on ? "var(--accent-press)" : "var(--line)";
+      cell.style.background = on ? "var(--paper-2)" : "var(--paper)";
+      cell.style.boxShadow = on ? "inset 0 0 0 3px var(--accent-press)" : "none";
+    }
+
+    function clearHighlights() {
+      for (let i = 0; i < MP_BEATS; i += 1) {
+        highlight("q", i, false);
+        highlight("a", i, false);
+      }
+    }
+
+    /* Du balsai skiriasi tembru, ne aukščiu: gaidos lieka tos pačios, todėl
+       vaikas girdi, kad atsakymo frazė — ta pati dūdelė kita ranka, o ne
+       kitas instrumentas su kitomis gaidomis. */
+    function tone(when, freq, wave, peak, dur) {
+      const c = ctx;
+      if (!c) return;
+      let osc = null;
+      let gain = null;
+      try {
+        osc = c.createOscillator();
+        gain = c.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, when);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(peak, when + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(when);
+        osc.stop(when + dur + 0.03);
+      } catch {
+        return;
+      }
+      live.add(osc);
+      osc.onended = () => {
+        live.delete(osc);
+        try { osc.disconnect(); gain.disconnect(); } catch { /* jau atjungta */ }
+      };
+    }
+
+    function stop(byUser) {
+      clearTimers();
+      live.forEach((osc) => { try { osc.stop(); } catch { /* jau sustabdytas */ } });
+      live.clear();
+      clearHighlights();
+      playing = false;
+      paintPlay();
+      if (byUser) {
+        api.readout(SENT.stop || "Sustabdyta.");
+        api.note("Gali keisti atsakymą ir paleisti dar kartą.");
+      }
+    }
+
+    function paintPlay() {
+      playBtn.textContent = playing ? "Sustabdyk" : "Pokalbis";
+      playBtn.setAttribute(
+        "aria-label",
+        playing ? "Sustabdyk pokalbį" : "Paleisk pokalbį: klausimas, tada atsakymas",
+      );
+    }
+
+    function same() {
+      return A.every((id, i) => id === Q[i]);
+    }
+
+    function allSilent() {
+      return A.every((id) => id === MP_SILENCE);
+    }
+
+    /**
+     * Baigtis skiria tris atvejus, o ne du (LL-141): tyla, aidas ir savas
+     * atsakymas. Aidas nėra klaida — tai pirmas programos žingsnis, todėl
+     * tekstas sako, kas įvyko, ir ką daryti toliau, o ne „neteisingai“.
+     */
+    function finish() {
+      clearTimers();
+      clearHighlights();
+      playing = false;
+      paintPlay();
+
+      if (allSilent()) {
+        api.readout(SENT.silence || "Tyla: atsakymo nebuvo.");
+        api.note(SENT.silenceNote || "Klausimas liko be atsakymo. Pakeisk bent vieną dūžį į gaidą.");
+        speak("silence");
+        return;
+      }
+      if (same()) {
+        heardEcho = true;
+        api.readout(SENT.echo || "Aidas: tavo frazė tokia pati kaip klausimas.");
+        api.note(SENT.echoNote || "Taip pokalbis prasideda. Pakeisk vieną gaidą ir atsakysi savo fraze.");
+        speak("echo");
+        return;
+      }
+      heardAnswer = true;
+      api.readout(SENT.answer || "Atsakymas: tavo frazė kita, o dūžiai tie patys keturi.");
+      api.note(SENT.answerNote || "Klausimas ir atsakymas telpa į tuos pačius keturis dūžius.");
+      speak("answer");
+      checkProgress();
+    }
+
+    function checkProgress() {
+      if (reported || !heardEcho || !heardAnswer) return;
+      reported = true;
+      api.progress({ correct: true });
+      /* Baigiamoji žinutė nepraranda to, ką vaikas ką tik išgirdo: ji sako ir
+         baigtį (kad būtų abu), ir pamoką (kad dūžiai liko keturi). Anksčiau
+         `api.note(done)` pakeisdavo atsakymo paaiškinimą, todėl vaikas netekdavo
+         būtent to sakinio, dėl kurio modulis parašytas (LL-140 šeima). */
+      api.readout(SENT.done || "Atsakymas įvyko: dūžiai tie patys, frazė tavo.");
+      api.note(SENT.doneNote || "Išgirdai abu: aidą ir savo atsakymą. Dūžiai liko keturi.");
+      speak("doneNote");
+    }
+
+    /** Groja klausimą, o po jo — atsakymą. Grąžina `true`, jei garsas tikrai ėjo. */
+    function play() {
+      /* Mygtukas grojimo metu vadinasi „Sustabdyk“, todėl jis PRIVALO
+         sustabdyti, o ne paleisti iš naujo (LL-17: būsena ir veiksmas turi
+         reikšti tą patį). Anksčiau `stop()` eidavo visada ir grojimas
+         prasidėdavo iš naujo — vaikas spausdavo „Sustabdyk“ ir girdėdavo
+         klausimą nuo pradžių. */
+      if (playing) {
+        stop(true);
+        return true;
+      }
+      stop(false);
+      const c = ensureCtx();
+      const useSound = !!c && soundEnabled();
+      if (c && c.state === "suspended" && typeof c.resume === "function") c.resume().catch(() => {});
+      playing = true;
+      paintPlay();
+
+      const baseMs = 120;
+      const baseAudio = useSound ? c.currentTime + baseMs / 1000 : 0;
+
+      for (let i = 0; i < MP_BEATS; i += 1) {
+        const at = baseMs + i * MP_BEAT_MS;
+        after(at, () => highlight("q", i, true));
+        after(at + MP_BEAT_MS * 0.6, () => highlight("q", i, false));
+        if (useSound && Q[i] !== MP_SILENCE) {
+          tone(baseAudio + i * MP_BEAT_S, BY_ID.get(Q[i]).hz, "triangle", 0.13, 0.32);
+        }
+      }
+      const aBaseMs = baseMs + MP_BEATS * MP_BEAT_MS + MP_GAP_MS;
+      for (let i = 0; i < MP_BEATS; i += 1) {
+        const at = aBaseMs + i * MP_BEAT_MS;
+        after(at, () => highlight("a", i, true));
+        after(at + MP_BEAT_MS * 0.6, () => highlight("a", i, false));
+        if (useSound && A[i] !== MP_SILENCE) {
+          tone(baseAudio + MP_BEATS * MP_BEAT_S + MP_GAP_MS / 1000 + i * MP_BEAT_S,
+            BY_ID.get(A[i]).hz, "sine", 0.18, 0.36);
+        }
+      }
+
+      after(aBaseMs + MP_BEATS * MP_BEAT_MS + 200, finish);
+
+      api.readout(SENT.ask || "Klausyk klausimo. Tada atsakyk savo fraze.");
+      if (!useSound) {
+        api.note(c ? (SENT.nosound || "") : (SENT.nosupport || ""));
+      } else {
+        api.note(SENT.playNote || "Pirma klausimas, paskui tavo atsakymas.");
+      }
+      speak("ask");
+      return useSound;
+    }
+
+    /**
+     * Klausimas — visada pakartojamas vienu mygtuku, nes vaikui jo reikia
+     * norint atsakyti: programa sako pradėti nuo mėgdžiojimo, o mėgdžioti
+     * galima tik tai, ką dar kartą išgirdai. Ši eilutė lieka ir todėl, kad
+     * `fail`-as be jos neįmanomas: „Abu drauge“ rodo priešingą atvejį, o
+     * klausimas — vienintelis kelias jį atskirti.
+     */
+    function askOnly() {
+      stop(false);
+      const c = ensureCtx();
+      const useSound = !!c && soundEnabled();
+      if (c && c.state === "suspended" && typeof c.resume === "function") c.resume().catch(() => {});
+      playing = true;
+      paintPlay();
+      const baseMs = 120;
+      const baseAudio = useSound ? c.currentTime + baseMs / 1000 : 0;
+      for (let i = 0; i < MP_BEATS; i += 1) {
+        const at = baseMs + i * MP_BEAT_MS;
+        after(at, () => highlight("q", i, true));
+        after(at + MP_BEAT_MS * 0.6, () => highlight("q", i, false));
+        if (useSound && Q[i] !== MP_SILENCE) {
+          tone(baseAudio + i * MP_BEAT_S, BY_ID.get(Q[i]).hz, "triangle", 0.13, 0.32);
+        }
+      }
+      after(baseMs + MP_BEATS * MP_BEAT_MS + 120, () => {
+        clearHighlights();
+        playing = false;
+        paintPlay();
+        api.note(SENT.askNote || "Dabar atsakyk: pakeisk dūžius ir spausk „Pokalbis“.");
+      });
+      api.readout(SENT.questionLine || "Klausimas: keturi dūžiai.");
+      if (!useSound) api.note(c ? (SENT.nosound || "") : (SENT.nosupport || ""));
+      speak("questionLine");
+    }
+
+    /**
+     * „Abu drauge“ — prieštaraujantis pavyzdys tam pačiam keturių dūžių laukui
+     * (LL-28: kiekviena `teacher.misconceptions` nuostata turi atitikmenį
+     * modelyje). Klausimas ir atsakymas skamba TĄ PAČIĄ akimirką, tad iš dviejų
+     * frazių lieka vienas susiliejęs ruožas — būtent tai, ko vaikas negali
+     * atskirti, ir būtent dėl to pokalbis grojamas pakaitomis. Paveikslas
+     * nepasikeičia nė vienu langeliu: keičiasi TIK laikas, todėl vaikas mato,
+     * kad frazės tos pačios, o skirtumas — jų eilėje.
+     */
+    function together() {
+      /* Ta pati taisyklė kaip `play()` (LL-294): kol groja, paspaudimas
+         sustabdo, o ne paleidžia iš naujo. Mygtukas turi `aria-pressed`,
+         tad antra būsena turi reikšti „išjungta“, ne „vėl nuo pradžios“. */
+      if (playing) {
+        stop(true);
+        togetherBtn.setAttribute("aria-pressed", "false");
+        return;
+      }
+      stop(false);
+      const c = ensureCtx();
+      const useSound = !!c && soundEnabled();
+      if (c && c.state === "suspended" && typeof c.resume === "function") c.resume().catch(() => {});
+      playing = true;
+      paintPlay();
+      togetherBtn.setAttribute("aria-pressed", "true");
+
+      const baseMs = 120;
+      const baseAudio = useSound ? c.currentTime + baseMs / 1000 : 0;
+      for (let i = 0; i < MP_BEATS; i += 1) {
+        const at = baseMs + i * MP_BEAT_MS;
+        after(at, () => { highlight("q", i, true); highlight("a", i, true); });
+        after(at + MP_BEAT_MS * 0.6, () => { highlight("q", i, false); highlight("a", i, false); });
+        if (!useSound) continue;
+        if (Q[i] !== MP_SILENCE) tone(baseAudio + i * MP_BEAT_S, BY_ID.get(Q[i]).hz, "triangle", 0.13, 0.32);
+        if (A[i] !== MP_SILENCE) tone(baseAudio + i * MP_BEAT_S, BY_ID.get(A[i]).hz, "sine", 0.18, 0.36);
+      }
+
+      after(baseMs + MP_BEATS * MP_BEAT_MS + 220, () => {
+        clearHighlights();
+        playing = false;
+        paintPlay();
+        togetherBtn.setAttribute("aria-pressed", "false");
+        api.readout(SENT.together || "Abu drauge: dvi frazės susiliejo į vieną garsą.");
+        api.note(SENT.togetherNote || "Tas pats keturių dūžių laukas, tik abi frazės vienu metu.");
+        speak("together");
+      });
+      api.readout(SENT.togetherStart || "Klausyk abiejų frazių vienu metu.");
+      if (!useSound) api.note(c ? (SENT.nosound || "") : (SENT.nosupport || ""));
+    }
+
+    function cycle(i) {
+      if (playing) {
+        /* Užrakinti negalima tyliai (LL-04): sustabdome ir pasakome, kad
+           dabar galima keisti. Fokusas lieka ten, kur vaikas jį turėjo. */
+        stop(true);
+        api.note(SENT.stoppedForEdit || "Sustabdžiau pokalbį. Dabar keisk atsakymą.");
+      }
+      const next = CYCLE[(CYCLE.indexOf(A[i]) + 1) % CYCLE.length];
+      A[i] = next;
+      paintCell(aCells[i], next, i);
+      const label = next === MP_SILENCE ? "tyla" : BY_ID.get(next).label;
+      api.readout(`${i + 1} dūžys: ${label}.`);
+      api.note(SENT.edit || "Keturi dūžiai lieka. Keičiasi tik tai, ką groji.");
+    }
+
+    function reset() {
+      stop(false);
+      Q.forEach((id, i) => { A[i] = id; });
+      paintAnswer();
+      api.readout(SENT.reset || "Vėl pradžia: atsakymas toks pat kaip klausimas.");
+      api.note("Išgirsi aidą. Tada pakeisk vieną gaidą.");
+      speak("reset");
+    }
+
+    playBtn.addEventListener("click", play);
+    askBtn.addEventListener("click", askOnly);
+    togetherBtn.addEventListener("click", together);
+    resetBtn.addEventListener("click", reset);
+
+    aLane.addEventListener("keydown", (e) => {
+      const i = aCells.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = (i + (e.key === "ArrowRight" ? 1 : -1) + MP_BEATS) % MP_BEATS;
+      aCells[next].focus();
+    });
+
+    paintAnswer();
+    paintPlay();
+    api.readout(SENT.start || "Pirma paklausyk: mokytojas groja klausimą.");
+    api.note("Tada spausk „Pokalbis“ ir išgirsk savo atsakymą.");
+
+    return () => {
+      clearTimers();
+      live.forEach((osc) => { try { osc.stop(); } catch { /* jau sustabdytas */ } });
+      live.clear();
+      if (ctx && typeof ctx.close === "function") { try { ctx.close(); } catch { /* jau uždarytas */ } }
+      ctx = null;
+    };
+  },
+};
+
 export const SIMS = {
   "garso-aukstis": garsoAukstis,
   "ritmas-ir-pulsas": ritmasIrPulsas,
@@ -2294,5 +2784,6 @@ export const SIMS = {
   "dermes-garsai": dermesGarsai,
   "melodija-ir-tempas": melodijosTempas,
   "garso-isgavimas": garsoIsgavimas,
+  "muzikinis-pokalbis": muzikinisPokalbis,
 };
 

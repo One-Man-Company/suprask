@@ -1,0 +1,154 @@
+{
+  "id": "07-muzikinis-pokalbis",
+  "grade": 1,
+  "strand": "muzika",
+  "title": "Klausimas ir atsakymas pokalbyje",
+  "subtitle": "Dvi frazės po keturis dūžius: klausimas, tada atsakymas",
+  "minutes": 10,
+  "outcomes": [
+    "Atsakau į muzikinę frazę savo keturių dūžių fraze.",
+    "Skiriu aidą nuo atsakymo: aidas kartoja, atsakymas keičia.",
+    "Paaiškinu, kodėl atsakymui reikia tų pačių keturių dūžių."
+  ],
+  "concept": {
+    "title": "Dvi frazės, vienas laukas",
+    "big_idea": "Muzikinis pokalbis — dvi frazės po keturis dūžius. Klausimą groja mokytojas, atsakymą groji tu. Atsakymas telpa į tą patį lauką. Todėl jis girdisi kaip atsakymas.",
+    "steps": [
+      "Pirma paklausyk klausimo. Tai keturi dūžiai.",
+      "Pakeisk vieną dūžį ir spausk „Pokalbis“.",
+      "Spausk „Abu drauge“ ir palygink: drauge frazės susilieja.",
+      "Paleisk dar kartą. Dūžiai tie patys, frazė jau tavo."
+    ],
+    "example": "Būgnininkai sėdi ratu. Vienas muša keturis dūžius, kitas atsako savais."
+  },
+  "sim": {
+    "component": "muzikinis-pokalbis",
+    "config": {
+      "notes": [
+        {
+          "id": "sol",
+          "label": "Sol",
+          "hz": 392
+        },
+        {
+          "id": "mi",
+          "label": "Mi",
+          "hz": 329.63
+        }
+      ],
+      "question": [
+        "sol",
+        "sol",
+        "mi",
+        "sol"
+      ],
+      "sentences": {
+        "start": "Pirma paklausyk. Mokytojas groja klausimą.",
+        "ask": "Klausyk klausimo. Tada atsakyk savo fraze.",
+        "questionLine": "Klausimas: keturi dūžiai.",
+        "askNote": "Dabar atsakyk: pakeisk dūžius ir spausk „Pokalbis“.",
+        "playNote": "Pirma klausimas, paskui tavo atsakymas.",
+        "echo": "Aidas: tavo frazė tokia pati kaip klausimas.",
+        "echoNote": "Taip pokalbis prasideda. Pakeisk vieną gaidą.",
+        "answer": "Atsakymas: tavo frazė kita, o dūžiai tie patys keturi.",
+        "answerNote": "Klausimas ir atsakymas telpa į tuos pačius keturis dūžius.",
+        "done": "Atsakymas įvyko: dūžiai tie patys, frazė tavo.",
+        "silence": "Tyla: atsakymo nebuvo.",
+        "silenceNote": "Klausimas liko be atsakymo. Pakeisk bent vieną dūžį.",
+        "edit": "Keturi dūžiai lieka. Keičiasi tik tai, ką groji.",
+        "stop": "Sustabdyta.",
+        "stoppedForEdit": "Sustabdžiau pokalbį. Dabar keisk atsakymą.",
+        "reset": "Vėl pradžia: atsakymas toks pat kaip klausimas.",
+        "nosound": "Garsas išjungtas. Įjunk garsą viršuje.",
+        "nosupport": "Šiame įrenginyje garso groti nepavyko.",
+        "togetherStart": "Klausyk abiejų frazių vienu metu.",
+        "together": "Abu drauge: dvi frazės susiliejo į vieną garsą.",
+        "togetherNote": "Tas pats keturių dūžių laukas, tik abi frazės vienu metu.",
+        "doneNote": "Išgirdai abu: aidą ir savo atsakymą. Dūžiai liko keturi."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Mokytojas pagrojo keturis dūžius. Kiek dūžių turi tavo atsakymas?",
+      "options": [
+        "Tiek pat, keturis",
+        "Daugiau, šešis",
+        "Tik vieną"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į abi juostas modelyje ir suskaičiuok langelius.",
+      "why": "Atsakymas telpa į tuos pačius keturis dūžius. Todėl abi frazės vienodo ilgio."
+    },
+    {
+      "q": "Vieną kartą pakartojai mokytojo frazę, kitą kartą pakeitei pabaigą. Kuris pokalbis juda toliau?",
+      "options": [
+        "Pirmas, nes frazės sutapo",
+        "Abu juda taip pat",
+        "Antras, nes frazė jau kita"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok, kuriame atsakyme yra ką nors naujo.",
+      "why": "Aidas kartoja klausimą, o savas atsakymas neša naują frazę."
+    },
+    {
+      "q": "Du būgnininkai groja ratu. Kada jų pokalbis girdisi aiškiai?",
+      "options": [
+        "Kai abu muša drauge",
+        "Kai vienas baigia, tada kitas pradeda",
+        "Kai abu tyli"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, kaip modelyje skamba klausimas ir atsakymas.",
+      "why": "Pakaitomis grojant kiekviena frazė atskiriama, o drauge garsai sulimpa."
+    },
+    {
+      "q": "Pakeitei paskutinį dūžį kitu. Kas nutiko visos frazės ilgiui?",
+      "options": [
+        "Ilgis liko toks pat",
+        "Frazė sutrumpėjo",
+        "Frazė pailgėjo"
+      ],
+      "answer": 0,
+      "hint": "Suskaičiuok, kiek langelių liko abiejose juostose.",
+      "why": "Keitėsi tik vieno dūžio gaida, o keturi dūžiai liko vietoje."
+    },
+    {
+      "q": "Tomas pagrojo keturis dūžius, o Ieva atsakė tais pačiais. Kodėl pokalbis nepajudėjo?",
+      "options": [
+        "Nes Ieva pakartojo, o ne grojo savo frazę",
+        "Nes jie grojo per lėtai",
+        "Nes dūžių buvo per mažai"
+      ],
+      "answer": 0,
+      "hint": "Palygink abu grojimus. Ar antrasis atnešė ką nors naujo?",
+      "why": "Aidas kartoja klausimą, o atsakymas turi nešti savo frazę.",
+      "optional": true
+    }
+  ],
+  "reflect": "Su kuo norėtum pažaisti pokalbį: su draugu ar su būgneliu?",
+  "teacher": {
+    "goal": "Suteikti vaikui patirtį, ką reiškia atsakyti į muzikinę frazę: atsakymas yra tokio pat ilgio kaip klausimas, bet ne jo kopija. Modelyje klausimas nejuda, kinta tik atsakymo frazė, todėl vaikas girdi, kad pokalbį pajudino jis pats, o ne mokytojas.",
+    "prompt": "Kodėl atsakymas turi tilpti į tuos pačius keturis dūžius, nors gaidos gali būti kitos?",
+    "offline": "Atsisėskite poromis vienas priešais kitą. Pirmas vaikas ploja keturis dūžius, antras atsako savo keturiais — pirmiausia tiksliai tuos pačius (aidas), tada pakeisdamas paskutinį plojimą tyla arba dvigubu plojimu. Nekeiskite dūžių skaičiaus: abu laikai keturi. Po kelių ratų keičiasi vaidmenimis. Pabaigoje paklauskite, kuriuo atveju pokalbis klausėsi ilgiau ir kodėl.",
+    "misconceptions": [
+      "„Atsakyti reiškia tiksliai pakartoti.“ Modelis pirmiausia duoda aidą — tada atsakymo frazė sutampa su klausimu, ir tai dar ne atsakymas. Pažanga žymima tik tada, kai frazė jau kitokia; aidas yra pradžia, ne tikslas.",
+      "„Atsakymas gali būti bet kokio ilgio.“ Abi juostos turi po keturis langelius, o paspaudimas keičia tik gaidos vardą, ne langelių skaičių; užduotis 4 ir aidas tai parodo.",
+      "„Kartoti yra klaida.“ Ne: programa moko pradėti būtent nuo mėgdžiojimo (NŠA rekomendacijos, 13813 eil.), todėl modelyje aidas vadinamas aidu ir nebaisomas.",
+      "„Dvi frazės gali skambėti vienu metu ir vis tiek likti pokalbiu.“ Tam yra mygtukas „Abu drauge“: abi frazės groja tą pačią akimirką ir vaikas girdi vieną susiliejusį ruožą, kuriame nebeatskiria, kas ką pasakė."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Muzikos kūryba, improvizavimas, 1–2 klasė: „Muzikinis pokalbis. Tai į muzikavimo procesą orientuotas improvizavimo būdas. Mokiniai mokosi dalyvauti garsų pokalbyje, t. y. į mokytojo (ar klasės draugo) muzikinę frazę-klausimą spontaniškai pateikti frazę-atsakymą… Muzikinių pokalbių pradėti mokytis galima nuo paprasčiausių mėgdžiojimo pratimų… pamažu pereinant nuo frazių kartojimo prie originalių frazių kūrimo“ (failas sources/pradinio-bp-rekomendacijos-2024.txt, 13807–13815 eil.; ta pati formuluotė 3456–3470 eil.).",
+    "NŠA. Tos pačios rekomendacijos, improvizavimo metodai, 1–2 klasė: „1-2 klasių mokiniams tinkamiausi“ metodai yra eksperimentavimas garsais ir į procesą orientuotas improvizavimas (3438–3452 eil.), todėl modelyje vaikas ne kuria kūrinį, o dalyvauja pokalbyje.",
+    "Muzikos bendroji programa (2022), pasiekimų sritis B (Muzikos kūryba): 1–2 klasėje mokinys improvizuoja balsu ir instrumentais pagal pateiktą sąlygą; modulio sąlyga — keturi dūžiai ir mokytojo frazė.",
+    "Whitcomb, R. (2010). Rhythmic Characteristics of Improvisational Drumming Among Preschool Children. Research and Issues in Music Education, 8(1), Article 3. https://commons.lib.jmu.edu/rime/vol8/iss1/3 — 4–5 m. vaikų atsakymai į keturių dūžių klausimą: 79 % atsakymų buvo keturių dūžių ilgio, 86 % prasidėjo iškart po klausimo, o klausimo beveik niekas nepakartojo. Todėl modelyje abi frazės fiksuotai keturių dūžių, o atsakymo laukas pradedamas kaip kopija — vaikas pats išgirsta, kad kopija dar ne atsakymas.",
+    "Kratus, J. (1991). Growing with Improvisation. Music Educators Journal, 78(4), 35–40. https://doi.org/10.2307/3398335 — improvizacija mokoma pakopomis, o antroji pakopa („į procesą orientuota“) remiasi pasikartojančių frazių kartojimu; peršokti pakopų nepatariama. Tai pagrindžia tvarką modelyje: pirma aidas, paskui sava frazė."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena nauja sąvoka (fraze-atsakymas tame pačiame keturių dūžių lauke), o pulsas, gaida ir tyla lieka žinomi dydžiai iš 02 ir 04 modulių.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo atpažinti atsakymo sandarą naujoje situacijoje (du būgnininkai, pakeistas paskutinis dūžys, dviejų vaikų pokalbis su aidu), o ne pakartoti modulio sakinį.",
+    "3 žingsnis — pagalba laiku: modelis pirmiausia parodo aidą ir pasako, kad tai pradžia; kiekviena klaida turi užuominą, o pažanga žymima tik išgirdus ir aidą, ir savą atsakymą (LL-29).",
+    "P2 / T3.4 / T5.5: veiksmas prieš paaiškinimą (pirma groji, tada skaitai), praplėtimo užduotis apie dviejų vaikų aidą, 56 px langeliai ir frazė žymima ir gaidų vardu, ir stulpelio aukščiu, ne vien spalva."
+  ]
+}

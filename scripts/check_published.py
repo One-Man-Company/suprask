@@ -3006,6 +3006,108 @@ def orphan_module_files(grade: int, listed: set[str]) -> list[dict]:
     return out
 
 
+def sim_reachability(grade: int) -> dict:
+    """Ar kiekviena modulio simuliacija **pasiekiama naršyklėje**, o ne tik diske.
+
+    Kodėl šis vartas egzistuoja (LL-286). `validate_content.py` ir
+    `check_registry.py` renka `SIMS` raktus `assets/js/sims/*.js` failuose ir
+    lygina su `index.json` `sim` — bet **failo buvimas direktorijoje** dar
+    nereiškia, kad jis įkeliamas. `registry.js` turi du sąrašus: `import * as
+    <vardas> from "./sims/<failas>.js"` ir
+    `Object.assign({}, <vardas>.SIMS, …)`. Failas, kurio nėra pirmame
+    sąraše, niekada neįkeliamas, tad `getSim()` grąžina `undefined`, o
+    `app.js:600` vaikui parodo „Simuliacija „X“ dar neįdiegta.“
+
+    Matuota 2026-12-01 laikinoje repo kopijoje: naujas modulis su simuliacija
+    `assets/js/sims/nauja-sritis.js` (failas egzistuoja, `SIMS` raktas
+    egzistuoja, bet į `registry.js` neįtrauktas) davė
+    `validate_content --grade 1 --strict` **0 klaidų, 0 įspėjimų**,
+    `check_registry` **PROBLEMŲ: 0**, `check_refs` **rc 0** (tik įspėjimas),
+    o Chromium @390 modulio puslapyje — „Simuliacija „zondo-sim“ dar
+    neįdiegta.“ Antra pusė ta pati: failas įtrauktas į `import`, bet
+    praleistas `Object.assign` faile yra toks pats.
+
+    Grąžina `{"sim_unreachable": [...], "sim_reachability_checked": bool,
+    "sim_reachability_note": str}`. `checked=False` tik tada, kai yra ką
+    matuoti (nors vienas modulis deklaruoja `sim`), o `registry.js`
+    neperskaitytas arba jame nerasta nė viena importo/`Object.assign` pora —
+    kitaip „0 problemų“ būtų teiginys apie failą, kurio nematėme (LL-37).
+    Kai nė vienas modulis `sim` neturi, patikra įvykdyta tuščiai: nėra ko
+    būti nepasiekiamam, tad trūkstamas `registry.js` nėra klaida (fixtūros
+    be simuliacijų).
+    """
+    out: dict = {"sim_unreachable": [], "sim_reachability_checked": False,
+                 "sim_reachability_note": ""}
+    gu = grade_dir(grade)
+    # Kelias vedamas iš `ROOT`, o ne iš importo metu sustingusios `CONTENT`
+    # konstantos: zondai perjungia `cp.ROOT` į laikiną repo, o `CONTENT` liktų
+    # tikro repo (LL-36 atvirkštinė pusė). Būtent tai parodė zondas S3/S4 —
+    # vartas skaitė tikro repo indeksą ir laikino repo simuliacijų nematė.
+    index_path = ROOT / "content" / "lt" / gu / "index.json"
+    try:
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        out["sim_reachability_note"] = (f"{gu}/index.json neperskaitytas "
+                                        f"({type(exc).__name__})")
+        return out
+
+    # Pirma surenkama, ko apskritai reikia: modulio `sim`. Jei nė vienas
+    # modulis simuliacijos neturi, matuoti nėra ko — ir `registry.js`
+    # nebuvimas nieko nesako (tuščia aibė, ne neišmatuota sritis).
+    wanted: list[tuple[str, str]] = []
+    for strand in data.get("strands", []):
+        for mod in strand.get("modules", []):
+            comp = mod.get("sim")
+            if comp:
+                wanted.append((mod.get("id"), comp))
+    if not wanted:
+        out["sim_reachability_checked"] = True
+        return out
+
+    # `registry.js` analizė gyvena `check_registry.sim_reachability()` —
+    # viename šaltinyje, nes tą patį klausimą užduoda ir CI vartas
+    # (`check_registry.py`), ir šis įrankis. Dvi kopijos išsiskirtų taip
+    # tyliai, kaip anksčiau išsiskyrė importų raštai (LL-38/LL-260).
+    # Failai paduodami iš `ROOT`, o ne imami iš `check_registry` modulio
+    # konstantos: zondai perjungia `cp.ROOT` į laikiną repo, o importuota
+    # konstanta matuotų tikrą (LL-36 atvirkštinė pusė — pirmoji šio varto
+    # versija būtent taip ir klydo, o zondas S3/S4 tai parodė).
+    import check_registry as cr  # noqa: PLC0415 — vienas įkėlimo taisyklės šaltinis
+    sims_dir = ROOT / "assets" / "js" / "sims"
+    reach = cr.sim_reachability(sims_dir if sims_dir.is_dir() else None)
+    if not reach["checked"]:
+        out["sim_reachability_note"] = reach["note"]
+        return out
+    out["sim_reachability_checked"] = True
+
+    # Kuris failas deklaruoja kurį raktą — raktų formos irgi iš
+    # `check_registry`, kad abu vartai nematuotų skirtingos formų aibės.
+    owner: dict[str, str] = {}
+    if sims_dir.is_dir():
+        for path in sorted(sims_dir.glob("*.js")):
+            src = path.read_text(encoding="utf-8")
+            for key in set(cr.KEY_FULL.findall(src)) | set(cr.KEY_SHORT.findall(src)):
+                owner.setdefault(key, path.name)
+    broken_files = set(reach["unimported"]) | set(reach["unmerged"])
+
+    for mod_id, comp in wanted:
+        file = owner.get(comp)
+        if file is None:
+            # Rakto nėra nė viename faile — tai kitas, jau esamas vartas
+            # (`check_registry.py` „SIM neregistruotas“). Čia nekartojama,
+            # kad vienas defektas nebūtų praneštas du kartus (LL-129).
+            continue
+        if file not in broken_files:
+            continue
+        why = (f"failas assets/js/sims/{file} neįtrauktas į registry.js importus"
+               if file in reach["unimported"]
+               else f"failas assets/js/sims/{file} importuotas, bet nėra "
+                    f"`Object.assign` sąraše")
+        out["sim_unreachable"].append(
+            {"grade": grade, "id": mod_id, "sim": comp, "file": file, "why": why})
+    return out
+
+
 def check_grade(grade: int, compare_bytes: bool = True) -> dict:
     gd = grade_dir(grade)
     # `repo_error` ir `live_error` yra skirtingi dalykai: pirmasis reiškia,
@@ -3194,6 +3296,11 @@ def check_grade(grade: int, compare_bytes: bool = True) -> dict:
     out["aux_stale"] = aux_stale
     out["aux_absent"] = aux_absent
     out["aux_gone"] = aux_gone
+    # Ar simuliacijos failai įkeliami naršyklėje (LL-286). Vietinė patikra,
+    # tad atliekama ir tada, kai gyvo indekso nepavyko perskaityti: tai faktas
+    # apie repo, ne apie tinklą.
+    if files:
+        out.update(sim_reachability(grade))
     return out
 
 
@@ -3436,6 +3543,15 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
         "aux_stale": aux_stale,
         "aux_absent": aux_absent,
         "aux_gone": aux_gone,
+        # Ar simuliacijos failas, kuriame gyvena modulio `sim` raktas, tikrai
+        # įkeliamas naršyklėje (LL-286). `check_registry.py` klausia „ar raktas
+        # yra“, o vaikas mato „dar neįdiegta“, jei failo nėra `registry.js`
+        # importuose arba `Object.assign` sąraše.
+        "sim_unreachable": merge("sim_unreachable"),
+        "sim_reachability_checked": all(g.get("sim_reachability_checked", False)
+                                        for g in per_grade),
+        "sim_reachability_note": "; ".join(
+            g["sim_reachability_note"] for g in per_grade if g.get("sim_reachability_note")),
         "audio": audio,
         # Vardo maišo patikra — vietinė, be tinklo (#426/#428). `audio` sako
         # „failas svetainėje yra“, o šis laukas — „tas failas yra tie baitai,
@@ -3641,6 +3757,24 @@ def verdict(data: dict) -> dict:
         # trūkumas, kurį ištaisytų push, ir ne ryšio klaida: trūksta įrašo
         # `index.json` (#404).
         reasons.append(f"{len(data['orphan_files'])} modulio failo be indekso įrašo")
+    # LL-286: modulio simuliacijos failas yra diske ir jo `SIMS` raktas yra,
+    # bet `registry.js` jo neįkelia — vaikas pamato „dar neįdiegta“. Taisymas
+    # ne „publikuok“ ir ne „pataisyk turinį“, o „įtrauk failą į registrą“.
+    if data.get("sim_unreachable"):
+        first = data["sim_unreachable"][0]
+        more = (f" (+{len(data['sim_unreachable']) - 1})"
+                if len(data["sim_unreachable"]) > 1 else "")
+        reasons.append(
+            f"{len(data['sim_unreachable'])} modulio simuliacija nepasiekiama "
+            f"naršyklėje („{first['sim']}“ — {first['why']}){more}")
+    elif (data.get("sim_reachability_checked") is False
+          and data.get("scope_checked") is not False
+          and not data.get("repo_error")):
+        # Neperskaitytas `registry.js` nėra „visos simuliacijos pasiekiamos“:
+        # tai teiginys apie matavimą, kurio nebuvo (LL-37).
+        reasons.append("simuliacijų pasiekiamumo patikra neįvyko"
+                       + (f": {data['sim_reachability_note']}"
+                          if data.get("sim_reachability_note") else ""))
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
     if unexplained:
         reasons.append(f"{len(unexplained)} dingęs ID (pažanga liko be modulio)")
@@ -4103,6 +4237,15 @@ def main() -> int:
         for item in data["orphan_files"]:
             print(f"  - {item['id']} ({item['file']}): `index.json` įrašo nėra. "
                   f"Įrašyk modulį į indeksą arba pašalink failą.")
+    if data.get("sim_unreachable"):
+        # Trečias atvejis šalia dviejų aukščiau: failas indeksuotas ir
+        # paskelbtas, bet `registry.js` jo neįkelia — vaikas pamato
+        # „Simuliacija „X“ dar neįdiegta.“ (LL-286). Taisymas — registro
+        # eilutė, ne publikavimas.
+        print(f"SIMULIACIJA NEPASIEKIAMA NARŠYKLĖJE ({len(data['sim_unreachable'])}):")
+        for item in data["sim_unreachable"]:
+            print(f"  - grade-{item['grade']:02d} {item['id']} → „{item['sim']}“: "
+                  f"{item['why']}. Vaikas pamatys „dar neįdiegta“.")
     accepted = [v for v in data.get("vanished_ids", []) if v.get("resolved")]
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
     if unexplained:

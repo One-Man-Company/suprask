@@ -33,6 +33,23 @@ KEY_FULL = re.compile(r'^\s{2}"([a-z0-9-]+)":', re.M)
 KEY_SHORT = re.compile(r'^\s{2}([a-z][a-z0-9-]*),\s*$', re.M)
 
 
+def sim_keys_by_file() -> dict[str, set[str]]:
+    """`{failo vardas: SIMS raktai tame faile}` — vienas šaltinis abiem vartams.
+
+    Atskira nuo `sim_keys()`, nes publikavimo vartams reikia **kur** raktas
+    gyvena: `check_registry.py` klausia „ar toks raktas apskritai yra“, o
+    `check_published.sim_reachability()` — „ar naršyklė tą failą įkelia“.
+    Dvi raktų formos (įprastas ir trumpasis) aprašytos prie `KEY_FULL`.
+    """
+    out: dict[str, set[str]] = {}
+    for path in sorted(SIMS_DIR.glob("*.js")):
+        src = path.read_text(encoding="utf-8")
+        keys = set(KEY_FULL.findall(src)) | set(KEY_SHORT.findall(src))
+        if keys:
+            out[path.name] = keys
+    return out
+
+
 def sim_keys() -> set[str]:
     keys: set[str] = set()
     for path in sorted(SIMS_DIR.glob("*.js")):
@@ -40,6 +57,68 @@ def sim_keys() -> set[str]:
         keys |= set(KEY_FULL.findall(src))
         keys |= set(KEY_SHORT.findall(src))
     return keys
+
+
+def sim_reachability(sims_dir: pathlib.Path | None = None) -> dict:
+    """Ar `registry.js` įkelia **visus** `sims/*.js` failus, kurie turi `SIMS`.
+
+    Kodėl. `sim_keys()` atsako „ar raktas yra kode“, o vaikui svarbu „ar
+    `getSim()` jį grąžins“. `assets/js/registry.js` turi **du** sąrašus:
+    `import * as <vardas> from "./sims/<failas>.js"` (įkėlimas) ir
+    `Object.assign({}, <vardas>.SIMS, …)` (registravimas). Failas, kurio
+    trūksta pirmame, niekada neįkeliamas; failas, kurio trūksta antrame,
+    neįkeliamas į žemėlapį. Abiem atvejais `getSim()` grąžina `undefined`, o
+    `assets/js/app.js:600` vaikui parodo „Simuliacija „X“ dar neįdiegta.“
+
+    Matuota 2026-12-01 (#670): modulis su simuliacija iš neįtraukto failo
+    davė `validate_content --strict` 0 klaidų, `check_registry` PROBLEMŲ 0,
+    `check_refs` rc 0, o Chromium @390 — „dar neįdiegta“ (LL-286).
+
+    Grąžina `{"checked": bool, "unimported": [...], "unmerged": [...],
+    "note": str}`. `checked=False`, kai yra ką matuoti (bent vienas failas su
+    `SIMS`), o `registry.js` neperskaitytas arba neturi nė vienos poros —
+    kitaip „0 problemų“ būtų teiginys apie failą, kurio nematėme (LL-37).
+    Kai `sims/` neturi nė vieno `SIMS` failo, matuoti nėra ko, tad
+    `checked=True` su tuščiais sąrašais.
+    """
+    base = sims_dir or SIMS_DIR
+    files = sim_keys_by_file() if base == SIMS_DIR else {
+        p.name: set(KEY_FULL.findall(p.read_text(encoding="utf-8")))
+                 | set(KEY_SHORT.findall(p.read_text(encoding="utf-8")))
+        for p in sorted(base.glob("*.js"))
+    }
+    out: dict = {"checked": False, "unimported": [], "unmerged": [], "note": ""}
+    if not files:
+        # Sąmoningai ne klaida: fixtūra be simuliacijų nėra neišmatuota sritis.
+        out["checked"] = True
+        return out
+    registry_path = base.parent / "registry.js"
+    try:
+        registry = registry_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        out["note"] = f"assets/js/registry.js neperskaitytas ({type(exc).__name__})"
+        return out
+    # `import * as vardas from "./sims/failas.js"` — tik ši forma duoda vardą,
+    # kurį galima įtraukti į `Object.assign`. Šalutinio poveikio importas
+    # (`import "./sims/x.js"`) SIMS eksporto į žemėlapį neįneša.
+    imported: dict[str, str] = {}
+    for name, file in re.findall(
+            r'import\s+\*\s+as\s+(\w+)\s+from\s+["\']\./sims/([\w.-]+)\.js["\']', registry):
+        imported[name] = f"{file}.js"
+    merged_match = re.search(r"Object\.assign\(\s*\{\}\s*,(.*?)\)\s*;", registry, re.S)
+    merged = set(re.findall(r"(\w+)\.SIMS", merged_match.group(1))) if merged_match else set()
+    if not imported or not merged:
+        out["note"] = ("registry.js neturi importų/`Object.assign` poros — "
+                       "pasiekiamumo patikra neatlikta")
+        return out
+    out["checked"] = True
+    for file in sorted(files):
+        names = [n for n, f in imported.items() if f == file]
+        if not names:
+            out["unimported"].append(file)
+        elif not (set(names) & merged):
+            out["unmerged"].append(file)
+    return out
 
 
 def declared_grades() -> tuple[set[str], str]:
@@ -184,8 +263,24 @@ def main() -> int:
             )
     total_problems = sum(len(r["problems"]) for r in reports)
 
+    # LL-286: failas `sims/*.js` yra, jo `SIMS` raktą mato visi trys vartai, o
+    # `registry.js` jo neįkelia — vaikas pamato „Simuliacija „X“ dar
+    # neįdiegta.“ Matuojama per visus sims failus, ne per modulius: failas be
+    # modulio irgi yra darbas, kuris tyliai nepasiekia naršyklės.
+    reach = sim_reachability()
+    if not reach["checked"]:
+        total_problems += 1
+    else:
+        total_problems += len(reach["unimported"]) + len(reach["unmerged"])
+
     if args.json:
-        print(json.dumps({"sim_keys": len(keys), "grades": reports}, ensure_ascii=False, indent=1))
+        # `sim_reachability` įtraukiama į JSON: be jos skaitytojas (dashboard)
+        # gautų rc 1 be priežasties — būsena turi keliauti su duomenimis
+        # (LL-10, tas pats argumentas kaip `check_published.verdict()`).
+        print(json.dumps({"sim_keys": len(keys), "grades": reports,
+                          "sim_reachability": reach,
+                          "problems": total_problems},
+                         ensure_ascii=False, indent=1))
     else:
         print(f"SIMS raktai kode: {len(keys)}")
         for r in reports:
@@ -196,6 +291,15 @@ def main() -> int:
             )
             for p in r["problems"]:
                 print("    " + p)
+        if not reach["checked"]:
+            print(f"    SIMULIACIJŲ ĮKĖLIMAS NEPATIKRINTAS: {reach['note']}")
+        for name in reach["unimported"]:
+            print(f"    SIMULIACIJOS FAILAS NEĮKELIAMAS: assets/js/sims/{name} "
+                  f"nėra `registry.js` importuose — vaikas pamatys „dar neįdiegta“")
+        for name in reach["unmerged"]:
+            print(f"    SIMULIACIJOS FAILAS NEREGISTRUOTAS: assets/js/sims/{name} "
+                  f"importuotas, bet nėra `Object.assign` sąraše — vaikas pamatys "
+                  f"„dar neįdiegta“")
         print(f"PROBLEMŲ: {total_problems}")
     return 1 if total_problems else 0
 

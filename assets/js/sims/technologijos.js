@@ -2988,6 +2988,10 @@ const BKT_CSS = `
 }
 .bkt-src:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .bkt-src svg { display: block; width: 100%; max-width: 68px; height: auto; }
+/* Etiketė yra flex vaikas, todėl min-width:auto laiko jos min-content
+   plotį ir overflow-wrap ant mygtuko neveikia: 200 % tekste „Vienkartinė“
+   išlenda pro mygtuką ir dokumentas pradeda slinkti (LL-299). */
+.bkt-src > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .bkt-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
 .bkt-actions .btn { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .bkt-panel { transition: none; } }
@@ -4750,6 +4754,11 @@ const PF_CSS = `
   cursor: pointer; touch-action: manipulation;
 }
 .pf-form svg { display: block; width: 100%; max-width: 92px; height: auto; }
+/* Ta pati flex vaiko min-content riba kaip .bkt-src (LL-299): be
+   min-width:0 žodis „Harmonika“ 200 % tekste laiko 209 px ir slenka. */
+.pf-form > span, .pf-guess > span, .pf-guess > small {
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
 .pf-form.is-on, .pf-guess.is-on {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);

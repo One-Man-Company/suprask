@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""LL-299 A/B: 16 px vaizdas neturi pasikeisti nuo flex vaiko taisyklės.
+
+Krauna du taisytus modulius 360 px plote, išmatuoja mygtukų dėžes, tada
+perrašo naują taisyklę senuoju elgesiu (min-width:auto, max-width:none,
+overflow-wrap:break-word) ir matuoja dar kartą. Skirtumas = regresija.
+
+Tas pats matavimas atliekamas 200 % tekste: ten dėžės privalo skirtis —
+kitaip zondas nemato, kad taisyklė apskritai ką nors daro (LL-40).
+"""
+import os
+import pathlib
+import sys
+
+from playwright.sync_api import sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8987/"
+CASES = [
+    ("technologijos/15-popieriaus-forma-duoda-tvirtuma", [".pf-form", ".pf-guess"]),
+    ("technologijos/11-ikraunama-ar-vienkartine", [".bkt-src"]),
+]
+
+REVERT = """
+.pf-form > span, .pf-guess > span, .pf-guess > small, .bkt-src > span {
+  min-width: auto !important;
+  max-width: none !important;
+  overflow-wrap: break-word !important;
+}
+"""
+
+MEASURE = """(sels) => sels.flatMap((sel) =>
+  [...document.querySelectorAll(sel)].map((el) => {
+    const r = el.getBoundingClientRect();
+    return [sel, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10,
+            Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10];
+  }))"""
+
+OVERFLOW = "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+
+
+def scale(page, value):
+    page.evaluate("(s) => { document.documentElement.style.fontSize = s }", value)
+    page.wait_for_timeout(120)
+
+
+problems = 0
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(
+        executable_path=os.environ.get("CHROME_BIN")
+        or str(pathlib.Path.home() / ".local/bin/google-chrome"),
+        args=["--no-sandbox"],
+    )
+    for route, sels in CASES:
+        page = browser.new_page(viewport={"width": 360, "height": 780})
+        page.goto(f"{BASE.rstrip('/')}/#/modulis/1/{route}", wait_until="networkidle")
+        page.wait_for_timeout(400)
+
+        # 16 px: taisyklė turi būti nepastebima.
+        base = page.evaluate(MEASURE, sels)
+        tag = page.add_style_tag(content=REVERT)
+        page.wait_for_timeout(120)
+        reverted = page.evaluate(MEASURE, sels)
+        page.evaluate("(el) => el.remove()", tag)
+        page.wait_for_timeout(120)
+
+        same16 = base == reverted
+        problems += 0 if same16 else 1
+        print(("OK  " if same16 else "FAIL"), route.split("/")[1],
+              "16 px:", len(base), "dėžės, skirtumų",
+              sum(1 for a, b in zip(base, reverted) if a != b))
+
+        # 200 %: be taisyklės turi būti slanktis, su taisykle — 0.
+        scale(page, "32px")
+        with_rule = page.evaluate(OVERFLOW)
+        tag = page.add_style_tag(content=REVERT)
+        page.wait_for_timeout(150)
+        without = page.evaluate(OVERFLOW)
+        page.evaluate("(el) => el.remove()", tag)
+        ok200 = with_rule == 0 and without > 0
+        problems += 0 if ok200 else 1
+        print(("OK  " if ok200 else "FAIL"), route.split("/")[1],
+              f"200 %: su taisykle {with_rule} px, be taisyklės {without} px")
+        page.close()
+    browser.close()
+
+print(f"Problemų: {problems}")
+sys.exit(1 if problems else 0)

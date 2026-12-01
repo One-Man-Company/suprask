@@ -18,7 +18,15 @@ Modelio elgsenos jie nemato — o būtent elgsena čia ir yra mokymosi esmė:
     rekomendacija sako „suaugusiojo ARBA 112“, todėl modelis neturi teigti
     vienos grandinės (LL-18).
  6. „Iš naujo“ grąžina pradinę būseną: tvarka tuščia, vaikas prie stiklo.
- 7. 0 konsolės klaidų ir 0 puslapio klaidų.
+ 7. **Greitas bakstelėjimas** (visi trys žingsniai per ~270 ms, t. y. per
+    700 ms ėjimo animaciją) duoda TĄ PAČIĄ tvarką ir „atlikta“. Tai atskiras
+    lūkštis, nes iki 2026-12-01 (#675) modelis saugumą skaitė iš PIEŠINIO
+    padėties (`childX`), o animacijos metu `if (animating || …) return`
+    atmesdavo paspaudimus tyliai: vaikas matė vieną įrašytą žingsnį iš trijų.
+    Lėtas zondas (950 ms tarp paspaudimų) to nematė iš principo.
+ 8. **`prefers-reduced-motion`** — judesys išjungiamas, bet MODELIS ne:
+    sprendimas įrašytas per tą patį kadrą, trys žingsniai vis tiek įveikiami.
+ 9. 0 konsolės klaidų ir 0 puslapio klaidų.
 
 Naudojimas:
     .venv/bin/python scripts/probe_pagalbos_tvarka.py
@@ -229,8 +237,119 @@ def main() -> int:
                   "dar nepasirinkti" in order.inner_text().lower(), order.inner_text().strip())
             check("pažangos žyma nesidubliuoja", goal() == 1, f"sim-goal {goal()}")
 
+            # 7. GREITAS BAKSTELĖJIMAS. 6–7 metų vaikas baksteli iš eilės, o ne
+            #    laukia 950 ms. Trys žingsniai per ~270 ms patenka į 700 ms
+            #    ėjimo animaciją — būtent ten iki #675 modelis atmesdavo
+            #    paspaudimus. Tikrinama ne „kažkas pasikeitė“, o TIKSLI tvarka:
+            #    trys žingsniai, trys įrašai, vienas „atlikta“.
+            def fast_tap() -> dict:
+                seq = []
+                for key in ("saugi-vieta", "suauges", "112"):
+                    page.eval_on_selector(f'[data-step="{key}"]', "el => el.click()")
+                    page.wait_for_timeout(90)
+                    seq.append(readout.inner_text().strip())
+                return {"seq": seq, "order": order.inner_text().strip(), "goal": goal()}
+
+            reset()
+            fast = fast_tap()
+            check("greitas bakstelėjimas: visi trys žingsniai įrašyti",
+                  fast["order"].count("·") == 2,
+                  fast["order"])
+            check("greitas bakstelėjimas pasiekia „atlikta“", fast["goal"] == 1,
+                  f"sim-goal {fast['goal']}, tvarka={fast['order']!r}")
+            check("greitas bakstelėjimas: kiekvienas žingsnis atsakytas žodžiu",
+                  len({s for s in fast["seq"] if s}) == 3,
+                  " | ".join(fast["seq"]))
+            reset()
+            slow_order = None
+            for key in ("saugi-vieta", "suauges", "112"):
+                page.eval_on_selector(f'[data-step="{key}"]', "el => el.click()")
+                page.wait_for_timeout(950)
+            slow_order = order.inner_text().strip()
+            check("greita ir lėta tvarka duoda tą patį rezultatą",
+                  fast["order"] == slow_order,
+                  f"greita={fast['order']!r}, lėta={slow_order!r}")
+
             check("0 konsolės klaidų", not errors, "; ".join(errors[:3]) or "0")
             browser.close()
+
+            # ---- neigiama kontrolė: paspaudimas per animaciją atmetamas ----
+            # LL-281: elgsenos kontrolė atkuriama ATSAKYMO KELYJE (`page.route`),
+            # o ne `git` istorijoje. Keičiama BŪTENT šio taisymo eilutė —
+            # `if (raf) snapSafe();` → `if (raf) return;` — nes būtent ji
+            # paverčia „paspaudimas per judesį įskaitomas“ į senąjį
+            # „paspaudimas tyliai numetamas“. Jei pakeitimas nepavyksta,
+            # kontrolė NEATLIKTA ir zondas krenta, o ne praneša apie sėkmę.
+            errors.clear()
+            neg_browser = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
+            neg_ctx = neg_browser.new_context(viewport={"width": 360, "height": 780})
+            neg_page = neg_ctx.new_page()
+            neg_page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+            src = (ROOT / "assets/js/sims/pasaulis.js").read_text(encoding="utf-8")
+            old = src.replace("      if (raf) snapSafe();", "      if (raf) return;")
+            applied = old != src
+            neg_page.route("**/assets/js/sims/pasaulis.js",
+                           lambda route: route.fulfill(status=200, body=old,
+                                                       content_type="application/javascript"))
+            neg_page.goto(f"{base.rstrip('/')}/#/modulis/1/{ROUTE}",
+                          wait_until="domcontentloaded", timeout=25000)
+            neg_page.wait_for_selector(".task", timeout=15000)
+            neg_page.wait_for_timeout(700)
+            neg_readout = neg_page.locator("#sim-readout")
+            neg_order = neg_page.locator("#pg-order")
+            for key in ("saugi-vieta", "suauges", "112"):
+                neg_page.eval_on_selector(f'[data-step="{key}"]', "el => el.click()")
+                neg_page.wait_for_timeout(90)
+            neg_order_text = neg_order.inner_text().strip()
+            neg_goal = neg_page.locator(".sim-goal").count()
+            neg_final = neg_readout.inner_text().strip()
+            neg_browser.close()
+            check("neigiamos kontrolės pakeitimas pritaikytas (LL-281)",
+                  applied, "`if (raf) snapSafe();` → `if (raf) return;`"
+                  if applied else "senos šakos atkurti NEPAVYKO — kontrolė neatlikta")
+            check("neigiama kontrolė: sena šaka PRARANDA žingsnius",
+                  neg_order_text.count("·") < 2 and neg_goal == 0,
+                  f"tvarka={neg_order_text!r}, sim-goal={neg_goal}, pabaiga={neg_final!r}")
+
+            # ---- `prefers-reduced-motion`: judesio nėra, sprendimas lieka ----
+            # Gairių T5.5 reikalauja gerbti sumažintą judesį, bet judesio
+            # išjungimas neturi išjungti MODELIO. Anksčiau `reduce` šaka
+            # iškart kvietė `done()`, t. y. atsiliepimas ateidavo per tą patį
+            # kadrą; dabar ji tik stato `childX` ir piešia — sprendimas
+            # įrašytas dar anksčiau, tad būsena tokia pati abiem atvejais.
+            rm_browser = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
+            rm_ctx = rm_browser.new_context(viewport={"width": 360, "height": 780},
+                                            reduced_motion="reduce")
+            rm_page = rm_ctx.new_page()
+            rm_page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+            rm_page.goto(f"{base.rstrip('/')}/#/modulis/1/{ROUTE}",
+                         wait_until="domcontentloaded", timeout=25000)
+            rm_page.wait_for_selector(".task", timeout=15000)
+            rm_page.wait_for_timeout(700)
+            # Sakiniai imami iš MODULIO, o ne rašomi zonde (LL-21): jei
+            # turinys pakeis formuluotę, lūkštis neturi tapti raudonas be
+            # priežasties — bet turi kirsti, jei sakinys ne iš modelio.
+            rm_sent = json.loads((ROOT / "content/lt/grade-01/pasaulio-pazinimas/"
+                                        "43-pagalba-prasideda-nuo-saugios-vietos.json")
+                                 .read_text(encoding="utf-8"))["sim"]["config"]["sentences"]
+            safe_texts = {rm_sent["safeFirst"], rm_sent["safeLate"]}
+            rm_page.eval_on_selector('[data-step="saugi-vieta"]', "el => el.click()")
+            rm_page.wait_for_timeout(30)
+            rm_readout = rm_page.locator("#sim-readout").inner_text().strip()
+            rm_zone = rm_page.eval_on_selector("#pg-scene [data-child-zone]",
+                                               "el => el.dataset.childZone")
+            rm_order = rm_page.locator("#pg-order").inner_text().strip()
+            for key in ("suauges", "112"):
+                rm_page.eval_on_selector(f'[data-step="{key}"]', "el => el.click()")
+                rm_page.wait_for_timeout(60)
+            rm_goal = rm_page.locator(".sim-goal").count()
+            rm_browser.close()
+            check("sumažintas judesys: sprendimas įrašytas per tą patį kadrą",
+                  rm_zone == "safe" and rm_readout in safe_texts
+                  and rm_order.startswith("1."),
+                  f"zona={rm_zone}, readout={rm_readout!r}, tvarka={rm_order!r}")
+            check("sumažintas judesys: trys žingsniai vis tiek įveikiami",
+                  rm_goal == 1, f"sim-goal={rm_goal}")
     finally:
         if httpd is not None:
             httpd.shutdown()

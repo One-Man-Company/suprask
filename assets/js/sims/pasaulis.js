@@ -7622,14 +7622,25 @@ const pagalbosTvarka = {
 
     /* --- būsena ------------------------------------------------------ */
     let order = [];             // paspaustų žingsnių raktai, eilės tvarka
-    let childX = PG_HAZARD_X;
+    let childX = PG_HAZARD_X;   // PIEŠINYS: kur vaikas nupieštas
     let raf = 0;
-    let animating = false;
+    /* SPRENDIMAS — atskirtas nuo piešinio. Anksčiau saugumas buvo
+       perskaitomas iš `childX` (animacijos padėties), todėl 700 ms ėjimo
+       metu modelis „manė“, kad vaikas dar prie stiklo, ir kiekvieną
+       paspaudimą tyliai numesdavo (`if (animating || …) return`). Vaikas,
+       paspaudęs tris žingsnius iš eilės per sekundę, pamatydavo tik pirmąjį,
+       o jo tvarka likdavo neužskaityta be jokio paaiškinimo (LL-04
+       atvirkštinė pusė). Dabar sprendimas įrašomas iškart, o judesys — tik
+       jo paveikslas. */
+    let safe = false;
     let reported = false;
 
     const stepOf = (key) => STEPS.find((s) => s.key === key) || null;
     const used = (key) => order.includes(key);
-    const isSafe = () => childX > (PG_HAZARD_X + PG_SAFE_X) / 2;
+    /* Modelio LOGIKA remiasi sprendimu, o ne animacijos pikseliu. */
+    const isSafe = () => safe;
+    /* PIEŠINYS ir `aria-label` — iš to, kas tikrai nupiešta (LL-17). */
+    const drawnSafe = () => childX > (PG_HAZARD_X + PG_SAFE_X) / 2;
     const safeFirst = () => order[0] === "saugi-vieta";
 
     stage.innerHTML = `
@@ -7730,12 +7741,17 @@ const pagalbosTvarka = {
         ${adultMarkup()}
         ${linkMarkup()}
         ${callMarkup()}
-        <g data-child-zone="${isSafe() ? "safe" : "hazard"}">${art.kid(childX, PG_FLOOR, 1)}</g>`;
+        <g data-child-zone="${drawnSafe() ? "safe" : "hazard"}">${art.kid(childX, PG_FLOOR, 1)}</g>`;
     }
 
     function sceneLabel() {
-      const where = isSafe() ? "Vaikas saugioje vietoje, toliau nuo stiklo."
-        : "Vaikas stovi prie suskilusio stiklo.";
+      /* Trys būsenos, o ne dvi: kol 700 ms judesys eina, vaikas NĖRA nei
+         prie stiklo, nei pasiekęs suolą. Dviejų būsenų aprašymas šiuo metu
+         būtų neteisingas (LL-25 — žodis turi sutarti su paveikslu). */
+      const walking = childX > PG_HAZARD_X + 1 && childX < PG_SAFE_X - 1;
+      const where = walking ? "Vaikas eina į saugią vietą, toliau nuo stiklo."
+        : drawnSafe() ? "Vaikas saugioje vietoje, toliau nuo stiklo."
+          : "Vaikas stovi prie suskilusio stiklo.";
       const who = used("suauges") && safeFirst() ? " Suaugęs šalia." : "";
       const call = used("112") && safeFirst() ? " Skambinama 112." : "";
       return `Kiemas. ${where}${who}${call}`;
@@ -7770,13 +7786,23 @@ const pagalbosTvarka = {
     }
 
     /* --- žingsnis ----------------------------------------------------- */
-    /* Judėjimas keičia TIK piešinį; `readout` ir `aria-label` atnaujinami
+    /* Judėjimas keičia TIK piešinį. Sprendimas įrašomas tą pačią akimirką,
+       o atsiliepimas jo NELaukia — kitaip vaikas, paspaudęs iš eilės, negirdi
+       nė vieno „įskaityta“. `aria-label` ir `data-child-zone` atnaujinami
        pabaigoje, kad ekrano skaitytuvas nekalbėtų kiekvieno kadro (LL-14). */
-    function walkToSafe(done) {
+    function snapSafe() {
+      /* Vaikas paspaudė kitą žingsnį, kol 700 ms judesys dar ėjo. Paveikslas
+         baigiamas IŠ KART, o ne atmetamas paspaudimas: animacija yra
+         iliustracija, ne vartai. */
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      childX = PG_SAFE_X;
+      drawScene();
+    }
+
+    function walkToSafe() {
       const reduce = typeof window.matchMedia === "function"
         && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) { childX = PG_SAFE_X; done(); return; }
-      animating = true;
+      if (reduce) { childX = PG_SAFE_X; drawScene(); return; }
       const from = childX;
       const t0 = performance.now();
       const DUR = 700;
@@ -7785,14 +7811,16 @@ const pagalbosTvarka = {
         childX = from + (PG_SAFE_X - from) * k;
         drawScene();
         if (k < 1) { raf = requestAnimationFrame(step); return; }
-        animating = false;
-        done();
+        raf = 0;
       };
       raf = requestAnimationFrame(step);
     }
 
     function choose(key) {
-      if (animating || !stepOf(key)) return;
+      if (!stepOf(key)) return;
+      /* Paspaudimas per judesį nėra nei atmetamas, nei tyliai praryjamas:
+         paveikslas pasiveja sprendimą ir žingsnis įskaitomas įprastai. */
+      if (raf) snapSafe();
       /* Jau įrašytas žingsnis nebededa antro karto, bet ir ne tyli: vaikas
          turi suprasti, kodėl paspaudimas nieko nepakeitė (LL-04 atvirkštinė
          pusė — nepaaiškintas neveikiantis valdiklis). */
@@ -7830,11 +7858,19 @@ const pagalbosTvarka = {
       if (key === "saugi-vieta") {
         /* Vienintelis žingsnis, kuris keičia PIEŠINĮ: vaikas nueina nuo
            stiklo. Pagalba nieko nejudina — ji atranda vaiką ten, kur jis
-           stovi, todėl tvarkos skirtumas matomas, o ne įsivaizduojamas. */
+           stovi, todėl tvarkos skirtumas matomas, o ne įsivaizduojamas.
+           Sprendimas įrašomas IŠ KART (`safe = true`), o judesys tik
+           nupiešiamas. 700 ms anksčiau buvo langas, kuriame modelis
+           „nežinojo“, ar vaikas saugus, ir atmesdavo kitus paspaudimus. */
         const first = order.length === 1;
-        if (isSafe()) { later(S.safeFirst, S.safeFirstNote); return; }
-        walkToSafe(() => later(first ? S.safeFirst : S.safeLate,
-          first ? S.safeFirstNote : S.safeLateNote));
+        safe = true;
+        walkToSafe();
+        /* Atsiliepimas NElaukia judesio: vaikas, bakstelėjęs tris žingsnius
+           per sekundę, privalo girdėti, kad kiekvienas įskaitytas. Judesys
+           yra iliustracija, o `sceneLabel()` tuo metu sako „eina į saugią
+           vietą“, tad žodis ir paveikslas nesipriešina (LL-25). */
+        later(first ? S.safeFirst : S.safeLate,
+          first ? S.safeFirstNote : S.safeLateNote);
         return;
       }
 
@@ -7857,9 +7893,14 @@ const pagalbosTvarka = {
 
     resetBtn.addEventListener("click", () => {
       cancelAnimationFrame(raf);
-      animating = false;
+      raf = 0;
       order = [];
       childX = PG_HAZARD_X;
+      /* `safe` — sprendimas, ne piešinys: jis turi grįžti kartu su paveikslu,
+         kitaip po „Iš naujo“ modelis manytų, kad vaikas dar saugus, nors
+         piešinyje jis vėl prie stiklo (LL-280 — vėliava, kuri išgyvena
+         atstatymą). */
+      safe = false;
       reported = false;
       api.readout(S.start);
       api.note(S.startNote);

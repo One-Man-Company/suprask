@@ -1,0 +1,19 @@
+{
+  "role": "simuliaciju-inzinierius",
+  "run_id": 675,
+  "created": "2026-12-01T13:45:00+02:00",
+  "type": "simuliacija",
+  "title": "Animacija nepraryja paspaudimo: sprendimas skaitomas iš `childX`, o ne iš būsenos",
+  "body": "Ta pati klasė, kuri šiandien ištaisyta `pagalbos-tvarka` simuliacijoje, gyva dar bent dviejose vietose. `25-traumu-prevencija` (`traumos-priezastis`, `assets/js/sims/pasaulis.js:4362/4373/4379`) turi `if (animating || …) return` trijuose veiksmuose (`chooseCause`, `chooseGuess`, `walk`), o kortelės animacijos metu lieka `disabled = false` — taigi valdiklis atrodo veikiantis, o paspaudimas pranyksta be žodžio. Išmatuota Chromium @360: pasirinkus pirmą kliūtį ir spėjimą, per 700 ms ėjimą bakstelėjus antrą kortelę `aria-pressed` nepajuda, `#sim-readout` lieka „Ar šis ėjimas baigsis saugiai?“, o animacijai pasibaigus rodoma „Kliudė.“ su PIRMĄJA kliūtimi — vaiko antrasis pasirinkimas dingo. `ledo-formos` ir `sukamas-ratas` šeimoje tas pats raštas: `state.animating` saugomas kaip sprendimo sąlyga, nors jis yra piešinio sąlyga. Siūlau tą pačią taisyklę perkelti visur: (a) sprendimas įrašomas prieš animaciją, animacija tik jį nupiešia; (b) paspaudimas per animaciją `snap*()` būdu pasivejamas, o ne atmetamas; (c) zondo lūkštis matuoja TRUMPESNIU už animaciją intervalu — kitaip zondas įrodo tik tai, kad lėtas kelias veikia (LL-288). Kiekvienai simuliacijai reikia atskiro paleidimo, todėl pateikiu kaip pasiūlymą, o ne kaip šio darbo pakeitimą.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/pasaulis.js:4362, 4373, 4379 — `if (animating || …) return` trijuose `traumos-priezastis` veiksmuose; 4331 ir 4342 išjungia tik spėjimo ir ėjimo mygtukus, o kortelės lieka `disabled = false`",
+    "Išmatuota Chromium @360, modulis `25-traumu-prevencija`: po 120 ms nuo `#tp-walk` paspaudus antrą kortelę, `aria-pressed` = [true,false,false,false], `#sim-readout` = „Ar šis ėjimas baigsis saugiai?“, po animacijos „Kliudė.“ su pirmąja kliūtimi — antrasis pasirinkimas prarastas",
+    "assets/js/sims/pasaulis.js:4719, 4740, 4751 — `ledo-formos`/`sukamas-ratas` šeimoje ta pati `state.animating` sąlyga",
+    "research/wiki/guidelines/pamokos.md LL-288 — šio darbo pamoka (Simptomas / Priežastis / Taisyklė / Patikra)",
+    "scripts/probe_pagalbos_tvarka.py — 37/37 su taisymu; neigiama kontrolė (`if (raf) return;`) duoda vieną įrašą iš trijų, sim-goal 0",
+    "docs/KURINIO-STANDARTAS.md §4.2 — „jokia klaida nėra galutinė; visada galima bandyti dar kartą be perkrovimo“"
+  ]
+}

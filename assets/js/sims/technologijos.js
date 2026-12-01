@@ -5079,7 +5079,417 @@ const popieriausForma = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Brėžinys ir piešinys (1 klasės technologijos, 23.3.2)                */
+/*                                                                     */
+/* Modelio TIESA: lapas ant stalo yra arba PIEŠINYS (spalvotas, su      */
+/* šešėliu, be jokių matų), arba BRĖŽINYS (grafitinis kontūras su galų   */
+/* žymėmis). Meistras iš piešinio ilgio paimti negali, todėl nupjauna    */
+/* savaip; iš brėžinio ima linijos ilgį lygiai. Keičiasi VIENAS kintama- */
+/* sis — kuris lapas paduodamas meistrui (LL-27).                        */
+/*                                                                     */
+/* Sąmoningai du skirtingi dalykai, kad neliktų LL-18 (neteisingas      */
+/* variantas, kuris gyvenime teisingas): piešinio spalva PERSIDUODA       */
+/* lentai (lenta nudazoma), bet ilgio nepasako; brėžinio linija pasako   */
+/* ilgį, o spalvos — ne. Todėl teiginys visą laiką liečia ILGĮ, o ne      */
+/* tai, „ar spalva apskritai ką nors reiškia“.                            */
+/*                                                                     */
+/* LL-15: lapas pasirenkamas PIRMA, o meistro lenta atsiranda tik po     */
+/* „Duok meistrui“ — kitaip rezultatas būtų rodomas prieš spėjimą.       */
+/* LL-29: pažanga žymima tik kai išbandyti ABU lapai IR abu pokyčiai     */
+/* (spalva, ilginimas) — viena lenta dar neparodo skirtumo.               */
+/* LL-21: pagamintos lentos ilgis imamas iš to paties `st.len`, iš kurio  */
+/* brėžiama brėžinio linija; niekur nerašomas antras skaičius.            */
+/* ------------------------------------------------------------------ */
+
+const BP_STYLE_ID = "cc-brezinio-style";
+
+/* Scena 320 × 200 vienetų: 360 px ekrane piešiama beveik 1:1 (LL-06).
+   Lapas, pavyzdžio matas ir meistro lenta VISUOSE žingsniuose toje
+   pačioje vietoje — kitaip vaikas lygintų ne ilgį, o piešinio vietą. */
+const BP_VIEW = "0 0 320 200";
+const BP_SHEET = { x: 36, y: 8, w: 248, h: 108 };
+const BP_ART_X = 58;          // lentos atvaizdo kairys galas lape
+const BP_ART_Y = 88;          // lentos atvaizdo apačia lape
+const BP_ART_H = 22;          // lentos atvaizdo storis lape
+const BP_ART_MAX = 200;       // ilgiausia linija, kuri dar telpa lape
+const BP_LEN0 = 160;          // pradžioje brėžinio linija = pavyzdžio ilgis
+const BP_STEP = 40;           // kiek linija ilginama vienu paspaudimu
+const BP_SAMPLE = 160;        // pavyzdžio ilgis (brūkšniuotas matas)
+const BP_FROM_PICTURE = 128;  // iš piešinio meistras nupjauna savaip
+const BP_PIC_LEN = 150;       // kiek lentos atvaizdo telpa piešinyje (ne matas)
+const BP_BENCH = 174;         // stalo viršus
+const BP_PLANK_H = 12;        // meistro lentos storis
+const BP_DIM_Y = 152;         // pavyzdžio mato linija: 145–159, tarp rodyklės ir lentos (162)
+const BP_X0 = 40;             // pavyzdys ir lenta matuojami nuo to paties galo
+const BP_GRAPHITE = "#3a342b";
+const BP_COLOURS = ["#e08a3c", "#4f86c6", "#5f9e59"];
+
+const BP_CSS = `
+.bp-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.bp-scene {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--sky) 6%, var(--paper-2));
+}
+.bp-row {
+  display: grid; gap: .45rem; width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bp-sheet {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: .1rem;
+  min-width: 0; min-height: 72px;
+  padding: .3rem .3rem .35rem;
+  border: 3px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word;
+  cursor: pointer; touch-action: manipulation;
+}
+.bp-sheet svg { display: block; width: 100%; max-width: 108px; height: auto; }
+.bp-sheet.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.bp-sheet:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bp-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.bp-actions .btn { min-height: 48px; }
+.bp-verdict {
+  margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25;
+  text-align: center; color: var(--ink);
+}
+.bp-verdict[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .bp-sheet { transition: none; } }
+`;
+
+const BP_SAY = {
+  pradzia: "Du lapai: piešinys ir brėžinys. Kuris perduos ilgį?",
+  lapas: "Lapas padėtas meistrui. Spausk „Duok meistrui“.",
+  "tas-pats": "Šis lapas jau padėtas. Spausk „Duok meistrui“.",
+  "jau-bandyta": "Šis lapas jau bandytas. Gali bandyti dar kartą.",
+  "reikia-lapo": "Pirma pasirink lapą, tada duok jį meistrui.",
+  "reikia-lentos": "Pirma duok lapą meistrui, tada keisk lapą.",
+  "is-piesinio": "Piešinys spalvotas, bet ilgio jame nėra.",
+  "is-brezinio": "Brėžinio linija tokia pat kaip pavyzdys.",
+  "spalva": "Spalva persidavė, o ilgis liko kitas.",
+  "ilgink": "Brėžinio linija ilgesnė, todėl lenta ilgesnė.",
+  "ilgesne-nebe": "Linija jau per visą lapą. Ilgesnės nebebus.",
+  abu: "Piešinys rodo, kaip atrodo. Brėžinys sako, kokio ilgio daryti.",
+  "is-naujo": "Pradedam iš naujo. Du lapai ant stalo.",
+};
+
+const BP_NOTES = {
+  pradzia: "Pirma pasirink lapą, tada spausk „Duok meistrui“.",
+  lapas: "Meistro lenta atsiras ant stalo, greta pavyzdžio mato.",
+  "tas-pats": "Šis lapas jau ant stalo. Spausk „Duok meistrui“.",
+  "jau-bandyta": "Bandyk dar kartą arba rinkis kitą lapą.",
+  "reikia-lapo": "Be lapo meistras nieko nedaro.",
+  "reikia-lentos": "Pirma turi būti pagaminta lenta.",
+  "is-piesinio": "Piešinyje nėra linijos, nuo kurios būtų galima imti ilgį.",
+  "is-brezinio": "Brėžinio linijos ilgis ir yra lentos ilgis.",
+  "spalva": "Piešinio spalva lentą nudažo, bet ilgio nepasako.",
+  "ilgink": "Brėžinio linija uždėta ant lentos: ilgesnė linija — ilgesnė lenta.",
+  "ilgesne-nebe": "Linija pasiekė lapo kraštą, todėl ilgiau nebebrėžiama.",
+  abu: "Palyginai abu lapus: vienas pasako, kaip atrodo, kitas — kokio ilgio daryti.",
+  "is-naujo": "Vėl du lapai, meistro lentos dar nėra.",
+};
+
+function ensureBpStyle() {
+  if (document.getElementById(BP_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = BP_STYLE_ID;
+  style.textContent = BP_CSS;
+  document.head.appendChild(style);
+}
+
+const BP_SHEETS = ["piesinys", "brezinys"];
+
+const brezinysIrPiesinys = {
+  mount({ stage, controls, api, config }) {
+    ensureBpStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`
+       (LL-34); kode likę tik atsarginiai variantai. */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : BP_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : BP_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const NAME = {
+      piesinys: label("piesinys", "Piešinys"),
+      brezinys: label("brezinys", "Brėžinys"),
+    };
+
+    const st = {
+      sheet: null,            // kuris lapas padėtas meistrui
+      /* Linijos ilgis lape — VIENAS skaičius, iš kurio brėžiama ir brėžinio
+         linija, ir meistro lenta (LL-21). */
+      len: { piesinys: BP_LEN0, brezinys: BP_LEN0 },
+      colour: 0,
+      built: { piesinys: false, brezinys: false },
+      seen: { colour: false, longer: false },
+      made: null,             // { sheet, len, colour } — meistro lenta
+      last: "",
+      reported: false,
+      said: "",
+    };
+
+    stage.innerHTML = `<svg class="bp-scene" id="bp-scene" viewBox="${BP_VIEW}" role="img" aria-label=""></svg>`;
+
+    controls.innerHTML = `
+      <div class="bp-row" role="group" aria-label="${label("group", "Kurį lapą duosi meistrui?")}">
+        ${BP_SHEETS.map((k) => `
+          <button type="button" class="bp-sheet" id="bp-sheet-${k}" aria-pressed="false">
+            <svg viewBox="0 0 120 46" aria-hidden="true" focusable="false">
+              ${k === "piesinys"
+                ? `<ellipse cx="60" cy="37" rx="50" ry="3.4" fill="#5a3d16" opacity=".16"/>
+                   ${art.plank(10, 36, 100, 15, 0, { paint: BP_COLOURS[0], paintOpacity: 0.5 })}`
+                : `${art.stroke("M10 36 H110 V21 H10 Z", 2.4, BP_GRAPHITE)}
+                   ${art.stroke("M10 13 V44", 2.2, BP_GRAPHITE)}
+                   ${art.stroke("M110 13 V44", 2.2, BP_GRAPHITE)}`}
+            </svg>
+            <span>${NAME[k]}</span>
+          </button>`).join("")}
+      </div>
+      <div class="bp-actions">
+        <button type="button" class="btn" id="bp-build">${label("build", "Duok meistrui")}</button>
+        <button type="button" class="btn secondary" id="bp-try">${label("colour", "Keisk spalvą")}</button>
+        <button type="button" class="btn ghost" id="bp-reset">${label("reset", "Iš naujo")}</button>
+      </div>
+      <p class="bp-verdict" id="bp-verdict" hidden></p>`;
+
+    const scene = stage.querySelector("#bp-scene");
+    const verdict = controls.querySelector("#bp-verdict");
+    const buildBtn = controls.querySelector("#bp-build");
+    const tryBtn = controls.querySelector("#bp-try");
+    const sheetBtns = {};
+    BP_SHEETS.forEach((k) => { sheetBtns[k] = controls.querySelector(`#bp-sheet-${k}`); });
+
+    /* Lapas: piešinys arba brėžinys. Abu brėžiami TAME PAČIAME lape ir TAME
+       PAČIAME aukštyje, kad pasikeistų tik turinys (LL-27). */
+    function paintSheet() {
+      let out = art.strip("popierius", BP_SHEET.x, BP_SHEET.y, BP_SHEET.w, BP_SHEET.h);
+      if (!st.sheet) {
+        /* Tuščias lapas su brūkšniuota vieta lentai — kvietimas veikti, o ne
+           iliustracija (LL-13). */
+        out += art.stroke(
+          `M${BP_ART_X} ${BP_ART_Y} H${BP_ART_X + BP_ART_MAX} V${BP_ART_Y - BP_ART_H} H${BP_ART_X} Z`,
+          2, "#a9a294", { dash: "7 6" },
+        );
+        return out;
+      }
+      const len = st.len[st.sheet];
+      if (st.sheet === "piesinys") {
+        /* Piešinys: spalva ir šešėlis — tai, kaip lenta atrodo. Ilgio jame
+           nėra: atvaizdas gali būti bet kokio dydžio, o meistras iš jo imti
+           neturi ko. Todėl piešinio ilgis NĖRA `st.len` — tai ne matas. */
+        out += `<ellipse cx="${BP_ART_X + BP_PIC_LEN / 2}" cy="${BP_ART_Y + 4}" rx="${BP_PIC_LEN * 0.5}" ry="4.4"`
+          + ` fill="#5a3d16" opacity=".16"/>`;
+        out += art.plank(BP_ART_X, BP_ART_Y, BP_PIC_LEN, BP_ART_H, 0,
+          { paint: BP_COLOURS[st.colour], paintOpacity: 0.5 });
+        return out;
+      }
+      /* Brėžinys: vien grafitinis kontūras ir dviejų galų žymės. Būtent
+         žymės rodo, kur lenta prasideda ir kur baigiasi — nuo jų meistras
+         ima ilgį. */
+      const top = BP_ART_Y - BP_ART_H;
+      out += art.stroke(`M${BP_ART_X} ${BP_ART_Y} H${BP_ART_X + len} V${top} H${BP_ART_X} Z`,
+        2.6, BP_GRAPHITE);
+      out += art.stroke(`M${BP_ART_X} ${top - 9} V${BP_ART_Y + 9}`, 2.2, BP_GRAPHITE);
+      out += art.stroke(`M${BP_ART_X + len} ${top - 9} V${BP_ART_Y + 9}`, 2.2, BP_GRAPHITE);
+      return out;
+    }
+
+    /* Stalas: pavyzdžio matas brūkšniuota linija ir meistro lenta. Abi
+       matuojamos nuo to paties kairiojo galo, todėl ilgį matyti iš karto. */
+    function paintBench() {
+      let out = art.plank(8, 186, 304, 12);
+      out += art.stroke(`M${BP_X0} ${BP_DIM_Y} H${BP_X0 + BP_SAMPLE}`, 2.2, "#7c5327", { dash: "7 5" });
+      out += art.stroke(`M${BP_X0} ${BP_DIM_Y - 7} V${BP_DIM_Y + 7}`, 2.2, "#7c5327");
+      out += art.stroke(`M${BP_X0 + BP_SAMPLE} ${BP_DIM_Y - 7} V${BP_DIM_Y + 7}`, 2.2, "#7c5327");
+      if (st.made) {
+        const paint = st.made.sheet === "piesinys" ? BP_COLOURS[st.made.colour] : null;
+        out += art.plank(BP_X0, BP_BENCH, st.made.len, BP_PLANK_H, 0,
+          paint ? { paint, paintOpacity: 0.55 } : {});
+      }
+      return out;
+    }
+
+    function paintScene() {
+      scene.innerHTML = paintSheet() + art.viewArrow(160, 122, 160, 146) + paintBench();
+      const sheetSay = st.sheet
+        ? `Lape ${NAME[st.sheet].toLowerCase()}.`
+        : "Lape tik brūkšniuota vieta lentai.";
+      const madeSay = st.made
+        ? `Ant stalo meistro lenta, ${st.made.len === BP_SAMPLE ? "tokio pat ilgio kaip pavyzdys" : "kitokio ilgio už pavyzdį"}.`
+        : "Ant stalo meistro lentos dar nėra.";
+      scene.setAttribute(
+        "aria-label",
+        `Lapas ir stalas. ${sheetSay} Pavyzdžio ilgis pažymėtas brūkšniais. ${madeSay}`,
+      );
+    }
+
+    function paint() {
+      BP_SHEETS.forEach((k) => {
+        const on = st.sheet === k;
+        sheetBtns[k].classList.toggle("is-on", on);
+        sheetBtns[k].setAttribute("aria-pressed", String(on));
+        sheetBtns[k].setAttribute(
+          "aria-label",
+          `${NAME[k]}. ${st.built[k] ? "Jau duotas meistrui." : "Dar neduotas meistrui."}`,
+        );
+      });
+      /* Vienas ir tas pats mygtukas keičia pavadinimą, o ne atsiranda iš
+         naujo: taip fokusas lieka ten, kur vaikas jį turėjo (LL-32). */
+      tryBtn.textContent = st.sheet === "brezinys"
+        ? label("longer", "Ilgink atkarpą")
+        : label("colour", "Keisk spalvą");
+      verdict.hidden = !st.last;
+      verdict.textContent = st.last;
+      paintScene();
+    }
+
+    /* Balsas tik pasikeitus sakiniai (LL-14); tariamas tekstas imamas iš
+       `sim.config` rakto, o ne suklijuojamas su vardu ar skaičiumi — tokio
+       teksto garso generatorius nesurenka. */
+    function say(text) {
+      if (!text || text === st.said) return;
+      st.said = text;
+      api.speak(text);
+    }
+
+    function show(text, noteKey, speakKey) {
+      api.readout(text);
+      say(line(speakKey || noteKey || ""));
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    /* Pažanga — tik kai išbandyti ABU lapai ir ABU pokyčiai (spalva bei
+       ilginimas). Vienas lapas dar neparodo skirtumo (LL-29). */
+    function checkProgress() {
+      if (st.reported) return false;
+      if (!(st.built.piesinys && st.built.brezinys && st.seen.colour && st.seen.longer)) return false;
+      st.reported = true;
+      api.progress({ correct: true });
+      return true;
+    }
+
+    function pickSheet(k) {
+      if (!NAME[k]) return;
+      if (st.sheet === k) {
+        show(line("tas-pats"), "tas-pats");
+        buildBtn.focus();
+        return;
+      }
+      st.sheet = k;
+      /* Meistro lenta nuimama nuo stalo: ji priklauso ankstesniam lapui, o
+         palikta greta kito lapo teigtų apie jį tai, ko niekas nebandė
+         (LL-17). */
+      st.made = null;
+      st.last = "";
+      st.said = "";
+      paint();
+      show(`${NAME[k]}. ${line(st.built[k] ? "jau-bandyta" : "lapas")}`,
+        st.built[k] ? "jau-bandyta" : "lapas");
+      buildBtn.focus();
+    }
+
+    function build() {
+      if (!st.sheet) {
+        show(line("reikia-lapo"), "reikia-lapo");
+        sheetBtns.piesinys.focus();
+        return;
+      }
+      const k = st.sheet;
+      st.built[k] = true;
+      st.made = {
+        sheet: k,
+        /* Iš brėžinio ilgis imamas lygiai; iš piešinio — meistras nupjauna
+           savaip, nes piešinyje ilgio nėra. */
+        len: k === "brezinys" ? st.len.brezinys : BP_FROM_PICTURE,
+        colour: st.colour,
+      };
+      const same = st.made.len === BP_SAMPLE;
+      st.last = `${NAME[k]}. ${line(same ? "tokia-pat" : "kitokia")}`;
+      st.said = "";
+      paint();
+      show(st.last, same ? "is-brezinio" : "is-piesinio");
+      checkProgress();
+      tryBtn.focus();
+    }
+
+    function try_() {
+      if (!st.sheet || !st.built[st.sheet]) {
+        show(line("reikia-lentos"), "reikia-lentos");
+        buildBtn.focus();
+        return;
+      }
+      const k = st.sheet;
+      let key;
+      if (k === "brezinys") {
+        if (st.len[k] >= BP_ART_MAX) {
+          show(line("ilgesne-nebe"), "ilgesne-nebe");
+          return;
+        }
+        st.len[k] = Math.min(BP_ART_MAX, st.len[k] + BP_STEP);
+        /* Lenta perbraižoma iš to paties `st.len`, iš kurio brėžiama linija:
+           kitas skaičius scenoje būtų antras tiesos šaltinis (LL-21). */
+        st.made = { sheet: k, len: st.len[k], colour: st.colour };
+        st.seen.longer = true;
+        key = "ilgink";
+      } else {
+        /* Piešinyje lenta ne ilgėja — ilgio iš piešinio paimti nėra iš ko,
+           todėl keičiasi tik spalva, o meistro lenta lieka tokia pati. */
+        st.colour = (st.colour + 1) % BP_COLOURS.length;
+        st.made = { sheet: k, len: BP_FROM_PICTURE, colour: st.colour };
+        st.seen.colour = true;
+        key = "spalva";
+      }
+      st.said = "";
+      /* Verdiktas įrašomas PIRŠ `paint()`: `paint()` jį jau skelbia, o
+         rašant po jo ekrane liktų ankstesnio veiksmo sakinys (matuota:
+         pakeitus spalvą verdiktas nepasikeitė, nors skaitytuvas jau sakė
+         naują). */
+      st.last = line(key);
+      paint();
+      const done = checkProgress();
+      show(done ? `${st.last} ${line("abu")}` : st.last, done ? "abu" : key, done ? "abu" : key);
+    }
+
+    function reset() {
+      st.sheet = null;
+      st.len = { piesinys: BP_LEN0, brezinys: BP_LEN0 };
+      st.colour = 0;
+      st.built = { piesinys: false, brezinys: false };
+      st.seen = { colour: false, longer: false };
+      st.made = null;
+      st.last = "";
+      st.reported = false;
+      st.said = "";
+      paint();
+      show(line("is-naujo"), "is-naujo");
+      sheetBtns.piesinys.focus();
+    }
+
+    BP_SHEETS.forEach((k) => sheetBtns[k].addEventListener("click", () => pickSheet(k)));
+    buildBtn.addEventListener("click", build);
+    tryBtn.addEventListener("click", try_);
+    controls.querySelector("#bp-reset").addEventListener("click", reset);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return null;
+  },
+};
+
 export const SIMS = {
+  "brezinys-ir-piesinys": brezinysIrPiesinys,
   "popieriaus-forma": popieriausForma,
   "blizgi-medziaga": blizgus,
   "kieta-dar-nereiskia-tvirta": kietumas,

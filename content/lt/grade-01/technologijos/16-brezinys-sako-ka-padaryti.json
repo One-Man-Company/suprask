@@ -1,0 +1,156 @@
+{
+  "id": "16-brezinys-sako-ka-padaryti",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Brėžinys sako, ką padaryti",
+  "subtitle": "Piešinys rodo, kaip atrodo, o brėžinys – kokio ilgio daryti",
+  "minutes": 9,
+  "outcomes": [
+    "Skiriu piešinį nuo brėžinio pagal tai, ar jame yra matas.",
+    "Paaiškinu, kodėl meistrui reikia brėžinio, o ne paveikslo.",
+    "Parodau, kas brėžinyje pasako lentos ilgį."
+  ],
+  "concept": {
+    "title": "Ilgis, o ne spalva",
+    "big_idea": "Piešinys rodo, kaip lenta atrodo: spalvą ir šešėlį. Brėžinys rodo kraštines ir ilgį. Meistras ilgį ima tik iš brėžinio.",
+    "steps": [
+      "Padėk meistrui piešinį ir pažiūrėk, kokią lentą jis padaro.",
+      "Tada padėk brėžinį: ten lenta pažymėta dviem galais.",
+      "Pakeisk piešinio spalvą ir žiūrėk, ar lenta pasikeitė.",
+      "Pailgink brėžinio atkarpą ir žiūrėk į lentą ant stalo."
+    ],
+    "example": "Mama siuvo užuolaidą pagal paveikslėlį. Ji gavosi per trumpa, nes paveikslėlyje nebuvo jokio mato."
+  },
+  "sim": {
+    "component": "brezinys-ir-piesinys",
+    "config": {
+      "labels": {
+        "piesinys": "Piešinys",
+        "brezinys": "Brėžinys",
+        "group": "Kurį lapą duosi meistrui?",
+        "build": "Duok meistrui",
+        "colour": "Keisk spalvą",
+        "longer": "Ilgink atkarpą",
+        "reset": "Iš naujo"
+      },
+      "sentences": {
+        "pradzia": "Du lapai: piešinys ir brėžinys. Kuris perduos ilgį?",
+        "lapas": "Lapas padėtas meistrui. Spausk „Duok meistrui“.",
+        "tas-pats": "Šis lapas jau padėtas. Spausk „Duok meistrui“.",
+        "jau-bandyta": "Šis lapas jau bandytas. Gali bandyti dar kartą.",
+        "reikia-lapo": "Pirma pasirink lapą, tada duok jį meistrui.",
+        "reikia-lentos": "Pirma duok lapą meistrui, tada keisk lapą.",
+        "is-piesinio": "Piešinys spalvotas, bet ilgio jame nėra.",
+        "is-brezinio": "Brėžinio atkarpa tokia pat kaip pavyzdys.",
+        "tokia-pat": "Lenta tokia pat kaip pavyzdys.",
+        "kitokia": "Lenta kitokia, nes lape nebuvo mato.",
+        "spalva": "Spalva persidavė, o ilgis liko kitas.",
+        "ilgink": "Brėžinio atkarpa ilgesnė, todėl lenta ilgesnė.",
+        "ilgesne-nebe": "Atkarpa jau per visą lapą. Ilgesnės nebebus.",
+        "abu": "Piešinys rodo, kaip atrodo. Brėžinys sako, kokio ilgio daryti.",
+        "is-naujo": "Pradedam iš naujo. Ant stalo vėl du lapai."
+      },
+      "notes": {
+        "pradzia": "Pirma pasirink lapą, tada spausk „Duok meistrui“.",
+        "lapas": "Meistro lenta atsiras ant stalo, greta pavyzdžio mato.",
+        "tas-pats": "Šis lapas jau ant stalo. Spausk „Duok meistrui“.",
+        "jau-bandyta": "Bandyk dar kartą arba rinkis kitą lapą.",
+        "reikia-lapo": "Be lapo meistras nieko nedaro.",
+        "reikia-lentos": "Pirma turi būti pagaminta lenta.",
+        "is-piesinio": "Piešinyje nėra žymės, nuo kurios būtų galima imti ilgį.",
+        "is-brezinio": "Brėžinio atkarpos ilgis ir yra lentos ilgis.",
+        "tokia-pat": "Du galų ženklai parodė, kiek lentos reikia.",
+        "kitokia": "Iš spalvoto paveikslo ilgio paimti nebuvo iš ko.",
+        "spalva": "Piešinio spalva lentą nudažo, bet ilgio nepasako.",
+        "ilgink": "Atkarpa uždėta ant lentos: ilgesnė atkarpa – ilgesnė lenta.",
+        "ilgesne-nebe": "Atkarpa pasiekė lapo kraštą, todėl ilgiau nebebrėžiama.",
+        "abu": "Vienas lapas pasako, kaip atrodo, kitas – kokio ilgio daryti.",
+        "is-naujo": "Vėl du lapai, meistro lentos dar nėra."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Meistrui davei piešinį. Kokio ilgio lenta išeis?",
+      "options": [
+        "Kitokio, nes lape nėra mato",
+        "Tiksliai tokio, kaip pavyzdys",
+        "Visada dvigubai ilgesnė"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk, ar lape yra žymė, nuo kurios galima imti dydį.",
+      "why": "Paveiksle yra spalva, o žymės nėra. Todėl meistras nupjauna savaip."
+    },
+    {
+      "q": "Brėžinyje lenta pažymėta dviem galais. Ką iš to meistras sužino?",
+      "options": [
+        "Kokios spalvos dažyti lentą",
+        "Kiek kainuos nauja lenta",
+        "Kiek lentos reikia nupjauti"
+      ],
+      "answer": 2,
+      "hint": "Brėžinyje dažų nėra. Pažiūrėk, ką žymi atkarpos galai.",
+      "why": "Atkarpos galai parodo ilgį, todėl meistras nupjauna lygiai tiek."
+    },
+    {
+      "q": "Paveikslas labai gražus, spalvos ryškios. Ar lenta bus tinkamo ilgio?",
+      "options": [
+        "Taip, jei paveikslas gražus",
+        "Ne, grožis ilgio nepasako",
+        "Taip, jei paveikslas didelis"
+      ],
+      "answer": 1,
+      "hint": "Ilgis matuojamas, o ne piešiamas.",
+      "why": "Grožis ir dydis lape nieko nesako apie tikrą ilgį."
+    },
+    {
+      "q": "Brėžinio atkarpą pailginai. Kas atsitiks meistro lentai?",
+      "options": [
+        "Lenta liks tokia pati",
+        "Lenta išeis ilgesnė",
+        "Lenta taps storesnė"
+      ],
+      "answer": 1,
+      "hint": "Atkarpa yra tas matas, kurį meistras deda ant lentos.",
+      "why": "Ilgesnė atkarpa reiškia ilgesnį matą, todėl lenta ilgesnė."
+    },
+    {
+      "q": "Draugas atsiuntė tik spalvotą lentos paveikslą. Ko paprašysi, kad gautum tokią pačią?",
+      "options": [
+        "Dar gražesnio paveikslo",
+        "Brėžinio su galų žymėmis",
+        "Ilgesnės lentos iš sandėlio"
+      ],
+      "answer": 1,
+      "hint": "Ko lape trūksta, kad meistras žinotų dydį?",
+      "why": "Tik brėžinys su galų žymėmis perduoda ilgį.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kodėl meistrui geriau duoti brėžinį, o ne gražų paveikslą?",
+  "teacher": {
+    "goal": "Suprasti, kad piešinys perduoda išvaizdą (spalvą, šešėlį), o brėžinys – matą, ir kad tik brėžinyje esanti atkarpa su galų žymėmis pasako, kokio ilgio daryti. Modelis laiko vieną kintamąjį: kuris lapas paduodamas meistrui. Ant stalo pavyzdys pažymėtas brūkšniuota linija, todėl ilgis lyginamas su ja, o ne su kita lenta. Sąmoningai nesakoma „mastelis“, „matmenys“, „projekcija“ – tai vyresnių klasių sąvokos (LL-23). Colių, centimetrų ir liniuotės skaičių modelyje nėra: 1 klasėje ilgis lyginamas, o ne išreiškiamas skaičiumi.",
+    "prompt": "Kodėl iš gražaus paveikslo meistras negali padaryti tokios pačios lentos?",
+    "offline": "Duokite vaikui du lapus ir pieštuką. Ant pirmo lapo vaikas nupiešia lentą su spalvomis, ant antro – tik jos kraštines ir pabraukia abu galus. Tada vaikas pats tampa meistru: paduokite jam lapą taip, kad nematytų, kuris tai lapas, ir paprašykite nupjauti tokią lentą iš kartoninės juostelės. Iš paveikslo ilgio paimti negalima, todėl juostelė išeis bet kokia; iš brėžinio vaikas atkarpa uždės ant juostelės ir nupjaus lygiai. Pabaigoje paprašykite vaiko pirštu parodyti, kas brėžinyje buvo tas matas. Saugumas: žirklės – tik suaugusiam; vaikas žymi pieštuku, o kerpa jūs.",
+    "misconceptions": [
+      "„Brėžinys yra tiesiog prastesnis, negražus piešinys.“ Tai pagrindinė šio modulio klaida. Modelis rodo, kad būtent brėžinio atkarpa perduoda ilgį, o gražus paveikslas – ne.",
+      "„Jei paveikslas gražus ir didelis, lenta išeis tokia pat.“ Paveikslo dydis lape priklauso nuo to, kiek vietos buvo, o ne nuo tikro ilgio. Todėl meistras iš paveikslo nupjauna 128 vienetus, o pavyzdys yra 160 – skirtumas matomas greta.",
+      "„Spalva brėžinyje irgi ką nors reiškia.“ Ne: brėžinys spalvos neperduoda. Modelis lentą nudažo tik tada, kai gauna paveikslą, ir tai parodo, kad spalva keliauja atskirai nuo ilgio.",
+      "„Pailginus bet kurį lapą, lenta pailgės.“ Ilgėja tik atkarpa brėžinyje. Paveiksle ji neilgėja, nes ten nėra mato, kurį būtų galima uždėti ant lentos.",
+      "„Ilgis yra skaičius.“ 1 klasėje ilgį dar galima lyginti akimis: modelis rodo dvi linijas tame pačiame kairiajame gale, o ne centimetrus."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Technologijos“, 23.3.2 „Įrankiai, priemonės ir įranga“ (1–2 kl.): „Atlieka praktinius darbus su matavimo/braižymo priemonėmis… paaiškinama, ką vadiname brėžiniu, kuo jis skiriasi nuo piešinio. Aptariama, kaip brėžinyje vaizduojamas taškas, tiesė, spindulys, atkarpa“.",
+    "Matematikos bendroji programa (2022) ir NŠA rekomendacijos (2024), 1 klasės geometrijos sritis: „Pažintį su plokščiomis geometrinėmis figūromis 1-oje klasėje mokiniai pradės nuo paprasčiausių figūrų – taško, tiesės, spindulio, atkarpos – vaizdavimo brėžinyje“.",
+    "content/lt/grade-01/matematika/18-taskas-tiese-spindulys-atkarpa.json — ten nagrinėjama, kaip brėžinyje vaizduojami taškas, tiesė, spindulys ir atkarpa, o brėžinio ir piešinio skirtumas neaptariamas nė viena užduotimi. Šis modulis jo nekartoja: atkarpa jame yra mato ženklas, ne geometrijos sąvoka.",
+    "content/lt/grade-01/daile/03-piesimo-priemones.json ir 04-deme-ir-fonas.json — dailėje paveikslas nagrinėjamas kaip meninė raiška, o ne kaip informacija darbui, todėl temų sutapimo nėra.",
+    "research/wiki/curriculum/matematika-1-klase.md:110 — 1 klasės programos formuluotė apie figūrų vaizdavimą brėžinyje, iš kurios imamas žodynas (taškas, atkarpa, galai)."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (brėžinys perduoda matą, piešinys – išvaizdą). Mastelis, matmenų brėžimas ir projekcijos sąmoningai neįtraukti – jie lieka mokytojo bloke (T1.2).",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (spalvotos kopijos, draugo paveikslas, pailginta atkarpa), o ne modelio sakinių atkartojimą (T2.2).",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas prieš meistro lentą ir verdiktas lieka matomas greta jos; klaida nebaudžiama, laikmačio nėra, yra praplėtimo užduotis (T3.1, T3.4).",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie veiksmą („lenta kitokia“), ne apie vaiką; taikiniai ≥48 px, veikia klaviatūra ir liečiamuoju ekranu, spalva nėra vienintelis informacijos nešėjas (T5.1, T5.5)."
+  ]
+}

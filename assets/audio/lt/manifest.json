@@ -783,6 +783,10 @@
   "n": "n/96cea72c8e4c28bf-ea64f2e5.mp3",
   "s": "s/96cea72c8e4c28bf-b8c26745.mp3"
  },
+ "Atkarpa jau per visą lapą. Ilgesnės nebebus.": {
+  "n": "n/8d31f5543346877c-fc4864e8.mp3",
+  "s": "s/8d31f5543346877c-9cc342e6.mp3"
+ },
  "Atkarpa per visą lapą. Ji vis tiek turi du galus.": {
   "n": "n/850358511b12a071-dbb36792.mp3",
   "s": "s/850358511b12a071-5964052b.mp3"
@@ -1010,6 +1014,14 @@
  "Braukti": {
   "n": "n/537159e23b76f48f-a5c25044.mp3",
   "s": "s/537159e23b76f48f-f5d6a026.mp3"
+ },
+ "Brėžinio atkarpa ilgesnė, todėl lenta ilgesnė.": {
+  "n": "n/b91c418026722e16-5113f7af.mp3",
+  "s": "s/b91c418026722e16-5010ac94.mp3"
+ },
+ "Brėžinio atkarpa tokia pat kaip pavyzdys.": {
+  "n": "n/1bf21b92f902e136-f5b3f3be.mp3",
+  "s": "s/1bf21b92f902e136-cd3acac4.mp3"
  },
  "Butelis": {
   "n": "n/a882a17d10ebf195-b455bf5f.mp3",
@@ -1354,6 +1366,10 @@
  "Du jungikliai, viena lempa ir kortelė.": {
   "n": "n/0a4141edba1b52f0-a55a4ff3.mp3",
   "s": "s/0a4141edba1b52f0-00f2051c.mp3"
+ },
+ "Du lapai: piešinys ir brėžinys. Kuris perduos ilgį?": {
+  "n": "n/dd2ade90298bce1a-f56eaf61.mp3",
+  "s": "s/dd2ade90298bce1a-c3e850e0.mp3"
  },
  "Du lopeliai. Pasirink lopelį ir ištrauk siūlą.": {
   "n": "n/1d8275756b150485-b57685c9.mp3",
@@ -2559,6 +2575,10 @@
   "n": "n/c239df8fa444d565-c74c832a.mp3",
   "s": "s/c239df8fa444d565-350df1f0.mp3"
  },
+ "Lapas padėtas meistrui. Spausk „Duok meistrui“.": {
+  "n": "n/df5aef27be291fd8-c32a2888.mp3",
+  "s": "s/df5aef27be291fd8-f2f087f6.mp3"
+ },
  "Lapas perlenktas pusiau. Perlenk dar kartą.": {
   "n": "n/255123887f79d358-9b6a40b1.mp3",
   "s": "s/255123887f79d358-81e61873.mp3"
@@ -2634,6 +2654,14 @@
  "Lenta baigėsi. Šešios sąvaržėlės.": {
   "n": "n/ddba4fc539a8eb99-87701608.mp3",
   "s": "s/ddba4fc539a8eb99-48f9bd31.mp3"
+ },
+ "Lenta kitokia, nes lape nebuvo mato.": {
+  "n": "n/f124eaaae3a5bb20-659277bb.mp3",
+  "s": "s/f124eaaae3a5bb20-9047330c.mp3"
+ },
+ "Lenta tokia pat kaip pavyzdys.": {
+  "n": "n/5f25314cfeccf147-7b591752.mp3",
+  "s": "s/5f25314cfeccf147-00e6f126.mp3"
  },
  "Lenta tuščia. Įdėk dalių.": {
   "n": "n/37e359058b287d87-f99e1954.mp3",
@@ -3371,6 +3399,14 @@
   "n": "n/9cf17a7acf6c974a-2f393f3c.mp3",
   "s": "s/9cf17a7acf6c974a-93acad9f.mp3"
  },
+ "Piešinys rodo, kaip atrodo. Brėžinys sako, kokio ilgio daryti.": {
+  "n": "n/7ae86a370217e0b3-ccd7d908.mp3",
+  "s": "s/7ae86a370217e0b3-73a86993.mp3"
+ },
+ "Piešinys spalvotas, bet ilgio jame nėra.": {
+  "n": "n/4a67866507348a12-2bbf29f6.mp3",
+  "s": "s/4a67866507348a12-8e2be2b7.mp3"
+ },
  "Piešinys su berniuku": {
   "n": "n/ecf4b0d268d2d5e7-c3c4e646.mp3",
   "s": "s/ecf4b0d268d2d5e7-60540135.mp3"
@@ -3414,6 +3450,10 @@
  "Pirma bakstelėk plokštę.": {
   "n": "n/e2378aa5db1f4a06-24eb5fa6.mp3",
   "s": "s/e2378aa5db1f4a06-91fa1350.mp3"
+ },
+ "Pirma duok lapą meistrui, tada keisk lapą.": {
+  "n": "n/0a480f8727eac59c-c2d0b40b.mp3",
+  "s": "s/0a480f8727eac59c-559dafdd.mp3"
  },
  "Pirma junk poras, tada klausk atvirkščiai.": {
   "n": "n/aebd7828d9486977-111a08df.mp3",
@@ -3478,6 +3518,10 @@
  "Pirma pasirink klausimą viršuje, tada veiksmą.": {
   "n": "n/8e2fbed9a06630c0-4db885da.mp3",
   "s": "s/8e2fbed9a06630c0-0316a2de.mp3"
+ },
+ "Pirma pasirink lapą, tada duok jį meistrui.": {
+  "n": "n/09cfe4093b7193e1-1a29d478.mp3",
+  "s": "s/09cfe4093b7193e1-e3cab40d.mp3"
  },
  "Pirma pasirink žodį.": {
   "n": "n/290261f561bf6ff0-b65dffa2.mp3",
@@ -3670,6 +3714,10 @@
  "Pradedam iš naujo. Ant bato vėl 31.": {
   "n": "n/00cfd2a06a5ff458-fe8679da.mp3",
   "s": "s/00cfd2a06a5ff458-0c6f9689.mp3"
+ },
+ "Pradedam iš naujo. Ant stalo vėl du lapai.": {
+  "n": "n/05c30f878dfeb16e-95109d58.mp3",
+  "s": "s/05c30f878dfeb16e-920b9672.mp3"
  },
  "Pradedam iš naujo. Baterija vėl tuščia.": {
   "n": "n/9b9c45f83be2b11e-86ff7fa1.mp3",
@@ -4230,6 +4278,10 @@
  "Spalva": {
   "n": "n/50f3285285efcd64-cf75ad7e.mp3",
   "s": "s/50f3285285efcd64-24a4df05.mp3"
+ },
+ "Spalva persidavė, o ilgis liko kitas.": {
+  "n": "n/9db1e1c2d2522e60-8f51098b.mp3",
+  "s": "s/9db1e1c2d2522e60-d4c14aae.mp3"
  },
  "Spaudei silpnai. Linija tokia pati plati, tik šviesesnė.": {
   "n": "n/47aaa7daa88c2fa1-cf732379.mp3",
@@ -6226,6 +6278,14 @@
  "Šis langelis tuščias.": {
   "n": "n/1bdad69c0b55ae7f-eedac404.mp3",
   "s": "s/1bdad69c0b55ae7f-a79bcaed.mp3"
+ },
+ "Šis lapas jau bandytas. Gali bandyti dar kartą.": {
+  "n": "n/0f583de0b04c9980-c19d4b12.mp3",
+  "s": "s/0f583de0b04c9980-b315665b.mp3"
+ },
+ "Šis lapas jau padėtas. Spausk „Duok meistrui“.": {
+  "n": "n/17acdf748ac8e30c-1ba6bf0c.mp3",
+  "s": "s/17acdf748ac8e30c-5f1ce303.mp3"
  },
  "Šis lapas jau rodomas. Rink kitą.": {
   "n": "n/03a06e325b9d78b2-3aa4ba0b.mp3",

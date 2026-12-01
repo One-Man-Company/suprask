@@ -825,6 +825,14 @@
           "file": "grade-01/technologijos/15-popieriaus-forma-duoda-tvirtuma.json",
           "minutes": 9,
           "sim": "popieriaus-forma"
+        },
+        {
+          "id": "16-brezinys-sako-ka-padaryti",
+          "title": "Brėžinys sako, ką padaryti",
+          "subtitle": "Piešinys rodo, kaip atrodo, o brėžinys – kokio ilgio daryti",
+          "file": "grade-01/technologijos/16-brezinys-sako-ka-padaryti.json",
+          "minutes": 9,
+          "sim": "brezinys-ir-piesinys"
         }
       ]
     },

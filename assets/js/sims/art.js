@@ -398,17 +398,25 @@ export const art = {
    * `angle` — kiek laipsnių pakelta į dešinę (0 — guli). Sukama aplink
    * apatinį kairįjį kampą, todėl taškas (x, y) lieka vietoje.
    */
-  plank(x, y, w, h, angle = 0) {
+  plank(x, y, w, h, angle = 0, opts = {}) {
     const n = Math.max(2, Math.round(w / 26));
     const grain = Array.from({ length: n }, (_, i) => {
       const gx = ((i + 0.5) * w) / n;
       return `<line x1="${gx.toFixed(1)}" y1="${(-h + 1.6).toFixed(1)}" x2="${gx.toFixed(1)}" y2="-1.6"`
         + ` stroke="${P.woodDark}" stroke-opacity=".22" stroke-width="1.1"/>`;
     }).join("");
+    /* Nudažyta lenta — TA PATI lenta, tik dažyta. Reikia modeliui, kuriame
+       paveikslo spalva perduodama meistrui: jei dažytume visą plokštę kitu
+       metodu, spalvos keitimas keistų ir formą, ir vaikas lygintų ne spalvą
+       (LL-27). Todėl dažai yra sluoksnis ant tos pačios `plank()` formos. */
+    const paint = opts.paint
+      ? `<rect x="0" y="${-h}" width="${w}" height="${h}" rx="${(h * 0.34).toFixed(1)}"`
+        + ` fill="${opts.paint}" opacity="${Number(opts.paintOpacity ?? 0.62).toFixed(2)}"/>`
+      : "";
     return `<g transform="translate(${x} ${y}) rotate(${-angle})">
       <rect x="0" y="${-h}" width="${w}" height="${h}" rx="${(h * 0.34).toFixed(1)}"
             fill="${P.wood}" stroke="${P.woodDark}" stroke-width="2.4"/>
-      ${grain}
+      ${grain}${paint}
       <rect x="1.5" y="${(-h + 1.4).toFixed(1)}" width="${(w - 3).toFixed(1)}" height="${(h * 0.3).toFixed(1)}"
             rx="${(h * 0.16).toFixed(1)}" fill="#ffffff" opacity=".26"/>
     </g>`;

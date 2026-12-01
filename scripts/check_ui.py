@@ -76,6 +76,33 @@ def main() -> int:
         if "setInterval(" in text and "return () =>" not in text:
             warnings.append(f"{f.name}: setInterval be valymo funkcijos")
 
+    # 9. `hidden` atributas privalo tikrai paslėpti (LL-285, #69172).
+    #    Naršyklės `[hidden] { display: none }` yra silpnesnė už autoriaus
+    #    `.btn { display: inline-flex }`, tad `el.hidden = true` mygtuko
+    #    nepasislepia: matuota Chromium — `hidden`, `display: "flex"`, 193×48 px,
+    #    `document.elementFromPoint()` grąžino patį mygtuką. Todėl main.css
+    #    privalo turėti `[hidden]` taisyklę su `!important` (kad nelaimėtų
+    #    vėliau faile esanti autorinė `display` ir inline `style`).
+    css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    hidden_rules = [
+        m.group(2)
+        for m in re.finditer(r"([^{}]*\[hidden\][^{}]*)\{([^{}]*)\}", css_nc)
+    ]
+    if not hidden_rules:
+        errors.append(
+            "main.css: nėra `[hidden]` taisyklės — `el.hidden = true` nepaslėps "
+            "`.btn`/`.chip` elemento, nes autorinė `display` laimi (LL-285)"
+        )
+    elif not any(
+        re.search(r"display\s*:\s*none", body) and "!important" in body
+        for body in hidden_rules
+    ):
+        errors.append(
+            "main.css: `[hidden]` taisyklė be `display: none !important` — "
+            "autorinė `.btn { display: inline-flex }` ir inline `style` "
+            "nugalės, todėl paslėptas elementas liks matomas ir paspaudžiamas (LL-285)"
+        )
+
     for e in errors:
         print(f"KLAIDA: {e}")
     for w in warnings:

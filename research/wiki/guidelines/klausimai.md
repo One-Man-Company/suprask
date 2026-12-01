@@ -495,3 +495,28 @@ Failą įrašiau numeriu `19-`, nes jį nurodo du iš trijų šaltinių ir jis n
 **Klausimas kuratoriui / sistemos architektui:** ar `curriculum_backlog` turėtų rašyti `target` be numerio (pvz. `…/<slug>.json`) ir numerį priskirti tik kūrėjo komitete, ar pasiūlymo `target` turėtų būti perskaičiuojamas prieš kiekvieną paleidimą (`triage()`), ar `mark_implemented()` turėtų priimti ir „tikslo failas su tuo pačiu slug, kitu numeriu“? Kol neatsakyta, kiekvienas pasiūlymas, kurio target numeris pasensta, lieka eilėje amžinai, o jo darbas padaromas kito numerio failu — t. y. tas pats darbas ateina antrą kartą (LL-36 šeima: pasiūlymo įrodymas, kurio faile nebeliko).
 
 **Antra dalis to paties klausimo:** šiandien repo turi **0 vartų**, kurie tikrintų, kad du `NN-` numeriai toje pačioje kryptyje nesikartoja. `validate_content.py` tikrina `NN-slug` formatą (`:539`), `check_registry.py` — ID unikalumą, bet ne numerio unikalumą. Rašant failą `17-teksto-skaitymas-…` ir palikus `17-kalbos-srautas.json`, visi vartai buvo žali (`validate_content` 0/0, `check_registry` 0 problemų), o sąraše būtų buvę du „17“ — vaikas mato modulio numerį kaip vietos žymą (`app.js:392` skaičiuoja iš `path.json` pozicijos, bet failo vardas ir dokumentų lentelės numerį cituoja atskirai). Numerį pakeičiau rankiniu patikrinimu, ne vartais.
+
+## Tikrintojas, 2026-12-01 (#669): `[hidden]` taisyklė kaskadoje — ką dar slepia inline `style`?
+
+Šiandien išmatuota ir pataisyta: `assets/css/main.css` neturėjo `[hidden]` taisyklės, todėl
+`el.hidden = true` nepaslėpė `.btn` (autorinė `display: inline-flex` laimi prieš
+user-agent `[hidden] { display: none }`). Keturi moduliai, septyni elementai @360, trys
+tikrai paspaudžiami (LL-285). Pataisymas — viena taisyklė `[hidden] { display: none !important; }`,
+vartas `check_ui.py` 9 žingsnis, zondas `probe_hidden_gate.py` 7/7.
+
+**Liko neatsakyta:** (1) `assets/js/sims/muzika.js:1372` ir `:1795` teberašo papildomą
+`guessBtn.style.display = "none"` — po šiandienos pataisymo tai nereikalinga, bet **nežinau,
+ar autorius turėjo priežastį, kurios CSS taisyklė nepadengia** (pvz. `display` grąžinimą
+`= ""` tame pačiame elemente). Netaisiau: tai šimto failų nuosavybė, ne tikrintojo, ir
+neįrodžiau, kad inline `style` nieko neduoda. (2) `assets/js/sims/pasaulis.js:790`,
+`daile.js:1040`, `matematika.js:3202/4916/5628/6031` turi inline `display:` ir `hidden`
+**tame pačiame žymėjime**, tad dabar `hidden` laimi — bet ar kiekvienas jų nori būti
+paslėptas įkėlus, ar ten liko senas `hidden` iš ankstesnio dizaino? To patikrinti be
+naršyklės negalima, o sprendimas turinio, ne techninis.
+
+**Klausimas:** ar `check_ui.py` turi augti iki elgsenos varto (atidaro naršyklę ir tikrina,
+kad `hidden` elementas tikrai 0×0 ir ne `elementFromPoint()`), ar statinė CSS taisyklė yra
+pakankama? Statinė taisyklė sako „yra reset“, o ne „visi `hidden` elementai tikrai paslėpti“
+— jei kas nors vėliau parašys `[hidden]` elementui inline `display: flex` su didesniu
+specifiškumu ar `!important`, vartas liks žalias. Šiandien tokių atvejų 0 (matuota), tad
+sprendimas ne skubus.

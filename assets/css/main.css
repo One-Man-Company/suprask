@@ -62,6 +62,14 @@
 }
 
 * { box-sizing: border-box; }
+/* `hidden` atributas turi laimėti prieš autoriaus `display` (LL-285).
+   Naršyklės `[hidden] { display: none }` yra silpnesnė už `.btn` (ir `.chip`,
+   `.items`, …) autorinę `display: inline-flex`, o prieš inline `style` tuo
+   labiau. Matuota: mygtukas su `hidden` liko 193×48 px ir buvo paspaudžiamas.
+   Todėl viena taisyklė be klasės sąrašo grąžina atributą į tiesą. */
+[hidden] {
+  display: none !important;
+}
 
 html { -webkit-text-size-adjust: 100%; }
 

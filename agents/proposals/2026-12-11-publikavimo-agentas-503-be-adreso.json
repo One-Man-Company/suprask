@@ -1,0 +1,18 @@
+{
+  "role": "publikavimo-agentas",
+  "run_id": 846,
+  "created": "2026-12-11T23:24:00+02:00",
+  "type": "struktura",
+  "title": "Gyvos svetainės vartai praneša 503 be adreso ir be pakartojimo — raudonos eilutės negalima nei patikrinti, nei atmesti",
+  "body": "Šiandien (#846) `check_view.py --viewports small --json` prieš gyvą svetainę nuėjo 108 maršrutus ir grąžino `problems` 1, kurio vienintelis turinys buvo `console: Failed to load resource: the server responded with a status of 503 ()`. Adreso žinutėje nėra, tad neįmanoma pasakyti, ar negautas modulio JSON, garso mp3, ar CSS. Tas pats maršrutas (`lietuviu-kalba/17-kalbos-srautas`) atskirai pakartotas tą pačią minutę davė 0 problemų, o `check_published.py` tuo pačiu metu matė 8586/8586 failų baitus ir 8454/8454 garso įrašus sutampančius su gyvais. Tai reiškia, kad masinio ėjimo 503 yra GitHub Pages dažnio riba, o ne turinio defektas, bet vartai abu atvejus vadina tuo pačiu žodžiu `problems`. Siūloma `check_view.py` prijungti `page.on(\"response\")` ir rinkti atsakymus su `status >= 400` kartu su URL, o 429/5xx atveju tą patį maršrutą pakartoti vieną kartą ir įrašyti `retried: true` — taip pakartojimas būtų matomas, o ne nutylėtas. Be to, sprendimas turi būti skelbiamas tik su įvardytu resursu: publikavimo agentas negali rašyti `sustabdyta` remdamasis 503, kurio failo negali atidaryti. Tai ta pati šeima kaip LL-10 (statusas pagal požymį, ne pagal išmatuotą rezultatą) ir LL-301, kuri šiandien užrašyta kaip pamoka.",
+  "target": "scripts/check_view.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "research/wiki/changelog.md — 2026-12-11 (23:19) #846 įrašas su išmatuotais skaičiais (checked 108, problems 1, to paties maršruto pakartojimas 0)",
+    "research/wiki/guidelines/pamokos.md — LL-301 „Raudona eilutė be adreso: laikinas 503 perskaitytas kaip turinio defektas“",
+    "scripts/check_view.py:446-461 — klaidos renkamos tik iš `console`/`pageerror` teksto (be URL), o `ok` reikalauja `not errors`",
+    "scripts/check_view.py:486 — `data[\"ok\"]` sąlyga, dėl kurios 503 ir sugadintas JSON yra tas pats signalas",
+    "#689 changelog (2026-12-01 23:20) — pirmas toks pat atvejis su `05-lopsine-marsas-sokis`, tuomet paliktas kaip pastaba, ne taisyklė"
+  ]
+}

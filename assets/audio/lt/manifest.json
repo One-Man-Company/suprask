@@ -579,9 +579,9 @@
   "n": "n/71ab24b4506be931-e79c32e0.mp3",
   "s": "s/71ab24b4506be931-3bdab4af.mp3"
  },
- "8 nėra pirmas žingsnis. Pirmyn du žingsniai — du nauji skaičiai.": {
-  "n": "n/c968bc499cd5c848-e3d92b13.mp3",
-  "s": "s/c968bc499cd5c848-70a76f77.mp3"
+ "8 nėra pirmas žingsnis. Nuo 8 eik du žingsnius į dešinę.": {
+  "n": "n/9f5fe6465f5f9496-ecda7b47.mp3",
+  "s": "s/9f5fe6465f5f9496-4642790c.mp3"
  },
  "8 valandos": {
   "n": "n/5cedaa85322cd1dc-9e0ab63f.mp3",
@@ -5751,6 +5751,10 @@
   "n": "n/e5137754e13d7427-2e16db42.mp3",
   "s": "s/e5137754e13d7427-67c31bc3.mp3"
  },
+ "Lieki vietoje": {
+  "n": "n/3dafa1a653bda9a5-1406e0b0.mp3",
+  "s": "s/3dafa1a653bda9a5-a7cddf70.mp3"
+ },
  "Lietus ėjo nuo ryto iki vakaro.": {
   "n": "n/619cc7bcf801173a-9f827ac7.mp3",
   "s": "s/619cc7bcf801173a-d4815391.mp3"
@@ -7070,10 +7074,6 @@
  "Niekuo, žodis pasiekia taip pat": {
   "n": "n/66a26f063f7125b2-008d1c30.mp3",
   "s": "s/66a26f063f7125b2-7cd2755f.mp3"
- },
- "Niekur": {
-  "n": "n/bfca7bd351edd9a7-bedd1e5f.mp3",
-  "s": "s/bfca7bd351edd9a7-e001b3f8.mp3"
  },
  "Niekur, jis susilies": {
   "n": "n/529c3f4f0a4d08af-8117a9f6.mp3",
@@ -8843,6 +8843,10 @@
   "n": "n/0a480f8727eac59c-c2d0b40b.mp3",
   "s": "s/0a480f8727eac59c-559dafdd.mp3"
  },
+ "Pirma eik iki 20. Nuo 16 iki 20 yra keturi žingsniai. Liko dar trys.": {
+  "n": "n/aca442e2967b9ab2-70a04539.mp3",
+  "s": "s/aca442e2967b9ab2-92d146a4.mp3"
+ },
  "Pirma eilė pilna — tai penki kubeliai. Kiek liko kitai eilei?": {
   "n": "n/9ae508eb76b0d802-30e0b58d.mp3",
   "s": "s/9ae508eb76b0d802-fdc0e42e.mp3"
@@ -9098,10 +9102,6 @@
  "Pirmas, trečias, penktas, septintas": {
   "n": "n/ee490b5f4e6b5333-a75d3970.mp3",
   "s": "s/ee490b5f4e6b5333-00fa5da7.mp3"
- },
- "Pirmiausia eik iki 20. Nuo 16 tai keturi žingsniai, o liko dar trys.": {
-  "n": "n/a32fd20f1017fdb4-fe7f42c3.mp3",
-  "s": "s/a32fd20f1017fdb4-b06851df.mp3"
  },
  "Pirmoje grupėje taisyklė atitinka, o antroje — ne. Ar seka sudėta teisingai?": {
   "n": "n/4740247f2524b0a0-4faf936b.mp3",
@@ -9883,9 +9883,9 @@
   "n": "n/edfbe5c5d826d62e-fc9c59a9.mp3",
   "s": "s/edfbe5c5d826d62e-00e407e2.mp3"
  },
- "Rask 11 ir eik vieną žingsnį į dešinę.": {
-  "n": "n/12a66737e4685665-2b4b695e.mp3",
-  "s": "s/12a66737e4685665-72323529.mp3"
+ "Rask 11. Eik vieną žingsnį į dešinę.": {
+  "n": "n/138c0dc5a19628f0-7d238ff6.mp3",
+  "s": "s/138c0dc5a19628f0-ad95d158.mp3"
  },
  "Rask taisyklę: kiek aukštyn, kiek žemyn?": {
   "n": "n/0677684768972cd5-e4ef6c71.mp3",
@@ -11951,9 +11951,9 @@
   "n": "n/e788a4d71a5a0c6e-da4b3bbf.mp3",
   "s": "s/e788a4d71a5a0c6e-37cbebd4.mp3"
  },
- "Teisingai! 16 + 7 = 23, o tiesėje 23 yra tarp 20 ir 30.": {
-  "n": "n/c5f5841560e12f7f-f0c569aa.mp3",
-  "s": "s/c5f5841560e12f7f-1ec8cece.mp3"
+ "Teisingai! 16 + 7 = 23. Tiesėje 23 yra tarp 20 ir 30.": {
+  "n": "n/f37c9ffcce5da980-51ea9c07.mp3",
+  "s": "s/f37c9ffcce5da980-e7edf88f.mp3"
  },
  "Teisingai! 16 turi vieną dešimtį, 12 taip pat vieną. Viso dvi dešimtys.": {
   "n": "n/14bc1042c7d0dac9-2e5f43a6.mp3",
@@ -12075,9 +12075,9 @@
   "n": "n/94e36f79cdc1bc52-a7a2b110.mp3",
   "s": "s/94e36f79cdc1bc52-15fadeaf.mp3"
  },
- "Teisingai! 92 − 30 = 62, nes 62 yra tarp 60 ir 70.": {
-  "n": "n/462b0a493877fc65-e08361dc.mp3",
-  "s": "s/462b0a493877fc65-f5ed822f.mp3"
+ "Teisingai! 92 − 30 = 62. Tiesėje 62 yra tarp 60 ir 70.": {
+  "n": "n/59411a9c82ec5d9b-c4df120d.mp3",
+  "s": "s/59411a9c82ec5d9b-fc28279f.mp3"
  },
  "Teisingai! Abiejose pusėse tiek pat. Todėl dėžutėje yra 3 kubeliai.": {
   "n": "n/2fc9e5191f008724-671ede88.mp3",
@@ -14231,9 +14231,9 @@
   "n": "n/a5e0917af7b8b45e-5ddf3e78.mp3",
   "s": "s/a5e0917af7b8b45e-f48b7967.mp3"
  },
- "Trys dešimtukai — tai trys šuoliai po dešimt. Dešimtys mažėja.": {
-  "n": "n/55cdb56216854642-76e729b5.mp3",
-  "s": "s/55cdb56216854642-73e019b7.mp3"
+ "Trys dešimtukai yra trys šuoliai po 10. Kiekvienu šuoliu eik į kairę.": {
+  "n": "n/54a273aa6b54b3e6-2969c156.mp3",
+  "s": "s/54a273aa6b54b3e6-adba13c0.mp3"
  },
  "Trys dešimtys ir septyni vienetai. Nauja dešimtis nesusidaro. Viso trisdešimt septyni.": {
   "n": "n/1fe1a3e843fe5d92-bf6b81fc.mp3",

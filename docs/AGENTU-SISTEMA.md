@@ -129,12 +129,37 @@ istorija“ — jei matavimas vėl ims meluoti, tai bus matoma kiekvieną paleid
 | `failed` / `timeout` | modelio klaida arba laikas baigėsi |
 | `skipped` | užraktas buvo užimtas visą laukimo ribą — paleidimas net neprasidėjo |
 | `exhausted` | baigėsi ėjimų biudžetas PIRMS įrašant failą (talpa, ne turinys) |
+| `infra` | providerio vartai atsisakė darbo (draining, 401/429, kvota) — modelis negavo užduoties |
 
 Anksčiau statusas priklausė nuo `exit` kodo, todėl „partial“ atrodė kaip sėkmė, nors repo nepasikeitė.
 
 `skipped` **nėra** turinio gedimas: jo negali sukelti pasiūlymas, ir
 `scripts/kurejas_queue.py` tokio paleidimo nebeblokuoja — pasiūlymas grąžinamas
 į `new` (2026-11-24 #47139 buvo prarastas būtent taip).
+
+## Providerio kvota (`infra`, `agents/.cooldown/`)
+
+Kvota yra `infra`, o ne `failed`: modelis negavo užduoties, todėl paleidimas
+negali būti turinio verdiktas. Trys dalys (visos 2026-12-11, po to kai
+`kalbu-redaktorius` sudegino 10 × 1210 s tam pačiam 429 atsakymui):
+
+1. **Klasifikacija.** `QUOTA_MARKERS` (`insufficient credits`,
+   `too_many_requests`, `http 429` …) įtraukti į `infra_reason()`, todėl
+   `runs.db` statusas yra `infra`, o `detail` pradeda „Infrastruktūros
+   gedimas (<požymis>)“.
+2. **Nutraukimas.** `run_with_quota_watch()` skaito abu srautus po eilutę ir,
+   jei per `QUOTA_ABORT_S` (180 s) pasirodo providerio frazė (`HARD_QUOTA_MARKERS`)
+   IR dar nėra nė vieno šio paleidimo darbo failo, žudo visą procesų grupę.
+   Sąlyga „nėra darbo failų“ saugo nuo klaidingo žudymo: parašytas darbas
+   visada publikuojamas.
+3. **Atidėjimas.** Profilis, gavęs kvotos atsakymą, rašomas į
+   `agents/.cooldown/<profilis>` (iki providerio nurodyto laiko, lubos 8 h).
+   Kitas paleidimas tą profilį praleidžia per sekundę ir eina prie
+   `FALLBACK_PROFILE`; sėkmingas paleidimas žymę nuima.
+
+Žymė yra vykdymo būsena (`RUNTIME_RE`, `.gitignore`), į commit'ą nepatenka.
+Eilės (tiek `kalbu_queue.py`, tiek `kurejas_queue.py`) stabdo **du nepavykę iš
+eilės** nepriklausomai nuo to, kiek darbų jau atlikta.
 
 ## Jau įgyvendinti, bet neuždaryti pasiūlymai
 

@@ -310,6 +310,7 @@ def main() -> int:
 
     started = time.time()
     done = blocked = review = processed = 0
+    consecutive_failed = 0
 
     while processed < args.max_items and (time.time() - started) / 60 < args.max_minutes:
         # Prieš imant kitą darbą: jei grafinis vaidmuo laukia užrakto, užleidžiam
@@ -337,6 +338,7 @@ def main() -> int:
         print(f"   {status}: {line[:120]}")
         if status == "done":
             done += 1
+            consecutive_failed = 0
             # Po kiekvieno darbo paliekam ~25 s langą kitiems rašantiems
             # agentams (kalbų redaktoriui, architektui): užraktas globalus,
             # todėl be šio lango ilga eilė niekada neužleidžia vietos.
@@ -425,14 +427,20 @@ def main() -> int:
             # arba jo nesutvarkė `mark_implemented`. Tai PERŽIŪROS, o ne eilės
             # gedimo atvejis — 2026-11-08 taip buvo visi 6 blokuoti.
             review += 1
+            consecutive_failed = 0
             db.set_proposal_status(int(prop["id"]), "blocked",
                                    f"paskelbta, bet tikslas nepakeistas — reikia peržiūros ({line[:80]})")
             continue
 
         blocked += 1
+        consecutive_failed += 1
         db.set_proposal_status(int(prop["id"]), "blocked", f"paleidimas nepavyko: {line[:120]}")
-        # Du nepavykę iš eilės — stabdome, kad nekęstume be galo.
-        if blocked >= 2 and done == 0:
+        # Du nepavykę IŠ EILĖS — stabdome, kad nekęstume be galo. Skaičiuojami
+        # greta einantys nepavykę darbai, o ne santykis su jau atliktais:
+        # 2026-12-11 `kalbu_queue.py` su ta pačia sąlyga (`blocked >= 2 and
+        # done == 0`) po pirmos sėkmės ėjo per dešimt providerio 429 atsakymų
+        # (3,4 h, nulis failų), nes `done` jau buvo didesnis už nulį (LL-17).
+        if consecutive_failed >= 2:
             print("Du nepavykę iš eilės — stabdau šį paleidimą.")
             break
 

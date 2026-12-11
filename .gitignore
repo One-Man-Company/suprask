@@ -18,6 +18,7 @@ agents/.git.lock
 # dalijamas atėjimo tvarka. Tai vykdymo būsena, ne turinys.
 agents/.wait.*
 agents/.wait/
+agents/.cooldown/
 agents/work/
 # Agentų ataskaitos — audito pėdsakas, todėl JOS ĮTRAUKIAMOS į repo (#484).
 # Iki 2026-11-08 čia buvo `agents/log/*`, tad `git ls-files agents/log/` rodė

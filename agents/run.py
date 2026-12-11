@@ -166,6 +166,55 @@ INFRA_MARKERS = (
 # kol sustojama. Be ribos eilė suktųsi amžinai, jei vartai neveikia visą dieną.
 INFRA_MAX_ATTEMPTS = 3
 
+# ---------------------------------------------------------------------------
+# Providerio KVOTA — ketvirta nesėkmės rūšis, kurią sistema iki 2026-12-11
+# skaitė kaip turinio gedimą. Matuota `runs.db`: dešimt `kalbu-redaktorius`
+# paleidimų iš eilės po ~1210 s (`#832`–`#843`), visi „Pakeista tik paleidimo
+# ataskaita“ — 3,4 valandos vieno lango ir nulis failų. Priežastis ne modulis:
+# `education41-gemini` raktas yra nemokamo lygio (20 užklausų per parą), o
+# `deepseek41flash` tą pačią popietę atsakė „insufficient credits“. Bėgiklis
+# tokį atsakymą klasifikavo `failed` (t. y. „vaidmuo dirbo ir nepavyko“), tad:
+#   1) eilė laikė jį modulio klaida ir ėjo prie kito modulio — 10 kartų;
+#   2) kiekvienas bandymas vėl laukė ~20 min to paties atsakymo.
+# Todėl trys dalys: (a) kvota = `infra`, ne `failed`; (b) profilis, gavęs
+# kvotos atsakymą, rašomas į `agents/.cooldown/<profilis>` ir kitus paleidimus
+# praleidžiamas be laukimo; (c) jei kvotos atsakymas ateina per pirmas
+# minutes ir dar nėra nė vieno darbo failo — procesas nutraukiamas iškart
+# (`run_cmd`), nes laukti daugiau nėra ko.
+# ---------------------------------------------------------------------------
+QUOTA_MARKERS = (
+    "insufficient credits",
+    "insufficient_quota",
+    "rate limit exceeded",
+    "too_many_requests",
+    "rejected your api key",
+    "http 401",
+    "http 429",
+)
+
+# siauresnis sąrašas TIK procesui žudyti. Skirtumas sąmoningas: platųjį
+# sąrašą galima taikyti tik PO paleidimo (kai jau žinoma, kad darbo failų
+# nėra), o žudymas vyksta tuo metu, kai vaidmuo dar gali rašyti ataskaitą —
+# todėl čia tik tos frazės, kurių pats vaidmuo neparašo, nes jos ateina iš
+# providerio adapterio (`provider said: …`, `Gemini HTTP 429 …`).
+HARD_QUOTA_MARKERS = (
+    "too_many_requests",
+    "insufficient_quota",
+    "insufficient credits to make this request",
+    "rate limit exceeded for model",
+    "rate-limited every one of",
+    "rejected your api key",
+)
+
+# Kiek sekundžių nuo paleidimo pradžios dar verta laukti kvotos atsakymo.
+# Hermes 429 kartoja 3 kartus su ilgomis pauzėmis; matuota 1210 s vienam
+# paleidimui. Po šio lango atsakymas jau nebeatneš darbo.
+QUOTA_ABORT_S = 180
+
+COOLDOWN_DIR = AGENTS / ".cooldown"
+COOLDOWN_DEFAULT_S = 1800
+COOLDOWN_MAX_S = 8 * 3600
+
 # Šio paleidimo ataskaita. Ji nėra DARBAS: bėgiklis ją rašo pats, todėl ji
 # atsiranda ir tada, kai modelis nepradėjo darbo. Kol žurnalas buvo skaičiuojamas
 # kaip pakeistas failas, 5 s gedimas atrodė kaip „paskelbta 1 failų“, o eilės
@@ -244,12 +293,125 @@ REPORT_MAX = REPORT_HEAD + REPORT_TAIL
 
 
 def infra_reason(*texts: str) -> str:
-    """Trumpa infrastruktūros gedimo priežastis arba `""`, jei jo nebuvo."""
+    """Trumpa infrastruktūros gedimo priežastis arba `""`, jei jo nebuvo.
+
+    Kvota (`HTTP 429`, „insufficient credits“) yra ta pati klasė kaip
+    „draining“: modelis negavo užduoties, todėl paleidimas negali būti
+    skaitomas kaip turinio verdiktas (žr. `QUOTA_MARKERS`).
+    """
     blob = " ".join(t or "" for t in texts).lower()
     for marker in INFRA_MARKERS:
         if marker in blob:
             return marker
+    return quota_reason(*texts)
+
+
+def quota_reason(*texts: str) -> str:
+    """Providerio kvotos atsisakymas tekste arba `""`.
+
+    Platusis sąrašas: taikomas tik PO paleidimo, kai jau žinoma, kad darbo
+    failų nėra. Vaidmens tekste žodis „429“ gali pasitaikyti teisėtai
+    (pvz. sveikatos inspektorius, radęs lūžusią nuorodą), todėl vienas
+    skaičius čia dar nereiškia kvotos — reikia providerio frazės.
+    """
+    blob = " ".join(t or "" for t in texts).lower()
+    for marker in QUOTA_MARKERS:
+        if marker in blob:
+            return marker
     return ""
+
+
+def quota_abort_hit(*texts: str) -> bool:
+    """Ar galima NUTRAUKTI procesą dėl kvotos (tik providerio frazės)."""
+    blob = " ".join(t or "" for t in texts).lower()
+    return any(marker in blob for marker in HARD_QUOTA_MARKERS)
+
+
+def parse_retry_after(text: str) -> int:
+    """Kiek sekundžių provideris prašo palaukti, iš jo paties pranešimo.
+
+    `… retry in 16h32m34s …` → 59554; `… retry in 33m …` → 1980; jei laiko
+    nėra — 0 (tada galioja `COOLDOWN_DEFAULT_S`). Lubos taikomos atskirai
+    (`COOLDOWN_MAX_S`), kad neteisingai perskaitytas skaičius neišjungtų
+    profilio visai savaitei.
+    """
+    if not text:
+        return 0
+    for pattern, parts in (
+        (r"(\d+)\s*h\s*(\d+)\s*m\s*(\d+)\s*s", ("h", "m", "s")),
+        (r"(\d+)\s*h\s*(\d+)\s*m", ("h", "m")),
+        (r"(\d+)\s*h", ("h",)),
+        (r"(\d+)\s*m\s*(\d+)\s*s", ("m", "s")),
+        (r"(\d+)\s*m", ("m",)),
+    ):
+        match = re.search(pattern, text, re.I)
+        if match:
+            scale = {"h": 3600, "m": 60, "s": 1}
+            return sum(int(v) * scale[p] for v, p in zip(match.groups(), parts))
+    return 0
+
+
+def cooldown_path(profile: str) -> Path:
+    return COOLDOWN_DIR / profile
+
+
+def cooldown_until(profile: str) -> float:
+    """Iki kada profilis atidėtas (epoch sek., 0 — neatidėtas)."""
+    try:
+        return float(cooldown_path(profile).read_text(encoding="utf-8").split()[0])
+    except (OSError, ValueError, IndexError):
+        return 0.0
+
+
+def cooldown_reason(profile: str) -> str:
+    """Kodėl profilis atidėtas (antra žymės eilutė) arba `""`."""
+    try:
+        lines = cooldown_path(profile).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return ""
+    return lines[1].strip() if len(lines) > 1 else ""
+
+
+def cooldown_note(profile: str, now: float | None = None) -> str:
+    """Žmogui skaitomas paaiškinimas, kodėl profilis praleidžiamas (arba `""`)."""
+    now = now or time.time()
+    until = cooldown_until(profile)
+    if until <= now:
+        return ""
+    return (f"profilio `{profile}` kvota išsėmta ({cooldown_reason(profile) or 'kvota'}) — "
+            f"dar {max(1, int((until - now) / 60))} min "
+            f"(`agents/.cooldown/{profile}`)")
+
+
+def clear_cooldown(profile: str) -> None:
+    try:
+        cooldown_path(profile).unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def note_quota_cooldown(profile: str, *texts: str, now: float | None = None) -> str:
+    """Įrašo profilio kvotos žymę ir grąžina paaiškinimą (arba `""`).
+
+    Žymė NĖRA bausmė modeliui: ji tik pasako, kad tas pats raktas duotą
+    laiko tarpą atsakys tuo pačiu. Sėkmingas paleidimas ją nuima
+    (`clear_cooldown`), todėl pasibaigusi kvota atsistato pati, o ne laukia
+    rankinio veiksmo.
+    """
+    marker = quota_reason(*texts)
+    if not marker:
+        return ""
+    blob = " ".join(t or "" for t in texts)
+    wait = parse_retry_after(blob) or COOLDOWN_DEFAULT_S
+    wait = max(60, min(wait, COOLDOWN_MAX_S))
+    now = now if now is not None else time.time()
+    try:
+        COOLDOWN_DIR.mkdir(parents=True, exist_ok=True)
+        cooldown_path(profile).write_text(f"{now + wait:.0f}\n{marker}\n", encoding="utf-8")
+    except OSError:
+        return ""
+    return (f"kvota: `{profile}` atsisakė darbo ({marker}) — profilis atidedamas "
+            f"{int(wait / 60)} min")
 
 
 # Žymės, kuriomis modelis pats pasako, kad baigėsi ėjimų/ŽINGSNIŲ biudžetas.
@@ -837,7 +999,7 @@ def parse_porcelain(text: str) -> list[str]:
     return files
 
 
-RUNTIME_RE = re.compile(r"^agents/\.(?:git\.lock|run[^/]*\.lock|wait(?:[./][^/]+)?)$")
+RUNTIME_RE = re.compile(r"^agents/\.(?:git\.lock|run[^/]*\.lock|wait(?:[./][^/]+)?|cooldown(?:/[^/]+)?)$")
 
 
 def is_runtime_artifact(rel: str) -> bool:
@@ -1157,6 +1319,73 @@ def changed_list() -> list[str]:
                 if not is_runtime_artifact(f)]
     except Exception:  # noqa: BLE001
         return []
+
+
+def run_with_quota_watch(cmd: list[str], timeout: int, *, label: str = "",
+                         work_pending=None, abort_s: int = QUOTA_ABORT_S):
+    """Paleidžia procesą grupėje, skaito abu srautus ir nutraukia jį dėl kvotos.
+
+    Kodėl (LL-36 — taisyklė be paleidžiamo įrodymo supūva): 2026-12-11 dešimt
+    `kalbu-redaktorius` paleidimų iš eilės truko po ~1210 s tam pačiam
+    providerio 429 atsakymui — 3,4 valandos lango, nulis failų. Hermes 429
+    kartoja 3 kartus su ilgomis pauzėmis, todėl laukti buvo ne ko: atsakymas
+    jau žinomas po pirmos sekundės.
+
+    Nutraukiama TIK kai tenkinamos abi sąlygos: (1) sraute pasirodė
+    providerio frazė (`HARD_QUOTA_MARKERS`, ne bendras žodis „429“),
+    (2) `work_pending()` sako, kad darbo failų dar nėra. Antroji sąlyga
+    saugo nuo klaidingo žudymo: jei agentas jau ką nors įrašė, tas darbas
+    visada lieka ir bus publikuotas.
+
+    Grąžina `(kodas, stdout, stderr)`; nutraukimo atveju prie abiejų
+    pridedama žymė, kad ataskaita neskaitytų to atsakymu.
+    """
+    work_pending = work_pending or (lambda: not changed_list())
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, start_new_session=True)
+    t0 = time.time()
+    chunks: dict[str, list[str]] = {"out": [], "err": []}
+    killed: list[str] = []
+
+    def pump(stream, key: str) -> None:
+        try:
+            for line in stream:
+                chunks[key].append(line)
+                if killed or time.time() - t0 > abort_s:
+                    continue
+                if quota_abort_hit(line) and work_pending():
+                    killed.append(line.strip()[:160])
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    return
+        finally:
+            with contextlib.suppress(Exception):
+                stream.close()
+
+    readers = [threading.Thread(target=pump, args=(proc.stdout, "out"), daemon=True),
+               threading.Thread(target=pump, args=(proc.stderr, "err"), daemon=True)]
+    for reader in readers:
+        reader.start()
+    try:
+        proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+        for reader in readers:
+            reader.join(timeout=5)
+        raise
+    for reader in readers:
+        reader.join(timeout=10)
+    out = "".join(chunks["out"]).strip()
+    err = "".join(chunks["err"]).strip()
+    if killed:
+        note = (f"[nutraukta: providerio kvota — {killed[0]} — po "
+                f"{int(time.time() - t0)} s, darbo failų nebuvo]")
+        print(f"{label}: {note}" if label else note)
+        out = (out + "\n\n" + note).strip()
+        err = (note + "\n" + err).strip()
+    return proc.returncode, out, err
 
 
 def venv_python() -> str:
@@ -2430,20 +2659,22 @@ def main() -> int:
             fh.write(prompt)
 
         def run_cmd(cmd: list[str]):
-            """Paleidžia hermes atskiroje procesų grupėje ir timeout metu žudo
-            VISĄ grupę. Anksčiau `subprocess.run(timeout=…)` nužudydavo tik
-            tiesioginį vaiką, o `hermes` anūkai likdavo gyvi ir toliau rašė į
-            darbinę kopiją — taip kitas agentas gaudavo svetimą darbą."""
-            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                    text=True, start_new_session=True)
-            try:
-                out, err = proc.communicate(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                with contextlib.suppress(ProcessLookupError):
-                    os.killpg(proc.pid, signal.SIGKILL)
-                out, err = proc.communicate()
-                raise
-            return proc.returncode, (out or "").strip(), (err or "").strip()
+            """Paleidžia hermes atskiroje procesų grupėje per `run_with_quota_watch`.
+
+            Timeout metu žudoma VISA grupė: anksčiau `subprocess.run(timeout=…)`
+            nužudydavo tik tiesioginį vaiką, o `hermes` anūkai likdavo gyvi ir
+            toliau rašė į darbinę kopiją — taip kitas agentas gaudavo svetimą
+            darbą. Kvotos nutraukimo taisyklė aprašyta
+            `run_with_quota_watch()` (`QUOTA_MARKERS`).
+
+            `work_pending` lyginamas su `before` nuotrauka, o ne su „medis
+            švarus“: prieš paleidimą medis gali būti nešvarus dėl kito
+            vaidmens darbo (`ensure_clean` jo nekomituoja), ir tada bet kokia
+            kvota liktų nepastebėta.
+            """
+            return run_with_quota_watch(
+                cmd, timeout, label=args.role,
+                work_pending=lambda: not changed_files(before))
 
         def invoke(profile: str):
             """Vienas paleidimas. Jei vaidmuo turi `goal` ir yra pasiūlymas —
@@ -2506,18 +2737,41 @@ def main() -> int:
                 return "partial"
             return "failed"
 
-        code, out, err = invoke(cfg["profile"])
-        status = classify(code, out, err)
         used_profile = cfg["profile"]
+        cooling = cooldown_note(used_profile)
+        if cooling:
+            # Kvota išsėmta ankstesniame paleidime — antras 20 min laukimas
+            # to paties atsakymo būtų grynas nuostolis (2026-12-11: 10 × 1210 s).
+            code, out, err = 1, f"[profilis praleistas] {cooling}", ""
+            status = "failed"
+        else:
+            code, out, err = invoke(used_profile)
+            status = classify(code, out, err)
+            if status == "failed":
+                quota_note = note_quota_cooldown(used_profile, out, err)
+                if quota_note:
+                    out = f"{out}\n\n[{quota_note}]".strip()
 
         # Provider failure (401/429) — bandome atsarginį profilį, kad ciklas nenutrūktų.
-        if status == "failed" and FALLBACK_PROFILE and FALLBACK_PROFILE != cfg["profile"]:
-            code2, out2, err2 = invoke(FALLBACK_PROFILE)
-            status2 = classify(code2, out2, err2)
-            if status2 in ("ok", "partial"):
-                code, out, err, status = code2, out2, err2, status2
-                used_profile = FALLBACK_PROFILE
-                out = f"[atsarginis profilis {FALLBACK_PROFILE}]\n\n{out}"
+        if status == "failed" and FALLBACK_PROFILE and FALLBACK_PROFILE != used_profile:
+            fallback_cooling = cooldown_note(FALLBACK_PROFILE)
+            if fallback_cooling:
+                out = f"{out}\n\n[atsarginis profilis {FALLBACK_PROFILE} praleistas] {fallback_cooling}".strip()
+            else:
+                code2, out2, err2 = invoke(FALLBACK_PROFILE)
+                status2 = classify(code2, out2, err2)
+                if status2 in ("ok", "partial"):
+                    code, out, err, status = code2, out2, err2, status2
+                    used_profile = FALLBACK_PROFILE
+                    out = f"[atsarginis profilis {FALLBACK_PROFILE}]\n\n{out}"
+                else:
+                    quota_note2 = note_quota_cooldown(FALLBACK_PROFILE, out2, err2)
+                    if quota_note2:
+                        out = f"{out}\n\n[{quota_note2}]".strip()
+
+        # Sėkmingas paleidimas įrodo, kad raktas vėl veikia — žymė nusiima pati.
+        if status in ("ok", "partial"):
+            clear_cooldown(used_profile)
 
         elapsed = int((dt.datetime.now() - started).total_seconds())
 
@@ -2610,6 +2864,12 @@ def main() -> int:
         # `blocked`. Statistika tokius skaičiavo kaip nenaudingus (architektas
         # 28 %, kūrėjas 31 %), o eilė neteko įrašų. Taisyklė — `resolve_status()`.
         status = resolve_status(status, result["status"])
+        if status == "infra" and infra:
+            # `detail` iš publikavimo („Agentas failų nepakeitė“) slepia
+            # PRIEŽASTĮ, o `runs.db` detail yra tai, ką žmogus ir dashboard'as
+            # perskaito pirmiausia: infrastruktūros atveju ten turi būti
+            # providerio atsakymas, ne publikavimo verdiktas (LL-10).
+            result["detail"] = f"Infrastruktūros gedimas ({infra}): {result['detail']}"
         # Patikros vaidmenys (tikrintojas, publikavimo-agentas, kuratorius,
         # sveikatos inspektorius) iš esmės failų nekeičia — jų rezultatas yra
         # ataskaita. „empty“ klaidingai atrodydavo kaip „nieko nepadarė“, todėl

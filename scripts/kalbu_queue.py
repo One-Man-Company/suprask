@@ -36,6 +36,29 @@ import run as runner  # noqa: E402  (yield_to_waiting — žr. #516)
 AUDIT = ROOT / "research" / "wiki" / "guidelines" / "kalbos-auditas.md"
 STATE = ROOT / "agents" / "kalbos-queue.json"
 
+# Kiek nepavykusių darbų IŠ EILĖS stabdo eilę. Skaičiuojami tik greta einantys
+# nepavykę darbai — sėkmė skaitiklį nulina.
+MAX_CONSECUTIVE_FAILURES = 2
+
+
+def queue_stop(done: int, consecutive_failed: int, elapsed_min: float,
+               max_minutes: int) -> str:
+    """Kodėl šią akimirką eilę reikia sustabdyti (arba `""`).
+
+    Gryna funkcija, kad zondas galėtų išbandyti taisyklę be 20 minučių
+    paleidimo (LL-36). 2026-12-11 paaiškėjo, kad sena sąlyga
+    `failed >= 2 and done == 0` buvo klaidinga: po PIRMO sėkmingo modulio
+    (`#830`) ji nebegalėjo suveikti, todėl eilė 4 valandas ėjo per dešimt
+    modulių, kurių kiekvienas baigėsi tuo pačiu providerio 429 atsakymu
+    (10 × 1210 s = 3,4 h, nulis failų). Sustabdymo sąlyga turi matuoti
+    NEPAVYKIMUS IŠ EILĖS, o ne santykį su jau atliktais darbais (LL-17).
+    """
+    if consecutive_failed >= MAX_CONSECUTIVE_FAILURES:
+        return f"{consecutive_failed} nepavykę iš eilės"
+    if elapsed_min > max_minutes:
+        return f"laiko limitas ({max_minutes} min)"
+    return ""
+
 
 def all_modules() -> list[dict]:
     index = json.loads((ROOT / "content/lt/grade-01/index.json").read_text(encoding="utf-8"))
@@ -143,8 +166,13 @@ def main() -> int:
 
     started = time.time()
     done = failed = 0
+    consecutive_failed = 0
     for m in queue:
-        if done >= args.max_items or (time.time() - started) / 60 > args.max_minutes:
+        stop = queue_stop(done, consecutive_failed,
+                          (time.time() - started) / 60, args.max_minutes)
+        if stop or done >= args.max_items:
+            if stop:
+                print(f"   Stabdau eilę: {stop}.")
             break
         # Grafinis vaidmuo laukia užrakto? Užleidžiam vietą — jo langas vienas
         # per dieną, o eilė gali tęstis kitą kartą (`kalbu_queue.py` yra
@@ -169,6 +197,7 @@ def main() -> int:
         # „empty“ = agentas dirbo, bet keisti nereikėjo — tai sėkmė, ne klaida.
         if status in ("published", "ok", "partial", "checked", "empty"):
             done += 1
+            consecutive_failed = 0
             state.setdefault("modules", {})[m["id"]] = {
                 "hash": module_hash(m),
                 "at": time.strftime("%Y-%m-%dT%H:%M"),
@@ -177,14 +206,12 @@ def main() -> int:
         elif status == "exhausted":
             # Talpa, ne modulio kaltė: redaktorius dirbo, bet baigėsi ėjimai.
             # Modulis NĖRA peržiūrėtas (į hash neįrašom), o eilė stabdoma —
-            # kitaip du tokie iš eilės sustabdytų visą eilę kaip „nepavykę“.
+            # kitaip du tokie iš eilės sustabdytų visą eilę kaip nepasisekusius.
             print("   Baigėsi ėjimų limitas — modulis lieka eilėje, stabdau šį paleidimą.")
             break
         else:
             failed += 1
-            if failed >= 2 and done == 0:
-                print("Du nepavykę iš eilės — stabdau.")
-                break
+            consecutive_failed += 1
 
     print(f"\nBaigta: sutvarkyta {done}, nepavyko {failed}, liko {len(queue) - done}")
     return 0

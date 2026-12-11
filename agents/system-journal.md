@@ -967,3 +967,81 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
   - **#69708** (`agents/scope.json`) — žmogaus sprendimas, draudžiamas.
   - `content/`, `assets/js/sims/`, `agents/scope.json`, kitų vaidmenų failai —
     neliesti.
+
+## 2026-12-11 21:00 · sistemos-architektas #845
+
+- **Mačiau:** `system_report.py` (7 d., 110 paleidimų): `kalbu-redaktorius`
+  **11 paleidimų, 1 paskelbtas, 10 `failed` — 91 % nenaudingų, vid. 23,1 min**.
+  Tai ne „vaidmuo nieko neveikia“: `agents/log/` ataskaitose — tas pats
+  `Gemini HTTP 429 … limit: 20 requests per day on Free Tier`, o `#830`
+  tame pačiame lango pradžioje paskelbė 32 failus. `journalctl` rodo, kad
+  eilės servisas dirbo **4 h 16 min viename lange**, o `runs.db` — 10
+  paleidimų po ~1210 s (`#832`–`#843`). Patikrinus kiekvienos eilutės
+  `summary` su taisykle, kuri galios po šio pakeitimo, **visi 10** turi
+  kvotos požymį (`rate limit exceeded`) — t. y. jie buvo klasifikuoti kaip
+  turinio gedimas.
+- **Keičiau:**
+  1. `agents/run.py` — `QUOTA_MARKERS` / `HARD_QUOTA_MARKERS`;
+     `infra_reason()` dabar grąžina ir kvotos požymį (statusas `infra`, ne
+     `failed`), o `runs.db` `detail` pradeda „Infrastruktūros gedimas (<požymis>)“.
+  2. `agents/run.py` — `run_with_quota_watch()`: abu srautus skaito po eilutę
+     ir, jei per `QUOTA_ABORT_S=180` s pasirodo providerio frazė IR nėra nė
+     vieno ŠIO paleidimo darbo failo (`changed_files(before)`), žudo visą
+     procesų grupę. `run_cmd()` dabar tik kviečia šią funkciją.
+  3. `agents/run.py` — `agents/.cooldown/<profilis>`: profilis, gavęs kvotos
+     atsakymą, praleidžiamas iki providerio nurodyto laiko (lubos 8 h), o
+     sėkmingas paleidimas žymę nuima; žymė įtraukta į `RUNTIME_RE` ir
+     `.gitignore`.
+  4. `scripts/kalbu_queue.py` — nauja gryna `queue_stop()` ir skaitiklis
+     `consecutive_failed`; `scripts/kurejas_queue.py` — ta pati klaida
+     (`blocked >= 2 and done == 0`) pakeista nepavykimais IŠ EILĖS.
+     Buvusi sąlyga po pirmo sėkmingo darbo nebegalėjo suveikti.
+  5. `scripts/system_report.py` — atskira `infra` kolona (buvo sulieta su
+     `nepav.`), kad kitas architektas nemažintų grafiko vaidmeniui, kurio
+     kaltė buvo providerio kvota.
+  6. `scripts/probe_provider_quota.py` — naujas zondas, 29 lūkesčiai (Z1–Z20),
+     tarp jų **tikras procesas**: kvotos frazė + nėra darbo failų → nutraukta
+     per < 10 s; ta pati frazė, kai darbas yra → NEnutraukta; paprastas „429“
+     vaidmens tekste → nežudo.
+  7. `docs/AGENTU-SISTEMA.md` (statusų lentelė + skyrius apie kvotą),
+     `research/wiki/guidelines/pamokos.md` — **LL-300**.
+- **Kodėl:** dvi savarankiškos klaidos sustiprino viena kitą: (a) providerio
+  atsisakymas skaitomas kaip TURINIO verdiktas, todėl eilė jį laikė modulio
+  klaida ir ėjo prie kito; (b) eilės stabdymo sąlyga buvo santykis su
+  atliktais darbais, todėl po `#830` sėkmės nebegalėjo suveikti iki
+  `--max-minutes` pabaigos. Abi yra tos pačios šeimos kaip LL-17 (sąlyga
+  matuoja praeitį, ne dabartį) ir LL-37 (tyli riba: eilė baigėsi ne todėl,
+  kad darbas baigtas).
+- **Patikra:**
+  - `python3 scripts/probe_provider_quota.py` — **29/29**, rc 0. Neigiama
+    kontrolė Z19: `git show HEAD:agents/run.py` neturi nei `QUOTA_MARKERS`,
+    nei `run_with_quota_watch`.
+  - **E2E** su apsimestiniu `hermes` (`SUPRASK_HERMES_BIN`), atskiru
+    `runs.db`, laikinu `agents/.cooldown`: pirmas paleidimas — `infra` per
+    **0,4 s**, `detail = „Infrastruktūros gedimas (insufficient_quota)…“`;
+    antras — `infra` per **0,3 s** (profilis praleistas pagal žymę).
+    Prieš taisymą tas pats kelias buvo **1210 s** ir `failed`.
+  - `python3 scripts/queue_repair.py` — grąžintinų 0 (6 blokuoti liko dėl
+    turinio priežasčių, ne infra).
+  - `check_agents` rc 0 (1 įspėjimas buvo prieš — 24 sisteminiai pasiūlymai
+    >3 d.), `validate_content --grade 1` 0/0, `check_lessons` **300**,
+    `check_audio`, `check_art`, `check_ui`, `check_docs_facts`,
+    `check_registry` — rc 0. Visi 79 paleidžiami `probe_*.py` — rc 0
+    (`probe_ll299_flex_etikete.py` nepaleistas: šiame python'e nėra
+    `playwright`, tai aplinkos, ne kodo būsena).
+  - `ROLES` neliestas → `gen_timers.py` nereikėjo.
+- **Neišspręsta sąmoniai:**
+  - **Modelio pasirinkimas.** `education41-gemini` yra nemokamo lygio raktas
+    (20 užklausų/parą), o `kalbu-redaktorius` vienam moduliui sunaudoja
+    3–10 užklausų → ~2–6 moduliai per parą. Kvotos žymė daro gedimą pigų, bet
+    paties pajėgumo tai nedidina; tai žmogaus sprendimas (mokamas raktas arba
+    modelio keitimas), ne architekto.
+  - **Istorinių 10 eilučių neperrašiau.** `runs.db` yra audito žurnalas;
+    perklasifikavimas būtų teisingas pagal dabartinę taisyklę (visi 10 turi
+    `rate limit exceeded`), bet praeities statusas buvo toks, kokį priskyrė
+    tuometinis kodas. Užrašyta čia, o ne pakeista tyliai (LL-16 dvasia).
+  - **#5342** (worktree izoliacija, 33 d.), **#56655** (`push_backlog()` be
+    vartų) — daugiaetapiai; **#69708** (`scope.json`) ir **#42973**
+    (`AGENTS.md`) — draudžiami; **#69436 / #69706** — reikia kalbos šaltinio
+    sprendimo.
+  - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.

@@ -107,7 +107,12 @@ def runs_summary(days: int) -> tuple[dict, list[dict]]:
             useless += cell["checked"]
         cell["useless"] = useless
         cell["useless_ratio"] = round(useless / max(1, cell["runs"]), 2)
-        cell["failed_all"] = cell["failed"] + cell["infra"] + cell["interrupted"] + cell["timeout"]
+        cell["failed_all"] = cell["failed"] + cell["interrupted"] + cell["timeout"]
+        # `infra` rodomas ATSKIRAI (2026-12-11): kvota ar 429 yra providerio,
+        # o ne vaidmens gedimas. Kol jis buvo sulietas su `failed`, lentelė
+        # `kalbu-redaktorius` 91 % „nenaudingų“ rodė kaip vaidmens problemą —
+        # nors dešimt paleidimų buvo tas pats providerio 429 atsakymas.
+        # Į `nenaud.` jis vis tiek įeina: laikas prarastas.
         cell["other_all"] = (cell["checked"] + cell["ok"] + cell["partial"]
                              + cell["dry-run"] + cell["running"] + cell["other"])
     return per_role, rows
@@ -376,14 +381,16 @@ def main() -> int:
     pause_note = f" (dar {paused_n} pristabdyta — žr. žemiau)" if paused_n else ""
     print(f"\nPaleidimai: {len(rows)}{pause_note}")
     print(f"{'vaidmuo':<24}{'paleid.':>8}{'publ.':>7}{'tušti':>7}{'konfl.':>7}{'atm.':>6}"
-          f"{'nepav.':>7}{'talpa':>7}{'kita':>6}{'vid.m':>7}{'nenaud.':>9}{'prist.':>7}")
+          f"{'nepav.':>7}{'infra':>6}{'talpa':>7}{'kita':>6}{'vid.m':>7}{'nenaud.':>9}{'prist.':>7}")
     for role, c in sorted(per_role.items(), key=lambda kv: -kv[1]["runs"]):
         print(f"{role:<24}{c['runs']:>8}{c['published']:>7}{c['empty']:>7}{c['conflict']:>7}"
-              f"{c['rejected']:>6}{c['failed_all']:>7}{c['exhausted']:>7}{c['other_all']:>6}"
+              f"{c['rejected']:>6}{c['failed_all']:>7}{c['infra']:>6}{c['exhausted']:>7}{c['other_all']:>6}"
               f"{c['avg_min']:>7}"
               f"{int(c['useless_ratio'] * 100):>8}%{c['paused']:>7}")
-    print("  nepav. = failed + infra + interrupted + timeout · kita = checked + ok + partial + dry-run · "
+    print("  nepav. = failed + interrupted + timeout · kita = checked + ok + partial + dry-run · "
           "nenaud. skaičiuoja ir failed/interrupted, ir `checked` ne patikros vaidmeniui")
+    print("  infra = providerio vartai (kvota, 401/429, draining): laikas prarastas, bet tai NE "
+          "vaidmens gedimas — profilis atidedamas `agents/.cooldown/`, o ne mažinamas grafikas")
     print("  talpa = baigėsi ėjimų limitas (`exhausted`): paleidimas prarastas, bet pasiūlymas "
           "grąžinamas į eilę, o ne blokuojamas")
 

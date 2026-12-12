@@ -2586,13 +2586,35 @@ const vabaliukasIrKryptys = {
       bugMove.style.transform = `translate(${cx}px, ${cy}px)`;
       bugRot.style.transform = `rotate(${d.angle}deg)`;
 
-      const tx = Math.max(36, Math.min(284, cx + d.lx * 58));
-      const ty = Math.max(20, Math.min(300, cy + d.ly * 58));
+      /* Kortelė „kairė“ pritvirtinta prie kūno: centras — 62 vienetai nuo
+         vabaliuko centro, o kraštai prispaudžiami prie 320 vienetų scenos.
+         Linija piešiama GRUPĖS vietinėmis koordinatėmis: grupė jau pastumta
+         į (tx, ty), todėl absoliučios reikšmės būdavo pastumtos antrą kartą —
+         po posūkio į kairę linijos y pasiekdavo 423 iš 320 ir būdavo
+         nukerpama 105,8 px (#93505). */
+      const CARD_W = 58;
+      const CARD_H = 26;
+      const CARD_D = 62;   // kortelės centras nuo kūno centro
+      const BODY_R = 26;   // linijos pradžia — už kojų, prie kūno krašto
+      const tx = Math.max(CARD_W / 2 + 2, Math.min(320 - CARD_W / 2 - 2, cx + d.lx * CARD_D));
+      const ty = Math.max(CARD_H / 2 + 2, Math.min(320 - CARD_H / 2 - 2, cy + d.ly * CARD_D));
       leftG.style.transform = `translate(${tx}px, ${ty}px)`;
-      leftLine.setAttribute("x1", cx + d.lx * 30);
-      leftLine.setAttribute("y1", cy + d.ly * 30);
-      leftLine.setAttribute("x2", tx - d.lx * 29);
-      leftLine.setAttribute("y2", ty - d.ly * 13);
+
+      // Kryptis nuo kūno į kortelę: po prispaudimo ji nebūtinai lygi `d`.
+      const dx = tx - cx;
+      const dy = ty - cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      // Kur linija atsimuša į kortelės kraštą (stačiakampis 58 × 26).
+      const edge = Math.min(
+        ux ? (CARD_W / 2) / Math.abs(ux) : Infinity,
+        uy ? (CARD_H / 2) / Math.abs(uy) : Infinity,
+      );
+      leftLine.setAttribute("x1", ux * (BODY_R - dist));
+      leftLine.setAttribute("y1", uy * (BODY_R - dist));
+      leftLine.setAttribute("x2", -ux * edge);
+      leftLine.setAttribute("y2", -uy * edge);
 
       const onLeaf = pos.col === leaf.col && pos.row === leaf.row;
       svg.setAttribute("aria-label",

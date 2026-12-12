@@ -14,11 +14,27 @@ Naudojimas:
     python3 scripts/check_view.py                       # visa 1 klasė, trys plotai (su 360 px)
     python3 scripts/check_view.py --module 15-laikas
     python3 scripts/check_view.py --base http://127.0.0.1:8987/
+    python3 scripts/check_view.py --walk                # taip pat spaudžia sim valdiklius
     python3 scripts/check_view.py --json > view.json
 
 Plotai: desktop 1440, tablet 1024, phone 390 ir small 360 (standarto §4.6 riba).
 Numatytasis sąrašas yra desktop,phone,small — 360 px tikrinamas visada, nes jo
 reikalauja ir kūrėjo baigties sąlyga, ir `docs/KURINIO-STANDARTAS.md` §4.6.
+
+Pradiniai būsenos tekstai (LL-194, #52529). Kiekviena būsena privalo turėti
+tekstinį atitikmenį (`api.readout`), todėl po įkėlimo tikrinama, ar
+`#sim-readout` netuščias — tuščias `aria-live` mazgas yra 0 aukščio ir į jokį
+kitą matavimą nepatenka. Tai numatytasis vartas: 2026-12-12 išmatuota, kad
+visi 108 moduliai tekstą turi, todėl jis nieko neprašo taisyti, o tik saugo.
+
+Scenos būsenos po veiksmo (#23765). Numatytasis bėgimas pamatuoja tik TAI,
+KĄ VAIKAS PAMATO ĮKĖLUS. `--walk N` papildomai paspaudžia iki N skirtingų
+matomų simuliacijos valdiklių (po vieną kartą) ir po kiekvieno karto kartoja
+tą patį matavimą, o pabaigoje — „Iš naujo“, jei toks valdiklis yra. Tai
+neatskiriama nuo sąrašo viršuje, nes šis režimas eina per tą patį puslapį ir
+tas pačias taisykles (`view_ok`), tik kitose būsenose. Jis NĖRA numatytasis:
+108 moduliai × valdikliai yra ilgas ėjimas, o defektai, kuriuos jis randa,
+vis dar taisomi turinio vaidmenų.
 
 Antraštės metaduomenų taisyklė (LL-05, #4348). `.eyebrow` turi du atskirus
 defektus, ir jie neturi būti matuojami vienu skaičiumi:
@@ -238,6 +254,12 @@ MEASURE = r"""
   const readoutText = (document.querySelector('#sim-readout')?.innerText || '');
   const hasTypedInput = !!document.querySelector('#sim-controls input, #sim-controls textarea, #sim-stage input, #sim-stage textarea');
   const voiceOnly = /pasakyk/i.test(readoutText) && !hasTypedInput && visibleSim.length <= 1;
+  // Pradinė būsena privalo turėti tekstinį atitikmenį (KURINIO-STANDARTAS §4,
+  // LL-194 / #52529). Tuščias `aria-live` mazgas yra 0 aukščio, todėl į jokį
+  // kitą matavimą (slinktis, taikiniai, `simText`) nepatenka — be atskiro
+  // lauko vaikas be garso negautų nė vieno sakinio, o vartai liktų žali.
+  const simShell = !!document.querySelector('.sim-shell');
+  const readoutEmpty = simShell && !readoutText.trim();
 
   const stage = document.querySelector('#sim-stage');
   const stageBox = stage ? stage.getBoundingClientRect() : null;
@@ -386,6 +408,11 @@ MEASURE = r"""
     eyebrowFit,
     chipTall,
     voiceOnly,
+    // Pradinės būsenos tekstas: tuščias = vaikas be garso negavo nė sakinio.
+    // `readoutText` grąžinamas atgal (iki 90 simbolių), kad `--walk` galėtų
+    // palyginti būseną po „Iš naujo“ su įkėlimo būsena, o ne manytų.
+    readoutEmpty,
+    readoutText: readoutText.trim().slice(0, 90),
     simVisibleControls: visibleSim.length,
     simHiddenControls: hiddenSim.slice(0, 5),
     // Skaitomiausias simuliacijos tekstas (px) ir trys mažiausi mazgai su
@@ -525,6 +552,38 @@ def load_route(page, url: str) -> tuple[list[str], list[dict], Exception | None]
     return errors, failures, exc
 
 
+def view_ok(data: dict, viewport: dict) -> bool:
+    """Ar ši scenos būsena vaikui tvarkinga.
+
+    Išskirta iš `check_route()`, kad `--walk` režimas vertintų KITAS būsenas ta
+    pačia taisykle (LL-38: du slenksčiai vienam defektui). Numatytasis bėgimas
+    ir `--walk` skiriasi tuo, KADA matuoja, o ne KUO.
+    """
+    eyebrow_ok = (
+        data["eyebrowNowrapLines"] <= 1
+        and (data["eyebrowLines"] <= 1 or viewport["width"] < STANDARD_MIN_WIDTH)
+    )
+    return (
+        data["overflow"] <= 1
+        and data["tasks"] > 0
+        and data["tasksVisible"] == data["tasks"]
+        and data["smallCount"] == 0
+        and not data["clipped"]
+        and not data["loading"]
+        and not data["fatal"]
+        and not data["errors"]
+        and eyebrow_ok
+        and data["simVisibleControls"] >= 1
+        and data["chipTall"] == 0
+        and not data["voiceOnly"]
+        and not data["simHiddenControls"]
+        and not data["svgClipped"]
+        # LL-194 / #52529: būsena be teksto atitikmens yra defektas, o ne
+        # tuščias laukas ataskaitoje. Matuojama VISADA.
+        and not data.get("readoutEmpty")
+    )
+
+
 def check_route(page, base: str, route: str, viewport: dict) -> dict:
     url = f"{base.rstrip('/')}/#/modulis/1/{route}"
     errors, failures, exc = load_route(page, url)
@@ -564,28 +623,155 @@ def check_route(page, base: str, route: str, viewport: dict) -> dict:
     # parodomas kaip pastaba (LL-05 vs LL-37, #4348). Sąmoningai NEginčijama
     # pagal išmatuotą „ar galėjo tilpti“: min-content įvertis klysta, kai
     # krypties pavadinimas lūžta savo dėžutėje, o klaidingai raudonas vartas
-    # stabdo visą eilę (tai ir buvo #4348 priežastis).
-    eyebrow_ok = (
-        data["eyebrowNowrapLines"] <= 1
-        and (data["eyebrowLines"] <= 1 or viewport["width"] < STANDARD_MIN_WIDTH)
-    )
-    data["ok"] = (
-        data["overflow"] <= 1
-        and data["tasks"] > 0
-        and data["tasksVisible"] == data["tasks"]
-        and data["smallCount"] == 0
-        and not data["clipped"]
-        and not data["loading"]
-        and not data["fatal"]
-        and not data["errors"]
-        and eyebrow_ok
-        and data["simVisibleControls"] >= 1
-        and data["chipTall"] == 0
-        and not data["voiceOnly"]
-        and not data["simHiddenControls"]
-        and not data["svgClipped"]
-    )
+    # stabdo visą eilę (tai ir buvo #4348 priežastis). Pačios taisyklės —
+    # `view_ok()`, kad `--walk` vertintų taip pat.
+    data["ok"] = view_ok(data, viewport)
     return data
+
+
+# `--walk` režimas (#23765): veiksmų seka tame pačiame puslapyje.
+# `data-cv-walk` žymė yra vienintelis būdas nepaspausti to paties valdiklio
+# du kartus: simuliacijos perpiešia savo valdiklius, todėl elementų sąrašas
+# keičiasi, o atributas išlieka tame elemente, kol jis gyvas. Jei po veiksmo
+# valdikliai perkuriami, sąrašas pradedamas iš naujo — tada ėjimas baigiasi
+# anksčiau, o ne sukasi rate (LL-14 šeima: būsena, kuri kartojasi kiekvieną
+# kadrą, negali būti matuojama kaip naujas veiksmas).
+WALK_PICK = r"""
+() => {
+  const els = [...document.querySelectorAll('#sim-controls button, #sim-stage button, #sim-controls a, #sim-stage a')]
+    .filter(b => {
+      const r = b.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && !b.disabled && !b.hasAttribute('data-cv-walk');
+    });
+  const el = els[0];
+  if (!el) return null;
+  el.setAttribute('data-cv-walk', '1');
+  const label = (el.getAttribute('aria-label') || el.innerText || el.id || '').trim().slice(0, 40);
+  el.click();
+  return label;
+}
+"""
+
+WALK_RESET = r"""
+() => {
+  const rx = /(iš\s*naujo|atstat|pradėk)/i;
+  const els = [...document.querySelectorAll('#sim-controls button, #sim-stage button, #sim-controls a, #sim-stage a')]
+    .filter(b => {
+      const r = b.getBoundingClientRect();
+      const label = (b.getAttribute('aria-label') || b.innerText || '');
+      return r.width > 0 && r.height > 0 && !b.disabled && rx.test(label);
+    });
+  if (!els.length) return null;
+  const el = els[0];
+  const label = (el.getAttribute('aria-label') || el.innerText || '').trim().slice(0, 40);
+  el.click();
+  return label;
+}
+"""
+
+# Kiek palaukti po paspaudimo, kol simuliacija persipieš. Matuojama po TO
+# PATIES laukimo visose būsenose, kad būsenos būtų lyginamos (LL-40).
+WALK_SETTLE_MS = 350
+
+
+def walk_module(page, route: str, viewport: dict, max_steps: int, initial: dict) -> dict:
+    """Kitos scenos būsenos: paspaudžia valdiklius ir kartoja tą patį matavimą.
+
+    Nieko netaiso ir nieko neinterpretuoja — grąžina išmatuotas būsenas, kad
+    sprendimą priimtų `view_ok()` (ta pati taisyklė kaip įprastame bėgime).
+    Klaidos renkamos TIK per šį ėjimą: pradinės būsenos klaidos jau
+    suskaičiuotos `check_route()`, ir dubliuoti jų nereikia.
+    """
+    errors: list[str] = []
+
+    def on_pageerror(e) -> None:
+        errors.append(str(e)[:160])
+
+    def on_console(m) -> None:
+        if m.type == "error":
+            errors.append("console: " + m.text[:160])
+
+    states: list[dict] = []
+    reset: dict | None = None
+    module_id = route.rsplit("/", 1)[-1]
+
+    def measure() -> dict:
+        """Vienas matavimas su tomis pačiomis išvestinėmis reikšmėmis kaip `check_route()`."""
+        data = page.evaluate(MEASURE)
+        data["errors"] = errors[:3]
+        # Scenos rėmo sprendimas imamas iš `check_svg_fit` per `svg_fit_verdict()`
+        # — be jo `view_ok()` neturi `svgClipped` ir klaustų ne to, ko reikia.
+        data["svgClipped"], data["svgClipNotes"] = svg_fit_verdict(
+            module_id, data.get("svgClip") or []
+        )
+        return data
+
+    page.on("pageerror", on_pageerror)
+    page.on("console", on_console)
+    try:
+        for step in range(1, max_steps + 1):
+            label = page.evaluate(WALK_PICK)
+            if label is None:
+                break
+            page.wait_for_timeout(WALK_SETTLE_MS)
+            data = measure()
+            states.append({
+                "step": step,
+                "label": label,
+                "ok": view_ok(data, viewport),
+                "overflow": data.get("overflow", 0),
+                "smallCount": data.get("smallCount", 0),
+                "clipped": [c.get("text", "")[:30] for c in (data.get("clipped") or [])],
+                "readoutEmpty": bool(data.get("readoutEmpty")),
+                "readout": data.get("readoutText", ""),
+                "svgClipped": (data.get("svgClipped") or [])[:1],
+                "errors": errors[:3],
+            })
+            errors.clear()
+        if states:
+            label = page.evaluate(WALK_RESET)
+            if label:
+                page.wait_for_timeout(WALK_SETTLE_MS)
+                data = measure()
+                reset = {
+                    "label": label,
+                    "ok": view_ok(data, viewport),
+                    "overflow": data.get("overflow", 0),
+                    # Ar „Iš naujo“ grąžina TĄ PAČIĄ būseną, kurią vaikas
+                    # matė įkėlęs? Skirtingas tekstas nebūtinai defektas
+                    # (sim gali prašyti pradėti nuo kito žodžio), todėl tai
+                    # atskiras laukas, o ne `ok` sąlyga.
+                    "readoutMatchesInitial": (data.get("readoutText") or "") == (initial.get("readoutText") or ""),
+                    "readout": data.get("readoutText", ""),
+                    "errors": errors[:3],
+                }
+    except Exception as exc:  # noqa: BLE001 — būsena neturi griauti visos patikros
+        states.append({
+            "step": len(states) + 1,
+            "label": "?",
+            "ok": False,
+            "overflow": 0,
+            "smallCount": 0,
+            "clipped": [],
+            "readoutEmpty": False,
+            "readout": "",
+            "svgClipped": [],
+            "errors": [f"nepasikrovė: {exc}"[:160]],
+        })
+    finally:
+        page.remove_listener("pageerror", on_pageerror)
+        page.remove_listener("console", on_console)
+    return {
+        "route": route,
+        "viewport": viewport["width"],
+        "limit": max_steps,
+        "checked": len(states),
+        "states": states,
+        "reset": reset,
+        "problems": [s for s in states if not s["ok"]]
+                    + ([{"step": "reset", **reset}] if reset and not reset["ok"] else []),
+    }
+
 
 
 def check_scaled(page, base: str, route: str, viewport: dict, scale: int) -> dict:
@@ -639,6 +825,9 @@ def main() -> int:
     ap.add_argument("--sim-font-strict", action="store_true",
                     help="simuliacijos tekstas žemiau ribos yra KLAIDA (vartai), "
                          "ne pastaba")
+    ap.add_argument("--walk", type=int, default=0, nargs="?", const=8, metavar="N",
+                    help="papildomai paspausti iki N sim valdiklių ir matuoti "
+                         "KITAS scenos būsenas (numatyta 8; 0 = išjungta)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -686,7 +875,18 @@ def main() -> int:
             # padidintas (LL-40: matuok tai, ką vaikas gauna, o ne tai, ką paliko
             # ankstesnis zondas).
             for route in routes:
-                results.append(check_route(page, args.base, route["route"], vp))
+                data = check_route(page, args.base, route["route"], vp)
+                # `--walk`: tos pačios taisyklės kitose būsenose (#23765).
+                # Moduliams be simuliacijos ėjimas neturi prasmės, todėl
+                # praleidžiamas ir tai pasakoma, o ne nutylima.
+                if args.walk:
+                    data["walk"] = (
+                        walk_module(page, route["route"], vp, args.walk, data)
+                        if data.get("simVisibleControls")
+                        else {"checked": 0, "states": [], "problems": [],
+                              "skipped": "nėra simuliacijos valdiklio"}
+                    )
+                results.append(data)
             if args.text_scale:
                 for route in routes:
                     scaled.append(check_scaled(page, args.base, route["route"], vp, args.text_scale))
@@ -694,6 +894,10 @@ def main() -> int:
         browser.close()
 
     bad = [r for r in results if not r.get("ok")]
+    walked = [r for r in results if (r.get("walk") or {}).get("checked")]
+    walk_states = sum(r["walk"]["checked"] for r in walked)
+    walk_bad = [r for r in results if (r.get("walk") or {}).get("problems")]
+    walk_skipped = [r["route"] for r in results if (r.get("walk") or {}).get("skipped")]
     # Simuliacijų skaitomumas: matuojama visada, bet numatytajame bėgime —
     # pastaba (riba dar nėra docs/ dokumente). `--sim-font-strict` paverčia klaida.
     font_low = [
@@ -758,6 +962,17 @@ def main() -> int:
                 {"route": r["route"], "viewport": r["viewport"], "worst": r["svgClipNotes"][0]}
                 for r in results if r.get("svgClipNotes")
             ],
+            # Scenos būsenos po veiksmo (#23765) — tik kai paprašyta. `null`
+            # reiškia „nematuota“, o ne „švaru“ (LL-37).
+            "walk_limit": args.walk or None,
+            "walk_checked": len(walked) if args.walk else None,
+            "walk_states": walk_states if args.walk else None,
+            "walk_problems": (
+                [{"route": r["route"], "viewport": r["viewport"],
+                  "problems": r["walk"]["problems"]} for r in walk_bad]
+                if args.walk else None
+            ),
+            "walk_skipped": walk_skipped if args.walk else None,
             # 200 % teksto režimas (#7396) — tik kai paprašytas; `null` reiškia
             # „nematuota“, o ne „švaru“.
             "text_scale": args.text_scale or None,
@@ -792,6 +1007,8 @@ def main() -> int:
                 bits.append(f"žymų dviejų eilučių: {r['chipTall']}")
             if r.get("voiceOnly"):
                 bits.append("atsakymas tik balsu (nėra teksto lauko)")
+            if r.get("readoutEmpty"):
+                bits.append("sim readout tuščias įkėlus (vaikas be garso negavo sakinio)")
             if r.get("simVisibleControls", 1) == 0:
                 bits.append("simuliacijoje nėra matomo valdiklio")
             if r.get("simHiddenControls"):
@@ -848,6 +1065,36 @@ def main() -> int:
                 print(f"      … ir dar {len(font_low) - 10} (visi — --json sim_font_notes)")
         if not bad and not font_bad:
             print("✔ Visi moduliai matomi ir telpa visuose plotuose (su Brave skydų blokais).")
+        # Scenos būsenos po veiksmo (#23765). Atskira sekcija, nes tai NE ta
+        # pati būsena, kurią matuoja numatytasis bėgimas: pirmoji eilutė lieka
+        # apie įkėlimą, ši — apie tai, kas nutinka po paspaudimų.
+        if args.walk:
+            print(f"\nScenos būsenos po veiksmo (--walk {args.walk}): "
+                  f"moduliai {len(walked)} · būsenos {walk_states} · "
+                  f"problemos {len(walk_bad)} · praleista {len(walk_skipped)}")
+            for r in walk_bad[:12]:
+                for p in (r["walk"]["problems"] or [])[:2]:
+                    bits = []
+                    if p.get("overflow", 0) > 1:
+                        bits.append(f"slinktis {p['overflow']}px")
+                    if p.get("smallCount"):
+                        bits.append(f"mažų taikinių {p['smallCount']}")
+                    if p.get("clipped"):
+                        bits.append(f"apkirptas tekstas: {p['clipped'][0]}")
+                    if p.get("readoutEmpty"):
+                        bits.append("readout tapo tuščias")
+                    if p.get("svgClipped"):
+                        c = p["svgClipped"][0]
+                        bits.append(f"scena kerpama {c['over']}px (<{c['tag']}>)")
+                    for e in (p.get("errors") or [])[:1]:
+                        bits.append(e[:60])
+                    where = "„Iš naujo“" if p.get("step") == "reset" else f"po „{p.get('label', '?')}“"
+                    print(f"  ✗ {r['route']} @{r['viewport']}px {where}: "
+                          + ("; ".join(bits) or "nežinoma"))
+            if len(walk_bad) > 12:
+                print(f"      … ir dar {len(walk_bad) - 12} (visi — --json walk_problems)")
+            if not walk_bad and walked:
+                print("  ✔ Kiekviena paspaudyta būsena telpa ir turi tekstą.")
         # 200 % teksto režimas (#7396) — atskira sekcija, kad žalias įprastas
         # bėgimas niekada neatrodytų kaip žalias ir padidintam tekstui.
         if args.text_scale:
@@ -870,7 +1117,11 @@ def main() -> int:
     # `--text-scale` problemos NEGRĄŽINA ne-nulinio kodo, kol defektai
     # nesutvarkyti: #7396 sąmoningai prašė atskiro režimo, nes raudoni vartai
     # be pataisymo moko juos apeiti. Tai pasakyta, o ne nutylėta (LL-37).
-    return 1 if (bad or font_bad) else 0
+    # `--walk` problemos GRĄŽINA kodą: režimas prašomas sąmoningai, o būsena po
+    # veiksmo yra ta pati vaiko matoma scena kaip ir įkėlimas (#23765); jei ji
+    # lūžta, tyli sėkmė būtų melas.
+    return 1 if (bad or font_bad or walk_bad) else 0
+
 
 
 if __name__ == "__main__":

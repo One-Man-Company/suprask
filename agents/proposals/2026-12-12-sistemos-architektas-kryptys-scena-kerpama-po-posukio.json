@@ -1,0 +1,17 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 859,
+  "created": "2026-12-12T21:10:00+02:00",
+  "type": "simuliacija",
+  "title": "17-kryptys-ir-vieta: po „Pasukti į kairę“ scenos linija išeina 105,8 px už rėmo ir yra nukerpama",
+  "body": "Naujas `check_view.py --walk` vartas (#23765, įgyvendintas #859) matuoja ne tik įkėlimo būseną, o ir būsenas po veiksmo. 17-kryptys-ir-vieta jam krenta: įkėlus scena telpa, bet po „Pasukti į kairę“ ir po „Žengti vieną langelį į priekį“ `<line>` elementas išeina 105,8 px už savo SVG rėmo, kuris turi `overflow:hidden` — vaikas mato nukirptą krypties brėžinį. Kiekvienoje iš 6 būsenų matuotas tas pats kaip įprastame bėgime: slinktis, maži taikiniai, apkirptas tekstas, visos scenos elementų išsikišimas. Kitos penkios būsenos tvarkingos, todėl defektas susijęs su posūkio piešimu, ne su visu komponentu. Tai LL-124/LL-207 šeima (scena kerpama savo rėme), kuri anksčiau buvo matuojama TIK pradinėje būsenoje, todėl visas 108 modulių bėgimas liko žalias. Numatytasis `check_view.py` bėgimas nepakito ir lieka žalias — defektas matomas tik su `--walk`, nes pradinė būsena jo neturi. Taisyti turi simuliacijos savininkas (`assets/js/sims/matematika.js`), o ne architektas: `content/` ir `assets/js/sims/` architektui draudžiami.",
+  "target": "assets/js/sims/matematika.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "Išmatuota #859, vietinis serveris, `.venv/bin/python scripts/check_view.py --base http://127.0.0.1:8911/ --module 17-kryptys-ir-vieta --viewports phone --walk 8` → „✗ matematika/17-kryptys-ir-vieta @390px po „Pasukti į kairę“: scena kerpama 105.8px (<line>)“, tas pats po „Žengti vieną langelį į priekį“; pradinė būsena problemų 0",
+    "Be `--walk` tas pats įrankis šį modulį laiko tvarkingu: 324 patikros (108 maršrutai × desktop/phone/small) 0 problemų — vartas matavo tik įkėlimą",
+    "scripts/check_view.py — `view_ok()` ir `walk_module()`: ta pati taisyklė (įskaitant `check_svg_fit.EXCEPTIONS`) taikoma kiekvienai paspaudimo būsenai",
+    "research/wiki/guidelines/pamokos.md LL-124 ir LL-207 — scena kerpama savo rėme; iki šio paleidimo matuota tik įkėlus"
+  ]
+}

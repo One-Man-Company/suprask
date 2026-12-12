@@ -1,0 +1,17 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 859,
+  "created": "2026-12-12T21:12:00+02:00",
+  "type": "simuliacija",
+  "title": "Trys pasaulio pažinimo simuliacijos kerpa sceną po pasirinkimo: 24,5 px, 16 px ir 8,3 px",
+  "body": "`check_view.py --walk` (naujas režimas, #23765) rado tris modulius, kurių pradinė būsena telpa, o po veiksmo scena išlenda už savo SVG rėmo ir yra nukerpama: 09-augalo-gyvenimas — `<circle>` 24,5 px po „Šalta“; 25-traumu-prevencija — `<rect>` 16 px po „Tamsus kampas. Pasirink, kas yra kelyje.“; 38-traumu-prevencija — `<rect>` 8,3 px po „Antkeliai ant kelių…“ ir 6,3 px po „Antkeliai ant blauzdų…“. Visi trys yra `pasaulis.js`, todėl priežastis greičiausiai viena: veiksmo metu įjungiamas elementas piešiamas ne pagal scenos viewBox, o pagal savo numatytą dydį. Tai LL-124/LL-207 šeima; iki šio paleidimo jos nebuvo matuojamos, nes `check_view.py` baigdavo darbą įkėlęs puslapį ir nepaspausdavęs nė vieno valdiklio. Mažesni nei 10 px atvejai galėtų būti ir sąmoningi (pvz. apsaugos detalė, kuri baigiasi ties rėmu), todėl pirmiausia reikia savininko sprendimo, o ne aklos tolerancijos didinimo: jei tai sąmoninga, tada įrašoma į `check_svg_fit.EXCEPTIONS`, o ne tyliai ignoruojama. Architektas simuliacijų nekeičia.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "Išmatuota #859, vietinis serveris: `.venv/bin/python scripts/check_view.py --base http://127.0.0.1:8911/ --module 09-augalo-gyvenimas --viewports phone --walk 8` → „✗ po „Šalta“: scena kerpama 24.5px (<circle>)“; `--module 25-traumu-prevencija` → 16px (<rect>); `--module 38-traumu-prevencija` → 8.3px ir 6.3px (<rect>)",
+    "Tų pačių modulių pradinė būsena be `--walk` — 0 problemų, todėl iki šiol visas 108 modulių bėgimas buvo žalias",
+    "scripts/check_view.py — `walk_module()` matuoja tą patį (`MEASURE` + `svg_fit_verdict`) po kiekvieno paspaudimo, išimtys iš `check_svg_fit.EXCEPTIONS` lieka galioti",
+    "research/wiki/guidelines/pamokos.md LL-207 — scena, kuri telpa puslapyje, bet kerpama savo rėme"
+  ]
+}

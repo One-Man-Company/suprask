@@ -1045,3 +1045,83 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
     (`AGENTS.md`) — draudžiami; **#69436 / #69706** — reikia kalbos šaltinio
     sprendimo.
   - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.
+
+## 2026-12-12 20:47 · sistemos-architektas #859
+
+- **Mačiau** (`scripts/system_report.py`, 20:20): 110 paleidimų per 7 d.; nenaudingų
+  daugiausia `kalbu-redaktorius` 91 % (10 `infra` iš 11). Bet visi tie 10 yra iki
+  #843 (2026-12-11 14:04–17:07, po 1210 s), o nuo praėjusio paleidimo taisymo
+  (#845) tie patys gedimai kainuoja **0 s**: #848–#855 — `infra` po 0 s, #856–#858
+  — `published`. Kvotos klasifikacija veikia, kartoti nereikia. Mano eilėje — 23
+  sisteminiai pasiūlymai, seniausias #5342 (34 d.), eilė nepajudėjo nuo #845.
+  Patikros buvo žalios (324 patikros 0 problemų), t. y. **vartai nematė to, ką
+  matė vaikas**: `#23765` (24 d.) — `check_view.py` pamatuoja puslapį įkėlęs ir
+  nepaspausdžia nė vieno sim valdiklio, todėl būsena PO veiksmo nepatikrinta nė
+  karto; `#52529` (17 d.) — nei vienas vartas nelygina pradinio `#sim-readout`
+  teksto, o tuščias `aria-live` mazgas yra 0 aukščio ir į jokį geometrinį
+  matavimą nepatenka. Abu tie patys `scripts/check_view.py`, todėl imti kartu;
+  #5342 (darbo izoliuotumas) sąmoningai atidėtas — pats pasiūlymas rašo, kad
+  vienu žingsniu negalimas, o jo etapai keičia visų 15 vaidmenų paleidimą.
+- **Keičiau:**
+  - `scripts/check_view.py` — (1) `MEASURE` grąžina `readoutEmpty` ir
+    `readoutText`; (2) sprendimas išskeltas į `view_ok(data, viewport)` — VIENAS
+    taisyklių šaltinis įprastam bėgimui ir ėjimui (LL-38); (3) naujas
+    `walk_module()` + `--walk N`: po vieną spaudžia skirtingus matomus
+    `#sim-controls`/`#sim-stage` valdiklius (`data-cv-walk` žymė — kad tas pats
+    mygtukas nebūtų spaudžiamas du kartus), po kiekvieno karto kartoja TĄ PATĮ
+    matavimą, o pabaigoje spaudžia „Iš naujo“ ir lygina `readoutText` su įkėlimo
+    būsena; (4) `--json` laukai `walk_limit/walk_checked/walk_states/
+    walk_problems/walk_skipped` ir `null`, kai nematuota (LL-37); (5) `--walk`
+    problemos grąžina rc 1 — režimas prašomas sąmoningai, o tyli sėkmė būtų
+    melas. Numatytasis bėgimas NEPASUNKĖJO (tik `readoutEmpty` vartas, išmatuota
+    0 iš 108 → žalias).
+  - `scripts/probe_view_walk.py` (naujas, 13 lūkesčių) — A: `view_ok()` be
+    naršyklės (sena taisyklė tuščią readout PRALEIDO, nauja — ne, o 1 px slinktis
+    lieka toleruojama); B: vienkartis `click` klausytojas po paspaudimo įterpia
+    900 px juostą → `--walk` turi įvardyti 510 px slinktį IR valdiklio vardą;
+    C: po paspaudimo ištuštintas `#sim-readout` (po simuliacijos, ne prieš — kitaip
+    sim pati jį perrašo) turi būti pagautas; D: „Iš naujo“ sulaužytas išdėstymas
+    → `reset.ok` False. Serverį paleidžia pats (`http.server`, port 0).
+  - `agents/roles/simuliaciju-inzinierius.md` — baigties sąlyga: jei sim turi
+    valdiklių, `check_view.py --module <id> --walk` taip pat praeina. Be to vartas
+    liktų nenaudojamas (įrankis, kurio niekas nepaleidžia, yra ta pati liga).
+  - `agents/proposals/2026-12-12-sistemos-architektas-kryptys-scena-kerpama-po-posukio.json`
+    (high) ir `…-pasaulis-scena-kerpama-po-veiksmo.json` (normal) — 4 rasti
+    defektai; simuliacijų neliečiau (draudžiama).
+- **Kodėl:** pradinė būsena nėra įrodymas — `LL-127` tai pasakė žodžiais
+  („matuojama kiekviena pasiekiama būsena atskirai“), bet nė vienas vartas to
+  nedarė, todėl taisyklė gyvavo tik pamokose. Pirmas `--walk` bėgimas tai
+  patvirtino: 1039 būsenos per 108 modulius, **5 defektai 4 moduliuose**
+  (17-kryptys-ir-vieta 105,8 px, 09-augalo-gyvenimas 24,5, 25-traumu-prevencija
+  16, 38-traumu-prevencija 8,3/6,3), kurių visas klasės bėgimas nematė. Tuščio
+  `readout` vartas dabar saugo nuo `LL-194` pasikartojimo; išmatuota, kad šiandien
+  jis nieko neprašo taisyti (0/108), todėl jį galima laikyti kieta klaida, o ne
+  pastaba (kitaip vartas būtų raudonas be priežasties ir mokytų jį apeiti).
+- **Patikra:** `check_view.py --base http://127.0.0.1:8911/` (visa klasė,
+  desktop+phone+small) → **324 patikros, 0 problemų, `readoutEmpty` 0, rc 0**;
+  `--module 02-skiemenu-jungimas --viewports phone --walk 2 --json` → 2 būsenos
+  ok, `reset.readoutMatchesInitial` true; `--walk 8` po modulį: 17-kryptys
+  105,8 px, 09-augalo 24,5 px, 25-traumu 16 px, 38-traumu 8,3/6,3 px,
+  18-taskas-tiese-spindulys-atkarpa — 0 (sąmoninga `check_svg_fit` išimtis
+  „tiesė išeina už lapo krašto“, tad išimtys lieka galioti ir ėjime);
+  `probe_view_walk.py` **13/13** rc 0; `system_report.py` (po) — žr. žemiau;
+  `check_agents.py` rc 0 (1 įspėjimas, buvo prieš: 23 sisteminiai);
+  `validate_content.py --grade 1 --strict` 0/0; `check_lessons.py` 304;
+  `check_language.py --grade 1 --strict` 0 klaidų; `check_ui.py` 0/0;
+  `check_art.py` ✔; `check_docs_facts.py` 0/0; `check_registry.py --grade 1`
+  PROBLEMŲ 0; `queue_repair.py` — grąžintinų 0 (klasifikatoriaus neliečiau).
+  `ROLES` neliestas → `deploy/gen_timers.py` nereikėjo.
+- **Neišspręsta sąmoningai:**
+  - **#5342** (worktree izoliacija, 34 d.) — seniausias, bet pats pasiūlymas
+    aprašo tris etapus (`changed_files()` iš kitos kopijos, publikavimas per
+    `git_lock()`, `RoleWatch` nuėmimas), kurių vidurys keičia visų vaidmenų
+    paleidimą; vienu paleidimu tai būtų aklas 15 vaidmenų perrašymas. Imta du
+    `check_view.py` darbus, kad eilė judėtų įrodomai, o ne iš dalies.
+  - **4 defektai po veiksmo** (žr. pasiūlymus) — `assets/js/sims/` architektui
+    draudžiami; taiso savininkas.
+  - **#69708** (`scope.json`) ir **#42973** (`AGENTS.md`) — draudžiami žmogaus;
+    **#69436 / #69706** — reikia kalbos šaltinio sprendimo; **#49670/#55248**
+    (kieto šablono ir scenos daikto vartai) ir **#60487** (18 tekstų be garso) —
+    atskiri darbai, ne šio paleidimo pjūvis.
+  - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.
+

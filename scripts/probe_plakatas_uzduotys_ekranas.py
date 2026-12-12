@@ -67,8 +67,18 @@ def main() -> int:
     failures: list[str] = []
     ok = 0
 
-    httpd, base = serve()
+    # Kelias į naršyklę tikrinamas PRIEŠ serverio kėlimą ir `launch()`: be jo
+    # playwright meta `BrowserType.launch: … executable doesn't exist at …`, o
+    # zondas pranešamas kaip KRITĘS (rc 1), nors tai nematuota būsena, ne
+    # svetainės defektas (LL-303 1 punktas). Kiti naršyklės zondai, pvz.
+    # `probe_blizgi_medziaga.py`, tą patikrą turi.
     chrome = os.environ.get("CHROME_BIN") or str(pathlib.Path.home() / ".local/bin/google-chrome")
+    if not pathlib.Path(chrome).exists():
+        print(f"PRALEISTA: nėra naršyklės {chrome} (nustatyk CHROME_BIN) — "
+              "elgsenos patikra neatlikta")
+        return 0
+
+    httpd, base = serve()
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"])

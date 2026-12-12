@@ -60,8 +60,17 @@ def main() -> int:
         print("PRALEISTA: nėra playwright — elgsenos patikra neatlikta")
         return 0
 
+    # Be šios patikros `launch()` meta klaidą ir zondas atrodo kaip KRITĘS
+    # (rc 1), nors tai nematuota būsena, o ne svetainės defektas (LL-303).
+    chrome = chromium_path()
+    if not pathlib.Path(chrome).exists():
+        httpd.shutdown()
+        print(f"PRALEISTA: nėra naršyklės {chrome} (nustatyk CHROME_BIN) — "
+              "elgsenos patikra neatlikta")
+        return 0
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"])
+        browser = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
         for width in (390, 360):
             page = browser.new_page(viewport={"width": width, "height": 820})
             errors: list[str] = []

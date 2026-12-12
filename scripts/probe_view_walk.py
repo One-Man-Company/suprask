@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import os
 import pathlib
 import sys
 import threading
@@ -165,10 +166,23 @@ def main() -> int:
         return 0
 
     httpd, BASE = serve(args.keep)
+    # Kelias į naršyklę: `CHROME_BIN` arba `~/.local/bin/google-chrome`, ir
+    # PRIEŠ `launch()` patikrinama, ar jis egzistuoja. Čia anksčiau stovėjo
+    # kietas autoriaus mašinos kelias, todėl CI (LL-304) ir bet kuri kita
+    # mašina gaudavo `BrowserType.launch: … executable doesn't exist`, t. y.
+    # KRITUSĮ zondą vietoj sąžiningo PRALEISTA (LL-303 1 punktas).
+    chrome = os.environ.get("CHROME_BIN") or str(pathlib.Path.home() / ".local/bin/google-chrome")
+    if not pathlib.Path(chrome).exists():
+        if not args.keep:
+            httpd.shutdown()
+        print(f"\nPRALEISTA: nėra naršyklės {chrome} (nustatyk CHROME_BIN) — "
+              "B–D dalys (tikras puslapis) nematuotos; "
+              f"A dalis: {sum(1 for ok, _ in results if ok)}/{len(results)} lūkesčių")
+        return 0
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(
-                executable_path="/home/zoltanas/.local/bin/google-chrome", args=["--no-sandbox"]
+                executable_path=chrome, args=["--no-sandbox"]
             )
             ctx = browser.new_context(viewport=VIEWPORT, device_scale_factor=1)
             ctx.add_init_script(check_view.BRAVE_INIT)

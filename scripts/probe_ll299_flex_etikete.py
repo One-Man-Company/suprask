@@ -28,6 +28,17 @@ except ImportError:
           "(zondas matuoja mygtukų dėžes 360 px ir 200 % tekste; CI to nemato)")
     sys.exit(0)
 
+# Kelias į naršyklę tikrinamas PRIEŠ `launch()`. Be šios patikros playwright
+# meta `BrowserType.launch: … executable doesn't exist at …` ir zondas
+# pranešamas kaip KRITĘS (rc 1), nors tai nematuota būsena, o ne svetainės
+# defektas (LL-303 1 punktas). Kiti naršyklės zondai, pvz.
+# `probe_blizgi_medziaga.py`, tą patikrą turi — šis turėjo ne.
+CHROME = os.environ.get("CHROME_BIN") or str(pathlib.Path.home() / ".local/bin/google-chrome")
+if not pathlib.Path(CHROME).exists():
+    print(f"PRALEISTA: nėra naršyklės {CHROME} (nustatyk CHROME_BIN) — "
+          "LL-299 A/B neatliktas, mygtukų dėžės 360 px ir 200 % tekste neišmatuotos")
+    sys.exit(0)
+
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8987/"
 CASES = [
     ("technologijos/15-popieriaus-forma-duoda-tvirtuma", [".pf-form", ".pf-guess"]),
@@ -60,8 +71,7 @@ def scale(page, value):
 problems = 0
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
-        executable_path=os.environ.get("CHROME_BIN")
-        or str(pathlib.Path.home() / ".local/bin/google-chrome"),
+        executable_path=CHROME,
         args=["--no-sandbox"],
     )
     for route, sels in CASES:

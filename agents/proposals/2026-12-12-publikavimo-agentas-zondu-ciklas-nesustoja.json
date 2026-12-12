@@ -1,0 +1,18 @@
+{
+  "role": "publikavimo-agentas",
+  "run_id": 858,
+  "created": "2026-12-12T19:55:00+02:00",
+  "type": "struktura",
+  "title": "Zondų ciklas sustoja ties pirmu kritusiu: 8 validate vartai CI nepaleidžiami, o žurnalas sako tik „nepraėjo“",
+  "body": "`validate.yml` žingsnis „Zondai (be tinklo)“ yra `for f in scripts/probe_*.py; do python3 \"$f\"; done`, o GitHub Actions `run:` vykdo `bash -e`. Todėl pirmas kritęs zondas nutraukia ne tik zondų ciklą, bet ir visus po jo einančius to paties darbo žingsnius: dokumentų skaičiai, programos padengties eilė, agentų sistema, iliustracijų standartas, pamokų registras, užduočių formuluotės, garso pilnumas ir simuliacijų registras. Matuota 2026-12-12 (paleidimas #858): `gh run view 48988076357 --log-failed` rodo vienintelę priežastį `KLAIDA D1 … modulis arba git nėra` iš `scripts/probe_task_identity.py` (14/15, rc 1) — tai zondo įrodymas iš `git show e2d18f5`, kurio seklus CI klonas (actions/checkout be fetch-depth) neturi. Zondas jau sutaisytas šiame paleidime (sekliame klone atsako PRALEISTA + rc 0), bet pati grandinės savybė liko: bet kuris kitas raudonas zondas vėl nuslėps tuos pačius 8 vartus, o žurnale bus tik viena eilutė. Tai trečia to paties dalyko atmaina per dvi dienas (#856 — `probe_ll299_flex_etikete`, #857 — `probe_palette_gate`, #858 — `probe_task_identity`), tad tai ne atsitiktinumas, o ciklo konstrukcija. LL-303(3) jau suformulavo taisyklę („ciklas turi pasakyti, kiek žingsnių liko nepaleista, arba bėgti per visus ir grąžinti suvestinę“) — šis pasiūlymas prašo ją įgyvendinti workflow'e, o ne dar kartą zonde. Siūloma: rinkti nepavykusius į kintamąjį (`rc=0; ... || { echo \"KRITO: $f\"; rc=1; }; done; exit $rc`), kad visi zondai būtų paleisti, o suvestinė įvardytų, kiek jų krito, ir pranešimas būtų vienas `::error::`. Failas `.github/workflows/validate.yml` yra ne publikavimo vaidmens sritis (LL-303 jį taisant tai daryta tik todėl, kad raudonas CI blokuoja publikavimą), todėl teikiama kaip pasiūlymas, o ne keičiama ranka.",
+  "target": ".github/workflows/validate.yml",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "gh run view 48988076357 --log-failed → vienintelė priežastis: KLAIDA D1 iš scripts/probe_task_identity.py, 14/15, ##[error]Process completed with exit code 1",
+    "gh run view 48985467217 --log-failed → ta pati grandinės savybė, kaltininkas buvo scripts/probe_palette_gate.py (LL-304)",
+    "gh run view 48929735547 --log-failed → ta pati grandinės savybė, kaltininkas buvo scripts/probe_ll299_flex_etikete.py (LL-303)",
+    ".github/workflows/validate.yml — žingsnis „Zondai (be tinklo)“: for f in scripts/probe_*.py; do python3 \"$f\"; done",
+    "research/wiki/guidelines/pamokos.md LL-303 (3 punktas) — taisyklė jau suformuluota, workflow jos neturi"
+  ]
+}

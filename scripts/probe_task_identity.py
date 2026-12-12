@@ -24,7 +24,25 @@ Zondas stato **tikrą laikiną repo** (ne mock) ir per tikrą `report()` /
   B2  `accept()` su numeriu įrašo, ir būsena po jo vėl švari;
   B3  `accept()` be `--apply` disko nekeičia;
   C1  variantų perstatymas (`rebalance_answers.py`) → nekerta;
-  D1  istorinis defektas realus: tikras modulis `e2d18f5` → dabar = įterpimas.
+  D1  istorinis defektas realus: tikras modulis `e2d18f5` → dabar = įterpimas
+      (sekliame git klone, kuriame tos revizijos nėra, — `PRALEISTA`, žr. žemiau).
+
+Kodėl D1 turi „PRALEISTA“ šaką (LL-303, 2 punktas)
+--------------------------------------------------
+D1 įrodymas gyvena **git istorijoje** (`git show e2d18f5:…`), o CI klonas yra
+seklus: `.github/workflows/validate.yml` naudoja `actions/checkout@v4` be
+`fetch-depth: 0`, tad `git show` grąžina 128. Iki šio pakeitimo zondas CI
+kiekvieną kartą baigdavosi `KLAIDA D1 … modulis arba git nėra` (14/15, rc 1),
+nors modulis ir įrodymas buvo vietoje. Pasekmė ne „vienas raudonas zondas“:
+CI žingsnis yra `for f in scripts/probe_*.py` su `bash -e`, todėl pirmas
+kritęs zondas nutraukia visą ciklą, o kartu su juo ir 8 tolesni `validate`
+darbo žingsniai (dokumentų skaičiai, programos eilė, agentai, iliustracijos,
+pamokos, kalba, garsas, sim registras). Trijų patikrintų CI paleidimų
+žurnaluose (`48929735547`, `48985467217`, `48988076357`) kaltininkas buvo
+skirtingas zondas, o grandinės elgsena ta pati. Todėl:
+  · revizija pasiekiama → D1 teigia kaip iki šiol;
+  · revizijos nėra, bet klonas **sekli** → `PRALEISTA` (neišmatuota, sąžininga);
+  · revizijos nėra pilname klone → `KLAIDA` (įrodymas iš tikro dingo).
 
 Naudojimas:
     python3 scripts/probe_task_identity.py     # 0 — visi lūkesčiai išsipildė
@@ -43,14 +61,54 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
+# D1 įrodymas: ta revizija, kurioje `07-balsiai-ir-priebalsiai` turėjo kitokią
+# užduočių tvarką. Viena konstanta, kad `git show`, `git cat-file` ir pranešimas
+# negalėtų išsiskirti (LL-21).
+EVIDENCE_REV = "e2d18f5"
+
 import check_task_identity as cti  # noqa: E402
 
 results: list[tuple[str, bool, str]] = []
+skipped: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
     results.append((name, ok, detail))
     print(f"{'OK    ' if ok else 'KLAIDA'} {name}" + (f" — {detail}" if detail else ""))
+
+
+def skip(name: str, detail: str = "") -> None:
+    """Patikra neatlikta — ir tai pasakoma, o ne tyliai įskaitoma kaip sėkmė.
+
+    Skirtumas nuo `check(..., True)`: praleista patikra nėra įrodyta, todėl
+    ji neskaičiuojama bendrame vardiklyje ir visada atspausdinama (LL-37).
+    """
+    skipped.append(name)
+    print(f"PRALEISTA {name}" + (f" — {detail}" if detail else ""))
+
+
+def git_history_state(rev: str) -> tuple[str, str]:
+    """Ar `rev` pasiekiama šioje kopijoje: ('ok' | 'shallow' | 'missing', paaiškinimas).
+
+    `shallow` reiškia: istorijos nėra todėl, kad klonas seklus (CI), o ne
+    todėl, kad įrodymas dingo. Šių dviejų atvejų sulieti negalima — pirmas
+    yra „neišmatuota“, antras yra klaida (LL-37, LL-303).
+    """
+    probe = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                           cwd=ROOT, capture_output=True, text=True)
+    if probe.returncode != 0:
+        return "missing", ("git neprieinamas arba tai ne repo: "
+                           f"`git rev-parse` rc={probe.returncode}")
+    shallow = probe.stdout.strip() == "true"
+    have = subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"],
+                          cwd=ROOT, capture_output=True, text=True)
+    if have.returncode == 0:
+        return "ok", f"revizija {rev} pasiekiama"
+    if shallow:
+        return "shallow", (f"sekli git kopija (fetch-depth 1) — revizijos {rev} "
+                           f"nėra, tad istorinis įrodymas čia nepatikrinamas")
+    return "missing", (f"pilname klone revizijos {rev} nėra — įrodymas dingo "
+                       f"(`git cat-file` rc={have.returncode})")
 
 
 def build_repo(base: pathlib.Path) -> pathlib.Path:
@@ -201,19 +259,28 @@ def main() -> int:
     # ---------------------------------------------------------------- D1
     real_mod = (ROOT / "content" / "lt" / "grade-01" / "lietuviu-kalba"
                 / "07-balsiai-ir-priebalsiai.json")
-    ok_d1, detail = False, "modulis arba git nėra"
-    if real_mod.exists():
+    state, why = git_history_state(EVIDENCE_REV)
+    if not real_mod.exists():
+        check("D1 istorinis defektas realus (ne išgalvotas pavyzdys)", False,
+              f"modulio nebėra: {real_mod.relative_to(ROOT)}")
+    elif state == "shallow":
+        skip("D1 istorinis defektas realus (ne išgalvotas pavyzdys)", why)
+    else:
+        ok_d1, detail = False, why
         blob = subprocess.run(
-            ["git", "show",
-             "e2d18f5:content/lt/grade-01/lietuviu-kalba/07-balsiai-ir-priebalsiai.json"],
+            ["git", "show", f"{EVIDENCE_REV}:{real_mod.relative_to(ROOT)}"],
             cwd=ROOT, capture_output=True, text=True)
         if blob.returncode == 0 and blob.stdout:
             old = cti.module_signatures(json.loads(blob.stdout))
             new = cti.module_signatures(json.loads(real_mod.read_text(encoding="utf-8")))
             d = cti.diff_module(old, new)
             ok_d1 = d["kind"] == "changed" and bool(d["moved"])
-            detail = f"e2d18f5 {len(old)} → dabar {len(new)}, kind={d['kind']}, moved={len(d['moved'])}"
-    check("D1 istorinis defektas realus (ne išgalvotas pavyzdys)", ok_d1, detail)
+            detail = (f"{EVIDENCE_REV} {len(old)} → dabar {len(new)}, "
+                      f"kind={d['kind']}, moved={len(d['moved'])}")
+        else:
+            detail = (f"`git show {EVIDENCE_REV}:…` rc={blob.returncode} — "
+                      f"įrodymas neperskaitytas")
+        check("D1 istorinis defektas realus (ne išgalvotas pavyzdys)", ok_d1, detail)
 
     # ---------------------------------------------------------------- E1
     # Ar `check_published.py` (publikavimo vaidmens vartas) tą patį defektą
@@ -275,7 +342,9 @@ def main() -> int:
         shutil.rmtree(t, ignore_errors=True)
 
     failed = [n for n, ok, _ in results if not ok]
-    print(f"\n{len(results) - len(failed)}/{len(results)}")
+    total = len(results) - len(failed)
+    tail = f" (+{len(skipped)} praleista)" if skipped else ""
+    print(f"\n{total}/{len(results)}{tail}")
     return 1 if failed else 0
 
 

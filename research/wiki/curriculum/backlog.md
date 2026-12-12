@@ -1,7 +1,7 @@
 ---
 title: "1 klasės programos padengties eilė"
 tipas: padengtis
-atnaujinta: 2026-12-11
+atnaujinta: 2026-12-12
 saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curriculum/"
 ---
 

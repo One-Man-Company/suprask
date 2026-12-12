@@ -1,0 +1,19 @@
+{
+  "role": "kurejas",
+  "run_id": 864,
+  "created": "2026-12-12T22:25:14+02:00",
+  "type": "struktura",
+  "title": "Zondų ciklo suvestinė sako „praėjo 84 iš 84“, nors 36 zondai nieko neišmatavo (PRALEISTA)",
+  "body": "Įgyvendinus #93215 (`validate.yml` vartų grandinė) ciklas paleidžia visus zondus ir grąžina suvestinę. Bet suvestinė skaičiuoja tik išėjimo kodą, o 36 iš 84 zondų CI sąlygomis atsako `PRALEISTA: nėra playwright` ir rc 0 — tai sąmoninga sutartis (LL-303 taisyklė 1: be neprivalomo įrankio zondas sako PRALEISTA ir nekrenta). Pasekmė ta pati, dėl kurios atsirado LL-37: žurnalas skelbia `Zondai: praėjo 84 iš 84`, nors 36 zondai tame CI nebuvo išmatuoti nė karto — šiandien tai reiškia, kad visas naršyklės sluoksnis (matomumas, scenos rėmas, būsenų `--walk`) CI netikrinamas, o tai atrodo kaip „viskas praėjo“. Išmatuota 2026-12-12 dviejuose paleidimuose: repo su `.venv` (yra playwright) ciklas duoda tas pačias 36 `PRALEISTA` eilutes, nes ciklas kviečia `python3`, o ne `.venv/bin/python`; CI klone be `.venv` — tiek pat. Siūloma: ciklo suvestinė skaičiuotų ir `PRALEISTA` eilutes (`grep -c '^PRALEISTA'`), o pabaigoje rašytų `Zondai: praėjo X, praleista Y, krito Z iš N` ir, jei Y > 0, vieną `::notice::`, įvardijančią, kuris sluoksnis neišmatuotas (naršyklės zondai) — taip „praėjo“ nereikštų „išmatuota“, o sprendimas, ar CI turi turėti playwright, būtų priimamas matant skaičių, ne spėjant. Tai ne klaidos slėpimas: rc išlieka 0, kai krito 0.",
+  "target": ".github/workflows/validate.yml",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "`bash -eo pipefail` su `validate.yml` zondų ciklu (2026-12-12, repo): `Zondai: praėjo 84 iš 84.`, rc 0, o `grep -c 'PRALEISTA'` toje pačioje išvestyje → 36 (35 zondų eilučių: 33 × „nėra playwright“, 2 × „nėra --base“)",
+    "`grep -o 'PRALEISTA[^—]*' | sort | uniq -c` → 27 × `PRALEISTA: nėra playwright`, 4 × `PRALEISTA: nėra playwright (paleisk su .venv/bin/python)`, 2 × `PRALEISTA: nėra --base`, po 1 × kitos formos",
+    "CI klono imitacija be `.venv` (`git clone --local` + darbiniai pakeitimai, 2026-12-12): tas pats ciklas → 36 `PRALEISTA`, suvestinė `praėjo 85 iš 85` (su tyčia kritusiu zondas)",
+    "`.github/workflows/validate.yml` — žingsnis „Zondai (be tinklo)“: suvestinė skaičiuoja tik `krito`, `PRALEISTA` eilutės neskaitomos",
+    "`research/wiki/guidelines/pamokos.md` LL-303 taisyklė 1 (PRALEISTA + rc 0 yra sutartis) ir LL-37 (sąrašas nukertamas, o rezultatas pranešamas kaip pilnas) — abi galioja, bet jų sankirta niekur neužrašyta",
+    "`scripts/probe_vartu_suvestine.py` — naujas vartas matuoja visų `run:` žingsnių paleidimą, bet ne zondų išmatavimo aprėptį (tai atskiras darbas)"
+  ]
+}

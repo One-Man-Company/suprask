@@ -23,7 +23,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      # ── Vartų grandinė ────────────────────────────────────────────────────
+      # Kiekvienas vartas turi `id` ir `continue-on-error: true`, o galutinį
+      # nuosprendį priima paskutinis žingsnis „Vartų suvestinė“. Priežastis
+      # išmatuota, ne teorinė: GitHub Actions `run:` vykdo `bash -e`, todėl
+      # pirmas kritęs žingsnis nutraukia VISUS tolesnius. 2026-12-12 (#93215)
+      # vienas raudonas zondas (`probe_task_identity.py`, seklus CI klonas)
+      # paslėpė 8 vartus, o žurnale liko viena eilutė „nepraėjo“ be to, kurių
+      # vartų nebeturiu — ta pati grandinės savybė kartojo tris paleidimus iš
+      # eilės su vis kitu kaltininku (LL-303). `continue-on-error` be
+      # suvestinės būtų dar blogiau — tyli žalia, todėl suvestinė privaloma, o
+      # `scripts/probe_vartu_suvestine.py` tikrina, kad kiekvienas `run:`
+      # žingsnis turi `id`, yra suvestinėje ir kad suvestinė tikrai krenta,
+      # kai bent vienas vartas nepraėjo (LL-309).
       - name: Turinio validacija
+        id: turinys
+        continue-on-error: true
         run: python3 scripts/validate_content.py
 
       # index.json ↔ moduliai ↔ path.json ↔ SIMS sutapimas ir našlaičiai
@@ -31,6 +46,8 @@ jobs:
       # modulio failas (įrašytas, bet neįtrauktas į index.json) praeidavo
       # visus PR vartus ir atsidurdavo svetainėje (#30960).
       - name: Registrų sankirta
+        id: registry
+        continue-on-error: true
         run: python3 scripts/check_registry.py
 
       # Maršruto tvarka. `check_registry.py` lygina `path.json` **aibę** su
@@ -41,6 +58,8 @@ jobs:
       # `git show`: lygina su užfiksuota `scripts/known_path_order.json` seka,
       # tad sąmoningas perstatymas lieka galimas, bet matomas `git diff`.
       - name: Maršruto tvarka
+        id: path_order
+        continue-on-error: true
         run: python3 scripts/check_published.py --path-order
 
       # Klasės rėmas. Visi kiti vartai eina per `live_grades()` — sąrašą
@@ -55,6 +74,8 @@ jobs:
       # atsidurtų svetainėje be indekso įrašo, kurį vaikas pasiektų.
       # Režimas be tinklo ir be git, tad CI klone matuoja tą patį, ką vietoje.
       - name: Klasės rėmas
+        id: scope
+        continue-on-error: true
         run: python3 scripts/check_published.py --scope
 
       # Vidinės nuorodos. `check_published.py` lygina **failus, kurie repo
@@ -63,6 +84,8 @@ jobs:
       # grafas — baltas puslapis. Tas pats galioja CSS `url(...)` ir `404.html`
       # nuorodoms. Patikra yra be tinklo: tik repo failų egzistavimas.
       - name: Vidaus nuorodos
+        id: refs
+        continue-on-error: true
         run: python3 scripts/check_refs.py
 
       # Užduočių tapatybė. Vaiko pažanga saugoma užduoties **indeksu**
@@ -85,6 +108,8 @@ jobs:
       # jį apeiti. Sąmoningas keitimas priimamas:
       # `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`
       - name: Užduočių tapatybė
+        id: task_identity
+        continue-on-error: true
         run: python3 scripts/check_task_identity.py
 
       # Zondai. Kiekvienas `scripts/probe_*.py` yra paleidžiamas įrodymas, kad
@@ -95,41 +120,83 @@ jobs:
       # žingsnio neturėjo (pasiūlymas #46733, LL-182). Ciklas ima **visus**
       # `probe_*.py`: naujas zondas įsijungia be workflow pakeitimo. Sąlyga
       # naujam zondui: veikia be tinklo ir trunka < 5 s.
+      #
+      # Ciklas NESUSTOJA ties pirmu kritusiu (LL-303 taisyklė 3): kiekvienas
+      # zondas paleidžiamas, kritusieji surenkami, o suvestinė įvardija, kiek
+      # jų krito ir kurie — viena `::error::` eilute. Iki #93215 `bash -e`
+      # nutraukdavo ciklą ties pirmu, todėl likę zondai nebuvo paleisti nė
+      # karto, o žurnalas sakė tik „nepraėjo“.
       - name: Zondai (be tinklo)
+        id: zondai
+        continue-on-error: true
         run: |
+          total=0
+          krito=0
+          kritusieji=""
           for f in scripts/probe_*.py; do
+            total=$((total + 1))
             echo "── $f"
-            python3 "$f"
+            if ! python3 "$f"; then
+              echo "KRITO: $f"
+              krito=$((krito + 1))
+              kritusieji="$kritusieji $f"
+            fi
           done
+          echo "Zondai: praėjo $((total - krito)) iš $total."
+          if [ "$krito" -ne 0 ]; then
+            echo "::error::Zondai: krito $krito iš $total —$kritusieji"
+            exit 1
+          fi
 
       - name: Dokumentų skaičiai
+        id: docs_facts
+        continue-on-error: true
         run: python3 scripts/check_docs_facts.py
 
       # Programos padengties eilė yra agentų darbo sąrašas. Jei
       # `curriculum/*.md` pasikeitė, o `backlog.json` nepergeneruotas, agentai
       # dirbtų pagal pasenusį sąrašą — todėl tai vartai, ne rekomendacija.
       - name: Programos padengties eilė
+        id: backlog
+        continue-on-error: true
         run: python3 scripts/curriculum_backlog.py --check
 
+      # ffmpeg reikia `check_audio.py` garso įrašų trukmei matuoti. Jo
+      # diegimas yra prielaida, ne vartas: jei `apt` nepavyksta, garso vartas
+      # vis tiek paleidžiamas ir pasako, ko trūksta, o suvestinė įvardija abu.
       - name: ffmpeg
+        id: ffmpeg
+        continue-on-error: true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Agentų sistema
+        id: agents
+        continue-on-error: true
         run: python3 scripts/check_agents.py
 
       - name: Iliustracijų standartas
+        id: art
+        continue-on-error: true
         run: python3 scripts/check_art.py
 
       - name: Pamokų registras
+        id: lessons
+        continue-on-error: true
         run: python3 scripts/check_lessons.py
 
       - name: Užduočių formuluotės
+        id: language
+        continue-on-error: true
         run: python3 scripts/check_language.py --grade 1 --strict
 
       - name: Garso pilnumas
+        id: audio
+        continue-on-error: true
         run: python3 scripts/check_audio.py
 
       - name: Simuliacijų registras
+        id: sims
+        continue-on-error: true
         run: |
           python3 - <<'PY'
           import re, pathlib, sys
@@ -147,9 +214,61 @@ jobs:
           PY
 
       - name: Nėra išorinių resursų
+        id: external
+        continue-on-error: true
         run: |
           if grep -RIn --include="*.html" --include="*.js" --include="*.css" \
               -E "https?://(cdn|unpkg|jsdelivr|fonts\.googleapis|ajax\.googleapis)" . ; then
             echo "Rastas išorinis CDN resursas — draudžiama."; exit 1
           fi
           echo "Švaru."
+
+      # Vienintelė vieta, kur priimamas darbo nuosprendis. Be šio žingsnio
+      # `continue-on-error` reikštų, kad raudonas vartas praeina tyliai
+      # (LL-37 ta pačia kryptimi), todėl suvestinė yra privaloma, o ne
+      # patogumas: kiekvienas `run:` žingsnis turi `id`, kuris čia minimas, ir
+      # `scripts/probe_vartu_suvestine.py` tai tikrina. Nežinoma ar tuščia
+      # baigtis (`skipped`, nepaleistas žingsnis) laikoma nepraėjusia —
+      # nežinojimas niekada nėra žalia.
+      - name: Vartų suvestinė
+        if: always()
+        run: |
+          vartai=(
+            "Turinio validacija|${{ steps.turinys.outcome }}"
+            "Registrų sankirta|${{ steps.registry.outcome }}"
+            "Maršruto tvarka|${{ steps.path_order.outcome }}"
+            "Klasės rėmas|${{ steps.scope.outcome }}"
+            "Vidaus nuorodos|${{ steps.refs.outcome }}"
+            "Užduočių tapatybė|${{ steps.task_identity.outcome }}"
+            "Zondai (be tinklo)|${{ steps.zondai.outcome }}"
+            "Dokumentų skaičiai|${{ steps.docs_facts.outcome }}"
+            "Programos padengties eilė|${{ steps.backlog.outcome }}"
+            "ffmpeg|${{ steps.ffmpeg.outcome }}"
+            "Agentų sistema|${{ steps.agents.outcome }}"
+            "Iliustracijų standartas|${{ steps.art.outcome }}"
+            "Pamokų registras|${{ steps.lessons.outcome }}"
+            "Užduočių formuluotės|${{ steps.language.outcome }}"
+            "Garso pilnumas|${{ steps.audio.outcome }}"
+            "Simuliacijų registras|${{ steps.sims.outcome }}"
+            "Nėra išorinių resursų|${{ steps.external.outcome }}"
+          )
+          total=0
+          krito=0
+          rc=0
+          for e in "${vartai[@]}"; do
+            pavadinimas="${e%%|*}"
+            baigtis="${e#*|}"
+            total=$((total + 1))
+            if [ "$baigtis" = "success" ]; then
+              echo "✔ $pavadinimas"
+            else
+              echo "✘ $pavadinimas — ${baigtis:-nepaleistas}"
+              krito=$((krito + 1))
+              rc=1
+            fi
+          done
+          echo "Vartai: praėjo $((total - krito)) iš $total."
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Vartai: nepraėjo $krito iš $total. Kiekvienas ✘ aukščiau įvardija vartą; jo žurnalo žingsnis yra to paties pavadinimo."
+          fi
+          exit "$rc"

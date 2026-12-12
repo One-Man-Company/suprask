@@ -7,9 +7,17 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path('/home/zoltanas/workspace/suprask')
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import validate_content as vc  # noqa: E402
+
+# LL-304: šaknis imama iš failo, ne iš autoriaus kompiuterio kelio. Jei vis tiek
+# nepataikyta (repo perkeltas, dalinis išėmimas), sakoma žodžiu — CI žurnale
+# `FileNotFoundError` su svetimu keliu atrodo kaip turinio defektas, ne kaip
+# zondo adresas.
+if not (ROOT / 'content/lt/grade-01/index.json').exists():
+    print(f'PRALEISTA: zondo šaknis {ROOT} neturi content/lt/grade-01/index.json')
+    sys.exit(1)
 
 fails = 0
 runs = 0

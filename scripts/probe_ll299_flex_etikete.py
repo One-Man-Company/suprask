@@ -7,12 +7,26 @@ overflow-wrap:break-word) ir matuoja dar kartą. Skirtumas = regresija.
 
 Tas pats matavimas atliekamas 200 % tekste: ten dėžės privalo skirtis —
 kitaip zondas nemato, kad taisyklė apskritai ką nors daro (LL-40).
+
+CI neturi nei playwright, nei Chrome, tad ten zondas atsako `PRALEISTA` ir
+grąžina 0 — kaip ir kiti 25 naršyklės zondai (`probe_kruva_ir_buriai.py`,
+`probe_baterija_elgsena.py`, …). Anksčiau šis failas importavo playwright
+module lygmenyje, todėl CI žingsnyje „Zondai (be tinklo)“ (`bash -e`,
+`for f in scripts/probe_*.py`) jis krito su `ModuleNotFoundError` ir
+**nutraukdavo visą ciklą**: visi zondai, einantys po jo pavadinimo tvarka,
+nebuvo paleisti nė karto, o CI rodė tik „nepraėjo“ (LL-37 šeima — tyliai
+nukirpta visuma, pranešta kaip visuma).
 """
 import os
 import pathlib
 import sys
 
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    print("PRALEISTA: nėra playwright — elgsenos patikra neatlikta "
+          "(zondas matuoja mygtukų dėžes 360 px ir 200 % tekste; CI to nemato)")
+    sys.exit(0)
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8987/"
 CASES = [

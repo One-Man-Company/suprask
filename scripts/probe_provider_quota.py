@@ -23,9 +23,11 @@ Taisyklės, kurias šis zondas laiko gyvas:
   Z16–Z18 eilės stabdymo taisyklė: du nepavykę IŠ EILĖS stabdo eilę ir tada,
           kai jau yra atliktų darbų (buvusi sąlyga `failed >= 2 and done == 0`
           po pirmos sėkmės nebegalėjo suveikti).
-  Z19–Z20 neigiama kontrolė: sename `HEAD` kode šių žymių nėra, o kvotos
+  Z19–Z20 neigiama kontrolė: sename (prieš #845) kode šių žymių nėra, o kvotos
           atsakymas senuoju keliu lieka `failed` (t. y. zondas matuoja
-          pakeitimą, o ne savo paties prielaidą).
+          pakeitimą, o ne savo paties prielaidą). Bazė UŽŠALDYTA ties
+          `b7b0609d^` — su `HEAD` ji mirdavo iškart, kai pataisa patekdavo į
+          `main`.
 
 Naudojimas:
     python3 scripts/probe_provider_quota.py      # 0 — visi lūkesčiai išsipildė
@@ -172,10 +174,23 @@ expect_false("Z18a kūrėjo eilėje nebeliko sąlygos `blocked >= 2 and done == 
              "blocked >= 2 and done == 0" in kurejas_source)
 
 # --- Z19–Z20: neigiama kontrolė --------------------------------------------
-old = subprocess.run(["git", "show", "HEAD:agents/run.py"], cwd=ROOT,
-                     capture_output=True, text=True).stdout
-expect_false("Z19 sename HEAD kode nėra kvotos žymių", "QUOTA_MARKERS" in old)
-expect_false("Z19a sename kode nėra kvotos nutraukimo", "run_with_quota_watch" in old)
+# Bazė NE `HEAD`, o commit'as PRIEŠ kvotos pataisą (#845, b7b0609d). Anksčiau
+# čia buvo `HEAD:agents/run.py` — kol pataisa nebuvo `main`, tai veikė; kai
+# b7b0609d pateko į `main`, `HEAD` ėmė TURĖTI žymes ir Z19/Z19a tapo raudoni
+# visam laikui. Vartai, kurių negalima atidaryti teisingu veiksmu, moko juos
+# apeiti (LL-159/160), o CI žingsnyje `bash -e` pirmas raudonas zondas
+# nutraukia visą ciklą — likę zondai nepaleidžiami (LL-37). Todėl bazė
+# užšaldyta, o jei sekliame klone jos nėra — tai pasakoma, ne nutylima.
+OLD_BASE = "b7b0609d^"
+old_proc = subprocess.run(["git", "show", f"{OLD_BASE}:agents/run.py"], cwd=ROOT,
+                          capture_output=True, text=True)
+if old_proc.returncode != 0 or not old_proc.stdout.strip():
+    print(f"PASTABA: neigiamos kontrolės bazės {OLD_BASE} nėra (sekli klonas?) — "
+          "Z19/Z19a neatlikti, jie NEĮSKAITYTI į rezultatą")
+else:
+    old = old_proc.stdout
+    expect_false("Z19 sename kode (prieš #845) nėra kvotos žymių", "QUOTA_MARKERS" in old)
+    expect_false("Z19a sename kode (prieš #845) nėra kvotos nutraukimo", "run_with_quota_watch" in old)
 expect_true("Z20 dabartiniame kode žymės yra",
             "QUOTA_MARKERS" in (ROOT / "agents" / "run.py").read_text(encoding="utf-8"))
 

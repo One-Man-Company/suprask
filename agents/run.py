@@ -2227,6 +2227,35 @@ def ensure_clean(role: str) -> str:
 
 
 
+def backlog_changes() -> list[str]:
+    """Failai, kuriuos keičia laukiantys (`origin/main..HEAD`) commit'ai."""
+    out = git("diff", "--name-only", "origin/main..HEAD").stdout
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def backlog_gate(files: list[str]) -> tuple[bool, str]:
+    """Ar laukiantis backlog'as praeitų turinio vartus (prieš `push` į `main`).
+
+    #56655: anksčiau `push_backlog()` tiesiog `push`'indavo — jei kuris nors
+    paleidimas buvo atmestas jau PO to, kai modelis sukomitavo, arba commit'as
+    liko iš nutrūkusio paleidimo, jis vis tiek atsidurdavo `main` ir gyvoje
+    svetainėje be jokio validatoriaus. Tai LL-10/LL-211 šeima: „paskelbta“
+    turi reikšti „praėjo vartus“, o ne „buvo git istorijoje“.
+
+    Vartai paleidžiami TIK tam, ką tikrai išstums šis `push` (failų sąrašas iš
+    `origin/main..HEAD`), ir **nemutuoja** darbo medžio: garso taisymas
+    (`allow_audio_repair=True`) sugeneruotų mp3, kurių niekas nesukomituotų,
+    tad `push` vis tiek iškeliautų be jų. Trūkstamas garsas čia yra kliūtis,
+    ne automatinė taisyklė — apie jį turi spręsti žmogus arba kūrusysis
+    vaidmuo.
+    """
+    ok, report = run_checks(files, allow_audio_repair=False)
+    if ok:
+        return True, report
+    failed = [line for line in report.splitlines() if "KLAIDA" in line or "NEPAVYKO" in line]
+    return False, " | ".join(failed)[:400] or report[:400]
+
+
 def push_backlog() -> str:
     """Išstumia tai, kas jau sucommituota, bet dar nepasiekė `main`.
 
@@ -2237,6 +2266,16 @@ def push_backlog() -> str:
     pending = [c for c in git("rev-list", "origin/main..HEAD").stdout.split() if c]
     if not pending:
         return "backlog'o nėra"
+    # Vartai prieš merge: krentant vartams darbo medis lieka toks, koks buvo,
+    # tad nepavykęs paleidimas nepalieka pusiau sujungtos šakos.
+    files = backlog_changes()
+    passed, report = backlog_gate(files)
+    if not passed:
+        subjects = git("log", "--format=%h %s", "-3", "origin/main..HEAD").stdout.strip()
+        return (f"NEIŠSTUMTA: {len(pending)} commit'ų nepraėjo turinio vartų "
+                f"({len(files)} failų) — {report}. Laukia: "
+                f"{subjects.replace(chr(10), '; ')[:300]}. Sprendžia žmogus arba "
+                f"kūrusysis vaidmuo, o ne publikavimas.")
     merge = git("merge", "--no-edit", "origin/main")
     if merge.returncode != 0:
         conflicts = [c for c in git("diff", "--name-only", "--diff-filter=U").stdout.split() if c]

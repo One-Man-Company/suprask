@@ -37,6 +37,7 @@
         "start": "Šeši vaikai laukia kamuolių. Kamuolių keturi.",
         "guessAsk": "Spėk, kiek vaikų daugiau negu kamuolių.",
         "guessTaken": "Spėjimas įrašytas. Dabar junk poras.",
+        "pairAsk": "Sujunk poras po vieną: vaikas ir kamuolys.",
         "pairFirst": "Pirma spėk, kiek jų daugiau.",
         "pairOne": "Pora sudėta. Žiūrėk, kas lieka be poros.",
         "pairDone": "Skirtumą rodo vaikai be porų. Jų du.",

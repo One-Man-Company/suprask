@@ -317,6 +317,25 @@ const porosIrSkirtumas = {
     const PAIRS = Math.min(KIDS, BALLS);
     const DIFF = KIDS - BALLS;
 
+    /* Komponentas prašo sakinių per `line(...)` — visų jų sąrašas yra čia.
+       Jei modulis vieno neturi, `line()` grąžina "", o `readout` tampa
+       tuščias: vaikas po veiksmo negauna nei teksto, nei balso, ir klaida
+       niekur nepranešama (LL-33, LL-307). Todėl raktai lyginami įkeliant. */
+    const REQUIRED = [
+      "start", "guessAsk", "guessTaken", "pairAsk", "pairFirst", "pairOne",
+      "pairDone", "noMorePairs", "guessBig", "guessSum", "guessDiff",
+      "reverseFirst", "reverseAnswer", "done", "reset", "broken",
+    ];
+    const missing = REQUIRED.filter((k) => !line(k));
+    if (missing.length) {
+      console.error(`poros-ir-skirtumas: trūksta sakinių „${missing.join("“, „")}“`, config);
+      const fallback = "Scena nesuderinta su eilėmis.";
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken") || fallback}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken") || fallback);
+      return null;
+    }
+
     const state = { guess: null, pairs: 0, reversed: false, reported: false };
 
     stage.innerHTML = `

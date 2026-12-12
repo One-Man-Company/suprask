@@ -8,7 +8,8 @@ moko — jam nematoma. Zondas tikrina:
   T1  Pradinė būsena: šeši vaikai ir keturi kamuoliai, porų nėra, didysis
       tekstas prašo spėti.
   T2  „Sujunk porą“ be spėjimo poros neprideda ir paaiškina (LL-04).
-  T3  Spėjimas įrašomas ir lieka matomas po pirmos poros (LL-15).
+  T3  Spėjimas įrašomas ir lieka matomas po pirmos poros (LL-15), o didysis
+      tekstas po spėjimo prašo jungti poras, o ne lieka tuščias (LL-307).
   T4  Poros susidaro PO VIENĄ: po pirmo paspaudimo 1, po antro 2.
   T5  Rėmeliai „be poros“ rodomi TIK po to, kai visos poros sudėtos — anksčiau
       jie klaidintų (LL-17 šeima: būsena, kuri parodo ne tai, kas jau įvyko).
@@ -163,11 +164,18 @@ def main() -> int:
             page.locator(".ps-guess[data-v='big']").click()
             page.wait_for_timeout(150)
             guess_after = note.inner_text().strip()
+            readout_after_guess = readout.inner_text().strip()
             page.locator("#ps-pair").click()
             page.wait_for_timeout(150)
             check("T3 spėjimas įrašytas ir lieka matomas po pirmos poros",
                   "įrašytas" in guess_after and links() == 1,
                   f"„{guess_after}“ · poros {links()}")
+            # T3b — didysis tekstas po spėjimo neturi būti tuščias: tai vienintelis
+            # atsakymas į vaiko veiksmą (LL-307: trūkstamas `sentences` raktas
+            # paverčia `aria-live` sritį tylia tuštuma).
+            check("T3b po spėjimo didysis tekstas prašo jungti poras, o ne tuščias",
+                  len(readout_after_guess) > 0 and "por" in readout_after_guess.lower(),
+                  f"„{readout_after_guess}“")
 
             # T4 — poros po vieną
             page.locator("#ps-pair").click()

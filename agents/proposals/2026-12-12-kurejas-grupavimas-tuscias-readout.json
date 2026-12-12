@@ -1,0 +1,17 @@
+{
+  "role": "kurejas",
+  "run_id": 861,
+  "created": "2026-12-12T21:22:38+02:00",
+  "type": "kritika",
+  "title": "36-grupavimas-pagal-pozymi: po spėjimo readout lieka tuščias — komponentas prašo `sentences.guessYes`, o turinyje jis yra `labels.guessYes`",
+  "body": "`check_view.py --walk` rado, kad modulyje `36-grupavimas-pagal-pozymi` po pirmo paspaudimo („Bus kartu“) ekrano skaitytuvo eilutė (`sim-readout`) tampa tuščia, o po „Bus atskirai“ — irgi. Komponentas `kruva-ir-buriai` (`assets/js/sims/geometrija.js:1350`) spėjimo patvirtinimą ima per `line(\"guessYes\")` / `line(\"guessNo\")`, t. y. iš `config.sentences`, o modulio JSON tuos pačius užrašus turi tik `labels` skyriuje („Bus kartu“, „Bus atskirai“). `line()` neradęs rakto grąžina `\"\"` ir nieko nesako: vaikas, paspaudęs mygtuką, negauna nei teksto, nei balso — nors tai yra vienintelis atsakymas į jo veiksmą. Skirtingai nuo `pasaulis.js` komponentų, šis neturi sutarties vartų, todėl trūkstamas raktas nepranešamas, o tyliai paslepiamas (LL-33, LL-11 šeima). Siūloma: (1) į `content/lt/grade-01/matematika/36-grupavimas-pagal-pozymi.json` įrašyti `sentences.guessYes` ir `sentences.guessNo` (arba komponente skaityti iš `labels`, jei tai tik mygtuko užrašas) ir sugeneruoti garsą; (2) komponente įrašyti sutarties patikrą, kuri, trūkstant rakto, sako žodžiu ir rašo `console.error`, o ne piešia tuščią eilutę.",
+  "target": "content/lt/grade-01/matematika/36-grupavimas-pagal-pozymi.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    ".venv/bin/python scripts/check_view.py --base http://127.0.0.1:8911/ --module 36-grupavimas-pagal-pozymi --viewports phone --walk 8 → „✗ @390px po „Bus kartu“: readout tapo tuščias; ✗ po „Bus atskirai“: readout tapo tuščias“",
+    "Runtime matavimas (Playwright, 390 px): prieš paspaudimą `div.sim-readout` = „Viena krūva. Pažymėti du trikampiai.“, po „Bus kartu“ = „“ (tuščia), po to pasirinkus „Forma“ vėl = „Tu spėjai, kad jie bus kartu. Pagal formą: …“",
+    "content/lt/grade-01/matematika/36-grupavimas-pagal-pozymi.json → `sentences` raktų sąraše `guessYes`/`guessNo` nėra; jie yra `labels` skyriuje",
+    "assets/js/sims/geometrija.js:1337 — `const text = line(kind === \"yes\" ? \"guessYes\" : \"guessNo\"); api.readout(text);`"
+  ]
+}

@@ -258,6 +258,24 @@ const AG_WEAK_MAX = 3;                            // tiek dienų be augimo iki n
 const AG_GERM_MIN = 0.15;                         // mažiau drėgmės — sėkla nepabunda
 const AG_ETIOLE = 0.34;                           // kiek per tamsią dieną daigas išsitempia
 
+/* Sniego juosta: `art.snow(x, y, n)` barsto snaiges nuo `y` žemyn iki
+   `y + 79`, o didžiausias spindulys yra 3,2. Todėl viršutinis juostos
+   taškas turi būti ne žemiau kaip 214: 214 + 79 + 3,2 = 296,2 ≤ 300 ir
+   snaigė nebesiduria su scenos apačia. Anksčiau buvo 246 — snaigės
+   krisdavo iki y = 325, t. y. po žeme ir pro rėmą (nukirpta 24,5 px,
+   LL-207). Sniegas lieka ore ir ant žemės viršaus, nes žemė prasideda
+   248, o modelis po ja nieko nepiešia. */
+const AG_SNOW_TOP = 214;
+
+/* Saulės vieta. `art.sun` piešia švytėjimą 2,6·r, o r = 13 + 1,6·šviesa
+   (iki 21) — švytėjimas siekia 54,6 vieneto. Sena vieta (312, 44) su
+   didžiausiu r davė dešinį kraštą 366,6 ir viršų -10,6: matuota 9,7 px
+   nukirpimo, kai šviesa didžiausia (LL-124, LL-207). (300, 58) palieka
+   5,4 vieneto iki dešinio krašto ir 3,4 iki viršaus, o saulė nejuda
+   keičiant šviesą — kinta tik jos dydis, kaip ir modelio teiginys. */
+const AG_SUN_X = 300;
+const AG_SUN_Y = 58;
+
 /* Dygimui šviesa NEREIKALINGA: sėklai užtenka vandens ir šilumos — taip
    sako ir modulio pirmas žingsnis, ir jo siūlomas bandymas su stalčiumi.
    Todėl `germ` skaičiuojamas be šviesos, o `gf` (augimas su lapais) — su ja.
@@ -440,7 +458,7 @@ const augaloGyvenimas = {
       svg.innerHTML = `
         ${art.defs("ag")}
         <rect x="0" y="0" width="360" height="300" rx="18" fill="url(#ag-sky)"/>
-        ${light > 0 ? art.sun(312, 44, sunR, "ag", light / 5) : ""}
+        ${light > 0 ? art.sun(AG_SUN_X, AG_SUN_Y, sunR, "ag", light / 5) : ""}
         ${light >= 2 ? art.cloud(64, 54, 1) + art.cloud(150, 32, 0.72, 0.85) : ""}
         ${art.hills(360, 232)}
         ${art.soil(0, 248, 360, 52, "ag")}
@@ -457,7 +475,7 @@ const augaloGyvenimas = {
         ${art.grass(26, 250, 1.1, cold ? "#a9c6cf" : "#5aa552")}
         ${art.grass(118, 251, 0.9, cold ? "#a9c6cf" : "#5aa552")}
         ${art.grass(304, 250, 1, cold ? "#a9c6cf" : "#5aa552")}
-        ${cold ? art.snow(0, 246, 12) : ""}
+        ${cold ? art.snow(0, AG_SNOW_TOP, 12) : ""}
         ${dark ? `<rect x="0" y="0" width="360" height="300" rx="18" fill="#16233d" opacity=".2"/>` : ""}
       `;
 
@@ -4240,7 +4258,16 @@ const traumosPriezastis = {
           ${art.block(164, 238, 14, "#b85f2f", "", "#8f4a21")}${caption(c.short)}`;
       }
       if (c.key === "tamsu") {
-        return `${art.block(136, 236, 80, 16, "#3c4350", "", "#22262e")}${caption(c.short)}`;
+        /* Tamsa — tamsus grindų plotas KLIŪTIES ZONOJE, o ne aklinai tamsus
+           kvadratas. `art.block(x, y, s, color, …)` piešia kvadratinį žetoną
+           su vienu dydžiu `s`, todėl ankstesnis kvietinys
+           `art.block(136, 236, 80, 16, "#3c4350", "", "#22262e")` iš tikrųjų
+           reiškė 80×80 žetoną, kurio spalva — „16“: jis siekė y = 316 ir
+           buvo nukerpamas 16 px (LL-207), o spalva buvo neteisinga, tad
+           vietoj tamsos kampo matėsi juodas kvadratas per pusę scenos.
+           Dėmė lieka 136–216 × 236–252 — būtent toje zonoje, kur kelyje
+           yra tamsa, ir ties grindų viršumi (TP_FLOOR = 252). */
+        return `${art.spot(136, 236, 80, 16, "#333b47", "kampuota")}${caption(c.short)}`;
       }
       return caption(c.short);   // „nieko“ — kelyje tikrai nieko nėra
     }
@@ -4617,7 +4644,12 @@ const traumosApsauga = {
     /* Padai piešiami figūrėlės koordinatėse, todėl pasisuka kartu su kūnu.
        Skirtumas tarp „ant kelio“ ir „ant blauzdos“ yra keli pikseliai — tai
        ir yra modelio teiginys, todėl abi vietos turi girdrą atstumą
-       (kelias -6, blauzda -2), o ne vienas taškas. */
+       (kelias -6,4, blauzda -2,6), o ne vienas taškas.
+       SVARBU: koordinatės čia figūrėlės, todėl grupė turi gauti TĄ PAČIĄ
+       transformaciją kaip `art.kid` (`translate(TA_X TA_FLOOR) scale(TA_S)`).
+       Be jos padai atsiduria SVG kampe (x ≈ 0, y ≈ -8) — matuota 8,3 px
+       nukirpimo ir, svarbiau, ant kelio nieko nesimato, nors tekstas sako
+       „Apsauga vietoje“ (LL-24, LL-207). */
     function gearMarkup(g) {
       if (!g) return "";
       const y = TA_PADS[g.place];
@@ -4691,7 +4723,7 @@ const traumosApsauga = {
         ${floorPadsMarkup(g)}
         <g transform="rotate(${state.angle.toFixed(2)} ${TA_X} ${TA_FLOOR})">
           ${art.kid(TA_X, TA_FLOOR, TA_S)}
-          ${gearMarkup(g)}
+          <g transform="translate(${TA_X} ${TA_FLOOR}) scale(${TA_S})">${gearMarkup(g)}</g>
         </g>
         ${state.fallen ? starMarkup(p, covered) : ""}
         ${state.fallen ? `<text x="${(p.x + 12).toFixed(1)}" y="${(TA_FLOOR - 4).toFixed(1)}"

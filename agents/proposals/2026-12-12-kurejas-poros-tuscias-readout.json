@@ -1,0 +1,17 @@
+{
+  "role": "kurejas",
+  "run_id": 861,
+  "created": "2026-12-12T21:24:10+02:00",
+  "type": "kritika",
+  "title": "42-kiek-vienu-daugiau: po skaičiaus paspaudimo readout tuščias — komponentas prašo `sentences.pairAsk`, kurio turinyje nėra",
+  "body": "`check_view.py --walk` rado, kad modulyje `42-kiek-vienu-daugiau` po bet kurio spėjimo mygtuko („6“, „10“, „2“) `sim-readout` tampa tuščias. Priežastis tiksli: `readoutLine()` (`assets/js/sims/uzdavinys.js:438`) grąžina `line(\"pairAsk\")`, kai spėjimas jau įrašytas, o poros dar nesudėtos — bet modulio `sentences` skyriuje rakto `pairAsk` nėra (yra `guessAsk`, `guessTaken`, `pairFirst`, `pairOne`, `pairDone`). `line()` neradęs rakto grąžina `\"\"`, todėl po pirmo veiksmo vaikas negauna nei teksto, nei balso, nors toliau viskas veikia: tai tyli būsena, o ne užrakintas valdiklis. Komponentas neturi sutarties vartų, todėl trūkstamas raktas nepranešamas (LL-33, LL-11). Siūloma: (1) į `content/lt/grade-01/matematika/42-kiek-vienu-daugiau.json` įrašyti `sentences.pairAsk` (sakinys, kuris kviečia jungti poras, pvz. „Spėjimas įrašytas. Dabar junk poras.“ — bet ne dubliuojant `guessTaken`, nes jis sakomas pastaboje) ir sugeneruoti garsą; (2) komponente įrašyti raktų patikrą, kuri trūkstant sakinio sako žodžiu ir rašo `console.error`; (3) vartams pridėti palyginimą „komponento prašomi `sentences` raktai ↔ modulio JSON“ — tai rastų ir `36-grupavimas-pagal-pozymi` atvejį.",
+  "target": "content/lt/grade-01/matematika/42-kiek-vienu-daugiau.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    ".venv/bin/python scripts/check_view.py --base http://127.0.0.1:8911/ --module 42-kiek-vienu-daugiau --viewports phone --walk 8 → „✗ @390px po „6“: readout tapo tuščias; ✗ po „10“: readout tapo tuščias“",
+    "assets/js/sims/uzdavinys.js:438 — `if (!finished()) return line(\"pairAsk\");`",
+    "content/lt/grade-01/matematika/42-kiek-vienu-daugiau.json → `sentences` raktai: start, guessAsk, guessTaken, pairFirst, pairOne, pairDone, noMorePairs, guessBig, guessSum, guessDiff, reverseFirst, reverseAnswer, done, reset, broken — `pairAsk` nėra",
+    "Tas pats defektas kitoje vietoje: agents/proposals/2026-12-12-kurejas-grupavimas-tuscias-readout.json (36-grupavimas-pagal-pozymi, `sentences.guessYes`)"
+  ]
+}

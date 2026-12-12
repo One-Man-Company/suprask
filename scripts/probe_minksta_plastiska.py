@@ -257,7 +257,10 @@ def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        return skip("nėra playwright (pip install playwright)")
+        # Tos pačios priežasties tekstas tas pats kaip kitų zondų: `pip install
+        # playwright` yra komanda, o ne būsena, ir CI žurnale ji atrodo kaip
+        # instrukcija žmogui, kurio ten nėra (#95260).
+        return skip("nėra playwright — elgsenos patikra neatlikta")
 
     chrome = os.environ.get("CHROME_BIN") or str(pathlib.Path.home() / ".local/bin/google-chrome")
     if not pathlib.Path(chrome).exists():

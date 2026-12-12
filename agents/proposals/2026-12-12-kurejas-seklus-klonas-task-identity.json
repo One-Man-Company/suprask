@@ -1,0 +1,16 @@
+{
+  "role": "kurejas",
+  "run_id": 866,
+  "created": "2026-12-12T23:35:00+02:00",
+  "type": "struktura",
+  "title": "CI seklus klonas palieka `probe_task_identity` D1 nematuotą — vienintelis likęs PRALEISTA po naršyklės žingsnio",
+  "body": "Įgyvendinus #95260 CI turi antrą zondų žingsnį „Zondai (naršyklė)“, kuris išmatuoja visą naršyklės sluoksnį (38/38 klone, su CHROME_BIN). Lieka viena nematuota vieta, ir ji ne apie naršyklę: `actions/checkout@v4` be `fetch-depth` atsisiunčia vieną commit'ą, todėl `probe_task_identity.py` D1 negali patikrinti istorinės revizijos `e2d18f5` ir sąmoningai atsako `PRALEISTA … sekli git kopija (fetch-depth 1)`. Matuota: seklus klonas → D1 praleistas, `14/14 (+1 praleista)`; pilnas klonas (`git clone`, 211 MB `.git`) → `15/15`, rc 0. Siūloma pridėti `fetch-depth: 0` prie checkout ir taip uždaryti paskutinę `NEMATUOTA` eilutę, arba, jei 211 MB per brangu, sąmoningai priimti, kad šis vienas zondas CI nematuojamas — bet tada tai turi būti parašyta workflow komentare, o ne likti atsitiktinumu.",
+  "target": ".github/workflows/validate.yml",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "švariame klone (`git clone --depth 1`, 2026-12-12): `python3 scripts/probe_task_identity.py` → `PRALEISTA D1 … sekli git kopija (fetch-depth 1) — revizijos e2d18f5 nėra`, `14/14 (+1 praleista)`, rc 0",
+    "pilname klone (`git clone`, `.git` 211 MB): tas pats zondas → `15/15`, rc 0",
+    "`.github/workflows/validate.yml` → `- uses: actions/checkout@v4` be `with: fetch-depth`"
+  ]
+}

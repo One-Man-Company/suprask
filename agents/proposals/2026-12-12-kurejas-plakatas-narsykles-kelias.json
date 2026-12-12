@@ -1,0 +1,15 @@
+{
+  "role": "kurejas",
+  "run_id": 866,
+  "created": "2026-12-12T23:40:00+02:00",
+  "type": "kritika",
+  "title": "Trys naršyklės zondai krenta, o ne pasako PRALEISTA, kai naršyklės kelio nėra",
+  "body": "Trys zondai ima `CHROME_BIN` arba `~/.local/bin/google-chrome` ir perduoda kelią `executable_path` net nepatikrinę, ar jis egzistuoja: `probe_ll299_flex_etikete.py`, `probe_svarstykles_elgsena.py`, `probe_plakatas_uzduotys_ekranas.py`. Matuota: kai to kelio nėra (`HOME` be `~/.local/bin/google-chrome`, playwright įdiegtas), tie patys 35 zondai, kurie importuoja playwright, duoda 28 × `PRALEISTA: nėra naršyklės …` ir 4 praėjo, o šie trys meta tą pačią `playwright._impl._errors.Error: BrowserType.launch: Failed to launch chromium because executable doesn't exist at …/.local/bin/google-chrome` ir rc 1. CI tai atrodo kaip naršyklės gedimas, o ne nematuota būsena (LL-303 taisyklė 1) — ir būtent taip jie krito, kai playwright buvo įdiegtas be `CHROME_BIN`. Siūloma kiekviename jų prieš `launch` patikrinti `pathlib.Path(chrome).exists()` ir grąžinti `skip(f\"nėra naršyklės {chrome} (nustatyk CHROME_BIN)\")`, kaip daro kiti 32 zondai; `probe_ll299_flex_etikete.py` kelią ima tiesiai `launch()` kvietinyje, todėl ten patikra daroma prieš `sync_playwright()` bloką.",
+  "target": "scripts/probe_plakatas_uzduotys_ekranas.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "švariame klone (`HOME` be `~/.local/bin/google-chrome`, playwright įdiegtas): `probe_ll299_flex_etikete.py`, `probe_svarstykles_elgsena.py`, `probe_plakatas_uzduotys_ekranas.py` → trys vienodos `BrowserType.launch: … executable doesn't exist at …/.local/bin/google-chrome`, rc 1",
+    "`scripts/probe_plakatas_uzduotys_ekranas.py:71-74` ir `scripts/probe_svarstykles_elgsena.py:34` ima kelią be `exists()`; `scripts/probe_ll299_flex_etikete.py:64-65` perduoda jį tiesiai `launch(executable_path=…)`; `scripts/probe_blizgi_medziaga.py:265` tą patikrą turi — ir nekrito"
+  ]
+}

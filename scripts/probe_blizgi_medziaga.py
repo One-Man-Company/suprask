@@ -258,7 +258,10 @@ def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        return skip("nėra playwright (paleisk su .venv/bin/python)")
+        # CI neturi playwright — tai ne defektas, o neišmatuota būsena. Kelias
+        # `.venv/bin/python` egzistuoja tik autoriaus mašinoje, todėl
+        # pranešimas jo nepasiūlo (#95260); komanda lieka docstringe.
+        return skip("nėra playwright — elgsenos patikra neatlikta")
 
     chrome = os.environ.get("CHROME_BIN") or str(pathlib.Path.home() / ".local/bin/google-chrome")
     if not pathlib.Path(chrome).exists():

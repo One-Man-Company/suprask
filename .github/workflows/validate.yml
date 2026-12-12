@@ -137,9 +137,12 @@ jobs:
       # žalia“. Klasifikacija yra ŽODIS eilutės pradžioje, ne rc ir ne
       # požymis kur nors tekste: sakinys „žr. PRALEISTA eilutes“ yra
       # pranešimas apie praleidimą, o ne praleidimas, ir jį skaičiuoti
-      # reikštų vėl meluoti skaičiumi (LL-37, LL-21). Praleidimas rc nekeičia:
-      # LL-303 taisyklė 1 lieka, o sprendimas, ar CI turi turėti playwright,
-      # priimamas matant skaičių, ne spėjant.
+      # reikšti vėl meluoti skaičiumi (LL-37, LL-21). Praleidimas rc nekeičia:
+      # LL-303 taisyklė 1 lieka. Sprendimas, ar CI turi turėti playwright,
+      # priimtas matant skaičių (#95260): naršyklės zondai matuojami atskirai,
+      # žingsnyje „Zondai (naršyklė)“, o čia jie lieka nematuoti sąmoningai —
+      # šis žingsnis yra be tinklo ir be įrankių, kuriuos turi turėti tik
+      # naršyklės žingsnis.
       - name: Zondai (be tinklo)
         id: zondai
         continue-on-error: true
@@ -179,7 +182,7 @@ jobs:
               | sed '/^$/d' | sort | uniq -c | sort -rn \
               | sed 's/^ *\([0-9][0-9]*\) /\1 × /' | paste -sd'|' - \
               | sed 's/|/, /g')
-            echo "::notice::Zondai: $praleista iš $total nematuoti — zondas atsakė PRALEISTA ir grąžino 0, todėl šiame paleidime jis nieko nepatikrino (priežastys: $priezasciu_suvestine). „Praėjo“ reiškia išmatuota ir žalia; ar CI turi turėti šį įrankį — atskiras sprendimas, o ne tyliai praleistas žingsnis."
+            echo "::notice::Zondai: $praleista iš $total nematuoti — zondas atsakė PRALEISTA ir grąžino 0, todėl šiame paleidime jis nieko nepatikrino (priežastys: $priezasciu_suvestine). „Praėjo“ reiškia išmatuota ir žalia. Naršyklės zondus matuoja atskiras žingsnis „Zondai (naršyklė)“; kas nematuota ir ten, įvardyta to žingsnio notice eilutėje."
           fi
           if [ "$krito" -ne 0 ]; then
             echo "::error::Zondai: krito $krito iš $total —$kritusieji"
@@ -206,6 +209,111 @@ jobs:
         id: ffmpeg
         continue-on-error: true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      # Naršyklės zondai. #94967 padarė matomą skaičių (35 iš 84 nematuoti), bet
+      # matomumas be sprendimo paliko tą pačią spragą: matomumo, scenos rėmo ir
+      # `--walk` būsenų sluoksnis CI nebuvo tikrinamas nė karto, o žalias darbas
+      # reiškė „nė vienas nepakrito“, ne „viskas išmatuota“. Sprendimas priimtas
+      # IŠMATAVUS švariame klone (be `.venv`, be autoriaus `~/.local/bin/google-chrome`,
+      # sekli `git` kopija kaip CI), o ne spėjus:
+      #   · `pip install playwright` + `playwright install chromium` + statinis
+      #     serveris 8987 + `CHROME_BIN` į tą patį chromium → visi 35 zondai,
+      #     kurie importuoja playwright (tie patys 35, kurie be jo atsako
+      #     `PRALEISTA`), praėjo: 35/35, 0 krito, 0 nematuota. Visame 84 zondų
+      #     rinkinyje liko viena nematuota vieta, ir ji ne apie naršyklę:
+      #     `probe_task_identity` D1, kuriam reikia pilnos `git` istorijos
+      #     (matuota 2026-12-12: seklus klonas → 83 praėjo, 1 praleistas);
+      #   · be `CHROME_BIN` tie patys zondai CI kalbėtų „nėra naršyklės“, o
+      #     `probe_plakatas_uzduotys_ekranas.py` net krinta (LL-304: autoriaus
+      #     kelias `~/.local/bin/google-chrome`);
+      #   · du zondai, kuriems reikia `--base` (`probe_garso_vieta`,
+      #     `probe_kalbos_srautas`), pirmiau tikrina `--base`, o playwright —
+      #     paskui, tad vien statinis serveris be naršyklės jų NEIŠMATUOJA
+      #     (matuota: `--base` be playwright → `PRALEISTA`). Todėl jie čia pat,
+      #     tame pačiame žingsnyje, o ne atskirai.
+      # Skaičiuojama taip pat kaip „Zondai (be tinklo)“: praėjo / praleista /
+      # krito, o praleidimas nėra žalia (LL-310). Instaliacijos ar serverio
+      # gedimas yra RAUDONAS, o ne tyliai praleistas: be jų šis žingsnis
+      # neišmatuotų nieko, o tyli žalia būtų ta pati klaida atvirkščiai (LL-37).
+      - name: Zondai (naršyklė)
+        id: narsykle
+        continue-on-error: true
+        run: |
+          python3 -m pip install --disable-pip-version-check -q playwright
+          python3 -m playwright install --with-deps chromium
+          # Zondai naršyklės ieško per `CHROME_BIN`; nurodom būtent tą, kurią
+          # ką tik įdiegė playwright, kad matavimas nepriklausytų nuo mašinos.
+          CHROME_BIN=$(python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )
+          export CHROME_BIN
+          python3 -m http.server 8987 --bind 127.0.0.1 >/dev/null 2>&1 &
+          serveris=$!
+          trap 'kill "$serveris" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do
+            curl -fsS -o /dev/null http://127.0.0.1:8987/index.html && break
+            sleep 0.2
+          done
+          if ! curl -fsS -o /dev/null http://127.0.0.1:8987/index.html; then
+            echo "::error::Naršyklės zondai: statinis serveris 8987 nepakilo — šiame žingsnyje nieko neišmatuota."
+            exit 1
+          fi
+          # Sąrašas imamas iš failų, o ne rašomas ranka: naujas naršyklės zondas
+          # įsijungia be workflow pakeitimo. Tuščias sąrašas yra RAUDONAS —
+          # tuščias ciklas, kuris „praeina“, yra LL-37. `|| true` būtinas:
+          # be jo `grep` be atitikmenų grąžina 1, o `bash -e` nutraukia
+          # žingsnį TYLIAI — prieš patikrą, kuri turėjo pasakyti, kad sąrašas
+          # tuščias (matuota: be `|| true` žurnalas baigdavosi ties `zondai=`).
+          zondai=$(grep -l 'from playwright' scripts/probe_*.py || true)
+          if [ -z "$zondai" ]; then
+            echo "::error::Naršyklės zondai: nė vienas scripts/probe_*.py neimportuoja playwright — sąrašas tuščias, nieko neišmatuota."
+            exit 1
+          fi
+          total=0
+          krito=0
+          praleista=0
+          kritusieji=""
+          priezastys=""
+          isvestis=$(mktemp)
+          for f in $zondai; do
+            total=$((total + 1))
+            echo "── $f"
+            paleidimas=(python3 "$f")
+            if grep -q 'add_argument("--base"' "$f"; then
+              paleidimas+=(--base "http://127.0.0.1:8987/")
+            fi
+            if ! "${paleidimas[@]}" >"$isvestis" 2>&1; then
+              baigtis=1
+            else
+              baigtis=0
+            fi
+            cat "$isvestis"
+            if [ "$baigtis" -ne 0 ]; then
+              krito=$((krito + 1))
+              kritusieji="$kritusieji $f"
+              echo "KRITO: $f"
+            elif grep -q '^PRALEISTA' "$isvestis"; then
+              praleista=$((praleista + 1))
+              echo "NEMATUOTA: $f (PRALEISTA)"
+              priezastys="$priezastys$(sed -n '/^PRALEISTA/ { s/^PRALEISTA: //; s/[[:space:]]*—.*$//; p; q; }' "$isvestis")"$'\n'
+            fi
+          done
+          rm -f "$isvestis"
+          echo "Naršyklės zondai: praėjo $((total - krito - praleista)), praleista $praleista, krito $krito iš $total."
+          if [ "$praleista" -ne 0 ]; then
+            priezasciu_suvestine=$(printf '%s\n' "$priezastys" \
+              | sed '/^$/d' | sort | uniq -c | sort -rn \
+              | sed 's/^ *\([0-9][0-9]*\) /\1 × /' | paste -sd'|' - \
+              | sed 's/|/, /g')
+            echo "::notice::Naršyklės zondai: $praleista iš $total nematuoti net ir su įdiegta naršykle (priežastys: $priezasciu_suvestine). Naršyklė atsakė, o zondas vis tiek nieko nepatikrino — priežastis reikia taisyti, o ne priprasti."
+          fi
+          if [ "$krito" -ne 0 ]; then
+            echo "::error::Naršyklės zondai: krito $krito iš $total —$kritusieji"
+            exit 1
+          fi
 
       - name: Agentų sistema
         id: agents
@@ -282,6 +390,7 @@ jobs:
             "Dokumentų skaičiai|${{ steps.docs_facts.outcome }}"
             "Programos padengties eilė|${{ steps.backlog.outcome }}"
             "ffmpeg|${{ steps.ffmpeg.outcome }}"
+            "Zondai (naršyklė)|${{ steps.narsykle.outcome }}"
             "Agentų sistema|${{ steps.agents.outcome }}"
             "Iliustracijų standartas|${{ steps.art.outcome }}"
             "Pamokų registras|${{ steps.lessons.outcome }}"

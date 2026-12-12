@@ -1,0 +1,15 @@
+{
+  "role": "kurejas",
+  "run_id": 866,
+  "created": "2026-12-12T23:38:00+02:00",
+  "type": "struktura",
+  "title": "Naujo CI žingsnio „Zondai (naršyklė)“ neišmatuoja nė vienas zondas — tik `id` ir suvestinė",
+  "body": "Naujas žingsnis `.github/workflows/validate.yml` turi ~50 eilučių bash su trimis savo taisyklėmis: (1) tuščias `grep -l 'from playwright'` sąrašas yra raudonas, o ne tyliai praėjęs ciklas; (2) nepakilęs statinis serveris yra raudonas, o ne 38 × `PRALEISTA`; (3) `praėjo + praleista + krito == iš viso`, o `PRALEISTA` nėra žalia. Šiandien `scripts/probe_vartu_suvestine.py` šį žingsnį mato tik per S1/S2 (`id` ir įrašas suvestinėje), t. y. visas tris taisykles galima išimti ir CI liks žalias (LL-36: įrodymas, kurio niekas nepaleidžia). Siūloma: išimti žingsnio tekstą per `parse_steps`/`run_body` ir su padirbtais `python3` (fake PATH) patikrinti bent tris scenarijus — tuščias sąrašas → rc 1 su `::error::`, serverio nebuvimas → rc 1, zondui atsakius `PRALEISTA` → rc 0 + `NEMATUOTA` + viena `::notice::`, o kirtus → rc 1 ir suma lygi iš viso.",
+  "target": "scripts/probe_vartu_suvestine.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "`.github/workflows/validate.yml` „Zondai (naršyklė)“: `zondai=$(grep -l 'from playwright' scripts/probe_*.py)`, `if [ -z \"$zondai\" ] … exit 1`, serverio patikra su `curl`, trys baigtys ir `::notice::`",
+    "`python3 scripts/probe_vartu_suvestine.py` → `73 / 73 · 0 problemų`, o S1/S2 tikrina `id`, `continue-on-error` ir įrašą suvestinėje — žingsnio teksto elgsena netikrinama"
+  ]
+}

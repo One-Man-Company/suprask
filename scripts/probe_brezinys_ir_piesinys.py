@@ -247,7 +247,10 @@ def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        return skip("nėra playwright (paleisk su .venv/bin/python)")
+        # CI neturi playwright — tai ne defektas, o neišmatuota būsena.
+        # `.venv/bin/python` yra autoriaus mašinos kelias, todėl pranešimas
+        # jo nepasiūlo (#95260); komanda lieka docstringe.
+        return skip("nėra playwright — elgsenos patikra neatlikta")
 
     try:
         with urllib.request.urlopen(args.base, timeout=3) as resp:

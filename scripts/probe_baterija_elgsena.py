@@ -170,9 +170,9 @@ def main() -> int:
     except ImportError:
         # CI neturi playwright ir neturi serverio — tai NE defektas, o
         # neišmatuota būsena. Pasakoma žodžiu, o ne išimtimi, kad visas
-        # `probe_*.py` ciklas nelūžtų (LL-37).
-        return skip("nėra playwright (paleisk su .venv/bin/python "
-                    "arba įdiek: .venv/bin/python -m pip install playwright)")
+        # `probe_*.py` ciklas nelūžtų (LL-37). `.venv/bin/python` yra
+        # autoriaus mašinos kelias, todėl pranešimas jo nepasiūlo (#95260).
+        return skip("nėra playwright — elgsenos patikra neatlikta")
 
     try:
         with urllib.request.urlopen(args.base, timeout=3) as resp:

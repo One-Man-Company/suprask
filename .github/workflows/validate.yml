@@ -17,7 +17,27 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
+      # Pilna git istorija, o ne vienas commit'as. Tai ne patogumas: du zondai
+      # lygina DABARTĮ su ISTORINE revizija, todėl seklus klonas jų neišmatuoja,
+      # o pasakyti „PRALEISTA“ yra sąžininga, bet vis tiek nematuota (LL-310):
+      #   · `probe_task_identity.py` D1 — `git show e2d18f5:<modulis>`;
+      #   · `probe_provider_quota.py` neigiama kontrolė — `git show <bazė>^:…`
+      #     (seklioje kopijoje Z19/Z19a neįskaitomi: 27/29 ir `PASTABA`, pilname
+      #     klone 29/29).
+      # Matuota 2026-12-13 švariame klone (tas pats repo, tas pats HEAD):
+      #   · `--depth 1` → `.git` 187 MB, `probe_task_identity` 14/14
+      #     (+1 praleista), D1 `PRALEISTA … revizijos e2d18f5 nėra`;
+      #   · pilnas `git clone` → `.git` 215 MB, `probe_task_identity` 15/15,
+      #     D1 `OK … kind=changed, moved=2`; tame pačiame zondų rinkinyje
+      #     nematuotų 36 → 35, krito 0, ir vienintelis pokytis — D1.
+      # Kaina — 28 MB daugiau už seklų kloną ir ~1 s daugiau, t. y. mažiau negu
+      # vienas `playwright install chromium` žingsnis žemiau. Todėl sutartis
+      # tokia: jei `fetch-depth` kada nors grįš į `1`, D1 vėl taps `PRALEISTA`,
+      # o tai liktų tik `::notice::` eilutė (ne raudonas vartas) — todėl tą
+      # sąlygą saugo `scripts/probe_ci_pilna_istorija.py`.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -215,14 +235,18 @@ jobs:
       # `--walk` būsenų sluoksnis CI nebuvo tikrinamas nė karto, o žalias darbas
       # reiškė „nė vienas nepakrito“, ne „viskas išmatuota“. Sprendimas priimtas
       # IŠMATAVUS švariame klone (be `.venv`, be autoriaus `~/.local/bin/google-chrome`,
-      # sekli `git` kopija kaip CI), o ne spėjus:
+      # to meto sekli `git` kopija kaip CI), o ne spėjus:
       #   · `pip install playwright` + `playwright install chromium` + statinis
       #     serveris 8987 + `CHROME_BIN` į tą patį chromium → visi 35 zondai,
       #     kurie importuoja playwright (tie patys 35, kurie be jo atsako
-      #     `PRALEISTA`), praėjo: 35/35, 0 krito, 0 nematuota. Visame 84 zondų
+      #     `PRALEISTA`), praėjo: 35/35, 0 krito, 0 nematuota. Tuo metu visame
       #     rinkinyje liko viena nematuota vieta, ir ji ne apie naršyklę:
       #     `probe_task_identity` D1, kuriam reikia pilnos `git` istorijos
-      #     (matuota 2026-12-12: seklus klonas → 83 praėjo, 1 praleistas);
+      #     (matuota 2026-12-12: seklus klonas → 1 praleistas, pilnas → 0).
+      #     Nuo #868 tas klonas yra pilnas (`fetch-depth: 0` ties checkout
+      #     viršuje), todėl žingsnyje „Zondai (be tinklo)“ lieka vienintelė
+      #     praleidimų priežastis — „nėra playwright“, o būtent ją šis žingsnis
+      #     ir pašalina: 35 iš 35 išmatuoti, 0 nematuota;
       #   · be `CHROME_BIN` tie patys zondai CI kalbėtų „nėra naršyklės“, o
       #     `probe_plakatas_uzduotys_ekranas.py` net krinta (LL-304: autoriaus
       #     kelias `~/.local/bin/google-chrome`);

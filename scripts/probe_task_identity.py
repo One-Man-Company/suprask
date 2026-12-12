@@ -25,18 +25,24 @@ Zondas stato **tikrą laikiną repo** (ne mock) ir per tikrą `report()` /
   B3  `accept()` be `--apply` disko nekeičia;
   C1  variantų perstatymas (`rebalance_answers.py`) → nekerta;
   D1  istorinis defektas realus: tikras modulis `e2d18f5` → dabar = įterpimas
-      (sekliame git klone, kuriame tos revizijos nėra, — `PRALEISTA`, žr. žemiau).
+      (seklus klonas, kuriame tos revizijos nėra, — `PRALEISTA`, žr. žemiau).
 
 Kodėl D1 turi „PRALEISTA“ šaką (LL-303, 2 punktas)
 --------------------------------------------------
-D1 įrodymas gyvena **git istorijoje** (`git show e2d18f5:…`), o CI klonas yra
-seklus: `.github/workflows/validate.yml` naudoja `actions/checkout@v4` be
-`fetch-depth: 0`, tad `git show` grąžina 128. Iki šio pakeitimo zondas CI
-kiekvieną kartą baigdavosi `KLAIDA D1 … modulis arba git nėra` (14/15, rc 1),
-nors modulis ir įrodymas buvo vietoje. Pasekmė ne „vienas raudonas zondas“:
-CI žingsnis yra `for f in scripts/probe_*.py` su `bash -e`, todėl pirmas
-kritęs zondas nutraukia visą ciklą, o kartu su juo ir 8 tolesni `validate`
-darbo žingsniai (dokumentų skaičiai, programos eilė, agentai, iliustracijos,
+D1 įrodymas gyvena **git istorijoje** (`git show e2d18f5:…`), todėl jam
+reikia ne vieno commit'o, o visos istorijos. CI klonas nuo #868 toks ir yra:
+`.github/workflows/validate.yml` → `actions/checkout@v4` su `with: fetch-depth: 0`,
+todėl ten D1 išmatuojamas (matuota 2026-12-13 švariame klone: `15/15`,
+`kind=changed, moved=2`; su `--depth 1` — `14/14 (+1 praleista)`). Šaka
+lieka tam atvejui, kai zondą paleidžia SEKLUS klonas — `git clone --depth N`
+rankiniu būdu, kuriame `e2d18f5` dar nepasiekiamas. Tada `git show` grąžina
+128, ir sakyti „modulis arba git nėra“ būtų netiesa: įrodymas yra, tik jo
+šioje kopijoje nėra. Skirtumas svarbus, nes iki šio pakeitimo CI klonas buvo
+seklus ir zondas kiekvieną kartą baigdavosi `KLAIDA D1` (14/15, rc 1).
+Pasekmė ne „vienas raudonas zondas“: CI žingsnis yra
+`for f in scripts/probe_*.py` su `bash -e`, todėl pirmas kritęs zondas
+nutraukdavo visą ciklą, o kartu su juo ir 8 tolesnius `validate` darbo
+žingsnius (dokumentų skaičiai, programos eilė, agentai, iliustracijos,
 pamokos, kalba, garsas, sim registras). Trijų patikrintų CI paleidimų
 žurnaluose (`48929735547`, `48985467217`, `48988076357`) kaltininkas buvo
 skirtingas zondas, o grandinės elgsena ta pati. Todėl:
@@ -105,8 +111,11 @@ def git_history_state(rev: str) -> tuple[str, str]:
     if have.returncode == 0:
         return "ok", f"revizija {rev} pasiekiama"
     if shallow:
-        return "shallow", (f"sekli git kopija (fetch-depth 1) — revizijos {rev} "
-                           f"nėra, tad istorinis įrodymas čia nepatikrinamas")
+        # CI klonas yra pilnas (`fetch-depth: 0`), tad ši šaka reiškia rankinį
+        # `--depth` kloną — todėl sakoma, ką daryti, o ne vien ko trūksta.
+        return "shallow", (f"sekli git kopija — revizijos {rev} joje nėra; "
+                           f"istorinis įrodymas čia nepatikrinamas "
+                           f"(pilnas `git clone` jį išmatuoja)")
     return "missing", (f"pilname klone revizijos {rev} nėra — įrodymas dingo "
                        f"(`git cat-file` rc={have.returncode})")
 

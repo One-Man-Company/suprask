@@ -442,23 +442,117 @@ def svg_fit_verdict(module_id: str, clips: list[dict]) -> tuple[list[dict], list
     return bad, notes
 
 
-def check_route(page, base: str, route: str, viewport: dict) -> dict:
-    errors: list[str] = []
-    page.on("pageerror", lambda e: errors.append(str(e)[:160]))
-    page.on("console", lambda m: errors.append("console: " + m.text[:160]) if m.type == "error" else None)
+TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 
-    url = f"{base.rstrip('/')}/#/modulis/1/{route}"
+
+def is_transient(status: object) -> bool:
+    """Ar HTTP kodas reiškia laikiną trikdį (dažnio riba), ne turinio defektą.
+
+    GitHub Pages masinio ėjimo metu atsako 503 be turinio priežasties (#846,
+    #89758). Toks atvejis turi būti pakartotas ir įvardytas, o ne sumestas į
+    tą patį `errors` sąrašą kaip tikras defektas.
+    """
+    try:
+        code = status if isinstance(status, int) and not isinstance(status, bool) else int(str(status))
+    except (TypeError, ValueError):
+        return False
+    return code in TRANSIENT_HTTP
+
+
+def name_http_failures(http_failures: list[dict]) -> list[str]:
+    """Nepavykę resursai su adresu: „http 503 https://…/modulis.json“.
+
+    Chromium konsolės eilutė „Failed to load resource: the server responded
+    with a status of 503 ()“ adreso neturi, todėl iš jos negalima pasakyti,
+    kuris failas nepavyko (#89758). Vardas imamas iš `page.on("response")`
+    įrašo, o ne iš konsolės teksto.
+    """
+    out: list[str] = []
+    for f in http_failures or []:
+        url = str(f.get("url") or "")
+        if len(url) > 140:
+            url = "…" + url[-139:]
+        out.append(f"http {f.get('status')} {url}".strip())
+    return out
+
+
+def merge_errors(errors: list[str], http_failures: list[dict]) -> list[str]:
+    """Įvardyti HTTP nepavykimai pirmiau, be adreso neturinčios konsolės eilutės."""
+    named = name_http_failures(http_failures)
+    rest = [e for e in errors if not e.startswith("console: Failed to load resource")]
+    return (named + rest)[:5]
+
+
+def watch_http(page):
+    """Renka `status >= 400` atsakymus su adresu; grąžina (sąrašas, atjungimas)."""
+    failures: list[dict] = []
+
+    def on_response(resp) -> None:
+        try:
+            if resp.status >= 400:
+                failures.append({"status": resp.status, "url": resp.url})
+        except Exception:  # noqa: BLE001 — uždarytas puslapis neturi griauti patikros
+            pass
+
+    page.on("response", on_response)
+    return failures, lambda: page.remove_listener("response", on_response)
+
+
+def load_route(page, url: str) -> tuple[list[str], list[dict], Exception | None]:
+    """Vienas bandymas: įkelia maršrutą, grąžina (klaidos, http nepavykimai, išimtis)."""
+    errors: list[str] = []
+    failures, detach_http = watch_http(page)
+
+    def on_pageerror(e) -> None:
+        errors.append(str(e)[:160])
+
+    def on_console(m) -> None:
+        if m.type == "error":
+            errors.append("console: " + m.text[:160])
+
+    page.on("pageerror", on_pageerror)
+    page.on("console", on_console)
+    exc: Exception | None = None
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=25000)
         page.wait_for_selector(".task", timeout=12000)
-    except Exception as exc:  # noqa: BLE001
-        return {"route": route, "viewport": viewport["width"], "errors": errors + [f"nepasikrovė: {exc}"[:160]], "ok": False}
+    except Exception as e:  # noqa: BLE001
+        exc = e
+    finally:
+        detach_http()
+        page.remove_listener("pageerror", on_pageerror)
+        page.remove_listener("console", on_console)
+    return errors, failures, exc
+
+
+def check_route(page, base: str, route: str, viewport: dict) -> dict:
+    url = f"{base.rstrip('/')}/#/modulis/1/{route}"
+    errors, failures, exc = load_route(page, url)
+    retried = False
+    retried_from: list[dict] = []
+    # Laikinas 429/5xx (GitHub Pages dažnio riba) — vienas pakartojimas tame
+    # pačiame maršrute. Pakartojimas įrašomas, o ne nutylimas: kitaip žalias
+    # rezultatas po 503 atrodytų kaip išmatuota švara (#89758, LL-10 šeima).
+    if any(is_transient(f.get("status")) for f in failures) and (exc is not None or errors):
+        retried = True
+        retried_from = [dict(f) for f in failures]
+        page.wait_for_timeout(1200)
+        errors, failures, exc = load_route(page, url)
+
+    if exc is not None:
+        return {"route": route, "viewport": viewport["width"],
+                "errors": merge_errors(errors + [f"nepasikrovė: {exc}"[:160]], failures),
+                "httpFailures": failures[:5], "retried": retried,
+                "retriedFrom": retried_from[:5], "ok": False}
 
     page.wait_for_timeout(600)
     data = page.evaluate(MEASURE)
     data["route"] = route
     data["viewport"] = viewport["width"]
-    data["errors"] = errors[:5]
+    data["errors"] = merge_errors(errors, failures)
+    data["httpFailures"] = failures[:5]
+    data["retried"] = retried
+    data["retriedFrom"] = retried_from[:5]
     # Scenos rėmas (LL-124, LL-207). Slenkstis ir sąmoningo pertekliaus sąrašas
     # imami iš `check_svg_fit.py`, kad vartai ir dokumente cituojamas skaičius
     # nesiskirtų (LL-38). Sprendžiama TIK tada, kai SVG tikrai kerpa
@@ -621,6 +715,15 @@ def main() -> int:
             "viewports": {n: VIEWPORTS[n] for n in names},
             "checked": len(results),
             "problems": bad,
+            # Laikini 429/5xx, pakartoti tame pačiame maršrute (#89758).
+            # Sąrašas tuščias reiškia „nepasitaikė“, ne „nepatikrinta“: kodai
+            # išvardyti šalia, kad riba būtų įvardyta, o ne numanoma.
+            "transient_http_codes": sorted(TRANSIENT_HTTP),
+            "retried": [
+                {"route": r["route"], "viewport": r["viewport"],
+                 "from": r.get("retriedFrom") or [], "ok": bool(r.get("ok"))}
+                for r in results if r.get("retried")
+            ],
             # Toleruoti atvejai (antraštė lūžta tik todėl, kad netelpa žemiau
             # standarto pločio) — atskirai, kad neliktų paslėpti serveryje (LL-37).
             "notes": [r for r in results if r.get("ok") and r.get("eyebrowLines", 1) > 1],
@@ -709,6 +812,16 @@ def main() -> int:
         for r in soft:
             print(f"  · {r['route']} @{r['viewport']}px: antraštė {r['eyebrowLines']} eilutės — "
                   f"plotis žemiau standarto {STANDARD_MIN_WIDTH} px; žyma vienoje eilutėje")
+        # Laikinas 429/5xx, pakartotas tame pačiame maršrute (#89758): įvardijama
+        # visada, net jei po pakartojimo švaru — kitaip pakartojimas liktų
+        # nematomas ir 503 vėl būtų „tyli“ riba (LL-37).
+        for r in results:
+            if not r.get("retried"):
+                continue
+            codes = ", ".join(sorted({f"http {f.get('status')}"
+                                      for f in (r.get("retriedFrom") or [])}))
+            state = "po pakartojimo švaru" if r.get("ok") else "pakartota, vis tiek klaida"
+            print(f"  · {r['route']} @{r['viewport']}px: pirma užklausa {codes or 'nepavyko'} — {state}")
         # Sąmoningas scenos perteklius (EXCEPTIONS) — ne klaida, bet parodomas,
         # kad deklaruota išimtis neliktų nematoma (LL-37, LL-38).
         for r in results:

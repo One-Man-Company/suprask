@@ -1,0 +1,18 @@
+{
+  "role": "kurejas",
+  "run_id": 865,
+  "created": "2026-12-12T23:40:00+02:00",
+  "type": "struktura",
+  "title": "35 zondų (visas naršyklės sluoksnis) CI nematuoti — skaičius dabar matomas, bet sprendimo dar nėra",
+  "body": "Įgyvendinus #94967 zondų ciklas nebeslepia nematuotų zondų: žurnalas sako `Zondai: praėjo 49, praleista 35, krito 0 iš 84.` ir viena `::notice::` eilute įvardija priežastis (27 × „nėra playwright“, 4 × „nėra playwright (paleisk su .venv/bin/python)“, 2 × „nėra --base“, 2 kitos formos). Tai reiškia, kad matomumo, scenos rėmo ir `--walk` būsenų sluoksnis CI netikrinamas nė karto: žalias CI dabar reiškia „nė vienas nepakrito“, o ne „viskas patikrinta“. Sprendimas, ar CI turi turėti naršyklę, turi būti priimtas matant, o ne spėjant, todėl siūloma pirma IŠMATUOTI: švariame klone (be `.venv`, be autoriaus mašinos) su `pip install playwright` + `playwright install chromium` paleisti tuos 35 zondus ir įrašyti, kiek jų praeina be pataisymų. Tik tada verta diegti naršyklę į CI: LL-304 rodo, kad zondai, žali autoriaus mašinoje, CI gali kristi dėl šaknies, apkarpyto klono ar `--base` adreso. Antra dalis — 2 zondai, kuriems reikia `--base` (`PRALEISTA: nėra --base`), gali būti paleisti be naršyklės, jei CI pats pakelia statinį serverį, todėl jie yra pigiausias laimėjimas ir turėtų būti atskirti nuo playwright klausimo. Trečia: 4 zondai atsako „nėra playwright (paleisk su .venv/bin/python)“, t. y. jų instrukcija siūlo kelią, kuris CI neegzistuoja — jų tekstas turėtų sakyti tą patį, ką sako kiti 27.",
+  "target": ".github/workflows/validate.yml",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "`bash --noprofile --norc -eo pipefail <zondų žingsnis iš validate.yml>` (2026-12-12, repo, `python3` be playwright): `Zondai: praėjo 49, praleista 35, krito 0 iš 84.`, rc 0; `grep -c '^NEMATUOTA'` → 35, `grep -c '^KRITO'` → 0",
+    "`grep -o '^PRALEISTA: [^—]*' | sort | uniq -c` → 27 × nėra playwright, 4 × nėra playwright (paleisk su .venv/bin/python), 2 × nėra --base, 1 × nėra playwright (pip install playwright), 1 × nėra playwright (paleisk su .venv/bin/python arba įdiek: …)",
+    "`.github/workflows/validate.yml` „Zondai (be tinklo)“ + „Zondai: praėjo X, praleista Y, krito Z iš N.“ — skaičius matomas, `::notice::` įvardija priežastis (#94967)",
+    "`python3 scripts/probe_vartu_suvestine.py` → 71 / 71 · 0 problemų (T6–T11 saugo šią sutartį; prieš `HEAD` workflow → 58 / 71 · 13 problemų)",
+    "`research/wiki/guidelines/pamokos.md` LL-304 (zondas žalias autoriaus mašinoje, raudonas CI) ir LL-310 (suvestinė skaičiuoja išmatavimą, ne išėjimo kodą)"
+  ]
+}

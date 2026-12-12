@@ -11,14 +11,22 @@ grandinės savybė kartojo tris paleidimus iš eilės su vis kitu kaltininku
 (`probe_ll299_flex_etikete.py`, `probe_palette_gate.py`,
 `probe_task_identity.py`) — tai ne atsitiktinumas, o konstrukcija (LL-303).
 
-Taisymas turi dvi dalis, ir abi gali supūti tyliai, todėl abi matuojamos:
+Taisymas turi tris dalis, ir visos gali supūti tyliai, todėl visos matuojamos:
 
   · ciklas turi BĖGTI per visus zondus ir grąžinti suvestinę, o ne sustoti
     ties pirmu (LL-303 taisyklė 3);
   · `continue-on-error: true` be žingsnio, kuris priima nuosprendį, yra
     TYLI ŽALIA — raudonas vartas praeitų nepastebėtas (LL-37 ta pačia
     kryptimi). Todėl kiekvienas `run:` žingsnis turi `id`, o paskutinis
-    „Vartų suvestinė“ tikrina juos visus ir krenta, jei bent vienas nepraėjo.
+    „Vartų suvestinė“ tikrina juos visus ir krenta, jei bent vienas nepraėjo;
+  · `rc 0` nelygu „išmatuota“ (LL-310). Zondas be neprivalomo įrankio
+    (playwright, `--base`) sąmoningai atsako `PRALEISTA` + rc 0 (LL-303
+    taisyklė 1), o ciklas, skaičiuojantis vien išėjimo kodą, skelbė
+    `praėjo 84 iš 84`, nors 35 iš 84 zondų (visas naršyklės sluoksnis) tame
+    paleidime nebuvo išmatuoti nė karto. Suvestinė privalo atskirti
+    `praėjo` / `praleista` / `krito` ir įvardyti priežastis, o praleidimo
+    klasifikacija — būti ŽODIS eilutės pradžioje, ne rc ir ne žodis kur
+    nors tekste.
 
 Ką zondas tikrina
 -----------------
@@ -38,7 +46,23 @@ Ką zondas tikrina
       vartas eilutėje ✔;
   T4  suvestinė su VIENU `failure` → rc 1, ✘ įvardija tą vartą, o kiti lieka ✔;
   T5  tuščia (`skipped`, nepaleisto žingsnio) baigtis → rc 1, žodis
-      „nepaleistas“ — nežinojimas niekada nėra žalia.
+      „nepaleistas“ — nežinojimas niekada nėra žalia;
+  T6  TIKRAS paleidimas su vienu `PRALEISTA` zondu (rc 0): suvestinė sako
+      `praėjo 2, praleista 1, krito 0 iš 3`, yra VIENA `::notice::` eilutė su
+      priežastimi („nėra playwright“), o `::error::` nėra;
+  T7  neigiama kontrolė: zondas, kuris nieko nesako ir grąžina 0, NĖRA
+      praleistas — kitaip praleidimu taptų tyla, o ne pasakytas žodis (LL-28);
+  T8  neigiama kontrolė: zondas, kuris mini `PRALEISTA` sakinio viduryje
+      („žr. PRALEISTA eilutes“), NĖRA praleistas — be šios kontrolės
+      `grep 'PRALEISTA'` suskaičiuotų 36 vietoj 35 (LL-21);
+  T9  vien `PRALEISTA` be kritimų → rc 0 (LL-303 taisyklė 1 lieka: praleidimas
+      neužrašo raudonos), bet žurnale yra `NEMATUOTA: <failas>` ir notice;
+  T10 kiekvienoje suvestinėje `praėjo + praleista + krito == iš viso`, o
+      „iš viso“ lygu paleistų zondų skaičiui — skaičius perskaičiuojamas, o ne
+      nurašomas (LL-21);
+  T11 zondas, kuris atsako `PRALEISTA` IR krenta, skaitomas vieną kartą — kaip
+      `krito` (viena baigtis vienam zondui), todėl `praėjo` negali tapti
+      neigiamas, o `praleista` — padvigubėti (LL-27 ta pačia kryptimi).
 
 Naudojimas:
     python3 scripts/probe_vartu_suvestine.py    # 0 — visi lūkesčiai išsipildė
@@ -64,6 +88,21 @@ SUMMARY_NAME = "Vartų suvestinė"
 # tokių nėra; jei atsiranda — įrašomas čia su priežastimi, o ne tyliai
 # apeinamas `continue-on-error` praleidimu.
 BLOCKING: dict[str, str] = {}
+
+# Elgsenos, kurias zondų ciklas privalo atskirti. `PRALEISTA` yra sąmoninga
+# sutartis (LL-303 taisyklė 1), o `minejimas` — tekstas, kuriame žodis minimas
+# kaip nuoroda („žr. PRALEISTA eilutes“): jis NĖRA praleidimas (LL-310).
+KIND: dict[str, str] = {
+    "geras": "{printable}\n",
+    "krenta": "{printable}\nsys.exit(1)\n",
+    "praleista": "print('PRALEISTA: nėra playwright — elgsenos patikra neatlikta')\n",
+    "praleista_krenta": "print('PRALEISTA: nėra playwright — elgsenos patikra neatlikta')\nsys.exit(1)\n",
+    "tylus": "",
+    "minejimas": "print('  Neišmatuota: T6, T7 — žr. PRALEISTA eilutes.')\n",
+}
+
+# Suvestinės eilutė, kurią zondas perskaito atgal (T10): skaičiai turi sueiti.
+SUMMARY_LINE = re.compile(r"Zondai: praėjo (\d+), praleista (\d+), krito (\d+) iš (\d+)\.")
 
 STEP_START = re.compile(r"^      - (?:name|uses):")
 ID_LINE = re.compile(r"^\s{8}id:\s*(\S+)\s*$", re.M)
@@ -130,18 +169,26 @@ def run_bash(body: str, workdir: pathlib.Path) -> subprocess.CompletedProcess:
     )
 
 
-def fake_probes(where: pathlib.Path, failing: tuple[str, ...] = ("probe_1_krenta.py",)) -> pathlib.Path:
-    """Trys zondai: krentantis ir du, kurie palieka pėdsaką, kad buvo paleisti."""
+def fake_probes(where: pathlib.Path, plan: dict[str, str] | None = None) -> pathlib.Path:
+    """Zondai pagal `plan`: failo vardas → elgsena.
+
+    Elgsenos (`KIND`): ``geras`` išmatuoja ir praeina, ``krenta`` praeina su rc 1,
+    ``praleista`` sako `PRALEISTA` + rc 0 (LL-303 taisyklė 1), ``tylus`` nieko
+    nesako ir grąžina 0, ``minejimas`` mini žodį `PRALEISTA` sakinio viduryje.
+    Visi palieka pėdsaką, kad buvo paleisti.
+    """
+    if plan is None:
+        plan = {"probe_1_krenta.py": "krenta",
+                "probe_2_geras.py": "geras",
+                "probe_3_geras.py": "geras"}
     scripts = where / "scripts"
     scripts.mkdir(parents=True, exist_ok=True)
-    for name in ("probe_1_krenta.py", "probe_2_geras.py", "probe_3_geras.py"):
-        rc = 1 if name in failing else 0
+    for name, kind in plan.items():
         (scripts / name).write_text(
             "import pathlib, sys\n"
             "sav = pathlib.Path(__file__)\n"
             "(sav.parent / (sav.stem + '.paleistas')).write_text('x', encoding='utf-8')\n"
-            f"print('zondas {name}')\n"
-            f"sys.exit({rc})\n",
+            + KIND[kind].format(printable=f"print('zondas {name}')"),
             encoding="utf-8",
         )
     return scripts
@@ -217,8 +264,9 @@ def main() -> int:
         check("T1 žurnalas įvardija kritusį zondą",
               "KRITO: scripts/probe_1_krenta.py" in result.stdout,
               result.stdout.strip().splitlines()[-1][:80])
-        check("T1 suvestinė sako, kiek praėjo iš kiek",
-              "praėjo 2 iš 3" in result.stdout and "krito 1 iš 3" in result.stdout,
+        check("T1 suvestinė sako, kiek praėjo, kiek praleista, kiek krito",
+              "praėjo 2, praleista 0, krito 1 iš 3" in result.stdout
+              and "krito 1 iš 3" in result.stdout,
               " | ".join(ln for ln in result.stdout.splitlines() if "iš 3" in ln))
         check("T1 viena `::error::` eilutė su skaičiumi",
               sum(1 for ln in result.stdout.splitlines() if ln.startswith("::error::")) == 1
@@ -274,6 +322,72 @@ def main() -> int:
     check("T5 `skipped` → rc 1, o ne žalia",
           skipped_run.returncode == 1 and "— skipped" in skipped_run.stdout,
           f"rc {skipped_run.returncode}")
+
+    # T6–T10. Praleidimas vs išmatavimas: pati #94967 priežastis.
+    def probe_run(plan: dict[str, str]) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as tmp4:
+            root = pathlib.Path(tmp4)
+            fake_probes(root, plan)
+            return run_bash(body, root)
+
+    mixed = probe_run({"probe_1_geras.py": "geras",
+                       "probe_2_praleista.py": "praleista",
+                       "probe_3_geras.py": "geras"})
+    check("T6 vienas `PRALEISTA` neskaitomas kaip praėjęs",
+          "praėjo 2, praleista 1, krito 0 iš 3" in mixed.stdout,
+          " | ".join(ln for ln in mixed.stdout.splitlines() if "iš 3" in ln))
+    check("T6 praleidimas neužrašo raudonos (rc 0)",
+          mixed.returncode == 0, f"rc {mixed.returncode}")
+    notices = [ln for ln in mixed.stdout.splitlines() if ln.startswith("::notice::")]
+    check("T6 lygiai viena `::notice::` eilutė su skaičiumi ir priežastimi",
+          len(notices) == 1 and "1 iš 3" in notices[0] and "nėra playwright" in notices[0],
+          notices[0][:120] if notices else "notice nėra")
+    check("T6 praleidimas nerašo `::error::`",
+          not any(ln.startswith("::error::") for ln in mixed.stdout.splitlines()))
+    check("T6 žurnalas įvardija nematuotą failą",
+          "NEMATUOTA: scripts/probe_2_praleista.py" in mixed.stdout)
+
+    silent = probe_run({"probe_1_geras.py": "geras", "probe_2_tylus.py": "tylus"})
+    check("T7 neigiama kontrolė: tyla nėra praleidimas",
+          "praėjo 2, praleista 0, krito 0 iš 2" in silent.stdout
+          and not any(ln.startswith("::notice::") for ln in silent.stdout.splitlines()),
+          " | ".join(ln for ln in silent.stdout.splitlines() if "iš 2" in ln))
+
+    mention = probe_run({"probe_1_geras.py": "geras", "probe_2_minejimas.py": "minejimas"})
+    check("T8 neigiama kontrolė: žodis sakinio viduryje nėra praleidimas",
+          "praėjo 2, praleista 0, krito 0 iš 2" in mention.stdout
+          and not any(ln.startswith("::notice::") for ln in mention.stdout.splitlines()),
+          " | ".join(ln for ln in mention.stdout.splitlines() if "iš 2" in ln))
+
+    only_skip = probe_run({"probe_1_praleista.py": "praleista"})
+    check("T9 vien praleidimai → rc 0, bet notice ir NEMATUOTA pasakyti",
+          only_skip.returncode == 0
+          and "praėjo 0, praleista 1, krito 0 iš 1" in only_skip.stdout
+          and "NEMATUOTA: scripts/probe_1_praleista.py" in only_skip.stdout
+          and only_skip.stdout.count("::notice::") == 1,
+          f"rc {only_skip.returncode}")
+
+    runs = {"T1": (result, 3), "T6": (mixed, 3),
+            "T7": (silent, 2), "T8": (mention, 2), "T9": (only_skip, 1)}
+    for vardas, (paleista, laukta) in runs.items():
+        m = SUMMARY_LINE.search(paleista.stdout)
+        if m:
+            praleido, praleisti, krito_n, is_viso = (int(x) for x in m.groups())
+            ok_t10 = praleido + praleisti + krito_n == is_viso == laukta
+            eilute = m.group(0)
+        else:
+            ok_t10, eilute = False, "suvestinės eilutės nėra"
+        check(f"T10 {vardas}: praėjo + praleista + krito == iš viso", ok_t10, eilute)
+
+    # T11. Vienas zondas, dvi baigtys: PRALEISTA ir kritimas — skaitoma kaip krito.
+    double = probe_run({"probe_1_geras.py": "geras",
+                        "probe_2_praleista_krenta.py": "praleista_krenta"})
+    check("T11 PRALEISTA + kritimas skaitomas vieną kartą kaip krito",
+          double.returncode == 1
+          and "praėjo 1, praleista 0, krito 1 iš 2" in double.stdout
+          and "NEMATUOTA: scripts/probe_2_praleista_krenta.py" not in double.stdout
+          and "::error::Zondai: krito 1 iš 2" in double.stdout,
+          " | ".join(ln for ln in double.stdout.splitlines() if "iš 2" in ln))
 
     print(f"\n{CHECKS - len(FAILS)} / {CHECKS} · {len(FAILS)} problemų")
     return 1 if FAILS else 0

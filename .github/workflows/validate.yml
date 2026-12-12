@@ -126,23 +126,61 @@ jobs:
       # jų krito ir kurie — viena `::error::` eilute. Iki #93215 `bash -e`
       # nutraukdavo ciklą ties pirmu, todėl likę zondai nebuvo paleisti nė
       # karto, o žurnalas sakė tik „nepraėjo“.
+      #
+      # `rc 0` NĖRA „išmatuota“ (LL-310). Zondui be neprivalomo įrankio
+      # (playwright, `--base`) sutartis yra atsakyti `PRALEISTA` + rc 0
+      # (LL-303 taisyklė 1). Toks zondas šiame CI nieko nepatikrino, o ciklas,
+      # skaičiuojantis vien išėjimo kodą, skelbė `praėjo 84 iš 84` — nors 35
+      # iš 84 zondų (visas naršyklės sluoksnis) tame paleidime nematuoti nė
+      # karto. Čia jie skaičiuojami atskirai ir įvardijami `::notice::` eilute
+      # su priežasčių suvestine, o `praėjo` lieka reikšti „išmatuota ir
+      # žalia“. Klasifikacija yra ŽODIS eilutės pradžioje, ne rc ir ne
+      # požymis kur nors tekste: sakinys „žr. PRALEISTA eilutes“ yra
+      # pranešimas apie praleidimą, o ne praleidimas, ir jį skaičiuoti
+      # reikštų vėl meluoti skaičiumi (LL-37, LL-21). Praleidimas rc nekeičia:
+      # LL-303 taisyklė 1 lieka, o sprendimas, ar CI turi turėti playwright,
+      # priimamas matant skaičių, ne spėjant.
       - name: Zondai (be tinklo)
         id: zondai
         continue-on-error: true
         run: |
           total=0
           krito=0
+          praleista=0
           kritusieji=""
+          priezastys=""
+          isvestis=$(mktemp)
           for f in scripts/probe_*.py; do
             total=$((total + 1))
             echo "── $f"
-            if ! python3 "$f"; then
-              echo "KRITO: $f"
+            if ! python3 "$f" >"$isvestis" 2>&1; then
               krito=$((krito + 1))
               kritusieji="$kritusieji $f"
+              baigtis=1
+            else
+              baigtis=0
+            fi
+            cat "$isvestis"
+            if [ "$baigtis" -ne 0 ]; then
+              echo "KRITO: $f"
+            elif grep -q '^PRALEISTA' "$isvestis"; then
+              # Vienas zondas — viena baigtis: kirtęs zondas skaitomas kaip
+              # krito (garsiau), net jei spėjo atsakyti PRALEISTA, todėl
+              # praėjo + praleista + krito visada lygu iš viso.
+              praleista=$((praleista + 1))
+              echo "NEMATUOTA: $f (PRALEISTA)"
+              priezastys="$priezastys$(sed -n '/^PRALEISTA/ { s/^PRALEISTA: //; s/[[:space:]]*—.*$//; p; q; }' "$isvestis")"$'\n'
             fi
           done
-          echo "Zondai: praėjo $((total - krito)) iš $total."
+          rm -f "$isvestis"
+          echo "Zondai: praėjo $((total - krito - praleista)), praleista $praleista, krito $krito iš $total."
+          if [ "$praleista" -ne 0 ]; then
+            priezasciu_suvestine=$(printf '%s\n' "$priezastys" \
+              | sed '/^$/d' | sort | uniq -c | sort -rn \
+              | sed 's/^ *\([0-9][0-9]*\) /\1 × /' | paste -sd'|' - \
+              | sed 's/|/, /g')
+            echo "::notice::Zondai: $praleista iš $total nematuoti — zondas atsakė PRALEISTA ir grąžino 0, todėl šiame paleidime jis nieko nepatikrino (priežastys: $priezasciu_suvestine). „Praėjo“ reiškia išmatuota ir žalia; ar CI turi turėti šį įrankį — atskiras sprendimas, o ne tyliai praleistas žingsnis."
+          fi
           if [ "$krito" -ne 0 ]; then
             echo "::error::Zondai: krito $krito iš $total —$kritusieji"
             exit 1

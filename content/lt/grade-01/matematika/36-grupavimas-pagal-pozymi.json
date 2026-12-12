@@ -118,6 +118,8 @@
       "sentences": {
         "start": "Viena krūva. Pažymėti du trikampiai.",
         "guess": "Pirma spėk: ar geltonas trikampis bus kartu su raudonu?",
+        "guessYes": "Spėji, kad jie bus kartu.",
+        "guessNo": "Spėji, kad jie bus atskirai.",
         "pileNote": "Krūva visą laiką ta pati. Keisis tik būriai.",
         "pick": "Pasirink požymį: forma, spalva ar dydis.",
         "chosen": "Spėjimas įrašytas. Dabar pasirink požymį.",

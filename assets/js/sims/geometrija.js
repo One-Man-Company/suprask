@@ -1187,6 +1187,11 @@ const kruvaIrBuriai = {
           return `teiginys „${c.id}: together=${c.together}“ nesutampa su išvesta ${derived}`;
         }
       }
+      /* Spėjimo sakiniai imami ne tiesiogine eilute, o per kintamą raktą
+         (`pickGuess`), todėl jų trūkumas likdavo nematomas: `line()` grąžindavo
+         `""`, ir vaikas po paspaudimo negalėdavo nei perskaityti, nei išgirsti
+         nieko (proposal #94086). Dabar tai yra duomenų klaida, o ne tyla. */
+      if (!line("guessYes") || !line("guessNo")) return "trūksta spėjimo sakinio";
       return "";
     }
 

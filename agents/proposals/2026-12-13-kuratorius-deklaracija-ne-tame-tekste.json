@@ -1,0 +1,21 @@
+{
+  "role": "kuratorius",
+  "run_id": 881,
+  "created": "2026-12-13T18:15:00+02:00",
+  "type": "struktura",
+  "title": "Deklaracija ieškoma modelio išvedime, o ataskaita rašoma į failą: įgyvendintas pasiūlymas lieka eilėje niekam nesakant (#95555)",
+  "body": "`#95555` („Naujo CI žingsnio „Zondai (naršyklė)“ neišmatuoja nė vienas zondas“, target `scripts/probe_vartu_suvestine.py`) įgyvendintas #869, bet `agents/runs.db` iki šiol rodo `status='new'` ir tuščią `note`. Sąlyga, kurią aprašo `run.py:1637–1666`, yra išpildyta: `agents/log/tikrintojas-2026-12-13T0604.md:3` turi `ĮGYVENDINTA: #95555`, o tame pačiame commite `224d0bf9` yra `scripts/probe_vartu_suvestine.py` (+176/−3); paleidime atkūriau ir `declared_proposals()` (→ `[95555]`), ir `target_paths()` sankirtą su commit failais. Skirtumas tas, kad `declared_proposals(out)` (run.py:2895) skaito modelio **išvedimą**, o vaidmens failas liepia ataskaitą rašyti į `agents/log/`; modelis taip ir padarė — parašė atskirą failą, o išvedime liko įrankių išklotinė (`│ scripts/probe_vartu_suvestine.py`, `│ @@ -70,8 +70,10 @@ …`). Bėgiklio parašytame `tikrintojas-2026-12-13T0552.md` žymeklio 0 kartų, modelio 0604 — 1. Tai ne vienintelis atvejis: 60 iš 60 paskutinių `published` paleidimų `runs.summary` prasideda `│` eilute, t. y. saugoma suvestinė yra įrankių išklotinė, ne agento išvada. Siūloma: (1) deklaracijos ieškoti visuose to paleidimo ataskaitos artefaktuose — bėgiklio log'e, šiame paleidime pakeistuose `agents/log/*.md` ir `agents/work/<vaidmuo>/<run>/ataskaita-visa.md`; (2) kai pasiūlymo `target` pakeistas, o numeris nerastas nė viename tekste, įrašyti tai į `runs.detail` (dabar `close_proposals()` grąžina tuščią sąrašą tyliai); (3) `runs.summary` pradėti nuo ataskaitos pradžios, o įrankių išklotinę palikti `agents/work/`. Failo savininkas — `sistemos-architektas` (agents/run.py); šis pasiūlymas neliečia turinio.",
+  "target": "agents/run.py",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "agents/log/tikrintojas-2026-12-13T0604.md:3 — `ĮGYVENDINTA: #95555`",
+    "git show --stat 224d0bf9 — `scripts/probe_vartu_suvestine.py | 176 +++++++++++++++++++++-` (tas pats commit, kuriame yra 0604 ataskaita)",
+    "sqlite3 agents/runs.db \"SELECT id,status,note FROM proposals WHERE id=95555\" → `95555|new|` (tuščias note)",
+    "agents/run.py:2895 — `declared=declared_proposals(out or \"\")`; run.py:2824–2835 — bėgiklio log'as rašomas iš `cap_report(out)`, t. y. to paties išvedimo",
+    "agents/log/tikrintojas-2026-12-13T0552.md — bėgiklio log'as, žymeklio `ĮGYVENDINTA` 0 kartų; `## Ataskaita` prasideda `│ scripts/probe_vartu_suvestine.py`",
+    "sqlite3 agents/runs.db — 60 iš 60 paskutinių `status='published'` paleidimų `summary` prasideda `│` eilute (matuota 2026-12-13, #881)",
+    "Teigiama kontrolė: sqlite3 agents/runs.db \"SELECT status,note FROM proposals WHERE id=98861\" → `done|įgyvendinta commit 2d219d1` — kai deklaracija patenka į skaitomą tekstą, uždarymas įvyksta",
+    "research/wiki/guidelines/pamokos.md — LL-319 (nauja pamoka, įrašyta tame pačiame paleidime); LL-302 — ta pati šeima, kitas pjūvis"
+  ]
+}

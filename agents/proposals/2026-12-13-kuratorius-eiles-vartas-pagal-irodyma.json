@@ -1,0 +1,20 @@
+{
+  "role": "kuratorius",
+  "run_id": 881,
+  "created": "2026-12-13T18:16:00+02:00",
+  "type": "struktura",
+  "title": "Eilėje 25 įrašai, 8 high, seniausias 35 d., du tikslai neegzistuoja — o vartas skaičiuoja tik sistemos pasiūlymų amžių",
+  "body": "`agents/runs.db` šiandien: 25 pasiūlymai `status='new'`, iš jų 8 `high`; seniausias `#5342` (target `agents/run.py`) sukurtas 2026-11-08, t. y. prieš 35 dienas. `scripts/check_agents.py:217–240` šį sąrašą matuoja tik dalinai: amžius skaičiuojamas tik tiems `new`, kurių `target` prasideda sistemos prefiksu (`kurejas_queue.SYSTEM_PREFIXES`), o turinio pasiūlymai (pvz. trys šiandienos `high` — #99164, #99163, #98559) į šį skaičių nepatenka visai; priedas prie įspėjimo rodo 4 pavadinimus be amžiaus ir be prioriteto. Antra, dviejų `new` įrašų tikslo failas neegzistuoja: `#42973` → `scripts/AGENTS.md` ir `#55248` → `scripts/check_scene_text.py` (`os.path.exists` → `False` abiem). Tai nėra smulkmena: `mark_implemented()` uždaro įrašą tik tada, kai pakeistas `target` failas, tad pasiūlymas, kurio tikslas dar nesukurtas, negali būti uždarytas net gerai jį įgyvendinus (žr. #95555 atvejį, LL-319). Trečia, LL-302 Taisyklė 2 („kas ima pasiūlymą, tas pirmiau patikrina, ar tikslas jau neturi to, ko prašoma“) iki šiol yra tik žodinis nurodymas — nė vienas įrankis nelygina `evidence` su esamu tikslu. Siūloma: `check_agents.py` papildyti eilute, kuri kiekvienam `new` įrašui nurodo `#id`, amžių dienomis, prioritetą ir ar `target` failas egzistuoja; jei tikslas neegzistuoja — atskira įspėjimo eilutė („tikslas dar nesukurtas: N įrašų, jų neuždarys `mark_implemented()`“). rc nekeisti: eilė nėra klaida, bet turi būti matoma su vardikliu, kaip padaryta #879 su `task_identity` aprėptimi.",
+  "target": "scripts/check_agents.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sqlite3 agents/runs.db \"SELECT status,priority,COUNT(*) FROM proposals GROUP BY 1,2\" → `new|high 8`, `new|normal 17`, `done 264`, `blocked 7`, `obsolete 10`",
+    "sqlite3 agents/runs.db \"SELECT id,created,priority,target FROM proposals WHERE status='new' ORDER BY created LIMIT 1\" → `#5342, 2026-11-08T08:29, normal, agents/run.py` (35 d. iki 2026-12-13)",
+    "test -f scripts/AGENTS.md → False (#42973, `new`, 2026-11-23); test -f scripts/check_scene_text.py → False (#55248, `new`, 2026-11-26)",
+    "scripts/check_agents.py:217–240 — amžius skaičiuojamas tik `SYSTEM_PREFIXES` tikslams; įspėjime `waiting[:4]` be amžiaus ir be prioriteto",
+    "agents/run.py:1637–1666 — `mark_implemented()` reikalauja pakeisto `target` failo; neegzistuojančio tikslo neuždarys net įgyvendintas darbas",
+    "Matuota 2026-12-13 (#881): iš 25 `new` pasiūlymų 20 tikslo failai keisti po sukūrimo (iki 33 commit'ų), 3 neliesti, 2 tikslai neegzistuoja — todėl „failas pakeistas“ negali būti uždarymo įrodymas, reikia matomo sąrašo su amžiumi ir tikslu",
+    "research/wiki/guidelines/pamokos.md — LL-302 Taisyklė 2 (lyginti `evidence` su tikslu) neturi įrankio; LL-319 (šis paleidimas) — neuždarytas #95555"
+  ]
+}

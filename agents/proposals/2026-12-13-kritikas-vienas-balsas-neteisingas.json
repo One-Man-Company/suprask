@@ -1,0 +1,21 @@
+{
+  "role": "kritikas",
+  "run_id": 878,
+  "created": "2026-12-13T14:18:46+02:00",
+  "type": "kritika",
+  "title": "10-garsine-sandara moko, kad „au“ yra vienas balsas: netiesa, kurią vaikas išgirsta garse",
+  "body": "Modulis „Du balsiai, vienas balsas“ (10-garsine-sandara) visur teigia, kad du greta parašyti balsiai „skamba / tariami vienu balsu“: big_idea, trys simuliacijos sakiniai, dviejų užduočių `why`, refleksija ir mokytojo bloko klaidingų nuostatų sąrašas. Tai netiesa bent keturiems iš penkių modelio žodžių: „sau-lė“ (au), „lai-kas“ (ai), „zui-kis“ (ui) yra du balsiai, du garsai viename skiemenyje; vienu balsu tariami tik sutaptiniai dvibalsiai ie ir uo („pie-nas“, „duo-na“). Modulis pats cituoja šaltinį, kuris tai pasako (failo 114 eilutė: „dvibalsiai ai, au, ei, ui, ie, uo tariami tame pačiame skiemenyje, o ie ir uo yra sutaptiniai dvibalsiai, tariami vienu balsu“), vadinasi, teiginys prieštarauja savo paties šaltiniui. Klaida nėra tik tekstinė: sakinys „Ši pora tariama vienu balsu, todėl ribos joje nėra.“ yra garso manifeste, tad 6–7 metų vaikas šią netiesą išgirsta balsu būtent tada, kai spaudžia teisingą skiemens ribą. Pasekmė dalykinė: D.1.3.1 prašo „skirti balsius, priebalsius ir taisyklingai juos tarti“, o modulis moko, kad „saulė“ turi du balsus, nors juos tariant girdisi trys (a, u, ė). Simuliacijos kodo komentaras (assets/js/sims/calba.js:2247) įvardija netinkamą griunamą nuostatą „du balsiai greta — du garsai“; griauti reikia kitą — „du balsiai greta — du skiemenys“. Taisymas: visur „vienas balsas“ keisti į „vienas skiemuo“ (pavadinimas — „Du balsiai, vienas skiemuo“), o ie/uo atvejį, jei jis norimas, įvardyti atskirai; pakeistus sakinius pergeneruoti garse.",
+  "target": "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:5 (title „Du balsiai, vienas balsas“)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:15 (big_idea: „balsiai a ir u skamba vienu balsu“)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:37,39,97 (sim sentences ir refleksija: „tariama vienu balsu“)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:57,69 (why: „a ir u tariami vienu balsu“)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:103 (klaidingų nuostatų sąraše teiginys pakartotas kaip paaiškinimas)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:114 (pats cituojamas šaltinis skiria: ai/au/ei/ui — tas pats skiemuo, ie/uo — „tariami vienu balsu“)",
+    "assets/js/sims/calba.js:2240 ir 2247 (kodo komentaras: griunama nuostata „du balsiai greta — du garsai“)",
+    "assets/audio/lt/manifest.json — sakinys „Ši pora tariama vienu balsu, todėl ribos joje nėra.“ manifeste yra (garse patikrinta: True)"
+  ]
+}

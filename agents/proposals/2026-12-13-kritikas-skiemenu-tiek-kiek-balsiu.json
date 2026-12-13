@@ -1,0 +1,16 @@
+{
+  "role": "kritikas",
+  "run_id": 878,
+  "created": "2026-12-13T14:18:46+02:00",
+  "type": "kritika",
+  "title": "02-skiemenu-jungimas mokytojo bloke kartoja taisyklę, kurią paneigia jo paties užduotis ir 10 modulis",
+  "body": "`02-skiemenu-jungimas` mokytojo bloko klaidingų nuostatų sąraše (129 eilutė) parašyta: „Balsių skaičius skiemenyje gali klaidinti — skiemenų tiek, kiek balsių.“ Sakinys pradeda teisingai (balsių skaičius klaidina), o baigiasi kaip taisyklė, kuri būtent ir klaidina: tame pačiame faile 76–84 eilučių užduotis klausia „Kiek skiemenų žodyje „saulė“?“ ir teisingas atsakymas yra „Du“, nors balsių raidžių trys; mokytojas, pritaikęs 129 eilutės taisyklę, gautų tris ir supriešintų vaiką su modulio atsakymu. Tą pačią taisyklę atvirai paneigia ir kitas tos pačios krypties modulis `10-garsine-sandara` (103 eilutė: „„Kiek balsių, tiek skiemenų.“ Netiesa“). Tai ne stiliaus klausimas: mokytojo blokas yra vienintelė vieta, kurią skaito suaugęs, ir jis gauna dvi priešingas taisykles toje pačioje kryptyje — vieną 02, kitą 10. Formuluotė juo labiau klaidinga, nes joje painiojami du lygmenys („skiemenyje“ vietoj „žodyje“), todėl sakinys neturi vieno skaitomo prasmės varianto. Taisymas: 129 eilutę perrašyti kaip klaidingą nuostatą, kuri iš tiesų klaidinga („Skiemuo — tai vienas balsis“), ir įvardyti išimtį, kurią moko 10 modulis (dvibalsis au/ai/ui/uo — vienas skiemuo, du balsiai), arba sakinį pašalinti, jei 02 modulyje dvibalsiai nenagrinėjami.",
+  "target": "content/lt/grade-01/lietuviu-kalba/02-skiemenu-jungimas.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/02-skiemenu-jungimas.json:129 („skiemenų tiek, kiek balsių“)",
+    "content/lt/grade-01/lietuviu-kalba/02-skiemenu-jungimas.json:76–84 („saulė“ = du skiemenys, nors balsių trys)",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:103 („Kiek balsių, tiek skiemenų.“ Netiesa)"
+  ]
+}

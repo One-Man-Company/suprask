@@ -194,6 +194,14 @@ def report(content_dir: pathlib.Path | None = None,
         "modules": len(current),
         "tasks": sum(len(v) for v in current.values()),
         "pinned_modules": len(pin),
+        # Raktai (`grade-NN/<modulio ID>`), ne vien skaičius. Reikia tam, kad
+        # būtų galima pasakyti **vardiklį vienai klasei**: `modules` ir
+        # `pinned_modules` yra viso `content/lt` sumos, o `check_published.py`
+        # sprendžia per klasę. Be šio sąrašo tenka arba skaityti diską antrą
+        # kartą (dvi tiesos apie tą patį dalyką — LL-38), arba pranešti bendrą
+        # skaičių kaip klasės (LL-21). Tai ta pati priežastis, dėl kurios
+        # `unpinned` yra sąrašas, o ne skaičius.
+        "module_keys": sorted(current),
         # Saugūs pokyčiai — matomi, bet nekerta.
         "appended": [],
         "truncated": [],
@@ -358,7 +366,19 @@ def main() -> int:
                   f"tinkami: python3 scripts/check_task_identity.py --accept --apply "
                   f"--run-id <šio paleidimo nr.>")
         else:
-            print("PROBLEMŲ: 0")
+            # LL-317: „PROBLEMŲ: 0“ yra atsakymas į „ar kas nors pasikeitė“, o
+            # ne į „ar viskas išmatuota“. #877 matuota būtent taip: eilutė
+            # „110 moduliai · 491 užduočių · užfiksuota 108“ + „PROBLEMŲ: 0“
+            # buvo perskaityta kaip „nieko daryti nereikia“, o CI krito dėl
+            # neužfiksuotų modulių. Todėl vardiklis rašomas toje pačioje
+            # eilutėje, o uždarymo komanda — šalia jo, ne atskirai.
+            covered = data["modules"] - len(data["unpinned"])
+            line = f"PROBLEMŲ: 0 · aprėptis {covered}/{data['modules']} modulių"
+            if data["unpinned"]:
+                line += (f" — {len(data['unpinned'])} be etalono (nauji moduliai), "
+                         f"užfiksuok: python3 scripts/check_task_identity.py "
+                         f"--accept --apply --run-id <šio paleidimo nr.>")
+            print(line)
     return 1 if (not data["checked"] or data["changed"]) else 0
 
 

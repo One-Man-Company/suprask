@@ -596,6 +596,26 @@ sako „mėginys“ ir niekada nepranešamas kaip pilnas (LL-37).
   jį importuoja. Įrodymas: `scripts/probe_refs_depth.py` S3 tikrina objektų
   tapatumą — ranka įrašyta antra kopija padarytų jį raudoną.
 
+2026-12-13 (paleidimas #879, pasiūlymas #98861): antroji sutartis su vaiko
+  `localStorage` pagaliau matuojama su vardikliu.
+  `task_identity()` perimdavo tik `report()["changed"]`, o `unpinned`
+  numesdavo. Modulis, pridėtas po `known_task_identity.json` užfiksavimo,
+  nėra „pasikeitęs“ (neturi su kuo lygintis), tad `changed` tuščias,
+  `checked` tiesa, o išvestyje apie jį — nieko. Matuota #877: atskiras
+  `check_task_identity.py` rašė „110 moduliai · 491 užduočių · užfiksuota
+  108“ ir įvardijo du modulius, o šio įrankio sprendimas tebuvo apie
+  **seką** — CI krito dėl dviejų sutarčių, įrankis įvardijo vieną
+  (LL-317). Dabar yra `task_identity_unpinned`, `task_identity_modules` ir
+  `task_identity_pinned` (vardiklis per klasę — todėl `check_task_identity.
+  report()` grąžina ir `module_keys`), verdict turi savo priežastį, o
+  pranešimas — eilutę su komanda. Tai ta pati forma, kuri jau veikia
+  `path_unpinned` (`--accept-order`) atveju, tik su `--accept --apply
+  --run-id`, nes `git diff` turi rodyti, kas ir kada tą sutartį priėmė.
+  Šiandien repo būsena 110/110, tad poveikis nulinis; pirmas naujas modulis
+  anksčiau būtų praėjęs kaip „tapatybė sutampa“. Įrodymas:
+  `scripts/probe_task_identity.py` E4 (naujas modulis → `unpinned` 1,
+  `3/4`, rc 1) ir E5 (po `--accept` → `[]`, `4/4`, rc 0).
+
 Naudojimas:
     python3 scripts/check_published.py               # žmogui
     python3 scripts/check_published.py --json        # dashboard'ui
@@ -3358,7 +3378,22 @@ def task_identity(grade: int) -> dict:
     Įrankis savo ontologijos nekuria: lyginama `check_task_identity.report()`
     rezultatu, kad CI vartas ir šis kelias nematuotų skirtingų aibių
     (LL-38). Grąžinama `{"task_identity_changed": [...],
-    "task_identity_checked": bool, "task_identity_note": str}`.
+    "task_identity_checked": bool, "task_identity_note": str,
+    "task_identity_unpinned": [...], "task_identity_modules": int,
+    "task_identity_pinned": int}`.
+
+    **Kodėl aprėptis, o ne tik skirtumas (LL-317, #98861).** Iki šios
+    pataisos buvo perimamas vien `changed`. Modulis, pridėtas po to, kai
+    `known_task_identity.json` užfiksuotas, nėra „pasikeitęs“ — jis neturi
+    su kuo lygintis, tad `changed` tuščias, `checked` tiesa, o išvestis
+    tyli. Matuota 2026-12-13 (#877): `check_task_identity.py` rašė
+    „110 moduliai · 491 užduočių · užfiksuota 108“ ir įvardijo du modulius,
+    o `check_published.py --json` neturėjo nė vieno dydžio, kuris tai
+    pasakytų — jo sprendimas tebuvo apie **sektą** (`path_unpinned`).
+    Pasekmė buvo ta, kad CI krito dėl dviejų sutarčių, o įrankis įvardijo
+    vieną. Dabar `unpinned` perimamas taip pat, kaip `changed`, ir su
+    vardikliu (`pinned/modules` tos klasės), nes be vardiklio „2 neužfiksuota“
+    nėra skaičius, apie kurį galima spręsti (LL-37).
 
     Pasidalijimas su CI vartu sąmoningas. `known_task_identity.json` **trynimas**
     yra klaida, kurią kerta `check_task_identity.py` (rc 1, CI žingsnis
@@ -3370,7 +3405,8 @@ def task_identity(grade: int) -> dict:
     „įvykdyta tuščiai“, ne „neišmatuota sritis“).
     """
     out: dict = {"task_identity_changed": [], "task_identity_checked": False,
-                 "task_identity_note": ""}
+                 "task_identity_note": "", "task_identity_unpinned": [],
+                 "task_identity_modules": 0, "task_identity_pinned": 0}
     try:
         import check_task_identity as cti  # noqa: PLC0415
     except ImportError as exc:
@@ -3390,6 +3426,17 @@ def task_identity(grade: int) -> dict:
     for item in report["changed"]:
         if item["module"].startswith(gd + "/"):
             out["task_identity_changed"].append(item)
+    # Aprėptis: kiek šios klasės modulių apskritai turi užduočių ir kiek iš jų
+    # turi užfiksuotą maišą. `unpinned` iš `report()` yra jau įvardyti raktai,
+    # tad antras sąrašas nekuriamas — tik filtruojamas pagal klasę.
+    keys = [k for k in report.get("module_keys") or [] if k.startswith(gd + "/")]
+    unpinned = [k for k in report.get("unpinned") or [] if k.startswith(gd + "/")]
+    out["task_identity_unpinned"] = unpinned
+    out["task_identity_modules"] = len(keys)
+    # Užfiksuota = moduliai, kurie turi įrašą. `pinned_modules` yra viso repo
+    # suma, todėl vardiklis skaičiuojamas iš šios klasės aibių: skirtumas yra
+    # tikslus, nes `unpinned` ir yra „turi užduočių, bet įrašo nėra“.
+    out["task_identity_pinned"] = len(keys) - len(unpinned)
     return out
 
 
@@ -3650,6 +3697,15 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
                                      for g in per_grade),
         "task_identity_note": "; ".join(
             g["task_identity_note"] for g in per_grade if g.get("task_identity_note")),
+        # Aprėptis (#98861, LL-317). `changed` atsako „ar kas nors pasikeitė“,
+        # o ne „ar visi moduliai išmatuoti“: naujas modulis neturi su kuo
+        # lygintis, tad jis nėra „pasikeitęs“ ir anksčiau iš išvesties
+        # išnykdavo visiškai. Sąrašas + vardiklis, o ne vien skaičius — ta
+        # pati forma kaip `path_unpinned`/`path_order_steps`, nes be vardiklio
+        # „2 neužfiksuota“ nėra dydis, apie kurį galima spręsti (LL-37).
+        "task_identity_unpinned": merge("task_identity_unpinned"),
+        "task_identity_modules": sum(g.get("task_identity_modules", 0) for g in per_grade),
+        "task_identity_pinned": sum(g.get("task_identity_pinned", 0) for g in per_grade),
         "audio": audio,
         # Vardo maišo patikra — vietinė, be tinklo (#426/#428). `audio` sako
         # „failas svetainėje yra“, o šis laukas — „tas failas yra tie baitai,
@@ -3886,6 +3942,24 @@ def verdict(data: dict) -> dict:
             f"{len(data['task_identity_changed'])} modulio užduočių tapatybė "
             f"pasikeitė ({first['module']}: {first['was']}→{first['now']}) — "
             f"vaiko `solved` indeksai rodo kitus klausimus{more}")
+    # Aprėptis, ne pasikeitimas (#98861, LL-317). `changed` aukščiau atsako
+    # „ar kas nors pasikeitė“, o šis — „ar visi moduliai išmatuoti“. Naujas
+    # modulis neturi su kuo lygintis, tad jis nėra pasikeitęs ir anksčiau
+    # iš išvesties išnykdavo: matuota #877 — `check_published.py` kalbėjo tik
+    # apie sektą, o CI krito dėl **dviejų** sutarčių. Tai ta pati taisyklė kaip
+    # `path_unpinned`: uždarymas yra šio bėgimo dalis, o ne kito vaidmens
+    # reikalas, nes būtent publikavimo agentas nusprendžia, kokia būsena jau
+    # yra sutartis su vaiku.
+    if data.get("task_identity_unpinned"):
+        mods = data.get("task_identity_modules", 0)
+        pinned = data.get("task_identity_pinned", 0)
+        first = data["task_identity_unpinned"][0]
+        more = (f" (+{len(data['task_identity_unpinned']) - 1})"
+                if len(data["task_identity_unpinned"]) > 1 else "")
+        reasons.append(
+            f"{len(data['task_identity_unpinned'])} modulio užduočių tapatybė "
+            f"neužfiksuota ({pinned}/{mods} užfiksuota, pvz. {first}{more}) — "
+            f"jų klausimų sąrašo niekas su niekuo nelygino")
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
     if unexplained:
         reasons.append(f"{len(unexplained)} dingęs ID (pažanga liko be modulio)")
@@ -4378,6 +4452,21 @@ def main() -> int:
                   f"indeksai {idx or '—'}). Vaiko `solved` indeksai rodo kitus klausimus — "
                   f"priimk sąmoningai: python3 scripts/check_task_identity.py "
                   f"--accept --apply --run-id <nr.>")
+    tu = data.get("task_identity_unpinned") or []
+    if tu:
+        # Aprėptis, ne klaida — bet ne tyla. Naujo modulio klausimų sąrašas
+        # neturi etalono, tad jis nėra „pasikeitęs“, ir iki #98861 jį matydavo
+        # tik atskiras `check_task_identity.py`. Vaikui tai saugu (naujas
+        # modulis neturi pažangos), bet „vaiko `solved` indeksai sutampa“ apie
+        # jį būtų ne teiginys (LL-37), o vardiklis rodo, kokia dalis išmatuota.
+        print(f"UŽDUOČIŲ TAPATYBĖ NEAPIMA {len(tu)} MODULIŲ — jų klausimų "
+              f"sąrašas neturi etalono, tad pakeitimą matytų tik "
+              f"`check_task_identity.py` "
+              f"(užfiksuota {data.get('task_identity_pinned', 0)}/"
+              f"{data.get('task_identity_modules', 0)}): "
+              f"{', '.join(tu[:8])}{' …' if len(tu) > 8 else ''}. "
+              f"Užfiksuok: python3 scripts/check_task_identity.py "
+              f"--accept --apply --run-id <nr.>")
     if unexplained:
         print(f"DINGĘ ID — vaiko pažanga liko be modulio ({len(unexplained)}):")
         for v in unexplained:
@@ -4715,6 +4804,15 @@ def main() -> int:
                 order_tail += (f", {unpinned_n} be užfiksuotos tvarkos — "
                                f"paleisk `--accept-order`")
             order_tail += ")"
+        # Užduočių tapatybės aprėptis sėkmės eilutėje (#98861, LL-317): be
+        # vardiklio „tapatybė sutampa“ galėtų reikšti, kad išmatuota buvo
+        # viskas, nors dalis modulių neturi etalono.
+        task_tail = ""
+        if data.get("task_identity_checked"):
+            tm = data.get("task_identity_modules", 0)
+            tp = data.get("task_identity_pinned", 0)
+            if tm:
+                task_tail = f", užduočių tapatybė {tp}/{tm} modulių užfiksuota"
         if data.get("bytes_checked", True):
             print(f"✔ Repo ir gyva svetainė sutampa (ID, seka, modulių ir pagrindinių failų baitai, "
                   f"svetainės kodas {data.get('shell_count', 0)} failų"
@@ -4724,6 +4822,7 @@ def main() -> int:
                   f"{stale_tail}"
                   f"{version_tail}"
                   f"{order_tail}"
+                  f"{task_tail}"
                   f"{', rėmas ' + str((data.get('coverage') or {}).get('published_count', 0)) + ' publikuojami failai visi matuoti' if (data.get('coverage') or {}).get('published_count') else ''}"
                   f"{', gylio nuorodos ' + str(data.get('depth_checked', 0)) + ' tikrintos, visos absoliučios' if data.get('depth_checked') and not data.get('depth_relative') and not data.get('depth_skipped') else ''}"
                   f"{', versija ' + data['live_version'] if data.get('live_version') else ''}"
@@ -4735,7 +4834,7 @@ def main() -> int:
             # t. y. pranešdavo apie matavimą, kurio nebuvo (LL-37).
             print("✔ ID ir seka sutampa — DALINĖ PATIKRA: modulių baitai, pagrindinių failų baitai, "
                   "svetainės kodas ir garsas svetainėje NETIKRINTI (--no-bytes)"
-                  f"{name_tail}{refresh_tail}{stale_tail}{order_tail}.")
+                  f"{name_tail}{refresh_tail}{stale_tail}{order_tail}{task_tail}.")
 
     if problems(data):
         # Priežasčių sakinys yra tas pats, kurį skaito dashboard'as ir

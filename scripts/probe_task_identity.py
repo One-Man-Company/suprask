@@ -25,7 +25,14 @@ Zondas stato **tikrą laikiną repo** (ne mock) ir per tikrą `report()` /
   B3  `accept()` be `--apply` disko nekeičia;
   C1  variantų perstatymas (`rebalance_answers.py`) → nekerta;
   D1  istorinis defektas realus: tikras modulis `e2d18f5` → dabar = įterpimas
-      (seklus klonas, kuriame tos revizijos nėra, — `PRALEISTA`, žr. žemiau).
+      (seklus klonas, kuriame tos revizijos nėra, — `PRALEISTA`, žr. žemiau);
+  E1  `check_published.task_identity` mato defektą ir švarią būseną;
+  E2  `verdict()` dėl to raudonas, o švari būsena žalia;
+  E3  ištrintas fiksavimas: CI vartas rc 1, o `verdict()` nebaudžia fixtūros;
+  E4  modulis, pridėtas PO užfiksavimo → `task_identity_unpinned` jį įvardija
+      su vardikliu (`3/4`), o `verdict()` raudonas (LL-317 / #98861);
+  E5  po `--accept` → `unpinned` tuščias, `4/4`, `verdict()` vėl žalias:
+      uždarymas įmanomas tame pačiame kelyje, o ne ranka.
 
 Kodėl D1 turi „PRALEISTA“ šaką (LL-303, 2 punktas)
 --------------------------------------------------
@@ -57,6 +64,8 @@ Naudojimas:
 from __future__ import annotations
 
 import json
+import contextlib
+import io
 import pathlib
 import shutil
 import subprocess
@@ -240,6 +249,32 @@ def main() -> int:
         sys.argv = old_argv
     check("A7 be fiksavimo `main()` grąžina rc=1", rc_absent == 1, f"rc={rc_absent}")
 
+    # ---------------------------------------------------------------- A8
+    # Aprėptis matoma ten, kur žmogus skaito (LL-317 / #98861). Iki šios
+    # pataisos neužfiksuotas modulis davė `PROBLEMŲ: 0` be jokio vardiklio:
+    # atsakymas į „ar kas pasikeitė“ buvo skaitomas kaip „nieko daryti
+    # nereikia“. Naujas modulis neturi paimti rc (tai teisingas kūrėjo
+    # darbas, LL-38), bet eilutė turi pasakyti, kokia dalis išmatuota, ir
+    # kokia komanda tą aprėptį uždaro.
+    tmp3, g3 = fresh()
+    pin(tmp3, 11)
+    write_module(g3, "04-ketvirtas", ["V1", "V2"], create=True)   # po užfiksavimo
+    old_content, old_base = cti.CONTENT, cti.BASELINE
+    old_argv = sys.argv
+    cti.CONTENT, cti.BASELINE = paths(tmp3)[0], paths(tmp3)[1]
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            sys.argv = ["check_task_identity.py"]
+            rc_gap = cti.main()
+    finally:
+        cti.CONTENT, cti.BASELINE = old_content, old_base
+        sys.argv = old_argv
+    out = buf.getvalue()
+    check("A8 neužfiksuotas modulis: rc 0, bet eilutėje vardiklis ir komanda",
+          rc_gap == 0 and "aprėptis 3/4" in out and "užfiksuok" in out,
+          f"rc={rc_gap} · {[ln for ln in out.splitlines() if 'PROBLEMŲ' in ln]}")
+
     # ---------------------------------------------------------------- B1
     content2, base2 = paths(tmp2)
     res = cti.accept(None, False, content_dir=content2, baseline=base2)
@@ -346,6 +381,51 @@ def main() -> int:
     check("E3 ištrintas fiksavimas: CI vartas rc=1, o verdict() nebaudžia fixtūros",
           rc_gate == 1 and cp.verdict(dict(base_ok, task_identity_checked=False))["ok"] is True,
           f"gate rc={rc_gate}")
+
+    # ---------------------------------------------------------------- E4
+    # Aprėptis (#98861, LL-317). Naujas modulis po užfiksavimo nėra
+    # „pasikeitęs“ — jis neturi su kuo lygintis. Iki pataisos ši būsena
+    # davė `changed == []`, `checked == True` ir **jokio** dydžio išvestyje,
+    # tad vartai apie jį tylėjo. Tikrinama per `cp.task_identity()` ir
+    # `cp.verdict()`, t. y. per tą kelią, kuriuo sprendžia publikavimas.
+    old_cp_root = cp.ROOT
+    try:
+        write_module(g, "04-ketvirtas", ["V1", "V2"], create=True)   # PO užfiksavimo
+        cp.ROOT = tmp
+        gap = cp.task_identity(1)
+    finally:
+        cp.ROOT = old_cp_root
+    tu = gap["task_identity_unpinned"]
+    v_gap = cp.verdict(dict(base_ok, **{k: gap[k] for k in
+                                        ("task_identity_changed", "task_identity_unpinned",
+                                         "task_identity_modules", "task_identity_pinned")}))
+    check("E4 modulis po užfiksavimo → unpinned su vardikliu, verdict raudonas",
+          tu == ["grade-01/04-ketvirtas"]
+          and gap["task_identity_modules"] == 4 and gap["task_identity_pinned"] == 3
+          and v_gap["ok"] is False
+          and any("neužfiksuota" in r for r in v_gap["reasons"]),
+          f"unpinned={tu} · {gap['task_identity_pinned']}/{gap['task_identity_modules']} · "
+          f"verdict={v_gap['ok']}")
+
+    # ---------------------------------------------------------------- E5
+    # Uždarymas tame pačiame kelyje: `--accept --apply` turi grąžinti
+    # 4/4 ir žalią sprendimą. Be šito E4 mokytų vartų apeiti (LL-38) —
+    # klaidą matytum, o komandos, kuri ją uždaro, niekas nepaleistų.
+    pin(tmp, 9)
+    try:
+        cp.ROOT = tmp
+        closed = cp.task_identity(1)
+    finally:
+        cp.ROOT = old_cp_root
+    v_closed = cp.verdict(dict(base_ok, **{k: closed[k] for k in
+                                           ("task_identity_changed", "task_identity_unpinned",
+                                            "task_identity_modules", "task_identity_pinned")}))
+    check("E5 po --accept → unpinned tuščias, 4/4, verdict vėl žalias",
+          closed["task_identity_unpinned"] == []
+          and closed["task_identity_modules"] == 4 and closed["task_identity_pinned"] == 4
+          and v_closed["ok"] is True,
+          f"{closed['task_identity_pinned']}/{closed['task_identity_modules']} · "
+          f"verdict={v_closed['ok']}")
 
     for t in (tmp, tmp2):
         shutil.rmtree(t, ignore_errors=True)

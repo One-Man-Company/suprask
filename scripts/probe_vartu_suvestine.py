@@ -62,7 +62,17 @@ Ką zondas tikrina
       nurašomas (LL-21);
   T11 zondas, kuris atsako `PRALEISTA` IR krenta, skaitomas vieną kartą — kaip
       `krito` (viena baigtis vienam zondui), todėl `praėjo` negali tapti
-      neigiamas, o `praleista` — padvigubėti (LL-27 ta pačia kryptimi).
+      neigiamas, o `praleista` — padvigubėti (LL-27 ta pačia kryptimi);
+  N1  „Zondai (naršyklė)“: nepakilęs statinis serveris yra RAUDONAS
+      (`::error::`, rc 1), o ne 38 × `PRALEISTA` — tikras žingsnio teksto
+      paleidimas su padirbtu `curl`;
+  N2  „Zondai (naršyklė)“: tuščias naršyklės zondų sąrašas yra RAUDONAS
+      (`::error::`, rc 1) — tuščias ciklas niekada nėra žalia (LL-37);
+  N3  „Zondai (naršyklė)“: vienas `PRALEISTA` zondas → rc 0, `NEMATUOTA:` ir
+      LYGIAI VIENA `::notice::` su priežastimi, o zondas, kuris neimportuoja
+      playwright, tame cikle nė paleidžiamas;
+  N4  „Zondai (naršyklė)“: kritimas → rc 1, `KRITO:`, viena `::error::` eilutė,
+      o `--base` gauna TIK tas zondas, kuris pats turi `add_argument("--base"`.
 
 Naudojimas:
     python3 scripts/probe_vartu_suvestine.py    # 0 — visi lūkesčiai išsipildė
@@ -70,8 +80,10 @@ Naudojimas:
 """
 from __future__ import annotations
 
+import os
 import pathlib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -82,6 +94,8 @@ WORKFLOW = ROOT / ".github" / "workflows" / "validate.yml"
 
 # Žingsnis, kuris priima nuosprendį, o ne matuoja ką nors pats.
 SUMMARY_NAME = "Vartų suvestinė"
+# Antras matavimo žingsnis: naršyklės zondai (sąrašas renkamas iš failų).
+BROWSER_STEP = "Zondai (naršyklė)"
 
 # Sąmoningos išimtys: `run:` žingsnis, kuris TURI blokuoti visus tolesnius, jei
 # krenta (pvz. paruošimas, be kurio kiti vartai matuoja ne tą patį). Šiandien
@@ -103,6 +117,9 @@ KIND: dict[str, str] = {
 
 # Suvestinės eilutė, kurią zondas perskaito atgal (T10): skaičiai turi sueiti.
 SUMMARY_LINE = re.compile(r"Zondai: praėjo (\d+), praleista (\d+), krito (\d+) iš (\d+)\.")
+# Ta pati eilutė „Zondai (naršyklė)“ žingsnyje (N3/N4).
+BROWSER_SUMMARY = re.compile(
+    r"Naršyklės zondai: praėjo (\d+), praleista (\d+), krito (\d+) iš (\d+)\.")
 
 STEP_START = re.compile(r"^      - (?:name|uses):")
 ID_LINE = re.compile(r"^\s{8}id:\s*(\S+)\s*$", re.M)
@@ -159,13 +176,14 @@ def run_body(step: dict) -> str:
     return ""
 
 
-def run_bash(body: str, workdir: pathlib.Path) -> subprocess.CompletedProcess:
+def run_bash(body: str, workdir: pathlib.Path,
+             env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     """Paleidžia tekstą taip, kaip GitHub Actions: `bash -eo pipefail`."""
     script = workdir / "zingsnis.sh"
     script.write_text(body, encoding="utf-8")
     return subprocess.run(
         ["bash", "--noprofile", "--norc", "-eo", "pipefail", str(script)],
-        cwd=str(workdir), capture_output=True, text=True, timeout=120,
+        cwd=str(workdir), capture_output=True, text=True, timeout=120, env=env,
     )
 
 
@@ -192,6 +210,69 @@ def fake_probes(where: pathlib.Path, plan: dict[str, str] | None = None) -> path
             encoding="utf-8",
         )
     return scripts
+
+
+def fake_browser_probe(print_line: str = "print('zondas')", *, exit_code: int = 0,
+                       playwright: bool = True, base: bool = False,
+                       silent: bool = False) -> str:
+    """Padirbtas `scripts/probe_*.py` naršyklės žingsniui.
+
+    `playwright=True` įrašo importo eilutę (pagal ją žingsnis renka sąrašą),
+    `base=True` — `add_argument("--base"` (pagal tai pridedamas `--base`), o
+    `sys.argv[1:]` visada paliekamas `.args` faile, kad būtų matoma, su kokiais
+    argumentais zondas TIKRAI paleistas.
+    """
+    lines = ["import pathlib, sys"]
+    if playwright:
+        # Sąmoningai sudedama iš dalių: šio failo tekstas neturi atitikti
+        # `grep -l`, kuriuo workflow renka naršyklės zondų sąrašą — kitaip
+        # zondas patektų į naršyklės žingsnį, nors playwright neimportuoja
+        # (tada jis būtų matuojamas ten, kur nieko neveikia).
+        lines.append("# " + "from " + "playwright.sync_api import sync_playwright")
+    lines.append("sav = pathlib.Path(__file__)")
+    lines.append("(sav.with_suffix('.args')).write_text("
+                 "' '.join(sys.argv[1:]), encoding='utf-8')")
+    if base:
+        lines.append("# parser.add_" + 'argument("--base", default=None)')
+    if not silent:
+        lines.append(print_line)
+    if exit_code:
+        lines.append(f"sys.exit({exit_code})")
+    return "\n".join(lines) + "\n"
+
+
+def browser_sandbox(root: pathlib.Path, probes: dict[str, str],
+                    curl_up: bool = True) -> dict[str, str]:
+    """Katalogas su padirbtais įrankiais + aplinka, kurioje žingsnis paleidžiamas.
+
+    Tikrinamos TIK žingsnio bash taisyklės, todėl išoriniai veiksmai pakeisti:
+    `python3 -m pip/playwright/http.server` nieko nedaro (be tinklo, be
+    serverio), `python3 - <<'PY'` grąžina kelią, `curl` atsako pagal
+    `FAKE_CURL_UP`, o `sleep` negaišina laiko.
+    """
+    bindir = root / "bin"
+    bindir.mkdir(parents=True, exist_ok=True)
+    (bindir / "python3").write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "-m" ]; then\n'
+        '  case "$2" in pip|playwright|http.server) exit 0;; esac\n'
+        "fi\n"
+        'if [ "$1" = "-" ]; then echo /padirbta/chrome; exit 0; fi\n'
+        f"exec {shlex.quote(sys.executable)} \"$@\"\n", encoding="utf-8")
+    (bindir / "curl").write_text(
+        "#!/bin/sh\n[ \"${FAKE_CURL_UP:-1}\" = \"1\" ] && exit 0\nexit 7\n",
+        encoding="utf-8")
+    (bindir / "sleep").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    scripts = root / "scripts"
+    scripts.mkdir(exist_ok=True)
+    for name, content in probes.items():
+        (scripts / name).write_text(content, encoding="utf-8")
+    for tool in ("python3", "curl", "sleep"):
+        (bindir / tool).chmod(0o755)
+    env = dict(os.environ)
+    env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
+    env["FAKE_CURL_UP"] = "1" if curl_up else "0"
+    return env
 
 
 def main() -> int:
@@ -388,6 +469,95 @@ def main() -> int:
           and "NEMATUOTA: scripts/probe_2_praleista_krenta.py" not in double.stdout
           and "::error::Zondai: krito 1 iš 2" in double.stdout,
           " | ".join(ln for ln in double.stdout.splitlines() if "iš 2" in ln))
+
+    # ── N0–N4. „Zondai (naršyklė)“ žingsnio elgsena (#95555) ────────────────
+    # S1/S2 mato tik `id` ir įrašą suvestinėje. Trys šio žingsnio taisyklės
+    # (tuščias sąrašas raudonas, nepakilęs serveris raudonas, `PRALEISTA` nėra
+    # žalia) buvo nematomos: jas išėmus CI liktų žalias (LL-36). Todėl žingsnio
+    # tekstas paleidžiamas TIKRAI, o padirbta tik aplinka (pip / playwright /
+    # http.server / curl / sleep) — bash taisyklės lieka tos pačios.
+    brow = next((s for s in steps if s["name"] == BROWSER_STEP), None)
+    brow_body = run_body(brow) if brow else ""
+    check("N0 workflow turi „Zondai (naršyklė)“ žingsnį su `run:`",
+          bool(brow_body.strip()), f"simbolių {len(brow_body)}")
+
+    if brow_body:
+        # N1. Serveris nepakilo → raudona, o ne 50 × PRALEISTA.
+        with tempfile.TemporaryDirectory() as tmpn:
+            root = pathlib.Path(tmpn)
+            down = run_bash(brow_body, root, env=browser_sandbox(root, {}, curl_up=False))
+            check("N1 nepakilęs statinis serveris → rc ≠ 0",
+                  down.returncode != 0, f"rc {down.returncode}")
+            check("N1 žurnalas įvardija serverį, o ne tyli žalia",
+                  "::error::Naršyklės zondai: statinis serveris 8987 nepakilo" in down.stdout)
+            check("N1 nė vienas zondas nepaleistas",
+                  "Naršyklės zondai: praėjo" not in down.stdout)
+
+        # N2. Tuščias sąrašas → raudona.
+        with tempfile.TemporaryDirectory() as tmpn:
+            root = pathlib.Path(tmpn)
+            empty = run_bash(brow_body, root, env=browser_sandbox(root, {}))
+            check("N2 tuščias naršyklės zondų sąrašas → rc ≠ 0",
+                  empty.returncode != 0, f"rc {empty.returncode}")
+            check("N2 žurnalas sako, kad sąrašas tuščias",
+                  "neimportuoja playwright — sąrašas tuščias" in empty.stdout)
+            check("N2 tuščias ciklas nepraneša „praėjo 0 iš 0“",
+                  "Naršyklės zondai: praėjo" not in empty.stdout)
+
+        # N3. `PRALEISTA` nėra žalia; zondas be playwright į ciklą nepatenka.
+        with tempfile.TemporaryDirectory() as tmpn:
+            root = pathlib.Path(tmpn)
+            mixed_n = run_bash(brow_body, root, env=browser_sandbox(root, {
+                "probe_1_geras.py": fake_browser_probe("print('zondas 1')"),
+                "probe_2_praleista.py": fake_browser_probe(
+                    "print('PRALEISTA: nėra playwright — elgsenos patikra neatlikta')"),
+                "probe_3_be_playwright.py": fake_browser_probe(
+                    "print('be playwright')", playwright=False),
+            }))
+            check("N3 vienas `PRALEISTA` neužrašo raudonos (rc 0)",
+                  mixed_n.returncode == 0, f"rc {mixed_n.returncode}")
+            m = BROWSER_SUMMARY.search(mixed_n.stdout)
+            check("N3 suvestinė skiria praėjo / praleista ir suma sueina",
+                  bool(m) and "praėjo 1, praleista 1, krito 0 iš 2" in mixed_n.stdout,
+                  m.group(0) if m else "suvestinės eilutės nėra")
+            check("N3 žurnale `NEMATUOTA:` su failo vardu",
+                  "NEMATUOTA: scripts/probe_2_praleista.py" in mixed_n.stdout)
+            notices = [ln for ln in mixed_n.stdout.splitlines() if ln.startswith("::notice::")]
+            check("N3 lygiai viena `::notice::` su priežastimi",
+                  len(notices) == 1 and "nėra playwright" in notices[0]
+                  and "1 iš 2" in notices[0],
+                  notices[0][:110] if notices else "notice nėra")
+            check("N3 praleidimas nerašo `::error::`",
+                  not any(ln.startswith("::error::") for ln in mixed_n.stdout.splitlines()))
+            check("N3 zondas be playwright importo šiame cikle nepaleistas",
+                  not (root / "scripts" / "probe_3_be_playwright.args").exists())
+
+        # N4. Kritimas → raudona; `--base` gauna tik jį turintis zondas.
+        with tempfile.TemporaryDirectory() as tmpn:
+            root = pathlib.Path(tmpn)
+            bad_n = run_bash(brow_body, root, env=browser_sandbox(root, {
+                "probe_1_geras.py": fake_browser_probe("print('zondas 1')"),
+                "probe_2_su_base.py": fake_browser_probe("print('zondas 2')", base=True),
+                "probe_3_krenta.py": fake_browser_probe("print('zondas 3')", exit_code=1),
+            }))
+            check("N4 kritimas → rc 1", bad_n.returncode == 1, f"rc {bad_n.returncode}")
+            m = BROWSER_SUMMARY.search(bad_n.stdout)
+            check("N4 suvestinė sako, kiek krito, ir suma sueina",
+                  bool(m) and "praėjo 2, praleista 0, krito 1 iš 3" in bad_n.stdout,
+                  m.group(0) if m else "suvestinės eilutės nėra")
+            check("N4 žurnalas įvardija kritusį zondą",
+                  "KRITO: scripts/probe_3_krenta.py" in bad_n.stdout)
+            errors = [ln for ln in bad_n.stdout.splitlines() if ln.startswith("::error::")]
+            check("N4 lygiai viena `::error::` eilutė su skaičiumi",
+                  len(errors) == 1 and "krito 1 iš 3" in errors[0],
+                  errors[0][:110] if errors else "error nėra")
+            base_args = root / "scripts" / "probe_2_su_base.args"
+            plain_args = root / "scripts" / "probe_1_geras.args"
+            check("N4 `--base` gauna tik jį turintis zondas",
+                  base_args.exists() and "--base http://127.0.0.1:8987/" in base_args.read_text()
+                  and plain_args.exists() and plain_args.read_text().strip() == "",
+                  f"su base: {base_args.read_text() if base_args.exists() else '—'}, "
+                  f"be base: {plain_args.read_text() if plain_args.exists() else '—'}")
 
     print(f"\n{CHECKS - len(FAILS)} / {CHECKS} · {len(FAILS)} problemų")
     return 1 if FAILS else 0

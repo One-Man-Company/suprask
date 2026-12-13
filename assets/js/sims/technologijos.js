@@ -5497,7 +5497,310 @@ const brezinysIrPiesinys = {
   },
 };
 
+/* ==================================================================== */
+/* Arbatos dėmė — laikas kaip dėmės kintamasis (17-arbatos-deme)        */
+/*                                                                      */
+/* Kodėl modelis, o ne animacija: vaikas pats nusprendžia, kada nuimti   */
+/* pakelį ir kada popierių išdžiovinti, o dėmės dydis kinta nuo laiko.   */
+/* Klaidinga nuostata „nuėmus daiktą dėmė nebekinta“ griūna matomai:     */
+/* pakelį nuėmus, dėmė toliau didėja. Kad tai būtų galima palyginti,     */
+/* nuėmus pakelį lieka brūkšniuotas kvadratas — vieta, kur jis gulėjo    */
+/* (dėmės kraštas visada už jos ribų).                                   */
+/*                                                                      */
+/* Augimo ritmas kol pakelis guli sąmoningai lėtesnis: vaikas turi      */
+/* spėti pamatyti abi būsenas — „pakelis dar guli“ ir „pakelio nebėra,   */
+/* o dėmė vis dar didėja“. Tai pateikimo sprendimas, ne teiginys apie    */
+/* tikrą greitį (jis įvardytas mokytojo bloke).                         */
+/* ==================================================================== */
+const ARB_STYLE_ID = "cc-arbatos-style";
+
+const ARB_CSS = `
+.arb-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+.arb-scene { display: block; width: 100%; height: auto; }
+.arb-actions { display: flex; justify-content: center; margin-top: .7rem; }
+.arb-actions .btn { min-width: 13rem; }
+`;
+
+const ARB_SAY = {
+  pradzia: "Ant lapo dar nieko nėra. Padėk šlapio arbatos pakelį.",
+  padejo: "Pakelis padėtas. Palauk ir žiūrėk į dėmę.",
+  nueme: "Pakelį nuėmei. Dėmė vis dar didėja.",
+  nuemePilna: "Pakelį nuėmei. Didesnė dėmė nebeauga.",
+  pilna: "Didesnė jau nebeaugs. Popierius permirkęs.",
+  sausa: "Popierius sausas. Dėmė tokia ir liko.",
+  anksti: "Dėmė sustojo anksti. Pabandyk palaukti ilgiau.",
+  isNaujo: "Pradedam iš naujo. Ant lapo vėl tuščia.",
+};
+
+const ARB_NOTES = {
+  pradzia: "Spausk „Padėk pakelį“ ir žiūrėk į dėmę.",
+  padejo: "Dėmė auga po pakeliu. Palauk kelias sekundes.",
+  nueme: "Brūkšniuotas kvadratas rodo, kur gulėjo pakelis.",
+  nuemePilna: "Nuimk pakelį ir apžiūrėk, kokio dydžio dėmė.",
+  pilna: "Popierius permirkęs, todėl dėmė didesnė nebeaugs.",
+  sausa: "Sausa dėmė platesnė už vietą, kur gulėjo pakelis.",
+  anksti: "Sausas popierius nebeplės dėmės. Pradėk iš naujo.",
+  isNaujo: "Vėl tuščias lapas. Gali bandyti kitaip.",
+};
+
+const ARB_VIEW = "0 0 320 200";
+const ARB_PAPER = { x: 14, y: 12, w: 216, h: 176 };
+const ARB_CX = 122;
+const ARB_CY = 100;
+const ARB_BAG = { w: 32, h: 26 };
+const ARB_REST = { x: 266, y: 152 };
+/* Dėmė auga VIENU skaičiumi: ir piešinys, ir sakiniai ima tą patį žingsnį,
+   todėl nėra antro tiesos šaltinio (LL-21). */
+const ARB_R0 = 19;
+const ARB_RSTEP = 6;
+const ARB_MAX = 8;
+const ARB_TONE = [[102, 60, 24], [201, 160, 107]]; // šlapia tamsi → pasklidusi šviesi
+const ARB_RIM = "#8a5a2a";
+const ARB_MS_LIE = 2500; // kol pakelis guli — lėčiau, kad vaikas spėtų pamatyti
+const ARB_MS_FREE = 800; // nuėmus pakelį — greičiau
+const ARB_GROW_MIN = 2;  // kiek žingsnių po nuėmimo reikia, kad augimas būtų matytas
+
+function ensureArbStyle() {
+  if (document.getElementById(ARB_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = ARB_STYLE_ID;
+  style.textContent = ARB_CSS;
+  document.head.appendChild(style);
+}
+
+const arbatosDeme = {
+  mount({ stage, controls, api, config }) {
+    ensureArbStyle();
+
+    /* Visi vaikui rodomi ir girdimi žodžiai ateina iš modulio `sim.config`
+       (LL-34); kode likę tik atsarginiai variantai. */
+    const S = config.sentences || {};
+    const N = config.notes || {};
+    const L = config.labels || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key] : ARB_SAY[key] || "");
+    const note = (key) => (typeof N[key] === "string" ? N[key] : ARB_NOTES[key] || "");
+    const label = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+
+    /* Sumažinto judėjimo režimu dėmė neauga po žingsnį: ji iškart parodoma
+       galutinė. Vaikas vis tiek pamato, kad dėmė didesnė už pakelį. */
+    const reduced = typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const st = {
+      phase: "tuscia", // tuscia | guli | nudeta | sausa
+      step: 0,
+      atRemove: 0,
+      reported: false,
+      said: "",
+    };
+    let timer = null;
+
+    stage.innerHTML = `<svg class="arb-scene" id="arb-scene" viewBox="${ARB_VIEW}" role="img" aria-label=""></svg>`;
+
+    controls.innerHTML = `
+      <div class="arb-actions" role="group" aria-label="${label("group", "Ką darysi su pakeliu?")}">
+        <button type="button" class="btn" id="arb-act">${label("place", "Padėk pakelį")}</button>
+      </div>`;
+
+    const scene = stage.querySelector("#arb-scene");
+    const actBtn = controls.querySelector("#arb-act");
+
+    function radius() {
+      return ARB_R0 + st.step * ARB_RSTEP;
+    }
+
+    function stainColour() {
+      const t = st.step / ARB_MAX;
+      const c = ARB_TONE[0].map((v, i) => Math.round(v + (ARB_TONE[1][i] - v) * t));
+      return `rgb(${c.join(",")})`;
+    }
+
+    /* Šlapias arbatos pakelis: sacheta su siūlu ir etikete. Sudaryta iš
+       art.js dalių, o ne iš savo stačiakampių (LL-13). */
+    function sachet(cx, cy) {
+      const w = ARB_BAG.w;
+      const h = ARB_BAG.h;
+      const x = cx - w / 2;
+      const y = cy - h / 2;
+      return `<g>
+        <ellipse cx="${cx}" cy="${cy + h / 2 + 3}" rx="${w * 0.62}" ry="3" fill="#5a3d16" opacity=".16"/>
+        ${art.strip("kartonas", x, y, w, h)}
+        <g opacity=".42">${art.spot(x + 8, y + 7, w - 16, h - 14, "#7d4a1e", "kampuota")}</g>
+        ${art.stroke(`M${cx + 12} ${y + 1} Q ${cx + 20} ${y - 10} ${cx + 26} ${y - 5}`, 1.3, "#7a6a55")}
+        ${art.strip("popierius", cx + 24, y - 13, 10, 7)}
+      </g>`;
+    }
+
+    function ariaText() {
+      if (st.phase === "tuscia") return "Baltas lapas. Ant jo dar nieko nėra.";
+      const bag = st.phase === "guli"
+        ? "Šlapias arbatos pakelis guli ant lapo."
+        : "Pakelis paguldytas šalia lapo. Brūkšniuotas kvadratas rodo, kur jis gulėjo.";
+      /* Būsena žodžiais turi sutarti su piešiniu: pasiekusi didžiausią dydį
+         dėmė nebeauga, nors popierius dar šlapias (LL-13, LL-17). */
+      const state = st.phase === "sausa"
+        ? "Popierius sausas, dėmė nebeauga."
+        : st.step >= ARB_MAX
+          ? "Popierius šlapias, bet dėmė didžiausia ir nebeauga."
+          : "Popierius šlapias, dėmė dar gali didėti.";
+      return `Lapas su arbatos dėme. ${bag} Dėmė didesnė už pakelio formą. ${state}`;
+    }
+
+    function paintScene() {
+      const r = radius();
+      let out = art.strip("popierius", ARB_PAPER.x, ARB_PAPER.y, ARB_PAPER.w, ARB_PAPER.h);
+      if (st.phase !== "tuscia") {
+        /* Šlapi dažai permatomi, sausi — tankesni, todėl dėmė keičia ne tik
+           dydį, bet ir tankį. Kraštas piešiamas tik sausas: šlapios dėmės
+           kraštas neryškus, o sausa arbata palieka tamsų žiedą. */
+        out += `<g opacity="${st.phase === "sausa" ? 0.96 : 0.86}">`
+          + art.spot(ARB_CX - r, ARB_CY - r, r * 2, r * 2, stainColour(), "apvali")
+          + "</g>";
+      }
+      if (st.phase === "sausa") {
+        out += art.spot(ARB_CX - r, ARB_CY - r, r * 2, r * 2, ARB_RIM, "apvali", 2);
+      }
+      if (st.phase === "nudeta" || st.phase === "sausa") {
+        /* Vieta, kur gulėjo pakelis. Brūkšniuota, o ne užpilta, kad neuždengtų
+           to, ką žymi (LL-24): vaikas lygina dėmės kraštą su šiuo kvadratu. */
+        const fx = ARB_CX - ARB_BAG.w / 2;
+        const fy = ARB_CY - ARB_BAG.h / 2;
+        out += art.stroke(
+          `M${fx} ${fy} H${fx + ARB_BAG.w} V${fy + ARB_BAG.h} H${fx} Z`,
+          1.6, ARB_RIM, { dash: "5 4", opacity: 0.85 },
+        );
+      }
+      if (st.phase === "guli") out += sachet(ARB_CX, ARB_CY);
+      if (st.phase === "nudeta" || st.phase === "sausa") out += sachet(ARB_REST.x, ARB_REST.y);
+
+      scene.innerHTML = out;
+      scene.setAttribute("aria-label", ariaText());
+    }
+
+    /* Vienas mygtukas, kuris keičia pavadinimą, o ne atsiranda iš naujo:
+       taip fokusas lieka ten, kur vaikas jį turėjo (LL-32), o vaikui visada
+       matomas vienas aiškus kitas žingsnis. */
+    const ACT = {
+      tuscia: ["place", "Padėk pakelį"],
+      guli: ["remove", "Nuimk pakelį"],
+      nudeta: ["dry", "Išdžiovink"],
+      sausa: ["again", "Iš naujo"],
+    };
+
+    function paint() {
+      paintScene();
+      const [key, fallback] = ACT[st.phase];
+      actBtn.textContent = label(key, fallback);
+    }
+
+    /* Balsas tik pasikeitus sakiniai (LL-14): augimo žingsniai ekrane keičiasi
+       tyliai, kitaip vaikas išgirstų dešimt sakinių iš eilės. */
+    function show(key, noteKey) {
+      api.readout(line(key));
+      const spoken = line(key);
+      if (spoken && spoken !== st.said) {
+        st.said = spoken;
+        api.speak(spoken);
+      }
+      if (noteKey) api.note(note(noteKey));
+    }
+
+    function stopTimer() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function schedule() {
+      stopTimer();
+      if (reduced) return;
+      if (st.phase !== "guli" && st.phase !== "nudeta") return;
+      if (st.step >= ARB_MAX) return;
+      timer = setTimeout(() => {
+        timer = null;
+        advance();
+      }, st.phase === "guli" ? ARB_MS_LIE : ARB_MS_FREE);
+    }
+
+    function advance() {
+      if (st.step >= ARB_MAX) return;
+      st.step += 1;
+      paint();
+      if (st.step >= ARB_MAX) {
+        st.said = "";
+        show("pilna", "pilna");
+        return;
+      }
+      schedule();
+    }
+
+    function place() {
+      st.phase = "guli";
+      st.step = reduced ? 2 : 0;
+      st.said = "";
+      paint();
+      show("padejo", "padejo");
+      schedule();
+    }
+
+    function remove() {
+      st.phase = "nudeta";
+      st.atRemove = st.step;
+      if (reduced) st.step = ARB_MAX;
+      st.said = "";
+      paint();
+      const full = st.step >= ARB_MAX;
+      show(full ? "nuemePilna" : "nueme", full ? "nuemePilna" : "nueme");
+      schedule();
+    }
+
+    function dry() {
+      stopTimer();
+      st.phase = "sausa";
+      /* Augimas laikomas matytu, jei po nuėmimo dėmė paaugo bent kelis
+         žingsnius arba ji jau buvo pasiekusi didžiausią dydį. Vienas
+         žingsnis dar neparodo, kad dėmė auga be pakelio (LL-29). */
+      const enough = st.step - st.atRemove >= ARB_GROW_MIN || st.step >= ARB_MAX;
+      st.said = "";
+      paint();
+      show(enough ? "sausa" : "anksti", enough ? "sausa" : "anksti");
+      if (enough && !st.reported) {
+        st.reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function reset() {
+      stopTimer();
+      st.phase = "tuscia";
+      st.step = 0;
+      st.atRemove = 0;
+      st.reported = false;
+      st.said = "";
+      paint();
+      show("isNaujo", "isNaujo");
+    }
+
+    function act() {
+      if (st.phase === "tuscia") place();
+      else if (st.phase === "guli") remove();
+      else if (st.phase === "nudeta") dry();
+      else reset();
+    }
+
+    actBtn.addEventListener("click", act);
+
+    paint();
+    api.readout(line("pradzia"));
+    api.note(note("pradzia"));
+
+    return () => stopTimer();
+  },
+};
+
 export const SIMS = {
+  "arbatos-deme": arbatosDeme,
   "brezinys-ir-piesinys": brezinysIrPiesinys,
   "popieriaus-forma": popieriausForma,
   "blizgi-medziaga": blizgus,

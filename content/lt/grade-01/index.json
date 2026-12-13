@@ -849,6 +849,14 @@
           "file": "grade-01/technologijos/16-brezinys-sako-ka-padaryti.json",
           "minutes": 9,
           "sim": "brezinys-ir-piesinys"
+        },
+        {
+          "id": "17-arbatos-deme",
+          "title": "Dėmė plinta toliau, nei palietei",
+          "subtitle": "Šlapias pakelis palieka dėmę, didesnę už save",
+          "file": "grade-01/technologijos/17-arbatos-deme.json",
+          "minutes": 9,
+          "sim": "arbatos-deme"
         }
       ]
     },

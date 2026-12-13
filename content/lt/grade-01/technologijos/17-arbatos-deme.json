@@ -1,0 +1,141 @@
+{
+  "id": "17-arbatos-deme",
+  "grade": 1,
+  "strand": "technologijos",
+  "title": "Dėmė plinta toliau, nei palietei",
+  "subtitle": "Šlapias pakelis palieka dėmę, didesnę už save",
+  "minutes": 9,
+  "outcomes": [
+    "Parodau, kad dėmė didesnė už pakelį.",
+    "Paaiškinu, kodėl nuėmus pakelį dėmė dar didėja.",
+    "Pasakau, kada dėmė nustoja didėti."
+  ],
+  "concept": {
+    "title": "Dėmė, kuri auga pati",
+    "big_idea": "Šlapias daiktas palieka dėmę, didesnę už save. Nuėmus daiktą arbata dar teka popieriumi. Todėl dėmė didėja ir šviesėja, kol popierius šlapias.",
+    "steps": [
+      "Padėk šlapio arbatos pakelį ant lapo ir palauk.",
+      "Žiūrėk, kaip dėmė didėja už pakelio krašto.",
+      "Nuimk pakelį ir palauk: dėmė vis dar didės.",
+      "Spausk „Išdžiovink“ ir dėmė sustos visam laikui."
+    ],
+    "example": "Nusluostei šlapią stiklinę laikraščiu. Po valandos laikraštyje buvo didesnė dėmė."
+  },
+  "sim": {
+    "component": "arbatos-deme",
+    "config": {
+      "labels": {
+        "group": "Ką darysi su pakeliu?",
+        "place": "Padėk pakelį",
+        "remove": "Nuimk pakelį",
+        "dry": "Išdžiovink",
+        "again": "Iš naujo"
+      },
+      "sentences": {
+        "pradzia": "Ant lapo dar nieko nėra. Padėk šlapio arbatos pakelį.",
+        "padejo": "Pakelis padėtas. Palauk ir žiūrėk į dėmę.",
+        "nueme": "Pakelį nuėmei. Dėmė vis dar didėja.",
+        "nuemePilna": "Pakelį nuėmei. Didesnė dėmė nebeauga.",
+        "pilna": "Didesnė jau nebeaugs. Popierius permirkęs.",
+        "sausa": "Popierius sausas. Dėmė tokia ir liko.",
+        "anksti": "Dėmė sustojo anksti. Pabandyk palaukti ilgiau.",
+        "isNaujo": "Pradedam iš naujo. Ant lapo vėl tuščia."
+      },
+      "notes": {
+        "pradzia": "Spausk „Padėk pakelį“ ir žiūrėk į dėmę.",
+        "padejo": "Dėmė auga po pakeliu. Palauk kelias sekundes.",
+        "nueme": "Brūkšniuotas kvadratas rodo, kur gulėjo pakelis.",
+        "nuemePilna": "Didesnė dėmė nebeauga. Džiovink popierių.",
+        "pilna": "Popierius permirkęs. Nuimk pakelį ir apžiūrėk dėmę.",
+        "sausa": "Sausa dėmė platesnė už vietą, kur gulėjo pakelis.",
+        "anksti": "Sausas popierius nebeplės dėmės. Pradėk iš naujo.",
+        "isNaujo": "Vėl tuščias lapas. Gali bandyti kitaip."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Pakelį nuėmei, o dėmė vis dar didėja. Kodėl?",
+      "options": [
+        "Popierius pats tamsėja",
+        "Arbata teka popieriumi toliau",
+        "Pakelis vis dar guli ant lapo"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk, kur dabar yra pakelis.",
+      "why": "Šlapias popierius traukia arbatą toliau nuo pakelio."
+    },
+    {
+      "q": "Kuri dėmė didesnė: išdžiovinta iškart ar vėliau?",
+      "options": [
+        "Abi vienodos, nes pakelis tas pats",
+        "Ta, kuri džiūvo iškart",
+        "Ta, kuri džiūvo vėliau"
+      ],
+      "answer": 2,
+      "hint": "Palygink, kiek laiko dėmė galėjo plisti.",
+      "why": "Kol popierius šlapias, dėmė vis dar auga."
+    },
+    {
+      "q": "Šlapią stiklinę nusluostei laikraščiu. Kokia bus dėmė?",
+      "options": [
+        "Didesnė už stiklinės dugną",
+        "Tokia pat, kaip stiklinės dugnas",
+        "Mažesnė už stiklinės dugną"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, kas dėjosi su arbatos dėme.",
+      "why": "Vanduo laikraštyje pasklinda plačiau už dugną."
+    },
+    {
+      "q": "Kodėl plisdama dėmė šviesėja?",
+      "options": [
+        "Nes dažo atsiranda vis daugiau",
+        "Nes tas pats dažas pasklinda plačiau",
+        "Nes popierius keičia spalvą"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ar dažo kiekis padidėjo.",
+      "why": "Tas pats dažas plonesnis, todėl šviesesnis."
+    },
+    {
+      "q": "Nori mažos dėmės atvirukui. Ką darysi kitaip?",
+      "options": [
+        "Džiovinsiu popierių anksčiau",
+        "Spausiu pakelį stipriau",
+        "Laikysiu pakelį ilgiau"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, kas sustabdė dėmę modelyje.",
+      "why": "Džiovinimas sustabdo dėmę, kol ji dar maža.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kodėl dėmė didėja, kai pakelio jau nebėra?",
+  "teacher": {
+    "goal": "Suprasti, kad šlapio daikto palikta dėmė didesnė už patį daiktą ir kad ji didėja dar ir po to, kai daiktą nuėmei, kol popierius šlapias. Modelis laiko vieną kintamąjį — laiką: vaikas nusprendžia, kada nuimti pakelį ir kada popierių išdžiovinti, o dėmės dydis kinta pats. Nuėmus pakelį lieka brūkšniuotas kvadratas, todėl dėmės kraštas lyginamas su vieta, kur pakelis gulėjo, o ne su kitu piešiniu. Sąmoningai neįvardijami kapiliarai, difuzija ir absorbcija — tai vyresnių klasių sąvokos (LL-23); modelis rodo tik dydį ir laiką.",
+    "prompt": "Kodėl dėmė didesnė už pakelį, nors palietei tik tą vietą?",
+    "offline": "Duokite vaikui du vienodus baltus popieriaus lapus ir du šlapius arbatos pakelius (arba servetėlės gabalėlį, suvilgytą arbata). Ant pirmo lapo vaikas padeda pakelį, palaukia, kol dėmė pasirodys, nuima ir lapą padeda džiūti iškart. Ant antro lapo pakelį palieka ilgiau, o nuėmęs dar minutę palaukia, kol dėmė išaugs, ir tik tada džiovina. Kai abu lapai sausi, vaikas padeda juos greta ir pirštu rodo dėmės kraštą bei vietą, kur gulėjo pakelis. Pabaigoje paprašykite pasakyti, kodėl antroji dėmė didesnė. Saugumas: naudokite atvėsusią arbatą, puodelį neša suaugęs, o vaikas liečia tik popierių.",
+    "misconceptions": [
+      "„Nuėmus daiktą dėmė nebekinta.“ Tai pagrindinė šio modulio klaida. Modelis rodo priešingai: pakelį nuėmus, dėmė toliau didėja, o augimas sustoja tik išdžiovinus popierių.",
+      "„Dėmė tokia pat kaip daikto forma.“ Pakelio forma tiesi, o dėmės kraštas visada už jos ribų. Pažymėta vieta, kur pakelis gulėjo, yra mažesnė už dėmę net iš karto pakelį nuėmus.",
+      "„Didesnė dėmė reiškia daugiau arbatos.“ Modelis rodo tą patį kiekį, kuris pasklinda plačiau, todėl dėmė šviesėja. Kiek arbatos išteka priklauso nuo arbatos stiprumo ir vandens kiekio — to modelis sąmoningai nemodeliuoja, o mokytojo blokas tai įvardija.",
+      "„Dėmę reikia spausti, kad ji plistų.“ Ranka spaudžiant tik išspaudžiama daugiau skysčio; modelis spaudimo neturi, nes augimą lemia laikas, o ne jėga."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), technologijos, praktinių darbų lentelė „Mityba 1-2 klasė“: „Arbatos galia — praktinis darbas-arbatos gaminimas… siūlomas atlikti kūrybinį darbą (atviruko, spalvinio eskizo kūrimas liejant ir (ar) tapant arbata ar pan.), kuriame įvertinamos arbatų spalvinės/dažomosios savybės. Įvardinami ir apibūdinami darbo procesai, skonio, vaizdo (dėmės ir formos (didelė, maža, taisyklinga, netaisyklinga), skirtingas spalvų ir dėmių sukuriama nuotaika, ritmas) ir kt. produktų savybės“ (sources/pradinio-bp-rekomendacijos-2024.txt:2161–2168).",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), 1 klasės ilgalaikio plano eilutė „Arbatos galia“: „Praktinio darbo metu formuojami saugaus elgesio su buitine elektrine įranga (pvz. virduliu), higienos ir tvarkos palaikymo įgūdžiai… kūrybiniame darbe (atviruko/spalvinio eskizo kūrimas liejant/tapant arbata ar pan.) įvertinamos arbatų spalvinės/dažomosios savybės“ (sources/pradinio-bp-rekomendacijos-2024.txt:17956–17970).",
+    "Technologijų bendroji programa (2022), 1–2 kl. turinio sritis 23.1 „Mityba“ ir kūrybinio darbo procesų įvardijimas — research/wiki/curriculum/kti-dalykai-1-klase.md:61–63. Modulis lieka technologijų kryptyje, nes jame nagrinėjamas praktinio darbo rezultatas — dėmė, o ne dailės raiškos priemonė.",
+    "Washburn, E. W. (1921). The dynamics of capillary flow. Physical Review, 17(3), 273–283. https://doi.org/10.1103/PhysRev.17.273 — skystis porėtame popieriuje teka toliau nuo tos vietos, kur jo buvo daugiausia, todėl dėmė didesnė už patį daiktą.",
+    "content/lt/grade-01/daile/04-deme-ir-fonas.json — ten dėmė lyginama su fonu (kraštas nyksta, kai spalva ta pati); laikas ten ne kintamasis, modelis dėmės neaugina. Šis modulis jo nekartoja.",
+    "content/lt/grade-01/daile/06-monotipija-atspaudas.json — ten kintamasis atstumas iki klostės, o atspaudas atsiranda iš karto ir neauga. Šiame modulyje kintamasis yra laikas, o pasekmė — dėmė plinta pati.",
+    "content/lt/grade-01/technologijos/15-popieriaus-forma-duoda-tvirtuma.json — ten nagrinėjama popieriaus forma ir tvirtumas, o ne skysčio plitimas popieriumi."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (dėmė plinta laikui bėgant, o ne pagal daikto formą). Kapiliarų, difuzijos ir absorbcijos sąvokos sąmoningai neįtrauktos — jos lieka mokytojo bloke (T1.2).",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina perkėlimą (laikraštis ir stiklinė, skirtingas džiovinimo laikas), o ne modelio sakinių atkartojimą (T2.2).",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, kuri nukreipia į modelį, o ne į atsakymą; laikmačių ir baudos nėra, yra praplėtimo užduotis (T3.1, T3.3, T3.4).",
+    "5 žingsnis — pozityvi aplinka: grįžtamasis ryšys kalba apie dėmę ir laiką, ne apie vaiką; mygtukas vienas ir didelis (≥48 px), veikia klaviatūra, o dydį rodo ir brūkšniuota vieta — spalva nėra vienintelis informacijos nešėjas (T5.1, T5.5)."
+  ]
+}

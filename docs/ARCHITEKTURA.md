@@ -181,7 +181,7 @@ Kitą katalogą nurodyk `SUPRASK_PIPER_DIR`.
 
 ## Būsena
 
-- **Live:** 1 klasė — 9 kryptys, 109 modulių, 109 simuliacijų, 486 užduočių.
+- **Live:** 1 klasė — 9 kryptys, 110 modulių, 110 simuliacijų, 491 užduočių.
 - **Ruošiama:** 2–12 klasės (struktūra ir tyrimai wiki lygmenyje).
 
 ## Publikavimas

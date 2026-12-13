@@ -1,0 +1,24 @@
+{
+  "role": "metodininkas",
+  "run_id": 873,
+  "created": "2026-12-13T08:36:14+02:00",
+  "type": "metodas",
+  "title": "M-21 — Atspaudas: tas pats dažas, perlenktas per klostę",
+  "body": "Dailės 1–2 klasių reikšminių žodžių sąraše yra „Grafika dailės rūšis: piešiniai, atspaudai ir dailios raidės“ ir „Tapyba … monotipija“ (BP rekomendacijos 2024, eil. 13581 ir 13584), o platformoje atspaudo nėra nė viename modulyje: `grep -rn -i \"atspaud|monotip\" content/lt/grade-01/` → 0. Metodas ima vieną dažų pusę ir keičia tik jos atstumą iki klostės (ties kloste, 1, 2, 3 žingsniai): atspaudas visada atsiranda priešingoje pusėje tuo pačiu atstumu, o tarpas tarp pusių padvigubėja; ties kloste pusės susijungia į vieną formą. SVARBIAUSIAS SPRENDIMAS: atspaudas yra veidrodinis, bet veidrodiškumas kriterijumi netampa. Uehara (2013), tyręs 4, 5 ir 6 metų vaikus, rado, kad veidrodiniai atvaizdai painiojami iki 8–9 metų, o tarp 5 ir 6 metų skirtumas nepastebimas; Clements ir Sarama trajektorijoje 6–7 metų vaikas žino, kad formą reikia apversti, bet apverčia ne ta kryptimi. Todėl forma rodoma apversta ir tai pasakoma vienu sakiniu, o matas yra skaičiuojamas atstumas — todėl modelis nemoko 2 klasės simetrijos (1 klasės matematikos programoje „simetrij“ — 0 atvejų). Antras sprendimas: pusė širdies, o ne dėmė, nes reikia tiesaus krašto, kuriuo remiamasi į klostę; prasmingą formą vaikai skiria tiksliau (Uehara, 2013). Trečias: ketvirtoji užduotis paneigia apibendrinimą „atspaudas visada kitoje pusėje“ — šlapio bato pėda ant grindų lieka ten, kur žengei (programos veikla, eil. 9196). Specifikacija paruošta taip, kad kūrėjas neklausytų nė vieno papildomo klausimo: 5 žingsnių seka, config blokas, 7 būsenų lentelė, atspaudo vietos formulė (`printFlat = 2 * fold − paintFlat`), geometrija 360 px, spėjimo žingsnis su palyginimu (LL-15), api.progress tik po abiejų rūšių atspaudų (LL-17, LL-29), 4 užduotys, 6 modelio ribos, 2 DOI šaltiniai. Juodraštis patikrintas tikrais vartais: `check_language.check_module` → 0 radinių, `validate_content.check_module` → 1 laukiama klaida (komponento „monotipija“ dar nėra registre).",
+  "target": "content/lt/grade-01/daile/06-monotipija-atspaudas.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "research/wiki/grades/01/metodai.md — M-21 (šis paleidimas): seka, config, būsenų lentelė, atspaudo vietos formulė, geometrija 360 px, užduotys, modelio ribos",
+    "research/wiki/foundations/atspaudas-ir-veidrodis.md — naujas šio paleidimo foundations įrašas: kodėl veidrodiškumas 6–7 m. negali būti kriterijus",
+    "agents/proposals/2026-12-13-ideator-monotipija-atspaudas.json — ideatoriaus tema (#97054), kurios target šiame metode suprojektuotas iki specifikacijos",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13581 — „Grafika dailės rūšis: piešiniai, atspaudai ir dailios raidės“; :13584 — „Tapyba … monotipija“; sąrašo antraštė :13558 („Reikšminiai žodžiai. 1-2 klasės“)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2701 — A2 „Taiko pasiūlytas dailės technikas, saugiai naudoja kūrybos įrankius ir medžiagas. Eksperimentuoja, negalvodamas apie galutinį rezultatą“; :2706 — B1 „Trumpai paaiškina išmoktas dailės sąvokas“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13639 — 3–4 kl. „kartono atspaudai, mišri technika“ (vyresnė klasė, todėl modelyje nėra); :9196 — „Palik ant sniego savo bato atspaudą“ (pėda lieka toje vietoje)",
+    "grep -rn -i 'atspaud|monotip' content/lt/grade-01/ → 0; ls content/lt/grade-01/daile/ → 01–05 (spalva, raidė iš dalių, įrankis, fonas, žingsnis), tad numeris 06 laisvas",
+    "grep -i 'simetrij' research/wiki/curriculum/matematika-1-klase.md → 0 (simetrija 1 kl. programoje nemokoma, todėl veidrodiškumas netikrinamas)",
+    "Uehara, I. (2013). Left-Right and Up-Down Mirror Image Confusion in 4-, 5- and 6-Year-Olds. Psychology, 4(10), 736–740. https://doi.org/10.4236/psych.2013.410104 — painiojimas didžiausias 4 m., tarp 5 ir 6 m. reikšmingai nesiskyrė; prasmingi atvaizdai skiriami tiksliau",
+    "Clements, D. H., & Sarama, J. (2017/2019). Learning and Teaching with Learning Trajectories — Spatial Visualization: Beginning Slider, Flipper, Turner (vaikas žino, kad formą reikia apversti, bet apverčia ne ta kryptimi): https://www.learningtrajectories.org/math/spatial-visualization-and-imagery/slider-flipper-turner",
+    "Patikra (tikra išvestis, modulio juodraštis laikinai įrašytas ir po patikros ištrintas): check_language.check_module → 0 radinių; validate_content.check_module → 1 klaida „simuliacija „monotipija“ neegzistuoja registre“ (komponento dar nėra — kūrėjo darbas)"
+  ]
+}

@@ -3,7 +3,7 @@ title: "1 klasės metodai"
 tipas: metodai
 klase: 1
 amzius: "6–7"
-atnaujinta: 2026-11-24
+atnaujinta: 2026-12-13
 ---
 
 # 1 klasės metodai
@@ -2124,6 +2124,107 @@ Pirmoji versija davė du TIKRUS radinius, abu pataisyti, ne apeiti: `why` 11 žo
 Skaičiuotuvas `scripts/probe_kas_parasyta.py` lūkesčiai (juodraščio versija, 9 lūkesčiai): 4 klausimai (2 kontroliniai, 2 neigiami), 3 kortelės; būsenos be kortelės `kada=atsako, vardas=nesako, metai=nesako, nosis=atsako`; po `vardas` — `vardas=atsako`; po `amzius` — `metai=atsako`; po `spalva` — niekas nepasikeičia. Problemų 0. **Neigiamos kontrolės (4/4 raudonos):** vardas įrašytas į antrą sakinį → „kortelė spalva: „vardu“ vis dėlto yra line:l2 — „neatsako“ netiesa“ ir du `control` lūkesčiai; dvi kortelės atsako į tą patį klausimą → „klausimas vardas: atsakančių kortelių 2, o turi būti lygiai 1“; frazė dviejuose tekstuose → „atsakymo šaltinis dviprasmis“; visi klausimai kontroliniai → „visi klausimai atsakomi jau be kortelės — modelis neturi ką parodyti“.
 
 **Svarbiausias šio paleidimo matavimas.** Su tuo pačiu defektu (vardas įrašytas į bazinį tekstą, o modelis vis dar teigia „nesako“) **tikri vartai lieka žali**: `validate_content` → 0 klaidų, `check_language` → 0 radinių. Tai reiškia, kad modelio teiginys apie visumą neturi nė vieno varto — tą mato tik skaičiuotuvas. Ši pamoka įrašyta kaip LL-272.
+
+### M-21 — Atspaudas: tas pats dažas, perlenktas per klostę
+
+**Data:** 2026-12-13 · **Tema:** `agents/proposals/2026-12-13-ideator-monotipija-atspaudas.json` (#97054) · **Tikslas:** `content/lt/grade-01/daile/06-monotipija-atspaudas.json` · **Šaltinis:** `research/wiki/foundations/atspaudas-ir-veidrodis.md`
+
+**Viena didelė idėja.** Atspaudas nėra antras piešinys. Tai tas pats dažų sluoksnis, persikėlęs į kitą popieriaus pusę todėl, kad lapas buvo perlenktas. Iš to išeina abi pasekmės, kurias vaikas gali patikrinti pats: atspaudas atsiranda kitoje pusėje **tame pačiame atstume** nuo klostės, o dažai, palietę klostę, atverčiant **susijungia į vieną formą**.
+
+**Ką programuojama.** Dailės 1–2 klasei skirtas pasiekimas A2 — „Taiko pasiūlytas dailės technikas, saugiai naudoja kūrybos įrankius ir medžiagas. Eksperimentuoja, negalvodamas apie galutinį rezultatą“ (`sources/pradinio-bp-rekomendacijos-2024.txt:2701`), ir B1 — „Trumpai paaiškina išmoktas dailės sąvokas“ (`:2706`). Reikšminių žodžių sąraše 1–2 klasei yra ir „Grafika dailės rūšis: piešiniai, **atspaudai** ir dailios raidės“ (`:13581`), ir „Tapyba … **monotipija**, molbertas, teptukai, paletė“ (`:13584`). Platformoje atspaudo nėra nė viename modulyje: `grep -rn -i "atspaud\|monotip" content/lt/grade-01/` → 0, o dailėje yra 01–05 (spalva, raidė iš dalių, įrankis, fonas, žingsnis), tad numeris `06-` laisvas. Svarbu ir riba: 3–4 klasei skirtas „kartono atspaudai, mišri technika“ (`:13639`) yra **vyresnės** klasės turinys, todėl modelyje jo nėra.
+
+**Kodėl modelis, o ne paveikslėlis.** Paveikslėlis parodytų vieną atspaudą ir nieko nepasakytų apie tai, **kodėl** jis ten atsirado: dažų judėjimas neįvyksta tame pačiame vaizde, jį mato tik tas, kas pats perlenkė lapą. Du paveikslai greta (prieš ir po) taip pat neįrodo, kad atspaudas yra tas pats dažas — vaikas neturi būdo patikrinti, ar antrame paveiksle kas nors nepersipiešė. Modelis laiko formą nepajudinamą ir keičia tik atstumą iki klostės, o grįžimas prie jau matyto atstumo grąžina lygiai tą patį vaizdą: tai kontrolinis bandymas, kurio paveikslėlis negali duoti (ta pati sąlyga kaip M-06 ir M-18).
+
+**Kodėl atstumas, o ne veidrodiškumas.** Tai pagrindinis šio metodo sprendimas. Atspaudas iš tikrųjų yra **veidrodinis**, ir modelis jo neapgauna — jis parodo apverstą formą. Bet kriterijumi veidrodiškumas 1 klasei netinka dėl dviejų priežasčių. Pirma, Uehara (2013), tyręs 4, 5 ir 6 metų vaikus, rado, kad jaunesni nei 8–9 metų vaikai painioja kairės–dešinės veidrodinius atvaizdus, o tarp 5 ir 6 metų skirtumas buvo **nepastebimas** — vadinasi, šešiametis atspaudo apvertimo dar neįvertins. Antra, simetrija 1 klasės matematikos programoje nemokoma (`grep -i "simetrij" research/wiki/curriculum/matematika-1-klase.md` → 0), o 2 klasėje ji jau sava tema. Todėl veidrodiškumas lieka **stebėjimu**, kurį modelis pasako vienu sakiniu („Atspaude forma apversta kaip veidrodyje“), ir nė viena užduotis apie jį neklausia. Kriterijus — atstumas iki klostės ir tai, ar pusės susijungia; abu dalykus vaikas suskaičiuoja, o ne „pamato“.
+
+**Kodėl pusė formos, o ne dėmė.** Dėmė neturi tiesaus krašto, todėl atstumo iki klostės iš jos nenuskaitysi: „arti“ ir „toliau“ būtų suaugusiojo sprendimas. Pusė širdies turi tiesų kraštą, kuris gali stovėti ties kloste arba per 1–3 žingsnius nuo jos, o atvertus matosi, ar kraštai susijungė, ar liko tuščia juosta. Širdis pasirinkta, o ne abstrakti forma, nes Uehara (2013) rado, kad **prasmingus** atvaizdus vaikai skiria tiksliau negu beprasmius; be to, širdis turi aiškų „priekį“ ir „nugarą“, todėl apverstą atspaudą galima pavadinti žodžiu, o ne spėti.
+
+**Skirtumas nuo artimų modulių.** Dailės 01–05 keičia spalvą, raidės dalis, įrankio storį, foną ir motyvų žingsnį — nė vienas neperkelia dažų į kitą popierių. Technologijų `03-lankstymas-ir-karpiniai` irgi lanksto popierių, bet jo kriterijus yra **sluoksniai ir skylės** (kiek sluoksnių perkirpta), o veidrodinis dvynys ten sąmoningai paliktas stebėjimu; čia kriterijus yra **dažų perdavimas** ir atstumas iki klostės. Abiejų modulių veiksmas „sulenk“ atrodo panašiai, todėl mokytojo bloke pasakoma, kuo jie skiriasi, o modelyje kalbama tik apie dažus.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Atspaudas atsiras toje pačioje pusėje, kur uždėjau dažus.“** Natūraliausia nuostata: dažai atrodo prilipę prie savo vietos, o jų judėjimas nematomas. Paneigiama modeliu: tas pats dažų sluoksnis atsiduria kitoje pusėje, o grįžimas į pradžią parodo, kad pirmoji pusė liko tokia pat tuščia, kokia buvo.
+2. **„Atspaudas yra antras piešinys.“** Jei taip būtų, atspaudą reikėtų piešti antrą kartą. Paneigiama veiksmu: vaikas dažus užtepa **vieną kartą**, o po prispaudimo abi pusės rodo tą patį dažų sluoksnį. Antras piešinys neatsiranda niekur.
+3. **„Jei dažai ties kloste, atspaude nieko nesusijungs.“** Pusės atrodo kaip du atskiri piešinėliai, todėl jų susijungimas netikėtas. Paneigiama tiesiogiai: būtent ties kloste pusės **susijungia** į vieną formą, nes jų kraštai liečiasi, o atokiau nuo klostės lieka matuojama tuščia juosta.
+4. **„Atspaudas visada atsiranda kitoje pusėje.“** Apibendrinimas, kuris gimsta sėkmingai atlikus bandymą ir tampa klaida kitur. Paneigiama perkėlimo užduotimi: šlapio bato pėda ant grindų lieka **ten, kur žengei** (programa šią veiklą aprašo: „Palik ant sniego savo bato atspaudą“, `:9196`). Skirtumas tas, kad grindys nebuvo perlenktos.
+
+**Seka (konkretumas → modelis → simbolis → perkėlimas).**
+
+1. **Du lapai be ekrano.** Mokytojas duoda du lapus ir guašo. Pirmame lape vaikas užtepa dažų **atokiau** nuo būsimos klostės, sulenkia, prispaudžia delnu ir atverčia. Antrame lape užtepa dažų **ties pat kloste** ir pakartoja. Tikslas: pajusti, kad dažai ne „nukopijuojami“, o perkeliami, ir pamatyti skirtumą tarp atskirų pusių ir susijungusios formos. Mokytojas neklausia, kuris darbas gražesnis.
+2. **Ekranas, vienas atstumas.** Lapas išskleistas, klostė per vidurį, dešinėje — pusė širdies dažų. Vaikas pirma **spėja**, ar atspaudas atsiras toje pačioje, ar kitoje pusėje, tada spaudžia „Spausk ir atverk“. Tikslas: įsipareigoti spėjimui ir pamatyti jo rezultatą, o ne bakstyti tol, kol kas nors atsitiks.
+3. **Ekranas, atstumo keitimas.** Vaikas tempia dažų pusę arba spaudžia vieną iš keturių atstumo mygtukų (ties kloste, 1, 2, 3 žingsniai) ir kaskart spaudžia iš naujo. Atspaudas visada atsiranda priešingoje pusėje **tuo pačiu atstumu**, o tarpas tarp pusių padvigubėja. Tikslas: atrasti taisyklę, kad atstumas iki klostės nepakinta.
+4. **Simbolis.** Po scena atsiranda dvi eilutės: „Tavo dažai: 2 žingsniai nuo klostės“ ir „Atspaudas: 2 žingsniai nuo klostės“. Kai atstumas 0, abi eilutės sako „ties kloste“, o scena rodo vieną formą. Vaikas perskaito ir pasako, kas sutampa. Tikslas: du dydžius įvardyti atskirai ir pamatyti, kad jie lygūs.
+5. **Perkėlimas.** Ta pati taisyklė trijose situacijose be modelio: šlapio bato pėda ant grindų (lieka toje vietoje), atspaudas nuo sulenkto atviruko (kitoje pusėje), dažai ant sulenkto lapo, kuris po to buvo išlygintas. Tikslas: taikyti taisyklę ten, kur modelio nebėra, ir atskirti atvejį „lapas buvo perlenktas“ nuo atvejo „daiktas tiesiog palietė paviršių“.
+
+**Privalomas spėjimo žingsnis ir jo palyginimas.** `api.readout` pradžioje: „Kur atsiras atspaudas: toje pačioje pusėje ar kitoje?“ Du lygiaverčiai mygtukai („Toje pačioje pusėje“ / „Kitoje pusėje“). Kol spėjimas nepasirinktas, mygtukas „Spausk ir atverk“ neaktyvus **bet ne tylus**: jį palietus pasakoma „Pirma spėk, tada spausk.“ ir fokusas perkeliamas į spėjimo mygtukus (LL-04). Po spaudimo spėjimas palyginamas vieną kartą — abiem atvejais pasakoma, kas atsitiko: „Taip ir yra: dažai atsidūrė kitoje pusėje.“ arba „Tu sakei toje pačioje pusėje. O dažai persikėlė į kitą.“ Spėjimas niekada nevadinamas klaida ir neištrinamas (LL-15, T5.1). Be jo modelis virstų spaudymu bandymų būdu — tas pats pavojus kaip M-01–M-20 (`foundations/sujungti-dydziai.md`).
+
+**Simuliacijos specifikacija.** Komponentas `monotipija`, failas `assets/js/sims/daile.js` (ten, kur jau importuojamas `art.js`; registracija `SIMS` bloke eilute `"monotipija": monotipija,`). `config`:
+
+```json
+{ "fold": 164, "step": 36, "shape": { "w": 44, "h": 76 }, "start": "du",
+  "distances": [
+    { "id": "ties",   "steps": 0, "label": "Ties kloste" },
+    { "id": "vienas", "steps": 1, "label": "1 žingsnis" },
+    { "id": "du",     "steps": 2, "label": "2 žingsniai" },
+    { "id": "trys",   "steps": 3, "label": "3 žingsniai" } ],
+  "guess": [
+    { "id": "toje",   "label": "Toje pačioje pusėje" },
+    { "id": "kitoje", "label": "Kitoje pusėje" } ],
+  "sentences": { "guess": "…", "locked": "…", "ready": "…", "press": "…",
+                 "guessRight": "…", "guessWrong": "…", "away": "…", "atFold": "…",
+                 "same": "…", "mirror": "…", "both": "…", "only": "…",
+                 "done": "…", "doneNext": "…", "again": "…" } }
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia (atstumas 2, spėjimo nėra) | lapas išskleistas, klostė per vidurį brūkšniuota, dešinėje pusė širdies dažų, kairė tuščia; du spėjimo mygtukai | „Kur atsiras atspaudas: toje pačioje pusėje ar kitoje?“ | „Pirma spėk, tada spausk.“ |
+| spėjimas pasirinktas | tas pats vaizdas, vienas spėjimo mygtukas `aria-pressed="true"` | „Dabar spausk lapą.“ | „Spėjimas bus palygintas po spaudimo.“ |
+| prispausta | abi pusės suglaustos, matosi tik viršutinė; dažai „viduje“ | „Lapas sulenktas ir prispaustas.“ | „Dažai dabar liečia abi puses.“ |
+| atversta, atstumas > 0 | dvi pusės širdies, plokščiais kraštais viena į kitą, tarp jų tuščia juosta | „Atspaudas kitame puslapyje, tokiu pat atstumu nuo klostės.“ | „Atstumas iki klostės abiem toks pat. Forma apversta kaip veidrodyje.“ |
+| atversta, atstumas 0 | viena ištisa širdis per klostę, jokio tarpo | „Viena širdis per klostę.“ | „Dažų kraštas buvo ties kloste, todėl pusės susijungė.“ |
+| abi rūšys matytos (palyginimas) | paskutinė būsena lieka, po scena abi eilutės su atstumais | „Tas pats dažas, dvi pusės.“ | „Pasikeitė tik atstumas iki klostės.“ |
+| „Iš naujo“ | pradžia, spėjimas išvalytas, atstumas vėl 2 | spėjimo klausimas | „Spėjimas išvalytas. Pažanga liko.“ |
+
+Septynios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** atstumas iki klostės `steps` ∈ {0, 1, 2, 3}. Forma, lapas, klostė ir dažų kiekis nekeičiami nė karto; spaudimas yra žingsnis, o ne antra reikšmė.
+- **Atspaudo vieta išvedama, o ne įrašyta.** `printFlat = 2 * fold − paintFlat`, `gap = 2 * steps * step`. Jei modulio `sim.config` duotų kitokią vietą, komponentas nepiešia klaidingos būsenos, o rašo `console.error` — ta pati taisyklė kaip M-07 (`kiekis = board.px / unit.px`) ir M-19 (`pairTogether(id)`). Vaiko akyse tai reiškia, kad sakinys „atstumas nepakinta“ negali išsiskirti su paveikslu (LL-33, LL-21).
+- **Geometrija 360 px:** scena `viewBox="0 0 328 250"`, `max-width:328px`; lapas 320 × 200 (`x` 4–324), klostė x = 164, žingsnis 36 px; pusė širdies 44 × 76, todėl didžiausias atstumas (3 žingsniai = 108 px) palieka po 8 px iki lapo krašto iš abiejų pusių, o susijungusi širdis yra 88 px pločio. Atstumo mygtukai 4 × 72 px + 3 × 8 px tarpų = 312 px iš 328 px; „Spausk ir atverk“ 328 × 56 px; „Iš naujo“ ≥ 48 px. Jokio horizontalaus slinkimo (LL-30).
+- **Įėjimai ir klaviatūra:** dažų pusę galima tempti horizontaliai (snap prie keturių žingsnių, lietimo sritis ≥ 48 px) **arba** spausti vieną iš keturių atstumo mygtukų su `aria-pressed`; `Tab` per visus, `←`/`→` keičia atstumą, `Enter`/`Space` spaudžia, `R` atstato. Fokusas po spaudimo perkeliamas į „Iš naujo“, o ne išnyksta (LL-32).
+- **Grįžtamasis ryšys** — iškart po veiksmo (≤ 1 kadras). `readout` įvardija būseną, `api.note` — **kodėl**, ir niekada „neteisingai“; neteisingas spėjimas nebaudžiamas, tik palyginamas. `api.progress({ correct: true })` — vieną kartą, kai atverstas bent vienas atspaudas **atstumu > 0** ir **atstumu 0**, t. y. po palyginimo, o ne po pirmo spaudimo (LL-17, LL-29). „Iš naujo“ pažangos netrina (LL-16).
+- **Garsas:** penkiolika nustatytų frazių iš `config.sentences` (ne iš kodo — LL-42), kad `scripts/generate_audio.py` jas matytų. Vienas veiksmas tariamas vienu `api.speak` kvietimu (LL-145), todėl būsenos sakinys ir palyginimas nesakomi du kartus iš eilės; `api.note` garsiai nesakomas (mažas manifestas). Generuojant reikia abiejų variantų (`n`, `s`).
+- **Spalva nėra vienintelis informacijos nešėjas:** abi pusės pažymėtos žodžiais („tavo dažai“ / „atspaudas“), klostė brūkšniuota ir pavadinta, o atstumas parašytas skaičiumi. Daltonikui modelis lieka suprantamas.
+
+**Ką inžinierius turi patikrinti skaičiuotuvu, o ne akimis.** (1) Esant `fold = 164`, `step = 36`, `shape.w = 44`: `paintFlat` = 164 / 200 / 236 / 272 px, `printFlat` = 164 / 128 / 92 / 56 px, `gap` = 0 / 72 / 144 / 216 px; (2) pusės susijungia **tada ir tik tada**, kai `steps = 0` (patikra: ar tarpas tarp `paintFlat` ir `printFlat` lygus 0); (3) pusės širdies `getBBox()` prieš ir po atstumo keitimo nesikeičia — keičiasi tik `x` (jei geometrija persibraižo, sakinys „forma ta pati“ tampa neteisingas, žr. M-06); (4) kiekviena iš keturių atstumo būsenų pasiekiama pelės, lietimo ir klaviatūros keliu; (5) visi `config.sentences` sakiniai ≤ 10 žodžių.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Dažų pusė uždėta per tris žingsnius nuo klostės. Kur atsiras atspaudas?“ — Kitoje pusėje, per tris žingsnius nuo klostės / Toje pačioje pusėje / Kitoje pusėje, ties kloste | pirmas (0) | antras — dažai laikomi prilipę prie savo vietos; trečias — atspaudas „nuslenka“ iki klostės | „Pažiūrėk, kiek vietos liko tarp dažų ir klostės.“ |
+| 2 | taikymas | „Dažų kraštas uždėtas ties kloste. Ką pamatysi atvėręs lapą?“ — Dvi atskiras puses su tarpu / Vieną ištisą formą per klostę / Nieko, nes dažai liko klostėje | antras (1) | pirmas — tikimasi dviejų taškų; trečias — dažai laikomi „dingusiais“ sulenktoje vietoje | „Pažiūrėk, ar tarp abiejų pusių lieka tuščia vieta.“ |
+| 3 | perkėlimas | „Šlapiu batu užlipai ant grindų: pėda liko ten, kur žengei. Kodėl atspaudas nuo lapo atsiranda kitoje pusėje?“ — Nes dažai visada keliauja į kitą pusę / Nes pėda ir dažai yra tas pats atspaudas / Nes lapas perlenktas, todėl dažai prisilietė prie kitos pusės | trečias (2) | pirmas — sėkmingas bandymas apibendrinamas kaip taisyklė „visada“ | „Kas buvo daroma su lapu, ko nebuvo su grindimis?“ |
+| 4 | praplėtimas (`optional: true`) | „Dažai uždėti per tris žingsnius nuo klostės. Kiek žingsnių tuščios vietos liks tarp pusių?“ — Tris žingsnius / Šešis žingsnius / Nė vieno | antras (1) | pirmas — skaičiuojamas vienos pusės atstumas | „Iš kurios pusės ta tuščia vieta atsiranda?“ |
+
+Atsakymų indeksai 0 / 1 / 2 / 1 — trys skirtingi indeksai, pasiskirstymas patenkina `validate_content.py` atsakymų vienodumo patikrą. Nė viena užuomina nekartoja teisingo varianto žodžių ir nepasako atsakymo. `why` sakiniai (visi ≤ 10 žodžių): 1 — „Dažai persikelia į kitą pusę, o atstumas nepakinta.“; 2 — „Kai dažai liečia klostę, pusės susijungia į vieną formą.“; 3 — „Lapas buvo perlenktas, todėl dažai palietė kitą pusę.“; 4 — „Iš abiejų pusių po tris žingsnius, viso šeši.“
+
+**Refleksija.** „Kaip paaiškintum, kodėl atspaudas atsiranda kitoje pusėje?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — nes lapas buvo perlenktas ir dažai palietė kitą pusę, o ne „nes taip daro spauda“.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Veidrodiškumas rodomas, bet netikrinamas.** Atspaude forma apversta, ir modelis to neslepia; tačiau nė viena užduotis apie tai neklausia, nes 6–7 metais veidrodiniai atvaizdai dar painiojami (Uehara, 2013), o simetrija yra 2 klasės matematikos tema.
+2. **Abi pusės rodomos vienodai ryškios.** Tikrame atspaude dažai blyškesni, nes dalis jų lieka pirmoje pusėje. Modelis to nevaizduoja, kad matuojamas dydis būtų atstumas, o ne spalvos stiprumas; tai pasakoma suaugusiajam, o ne rodoma kaip klaida vaikui.
+3. **Formos kraštai modelio yra aštrūs.** Tikrame atspaude dažai prie klostės šiek tiek „susitepa“, o popierius įgauna bangą. Modelis kraštą laiko tiksliu, kitaip „ar pusės susijungė“ būtų suaugusiojo sprendimas. Tai supaprastinimas, ir jis įvardijamas.
+4. **Modelis moko ne piešti širdį.** Pusė širdies yra matavimo priemonė — ji turi tiesų kraštą ir aiškų priekį. Vaikas gali piešti bet ką; mokytojo veikloje tai ir daroma su savo piešiniu, o modelis tik parodo taisyklę.
+5. **Monotipija ir sulenkto lapo atspaudas nėra tas pats.** Monotipija spaudžiama nuo dažyto stiklo ar plastiko, o sulenktas lapas dažus perkelia į savo antrą pusę. Abu yra vienkartiniai atspaudai, ir mokytojo bloke tai pasakoma; modelyje lieka tai, ką vaikas gali padaryti pats be suaugusiojo.
+6. **Taisyk „atspaudas visada kitoje pusėje“ modelis pats nepaneigia.** Ją paneigia tik perkėlimo užduotis su pėda ant grindų, todėl ji yra privaloma, o ne papildoma.
+
+**Ką tai reiškia modulio autoriui.** `id` — `06-monotipija-atspaudas`; `strand` — `daile`; `title` — „Atspaudas: dažai persikelia į kitą pusę“ (39 simboliai); `subtitle` — „Sulenktas lapas perkelia dažus į kitą pusę“ (41); `minutes` — 9; trys `outcomes`; `concept.title` — „Atspaudas perkelia dažus“ (23); `concept.big_idea` — „Atspaudas nėra antras piešinys: dažai persikelia į kitą pusę. Atstumas iki klostės nepakinta.“; `concept.steps` — keturi žingsniai; `concept.example` — „Sulenki atviruką ir užtepi dažų vienoje pusėje. Atvėręs randi atspaudą kitoje pusėje.“; `teacher.offline` — du lapai ir guašas (atokiau nuo klostės, paskui ties kloste); `teacher.misconceptions` — keturios nuostatos iš šio skyriaus; `sim` — `{ "component": "monotipija", "config": { … } }`. Modulį įrašius, jis turi būti įtrauktas į `content/lt/grade-01/index.json` (dailė, po `05-rasta-kuria-zingsnis`) ir į `path.json` (kūrėjo darbas, ne metodo dalis); siūloma vieta kelyje — paskutinė dailėje, po `05-rasta-kuria-zingsnis`, nes ten jau kalbama apie tai, kas kartojasi tolygiai, o čia — apie tai, kas persikelia per klostę.
+
+**Patikra (tikra išvestis).** Modulio juodraštis (šio metodo tekstai, laikinai įrašytas ir po patikros ištrintas): `validate_content.check_module` → 1 klaida, kuri yra laukiama ir priklauso kūrėjui — „simuliacija „monotipija“ neegzistuoja registre“ (komponento dar nėra, todėl modulis negali būti commitinamas anksčiau už jį); `check_language.check_module` → 0 radinių. Tai reiškia, kad visi vaikui rodomi sakiniai jau telpa į 1 klasės ribas, o likęs darbas yra komponentas ir jo registracija.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, dailė: 1–2 kl. reikšminiai žodžiai (`sources/pradinio-bp-rekomendacijos-2024.txt:13581`, `:13584`), pasiekimai A2 ir B1 (`:2701–2706`), 3–4 kl. „kartono atspaudai“ (`:13639`), pažinimo veikla „Palik ant sniego savo bato atspaudą“ (`:9196`). Uehara, I. (2013). Left-Right and Up-Down Mirror Image Confusion in 4-, 5- and 6-Year-Olds. *Psychology, 4*(10), 736–740. https://doi.org/10.4236/psych.2013.410104 · Clements, D. H., & Sarama, J. (2017/2019). *Learning and Teaching with Learning Trajectories* — Spatial Visualization: Beginning Slider, Flipper, Turner (vaikas žino, kad formą reikia apversti, bet apverčia ne ta kryptimi): https://www.learningtrajectories.org/math/spatial-visualization-and-imagery/slider-flipper-turner
 
 ## Šaltiniai
 

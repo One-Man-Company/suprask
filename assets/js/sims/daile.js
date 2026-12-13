@@ -1562,10 +1562,419 @@ const rastoZingsnis = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Monotipija: atspaudas per klostę (1 klasės dailė)                  */
+/*                                                                    */
+/* Modelis: vaikas keičia TIK dažų atstumą iki klostės (0–3 žings-     */
+/* nius). Spaudimas yra žingsnis, o ne antra reikšmė: forma, lapas,    */
+/* klostė ir dažų kiekis nekeičiami nė karto. Todėl pasekmė — atspaudas*/
+/* kitoje pusėje TAME PAČIAME atstume, o tuščia juosta tarp pusių      */
+/* padvigubėja — priklauso nuo vienintelio kintamojo, kurį vaikas      */
+/* pats nustatė. Grįžimas į jau matytą atstumą grąžina lygiai tą patį  */
+/* paveikslą: tai kontrolinis bandymas, kurio du paveikslai greta       */
+/* neduoda (ta pati sąlyga kaip M-06 ir M-18).                        */
+/*                                                                    */
+/* Kodėl atstumas, o ne veidrodiškumas: atspaudas tikrai veidrodinis,  */
+/* ir modelis to neslepia — jis piešia atspaudą kaip apverstą tą patį  */
+/* kelio fragmentą (`scale(-1 1)`), todėl sakinys ir paveikslas negali  */
+/* išsiskirti. Bet kriterijumi veidrodiškumas 1 klasei netinka:          */
+/* Uehara (2013) rado, kad iki 8–9 m. vaikai painioja kairės–dešinės   */
+/* veidrodinius atvaizdus, o simetrija 1 kl. matematikos programoje     */
+/* nemokoma (`grep -i simetrij research/wiki/curriculum/matematika-1-  */
+/* klase.md` → 0). Todėl matuojamas dydis yra atstumas, o apvertimas    */
+/* pasakomas vienu sakiniu ir nė viena užduotis jo neklausia.          */
+/*                                                                    */
+/* Kodėl pusė širdies, o ne dėmė: dėmė neturi tiesaus krašto, todėl    */
+/* „arti“ ir „toliau“ būtų suaugusiojo sprendimas. Pusė širdies turi   */
+/* tiesų kraštą, kuris stovi ties kloste arba per 1–3 žingsnius nuo     */
+/* jos, o atvėrus matosi, ar kraštai susijungė, ar liko tuščia juosta   */
+/* (LL-21: atstumas išvedamas, o ne įrašytas config'e).                */
+/*                                                                    */
+/* Spėjimas yra SĄLYGA, o ne puošmena (LL-15, LL-110): kol vaikas      */
+/* nepasirinko, „Spausk ir atverk“ ne tyli — ji pasako, kad pirma       */
+/* spėjama, ir perkelia fokusą į spėjimo mygtukus (LL-04). Spėjimas    */
+/* palyginamas vieną kartą ir niekada nevadinamas klaida (T5.1).       */
+/*                                                                    */
+/* Pažanga žymima TIK tada, kai atverstas atspaudas atstumu > 0 IR     */
+/* atstumu 0, t. y. po palyginimo, o ne po pirmo spaudimo (LL-17,       */
+/* LL-29). „Iš naujo“ pažangos netrina (LL-16).                        */
+/* ------------------------------------------------------------------ */
+
+const MT_INK = "#3a342b";
+/* Lapas 328×250 srityje: 320 × 200, po 4 px iš abiejų pusių. Klostė —
+   lapo vidurys, todėl `config.fold` yra ne atskiras sprendimas, o
+   geometrijos išvada (netikrinta reikšmė yra defektas, ne tekstas). */
+const MT_PAPER = { x: 4, y: 25, w: 320, h: 200 };
+
+/** Pusė širdies: tiesus kraštas per x = 0, forma atsukta į +x.
+ *  Kelias brėžiamas vieną kartą ir tik perkeliamas (`translate`) arba
+ *  apverčiamas (`scale(-1 1)`) — todėl formos `getBBox()` dydis nekinta,
+ *  keičiasi tik vieta, ir sakinys „forma ta pati“ lieka teisingas. */
+function mtHalfPath(w, h) {
+  const sx = w / 44;
+  const sy = h / 76;
+  const p = (x, y) => `${(x * sx).toFixed(1)} ${(y * sy).toFixed(1)}`;
+  return `M${p(0, -22)} C${p(2, -34)} ${p(12, -40)} ${p(22, -38)}`
+    + ` C${p(36, -36)} ${p(44, -26)} ${p(44, -12)}`
+    + ` C${p(44, 2)} ${p(30, 16)} ${p(0, 38)} Z`;
+}
+
+const monotipija = {
+  mount({ stage, controls, api, config = {} }) {
+    const SENT = config.sentences || {};
+    const NOTES = config.notes || {};
+    const L = config.labels || {};
+    const DISTS = (Array.isArray(config.distances) ? config.distances : [])
+      .filter((d) => d && typeof d.id === "string" && Number.isFinite(Number(d.steps)))
+      .map((d) => ({ id: d.id, steps: Number(d.steps), label: String(d.label || "") }))
+      .sort((a, b) => a.steps - b.steps);
+    const GUESS = (Array.isArray(config.guess) ? config.guess : [])
+      .filter((g) => g && g.id && g.label);
+    const TRUTH = typeof config.truth === "string" ? config.truth.trim() : "";
+    const FOLD = Number(config.fold);
+    const STEP = Number(config.step);
+    const SHAPE = { w: Number((config.shape || {}).w), h: Number((config.shape || {}).h) };
+    const PAINT = typeof config.paint === "string" ? config.paint : "#b8465a";
+
+    const CY = MT_PAPER.y + MT_PAPER.h / 2;
+    const line = (key) => (typeof SENT[key] === "string" ? SENT[key] : "");
+    const note = (key) => (typeof NOTES[key] === "string" ? NOTES[key] : "");
+
+    /* Geometrija tikrinama, o ne tikima: jei `config` duotų tokią vietą,
+       kurios lapas netelpa, modelis nepiešia klaidingos būsenos, o
+       sustoja ir pasako, kad piešinys nesutvarkytas (LL-03, LL-21). */
+    const maxSteps = DISTS.length ? Math.max(...DISTS.map((d) => d.steps)) : 0;
+    const problems = [];
+    if (DISTS.length < 2) problems.push("per mažai atstumų");
+    if (GUESS.length < 2) problems.push("per mažai spėjimų");
+    if (GUESS.length && !GUESS.some((g) => g.id === TRUTH)) problems.push("teisingas spėjimas nerastas");
+    if (!Number.isFinite(FOLD) || Math.abs(FOLD - (MT_PAPER.x + MT_PAPER.w / 2)) > 0.5) {
+      problems.push("klostė ne lapo viduryje");
+    }
+    if (!(STEP > 0) || !(SHAPE.w > 0) || !(SHAPE.h > 0)) problems.push("neteisinga forma ar žingsnis");
+    if (DISTS.some((d) => d.steps < 0 || !Number.isInteger(d.steps))) problems.push("atstumas ne sveikas skaičius");
+    if (Number.isFinite(FOLD) && DISTS.length
+      && FOLD + maxSteps * STEP + SHAPE.w > MT_PAPER.x + MT_PAPER.w - 4) {
+      problems.push("didžiausias atstumas netelpa į lapą");
+    }
+
+    if (problems.length) {
+      console.error(`monotipija: ${problems.join("; ")}`);
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken")}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return () => {};
+    }
+
+    const startDist = DISTS.find((d) => d.id === config.start)
+      || DISTS.find((d) => d.steps === 2) || DISTS[DISTS.length - 1];
+
+    const state = {
+      dist: startDist.id,
+      phase: "ready",      // ready | pressed | revealed
+      guess: "",
+      compared: false,     // spėjimas palygintas vieną kartą
+      reported: false,
+      said: "",
+      timer: 0,
+    };
+    const seen = new Set();   // atversti atstumai (žingsniai)
+
+    const distNow = () => DISTS.find((d) => d.id === state.dist) || DISTS[0];
+    /* Atspaudo vieta IŠVEDAMA iš klostės, o ne įrašyta: `printFlat` yra
+       veidrodis per klostę (`2 * fold − paintFlat`). Jei kas nors kada
+       parašytų atspaudo vietą atskirai, sakinys „atstumas nepakinta“
+       galėtų išsiskirti su paveikslu (LL-21, LL-33). */
+    const paintFlat = (steps) => FOLD + steps * STEP;
+    const printFlat = (steps) => 2 * FOLD - paintFlat(steps);
+
+    const phrase = (n) => (n === 0
+      ? (L.atFold || "ties kloste")
+      : `${n} ${n === 1 ? (L.one || "žingsnis") : (L.many || "žingsniai")}`);
+
+    function halfMarkup(x, mirror = false) {
+      return `<g${mirror ? ` class="mt-print"` : ""} transform="translate(${x} ${CY})${mirror ? " scale(-1 1)" : ""}">`
+        + `<path d="${mtHalfPath(SHAPE.w, SHAPE.h)}" fill="${PAINT}"`
+        + ` stroke="${MT_INK}" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/></g>`;
+    }
+
+    function foldDash() {
+      return art.stroke(`M${FOLD} ${MT_PAPER.y + 8} V ${MT_PAPER.y + MT_PAPER.h - 8}`,
+        2.4, MT_INK, { dash: "9 7", opacity: 0.55 });
+    }
+
+    function sceneMarkup() {
+      const steps = distNow().steps;
+      if (state.phase === "pressed") {
+        /* Sulenktas lapas: matosi tik viršutinė pusė, dažai — viduje.
+           Todėl paveiksle dažų NĖRA, o ne „blankesni“: modelis nemoko,
+           kad spaudimas juos ištrina. */
+        return art.strip("popierius", MT_PAPER.x, MT_PAPER.y, FOLD - MT_PAPER.x, MT_PAPER.h)
+          + art.stroke(`M${FOLD} ${MT_PAPER.y} V ${MT_PAPER.y + MT_PAPER.h}`,
+            2.6, MT_INK, { opacity: 0.6 });
+      }
+      const paper = art.strip("popierius", MT_PAPER.x, MT_PAPER.y, MT_PAPER.w, MT_PAPER.h);
+      /* Ties kloste atverstame lape klostės brūkšnio nėra: pusės liečiasi,
+         ir brūkšnys per ištisą širdį atrodytų kaip ją perkertanti linija. */
+      const fold = (state.phase === "ready" || steps > 0) ? foldDash() : "";
+      if (state.phase === "ready") return paper + fold + halfMarkup(paintFlat(steps));
+      return paper + fold
+        + halfMarkup(paintFlat(steps))
+        + halfMarkup(printFlat(steps), true);
+    }
+
+    function sceneLabel() {
+      const steps = distNow().steps;
+      if (state.phase === "pressed") return "Lapas sulenktas ir prispaustas. Dažai yra viduje.";
+      if (state.phase === "ready") {
+        return `Lapas išskleistas, klostė per vidurį. Dažai ${phrase(steps)} nuo klostės.`;
+      }
+      return steps > 0
+        ? `Dvi pusės širdies: dažai ir atspaudas. Tarp jų tuščia juosta.`
+        : "Viena ištisa širdis per klostę.";
+    }
+
+    function legendMarkup() {
+      const icon = (isPrint) => {
+        const path = mtHalfPath(18, 26);
+        const place = isPrint ? `translate(20 13) scale(-1 1)` : `translate(2 13)`;
+        return `<svg viewBox="0 0 22 26" width="20" height="24" aria-hidden="true" focusable="false">`
+          + `<g transform="${place}"><path d="${path}" fill="${PAINT}" stroke="${MT_INK}"`
+          + ` stroke-opacity=".35" stroke-width="1.8" stroke-linejoin="round"/></g></svg>`;
+      };
+      const chip = (label, isPrint, on) =>
+        `<span style="display:inline-flex;align-items:center;gap:.35rem;font-size:var(--fs-s);`
+        + `font-weight:800;color:var(--ink-soft);opacity:${on ? 1 : 0.4}">${icon(isPrint)}<span>${label}</span></span>`;
+      const shown = state.phase === "revealed";
+      /* Sulenktame lape dažų nesimato, todėl ir legendos „Tavo dažai“ nėra:
+         užrašas negali vadinti to, ko paveiksle nėra (LL-13, LL-34). */
+      if (state.phase === "pressed") return "";
+      return `${chip(L.paint || "Tavo dažai", false, true)}`
+        + (shown ? chip(L.print || "Atspaudas", true, true) : "");
+    }
+
+    function numbersMarkup() {
+      const steps = distNow().steps;
+      const from = ` ${L.fromFold || "nuo klostės"}`;
+      return `<p style="margin:0;font-size:var(--fs-s);font-weight:800;color:var(--ink-soft);text-align:center">`
+        + `${L.paint || "Tavo dažai"}: ${phrase(steps)}${from}</p>`
+        + `<p style="margin:0;font-size:var(--fs-s);font-weight:800;color:var(--ink-soft);text-align:center">`
+        + `${L.print || "Atspaudas"}: ${phrase(steps)}${from}</p>`;
+    }
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.45rem;justify-items:center;width:100%;min-width:0">
+        <svg id="mt-scene" viewBox="0 0 328 250" width="100%" role="img" aria-label=""
+             style="display:block;max-width:328px;height:auto"></svg>
+        <div id="mt-legend" style="display:flex;gap:1.1rem;align-items:center;justify-content:center;flex-wrap:wrap"></div>
+        <div id="mt-nums" style="display:grid;gap:.1rem;justify-items:center"></div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" id="mt-guess" aria-label="${L.guessGroup || "Pirma spėk"}"
+           style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        ${GUESS.map((g) => `
+          <button class="btn secondary" type="button" data-guess="${g.id}" aria-pressed="false"
+            style="flex:1 1 9rem;min-height:48px;font-size:var(--fs-s);line-height:1.2">${g.label}</button>`).join("")}
+      </div>
+      <div role="group" id="mt-distgroup" aria-label="${L.distances || "Atstumas nuo klostės"}"
+           style="display:grid;grid-template-columns:repeat(${DISTS.length},minmax(0,1fr));gap:.35rem;width:100%">
+        ${DISTS.map((d) => `
+          <button class="btn secondary" type="button" data-dist="${d.id}" aria-pressed="false"
+            style="min-width:0;min-height:48px;padding:.3rem .2rem;font-size:var(--fs-s);line-height:1.15">${d.label}</button>`).join("")}
+      </div>
+      <button class="btn" type="button" id="mt-press"
+        style="width:100%;min-height:56px;font-size:var(--fs-m)">${L.press || "Spausk ir atverk"}</button>
+      <button class="btn ghost" type="button" id="mt-reset"
+        style="min-width:7rem;min-height:48px;font-size:var(--fs-s)">${L.reset || "Iš naujo"}</button>`;
+
+    const scene = stage.querySelector("#mt-scene");
+    const legendEl = stage.querySelector("#mt-legend");
+    const numsEl = stage.querySelector("#mt-nums");
+    const guessBtns = Array.from(controls.querySelectorAll("[data-guess]"));
+    const distBtns = Array.from(controls.querySelectorAll("[data-dist]"));
+    const pressBtn = controls.querySelector("#mt-press");
+    const resetBtn = controls.querySelector("#mt-reset");
+
+    function say(text) {
+      if (!text) return "";
+      if (text !== state.said) {
+        state.said = text;
+        api.readout(text);
+        api.speak(text, { rate: 0.95 });
+      }
+      return text;
+    }
+
+    function paint() {
+      scene.innerHTML = sceneMarkup();
+      scene.setAttribute("aria-label", sceneLabel());
+      legendEl.innerHTML = legendMarkup();
+      numsEl.innerHTML = state.phase === "revealed" ? numbersMarkup() : "";
+      guessBtns.forEach((b) => {
+        const on = b.dataset.guess === state.guess;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+      });
+      distBtns.forEach((b) => {
+        const on = b.dataset.dist === state.dist;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+      });
+    }
+
+    function clearTimer() {
+      if (state.timer) {
+        clearTimeout(state.timer);
+        state.timer = 0;
+      }
+    }
+
+    /* LL-04: užraktas paaiškinamas ir fokusas perkeliamas ten, ko trūksta,
+       o ne paliekamas vaikui spėlioti, kodėl nieko neįvyko. */
+    function needGuess() {
+      api.readout(say(line("locked")));
+      api.note(note("locked"));
+      if (guessBtns[0]) guessBtns[0].focus();
+    }
+
+    function reveal() {
+      state.phase = "revealed";
+      const steps = distNow().steps;
+      const repeat = seen.has(steps);
+      paint();
+
+      /* Vienas `api.readout` vienam veiksmui — būsenos sakinys ir
+         palyginimas nesakomi du kartus iš eilės (LL-145). */
+      let text;
+      if (!state.compared) {
+        state.compared = true;
+        const verdict = line(`verdict-${state.guess}`)
+          || (state.guess === TRUTH ? line("away") : line("atFold"));
+        text = verdict;
+        api.note(steps > 0 ? note("firstAway") : note("firstFold"));
+      } else if (repeat) {
+        text = line("same");
+        api.note(note("same"));
+      } else {
+        text = line(steps > 0 ? "away" : "atFold");
+        api.note(note(steps > 0 ? "away" : "atFold"));
+      }
+
+      seen.add(steps);
+
+      /* Abu atvejai — atstumas ir klostė — matyti TIK DABAR, todėl
+         pažanga žymima čia, o ne po pirmo spaudimo (LL-17, LL-29).
+
+         Sakinys su išvada imamas iš config atskirai (`awayDone` /
+         `atFoldDone`), o ne suklijuojamas kode: `assets/js/speech.js`
+         įrašo ieško PAGAL VISĄ tekstą, todėl suklijuota eilutė manifeste
+         nerasta ir būtų tariama naršyklės balsu arba tyla (LL-145). */
+      if (!state.reported && seen.has(0) && [...seen].some((s) => s > 0)) {
+        state.reported = true;
+        text = line(steps > 0 ? "awayDone" : "atFoldDone") || text;
+        api.note(`${note("done")} ${note("doneNext")}`.trim());
+        api.progress({ correct: true });
+        if (resetBtn) resetBtn.focus();
+      }
+
+      api.readout(say(text));
+    }
+
+    function press() {
+      if (!state.guess) { needGuess(); return; }
+      clearTimer();
+      state.phase = "pressed";
+      paint();
+      api.readout(say(line("press")));
+      api.note(note("press"));
+      /* Prispaudimas matomas, o atvėrimas ateina po jo: taip vaikas pamato
+         du atskirus žingsnius, o ne vieną šuolį į rezultatą. */
+      state.timer = setTimeout(() => {
+        state.timer = 0;
+        reveal();
+      }, 850);
+    }
+
+    function chooseGuess(id) {
+      if (state.compared) {
+        api.note(note("guessed") || "Spėjimas jau palygintas.");
+        return;
+      }
+      if (id === state.guess) {
+        api.note(note("sameGuess") || "Šis spėjimas jau pasirinktas.");
+        return;
+      }
+      state.guess = id;
+      paint();
+      api.readout(say(line("ready")));
+      api.note(note("afterGuess"));
+      if (pressBtn) pressBtn.focus();
+    }
+
+    function chooseDist(id) {
+      if (!DISTS.some((d) => d.id === id)) return;
+      if (id === state.dist) {
+        api.note(note("sameDist") || "Šis atstumas jau rodomas.");
+        return;
+      }
+      clearTimer();
+      state.dist = id;
+      state.phase = "ready";   // keičiant atstumą lapas vėl išskleistas
+      paint();
+      api.readout(say(state.guess ? line("ready") : line("guess")));
+      api.note(note("changed"));
+    }
+
+    function reset() {
+      clearTimer();
+      state.dist = startDist.id;
+      state.phase = "ready";
+      state.guess = "";
+      state.compared = false;
+      state.said = "";
+      paint();
+      api.readout(say(line("again")));
+      api.note(note("again"));
+      if (guessBtns[0]) guessBtns[0].focus();
+    }
+
+    guessBtns.forEach((b) => b.addEventListener("click", () => chooseGuess(b.dataset.guess)));
+    distBtns.forEach((b) => b.addEventListener("click", () => chooseDist(b.dataset.dist)));
+    pressBtn?.addEventListener("click", press);
+    resetBtn?.addEventListener("click", reset);
+
+    controls.addEventListener("keydown", (e) => {
+      if (e.key === "r" || e.key === "R") {
+        reset();
+        return;
+      }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const active = document.activeElement;
+      const inGuess = guessBtns.indexOf(active);
+      const inDist = distBtns.indexOf(active);
+      const pool = inGuess >= 0 ? guessBtns : inDist >= 0 ? distBtns : null;
+      const from = inGuess >= 0 ? inGuess : inDist;
+      if (!pool) return;
+      e.preventDefault();
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      pool[(from + step + pool.length) % pool.length].focus();
+    });
+
+    paint();
+    api.readout(say(line("guess")));
+    api.note(note("guess"));
+    if (guessBtns[0]) guessBtns[0].focus();
+
+    return () => clearTimer();
+  },
+};
+
 export const SIMS = {
   "deme-ir-spalvos": demeIrSpalvos,
   "linijos-storis": linijosStoris,
   "raide-is-daliu": raideIsDaliu,
   "deme-ir-fonas": demeIrFonas,
   "rasto-zingsnis": rastoZingsnis,
+  monotipija,
 };

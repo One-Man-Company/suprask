@@ -19,6 +19,10 @@
   "n": "n/e355ed5db7aebce2-48a6a293.mp3",
   "s": "s/e355ed5db7aebce2-9ad33d95.mp3"
  },
+ "1 žingsnis": {
+  "n": "n/69426b22bc6e8522-94ee0b11.mp3",
+  "s": "s/69426b22bc6e8522-916bac3b.mp3"
+ },
  "1 €": {
   "n": "n/593845566b0cd4a6-73849339.mp3",
   "s": "s/593845566b0cd4a6-0d6ef3da.mp3"
@@ -155,6 +159,10 @@
   "n": "n/9b63313ddf849ebe-16189f1e.mp3",
   "s": "s/9b63313ddf849ebe-b6de0efd.mp3"
  },
+ "2 žingsniai": {
+  "n": "n/752086a7900c2c3f-c74e2e8a.mp3",
+  "s": "s/752086a7900c2c3f-dffd6a17.mp3"
+ },
  "2 €": {
   "n": "n/23b0be276d6909ae-4cf69037.mp3",
   "s": "s/23b0be276d6909ae-b461f883.mp3"
@@ -238,6 +246,10 @@
  "3 valandos": {
   "n": "n/f669efe815b6b5b0-21f532e9.mp3",
   "s": "s/f669efe815b6b5b0-f8ab2d0f.mp3"
+ },
+ "3 žingsniai": {
+  "n": "n/927e7bd89f0a189e-f4bfaba6.mp3",
+  "s": "s/927e7bd89f0a189e-54b905fb.mp3"
  },
  "3 €": {
   "n": "n/e86b3e7d2b944bfe-673157a2.mp3",
@@ -1439,6 +1451,14 @@
   "n": "n/b6fa117f6fac4870-0a78e935.mp3",
   "s": "s/b6fa117f6fac4870-61937267.mp3"
  },
+ "Atspaudas kitoje lapo pusėje, tokiu pat atstumu.": {
+  "n": "n/3e8e5d7f360cf509-5ac3aaed.mp3",
+  "s": "s/3e8e5d7f360cf509-70b0c078.mp3"
+ },
+ "Atspaudas kitoje pusėje. Pats atradei: dažai persikelia per klostę.": {
+  "n": "n/949938d8bf6a7c90-c8f9b4f0.mp3",
+  "s": "s/949938d8bf6a7c90-cca16061.mp3"
+ },
  "Atsukti stiklainį": {
   "n": "n/a7e694b435a3d645-49ef5d0e.mp3",
   "s": "s/a7e694b435a3d645-f303ffc4.mp3"
@@ -1995,6 +2015,10 @@
   "n": "n/3fbe9edebf2bbc15-ab2e34f3.mp3",
   "s": "s/3fbe9edebf2bbc15-03f2a672.mp3"
  },
+ "Dabar spausk lapą.": {
+  "n": "n/202faa6565b13111-248f3bbd.mp3",
+  "s": "s/202faa6565b13111-db5e6ae9.mp3"
+ },
  "Dabar spausk „Eik“.": {
   "n": "n/4d4d65ccf59bb3f5-03f1af0d.mp3",
   "s": "s/4d4d65ccf59bb3f5-d4f2b451.mp3"
@@ -2126,6 +2150,18 @@
  "Dažai išplaukė iš suknelės ir nusėdo ant kojinių": {
   "n": "n/da031d1f697d9d53-0d76f512.mp3",
   "s": "s/da031d1f697d9d53-b7827b72.mp3"
+ },
+ "Dažai uždėti per tris žingsnius nuo klostės. Kiek žingsnių tuščios vietos liks tarp pusių?": {
+  "n": "n/87566201e88ea6db-2f6adec4.mp3",
+  "s": "s/87566201e88ea6db-0728e22c.mp3"
+ },
+ "Dažai uždėti per tris žingsnius nuo klostės. Kur atsiras atspaudas?": {
+  "n": "n/4a6c368a39dbadf2-d9fa6992.mp3",
+  "s": "s/4a6c368a39dbadf2-0334df61.mp3"
+ },
+ "Dažų kraštas uždėtas ties kloste. Ką pamatysi atvėręs lapą?": {
+  "n": "n/c37077e684680892-e86b7d29.mp3",
+  "s": "s/c37077e684680892-f0749617.mp3"
  },
  "Delfinas": {
   "n": "n/9876039e0dd3dcb0-e2b5db09.mp3",
@@ -2562,6 +2598,10 @@
  "Dvi atkarpos: trumpa ir ilga. Kuo jos visada vienodos?": {
   "n": "n/1a0c3aad4aebf8be-a9a5a47c.mp3",
   "s": "s/1a0c3aad4aebf8be-4dc1e64c.mp3"
+ },
+ "Dvi atskiras puses su tarpu": {
+  "n": "n/1d1f48d6aa4886a1-c2e700b6.mp3",
+  "s": "s/1d1f48d6aa4886a1-8b9cc8b0.mp3"
  },
  "Dvi dalys yra žodžiai.": {
   "n": "n/b71261dab17b8962-d8b1056b.mp3",
@@ -3226,6 +3266,10 @@
  "Iš ko padarytas popierius?": {
   "n": "n/e9e93ea2c4ee1c3b-5340f159.mp3",
   "s": "s/e9e93ea2c4ee1c3b-60dd2e11.mp3"
+ },
+ "Iš kurios pusės ta tuščia vieta atsiranda?": {
+  "n": "n/c2714b0039911ea3-67e57b78.mp3",
+  "s": "s/c2714b0039911ea3-adff78a2.mp3"
  },
  "Iš lapų": {
   "n": "n/729bab4c5e714c59-dab8a432.mp3",
@@ -4075,6 +4119,10 @@
   "n": "n/a78bc36a0ab9f8f6-e68c52b4.mp3",
   "s": "s/a78bc36a0ab9f8f6-f769e439.mp3"
  },
+ "Kas buvo daroma su lapu, ko nebuvo su grindimis?": {
+  "n": "n/45d2b72243860241-b6a7e983.mp3",
+  "s": "s/45d2b72243860241-37d5f77d.mp3"
+ },
  "Kas daugiau: 19 ar 21? Kodėl?": {
   "n": "n/1ae9b548648c1c31-34a46001.mp3",
   "s": "s/1ae9b548648c1c31-a21eff6d.mp3"
@@ -4554,6 +4602,18 @@
  "Kitiems lieka mažiau kortelių": {
   "n": "n/27ed34038853a6fd-7887ed1c.mp3",
   "s": "s/27ed34038853a6fd-4472e7be.mp3"
+ },
+ "Kitoje pusėje": {
+  "n": "n/53405cccd66e8394-32f2af2b.mp3",
+  "s": "s/53405cccd66e8394-df3de28d.mp3"
+ },
+ "Kitoje pusėje, per tris žingsnius": {
+  "n": "n/3ba914ae47726699-a1f44be6.mp3",
+  "s": "s/3ba914ae47726699-9137fa25.mp3"
+ },
+ "Kitoje pusėje, ties kloste": {
+  "n": "n/dcf971002c86a00d-b36c26e8.mp3",
+  "s": "s/dcf971002c86a00d-ad74008f.mp3"
  },
  "Kitokio, nes lape nėra mato": {
   "n": "n/f210eef2646be1e0-9a0c2374.mp3",
@@ -5055,6 +5115,10 @@
   "n": "n/c182978611a020cb-efe27fa8.mp3",
   "s": "s/c182978611a020cb-e88351f8.mp3"
  },
+ "Kur atsiras atspaudas: toje pačioje pusėje ar kitoje?": {
+  "n": "n/b1df8dbef1e066ca-f4bce58d.mp3",
+  "s": "s/b1df8dbef1e066ca-07cd1d1f.mp3"
+ },
  "Kur baigiasi pirmas žodis?": {
   "n": "n/6af2538579314357-da944e31.mp3",
   "s": "s/6af2538579314357-be295ccb.mp3"
@@ -5542,6 +5606,10 @@
  "Lapas perlenktas pusiau. Perlenk dar kartą.": {
   "n": "n/255123887f79d358-9b6a40b1.mp3",
   "s": "s/255123887f79d358-81e61873.mp3"
+ },
+ "Lapas sulenktas ir prispaustas.": {
+  "n": "n/ba3e16c62636fde6-277d4ef9.mp3",
+  "s": "s/ba3e16c62636fde6-14528da5.mp3"
  },
  "Lape juostos virš dėmės ir po ja. Kiek pusių matysi?": {
   "n": "n/6377efeaea7a7d03-c67703e3.mp3",
@@ -6603,6 +6671,10 @@
   "n": "n/7a67fbbd4b2558d3-a87c3ae0.mp3",
   "s": "s/7a67fbbd4b2558d3-f374d6e9.mp3"
  },
+ "Nes dažai visada keliauja į kitą pusę": {
+  "n": "n/5711207a91fa5cbe-0c3c75fb.mp3",
+  "s": "s/5711207a91fa5cbe-ac92163c.mp3"
+ },
  "Nes dėžutė didelė": {
   "n": "n/38ccef9926b1816c-f06ccf66.mp3",
   "s": "s/38ccef9926b1816c-da50a73d.mp3"
@@ -6783,6 +6855,10 @@
   "n": "n/86c08cd43f6db8ff-dd0c3aa5.mp3",
   "s": "s/86c08cd43f6db8ff-ba4dab87.mp3"
  },
+ "Nes lapas buvo perlenktas, todėl dažai palietė kitą pusę": {
+  "n": "n/6c0d7486a886e492-2a0bb991.mp3",
+  "s": "s/6c0d7486a886e492-e26b47de.mp3"
+ },
  "Nes lapelis buvo per mažas": {
   "n": "n/b8a81f5597ec0559-38cb03e9.mp3",
   "s": "s/b8a81f5597ec0559-9f65ef22.mp3"
@@ -6850,6 +6926,10 @@
  "Nes plokštuma aukštesnė": {
   "n": "n/6349613e85c5b610-9f6d9ddd.mp3",
   "s": "s/6349613e85c5b610-785d22a7.mp3"
+ },
+ "Nes pėda ir dažai yra tas pats atspaudas": {
+  "n": "n/c6f5df07430a75fa-75a19153.mp3",
+  "s": "s/c6f5df07430a75fa-566f2b13.mp3"
  },
  "Nes rugsėjį dažniau lyja": {
   "n": "n/6ae65708ce5a97c5-06e8e79c.mp3",
@@ -7063,6 +7143,10 @@
   "n": "n/934458275761fab7-3802aac3.mp3",
   "s": "s/934458275761fab7-04116b7c.mp3"
  },
+ "Nieko, nes dažai liko klostėje": {
+  "n": "n/85bb7912dd77af82-e83bf581.mp3",
+  "s": "s/85bb7912dd77af82-48727068.mp3"
+ },
  "Nieko, tai tik raidės": {
   "n": "n/458d32181369b6e0-76251c2a.mp3",
   "s": "s/458d32181369b6e0-ce278387.mp3"
@@ -7230,6 +7314,10 @@
  "Nė vienas, nes obelis nejuda": {
   "n": "n/cf22591c7c8c03ce-f96a49f5.mp3",
   "s": "s/cf22591c7c8c03ce-f8b14fa7.mp3"
+ },
+ "Nė vieno": {
+  "n": "n/3c23e248225612ae-73860f68.mp3",
+  "s": "s/3c23e248225612ae-3330f74b.mp3"
  },
  "Nė vieno laido. Kelias visai nutrūkęs.": {
   "n": "n/59d8042b3c1fd28c-3f002c4f.mp3",
@@ -8463,6 +8551,10 @@
   "n": "n/ddd23859ade6a6da-abee028d.mp3",
   "s": "s/ddd23859ade6a6da-175dc1df.mp3"
  },
+ "Pažiūrėk, ar tarp abiejų pusių lieka tuščia vieta.": {
+  "n": "n/419ebd11ea8e8c54-afd0c9ff.mp3",
+  "s": "s/419ebd11ea8e8c54-7b32425e.mp3"
+ },
  "Pažiūrėk, ar trumpoji jau stovi lygiai ties skaičiumi.": {
   "n": "n/fedae6d76a2643c0-c4aac175.mp3",
   "s": "s/fedae6d76a2643c0-121f5f0a.mp3"
@@ -8490,6 +8582,10 @@
  "Pažiūrėk, kiek stiebų kyla iš žemės.": {
   "n": "n/fa011d96b45a874b-0dcd7819.mp3",
   "s": "s/fa011d96b45a874b-837ed334.mp3"
+ },
+ "Pažiūrėk, kiek vietos liko tarp dažų ir klostės.": {
+  "n": "n/1ad2d11b8f4bfe14-9bb04c45.mp3",
+  "s": "s/1ad2d11b8f4bfe14-56dfc2f0.mp3"
  },
  "Pažiūrėk, kiek vietos reikia lėktuvui pakilti.": {
   "n": "n/e2e0e5e155f5c184-3f9917bd.mp3",
@@ -8730,6 +8826,10 @@
  "Piešiniai paslėpti. Kuris užrašas vis tiek atsakys į klausimą apie atšvaitą?": {
   "n": "n/c7779f02ae55d00f-189ac309.mp3",
   "s": "s/c7779f02ae55d00f-23f04c36.mp3"
+ },
+ "Piešinys nesutvarkytas. Sakyk mokytojui.": {
+  "n": "n/9b7a4d03b825dd71-c8e1c159.mp3",
+  "s": "s/9b7a4d03b825dd71-10abf912.mp3"
  },
  "Piešinys rodo žolę su lašais. Kas jame tikrai matoma?": {
   "n": "n/629542d617b78fae-eb52cf22.mp3",
@@ -8994,6 +9094,10 @@
  "Pirma spėk, tada rinkis spalvą.": {
   "n": "n/de3c707866fea3a3-d69f003d.mp3",
   "s": "s/de3c707866fea3a3-69837ea3.mp3"
+ },
+ "Pirma spėk, tada spausk lapą.": {
+  "n": "n/669bd1ca0862e6e8-39f5e865.mp3",
+  "s": "s/669bd1ca0862e6e8-ee1b2e96.mp3"
  },
  "Pirma spėk. Tada dėk ant svarstyklių.": {
   "n": "n/99bab1d18f71938b-bf127f46.mp3",
@@ -9354,6 +9458,10 @@
  "Pradedam iš naujo. Prijunk laidus.": {
   "n": "n/13f77b21b8fd4a6b-b404e361.mp3",
   "s": "s/13f77b21b8fd4a6b-be4a4fd6.mp3"
+ },
+ "Pradedam iš naujo. Spėk vėl.": {
+  "n": "n/d25510e9a714f2c1-7ad8b0e3.mp3",
+  "s": "s/d25510e9a714f2c1-72825b1b.mp3"
  },
  "Pradedam iš naujo. Sąrašas tuščias.": {
   "n": "n/2b3f14673d68c403-f146694c.mp3",
@@ -11511,6 +11619,10 @@
   "n": "n/4eb57953fd4eb20c-a8845ce2.mp3",
   "s": "s/4eb57953fd4eb20c-66da9138.mp3"
  },
+ "Taip ir yra: dažai atsidūrė kitoje pusėje.": {
+  "n": "n/1b21ea3f6f6b4775-ea1d9799.mp3",
+  "s": "s/1b21ea3f6f6b4775-43417937.mp3"
+ },
  "Taip ir yra: jie jaučiasi skirtingai.": {
   "n": "n/ba8cb74f673436c8-53fc588c.mp3",
   "s": "s/ba8cb74f673436c8-5c89699d.mp3"
@@ -11842,6 +11954,10 @@
  "Tas pats daiktas, trys veiksmai. Ar garsas bus vienodas?": {
   "n": "n/54ea77be9729d3b6-101db9da.mp3",
   "s": "s/54ea77be9729d3b6-63c0315c.mp3"
+ },
+ "Tas pats dažas, dvi pusės.": {
+  "n": "n/68e0a5d4c4a0d51f-7f5261d8.mp3",
+  "s": "s/68e0a5d4c4a0d51f-5d9ba101.mp3"
  },
  "Tas pats keturių dūžių laukas, tik abi frazės vienu metu.": {
   "n": "n/2e29a87d4993523a-e4ab05c2.mp3",
@@ -12323,6 +12439,10 @@
   "n": "n/fddb69364df9fca4-13f74685.mp3",
   "s": "s/fddb69364df9fca4-19cb5900.mp3"
  },
+ "Teisingai! Dažai persikelia į kitą pusę, o atstumas nepakinta.": {
+  "n": "n/3561412c8b3904d3-7bb33a6c.mp3",
+  "s": "s/3561412c8b3904d3-e1668e6d.mp3"
+ },
  "Teisingai! Dešimtukas leidžia skaičių atpažinti akimis. Taip greičiau nei skaičiuoti po vieną.": {
   "n": "n/deea0427b3cb6bc7-e879579e.mp3",
   "s": "s/deea0427b3cb6bc7-f50505e2.mp3"
@@ -12487,6 +12607,10 @@
   "n": "n/3edcd149d1316d45-9b055bbe.mp3",
   "s": "s/3edcd149d1316d45-8759a95a.mp3"
  },
+ "Teisingai! Iš abiejų pusių po tris žingsnius, viso šeši.": {
+  "n": "n/2bfc214b163b0d74-6b538486.mp3",
+  "s": "s/2bfc214b163b0d74-afbf683d.mp3"
+ },
  "Teisingai! Iš penkių paimk 2, gausi dešimt. Paskui pridėk likusius 3 ir gausi 13.": {
   "n": "n/8828bd9204e3ef32-f50eb7fd.mp3",
   "s": "s/8828bd9204e3ef32-19508e34.mp3"
@@ -12598,6 +12722,10 @@
  "Teisingai! Kai atimi, skaičius mažėja, todėl eini į kairę.": {
   "n": "n/70c69bf6ec5228bf-1f1def6f.mp3",
   "s": "s/70c69bf6ec5228bf-d89eb23b.mp3"
+ },
+ "Teisingai! Kai dažai liečia klostę, pusės susijungia į vieną formą.": {
+  "n": "n/34c97decb9ad3e80-fd77e835.mp3",
+  "s": "s/34c97decb9ad3e80-2d50a06a.mp3"
  },
  "Teisingai! Kai kalba abu, balsai girdimi kartu.": {
   "n": "n/775aa20b5f5b96ed-68b677fc.mp3",
@@ -12842,6 +12970,10 @@
  "Teisingai! Laiką paaiškina tolesnis sakinys, o ne piešinys.": {
   "n": "n/52c1fcd62afebdac-d636ca44.mp3",
   "s": "s/52c1fcd62afebdac-57c72a40.mp3"
+ },
+ "Teisingai! Lapas buvo perlenktas, todėl dažai palietė kitą pusę.": {
+  "n": "n/3418cb7ed934a5c7-aa6dc560.mp3",
+  "s": "s/3418cb7ed934a5c7-14ed527d.mp3"
  },
  "Teisingai! Lapė maisto ieško pati, todėl ji laukinė. Kiemas to nekeičia.": {
   "n": "n/6f15f81d21e82344-672d0c02.mp3",
@@ -13931,6 +14063,10 @@
   "n": "n/d0f5d24ace0d5efe-0c37f1fa.mp3",
   "s": "s/d0f5d24ace0d5efe-5a495671.mp3"
  },
+ "Ties kloste": {
+  "n": "n/f45de117d6daf894-04d90903.mp3",
+  "s": "s/f45de117d6daf894-e977d05a.mp3"
+ },
  "Tiesus, nes popierius išsities": {
   "n": "n/34daf89f6ba39b56-d4e5a1e3.mp3",
   "s": "s/34daf89f6ba39b56-98b4a022.mp3"
@@ -14034,6 +14170,10 @@
  "Tinklelis. Raidės viršuje, skaičiai kairėje. Pasirink raidę.": {
   "n": "n/cec30677b2afa4e2-7c2d1ea2.mp3",
   "s": "s/cec30677b2afa4e2-94594a49.mp3"
+ },
+ "Toje pačioje pusėje": {
+  "n": "n/6fcf4df552d99d6f-9da11636.mp3",
+  "s": "s/6fcf4df552d99d6f-9c1453dd.mp3"
  },
  "Toks užrašas jau įrašytas. Perkelk kubelį.": {
   "n": "n/0938835be31f8351-b665e974.mp3",
@@ -14206,6 +14346,10 @@
  "Tris obuolius": {
   "n": "n/2f032b58b6281db4-d2081ee8.mp3",
   "s": "s/2f032b58b6281db4-04091761.mp3"
+ },
+ "Tris žingsnius": {
+  "n": "n/01cb32ca19951180-217ddca8.mp3",
+  "s": "s/01cb32ca19951180-ac4ec882.mp3"
  },
  "Tris — šeimą, klasę ir kiemą": {
   "n": "n/b73d1e9e12ed8840-427831f3.mp3",
@@ -14446,6 +14590,10 @@
  "Tu sakei taip. Jis liko medis.": {
   "n": "n/9e00e82d24b0ed9c-e646a8c6.mp3",
   "s": "s/9e00e82d24b0ed9c-00591c57.mp3"
+ },
+ "Tu sakei toje pusėje. Dažai persikėlė į kitą.": {
+  "n": "n/5bdfe0f8155f3ba0-2793c06b.mp3",
+  "s": "s/5bdfe0f8155f3ba0-9c28c86d.mp3"
  },
  "Tu sakei, kad daiktas dingsta. Jis guli krūvoje.": {
   "n": "n/2dea6b1ac56433fd-ec9919e8.mp3",
@@ -14975,6 +15123,14 @@
   "n": "n/d4244a5ac9b74e8c-0f697101.mp3",
   "s": "s/d4244a5ac9b74e8c-ae97f632.mp3"
  },
+ "Viena širdis per klostę.": {
+  "n": "n/1c31b7ed206d4509-48c58c20.mp3",
+  "s": "s/1c31b7ed206d4509-0a442194.mp3"
+ },
+ "Viena širdis per klostę. Pats atradei: dažai persikelia per klostę.": {
+  "n": "n/579348419ec2653e-1d183db8.mp3",
+  "s": "s/579348419ec2653e-dee8cf8b.mp3"
+ },
  "Viename rėmelyje gali būti ir nulis kubelių.": {
   "n": "n/a8a968a3e86c4fd9-ffbbdf6c.mp3",
   "s": "s/a8a968a3e86c4fd9-e1f203cd.mp3"
@@ -15122,6 +15278,10 @@
  "Vieną balsą, kurio neatskiri": {
   "n": "n/9e3b39aee68f469a-37f70bab.mp3",
   "s": "s/9e3b39aee68f469a-2ed75377.mp3"
+ },
+ "Vieną ištisą formą per klostę": {
+  "n": "n/5f60f06f3dd96593-2fb1fe31.mp3",
+  "s": "s/5f60f06f3dd96593-075bb731.mp3"
  },
  "Vieną kamuoliuką nuėmei ir likusius suskaičiavai. Paskutinis skaičius — keturi. Kiek kamuoliukų liko?": {
   "n": "n/24ccca97987189a6-6e67eb2a.mp3",
@@ -16235,6 +16395,10 @@
   "n": "n/5d8a5fe2721b6924-52a8fdbe.mp3",
   "s": "s/5d8a5fe2721b6924-ef6c8e73.mp3"
  },
+ "Šešis žingsnius": {
+  "n": "n/c04a5dc9c9313307-d4f133de.mp3",
+  "s": "s/c04a5dc9c9313307-081239bf.mp3"
+ },
  "Šešis, po vieną raidei": {
   "n": "n/b63e485a30a2314e-a14c5bc7.mp3",
   "s": "s/b63e485a30a2314e-d45911bb.mp3"
@@ -16418,6 +16582,10 @@
  "Šlapios grindys": {
   "n": "n/310e5aa3d68ec76f-e21f548d.mp3",
   "s": "s/310e5aa3d68ec76f-d0f6c2f8.mp3"
+ },
+ "Šlapiu batu užlipai ant grindų. Pėda liko ten, kur žengei. Kodėl atspaudas nuo lapo atsiranda kitoje pusėje?": {
+  "n": "n/d3df9262f6eb833c-6dc5b129.mp3",
+  "s": "s/d3df9262f6eb833c-db3173be.mp3"
  },
  "Šlapią lapą sulankstei ir palikai. Kaip atrodys po džiūvimo?": {
   "n": "n/9852c96dbffcf08a-dd968e91.mp3",

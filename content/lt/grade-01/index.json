@@ -948,6 +948,14 @@
           "file": "grade-01/daile/05-rasta-kuria-zingsnis.json",
           "minutes": 9,
           "sim": "rasto-zingsnis"
+        },
+        {
+          "id": "06-monotipija-atspaudas",
+          "title": "Atspaudas: dažai persikelia į kitą pusę",
+          "subtitle": "Sulenktas lapas perkelia dažus į kitą pusę",
+          "file": "grade-01/daile/06-monotipija-atspaudas.json",
+          "minutes": 9,
+          "sim": "monotipija"
         }
       ]
     }

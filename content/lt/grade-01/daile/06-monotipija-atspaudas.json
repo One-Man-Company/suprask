@@ -1,0 +1,164 @@
+{
+  "id": "06-monotipija-atspaudas",
+  "grade": 1,
+  "strand": "daile",
+  "title": "Atspaudas: dažai persikelia į kitą pusę",
+  "subtitle": "Sulenktas lapas perkelia dažus į kitą pusę",
+  "minutes": 9,
+  "outcomes": [
+    "Parodau, kad atspaudas atsiranda kitoje lapo pusėje.",
+    "Pasakau, kad atstumas iki klostės abiem pusėms lieka toks pat.",
+    "Paaiškinu, kodėl ties kloste pusės susijungia į vieną formą."
+  ],
+  "concept": {
+    "title": "Atspaudas perkelia dažus",
+    "big_idea": "Atspaudas nėra antras piešinys: dažai persikelia į kitą pusę. Atstumas iki klostės nepakinta, o tarpas tarp pusių padvigubėja.",
+    "steps": [
+      "Užtepk dažų vienoje sulenkto lapo pusėje.",
+      "Sulenk lapą ir prispaudk delnu.",
+      "Atverk: atspaudas atsiranda kitoje pusėje.",
+      "Ties kloste abi pusės susijungia į vieną formą."
+    ],
+    "example": "Sulenki atviruką ir užtepi dažų vienoje pusėje. Atvėręs randi atspaudą kitoje pusėje."
+  },
+  "sim": {
+    "component": "monotipija",
+    "config": {
+      "fold": 164,
+      "step": 36,
+      "shape": { "w": 44, "h": 76 },
+      "paint": "#b8465a",
+      "start": "du",
+      "truth": "kitoje",
+      "distances": [
+        { "id": "ties", "steps": 0, "label": "Ties kloste" },
+        { "id": "vienas", "steps": 1, "label": "1 žingsnis" },
+        { "id": "du", "steps": 2, "label": "2 žingsniai" },
+        { "id": "trys", "steps": 3, "label": "3 žingsniai" }
+      ],
+      "guess": [
+        { "id": "toje", "label": "Toje pačioje pusėje" },
+        { "id": "kitoje", "label": "Kitoje pusėje" }
+      ],
+      "labels": {
+        "guessGroup": "Pirma spėk",
+        "distances": "Atstumas nuo klostės",
+        "paint": "Tavo dažai",
+        "print": "Atspaudas",
+        "fromFold": "nuo klostės",
+        "atFold": "ties kloste",
+        "one": "žingsnis",
+        "many": "žingsniai",
+        "press": "Spausk ir atverk",
+        "reset": "Iš naujo"
+      },
+      "sentences": {
+        "guess": "Kur atsiras atspaudas: toje pačioje pusėje ar kitoje?",
+        "locked": "Pirma spėk, tada spausk lapą.",
+        "ready": "Dabar spausk lapą.",
+        "press": "Lapas sulenktas ir prispaustas.",
+        "verdict-toje": "Tu sakei toje pusėje. Dažai persikėlė į kitą.",
+        "verdict-kitoje": "Taip ir yra: dažai atsidūrė kitoje pusėje.",
+        "away": "Atspaudas kitoje lapo pusėje, tokiu pat atstumu.",
+        "atFold": "Viena širdis per klostę.",
+        "awayDone": "Atspaudas kitoje pusėje. Pats atradei: dažai persikelia per klostę.",
+        "atFoldDone": "Viena širdis per klostę. Pats atradei: dažai persikelia per klostę.",
+        "same": "Tas pats dažas, dvi pusės.",
+        "again": "Pradedam iš naujo. Spėk vėl.",
+        "broken": "Piešinys nesutvarkytas. Sakyk mokytojui."
+      },
+      "notes": {
+        "guess": "Pasirink vieną spėjimą.",
+        "locked": "Spėk, kur atsiras atspaudas.",
+        "afterGuess": "Spėjimas bus palygintas po spaudimo.",
+        "press": "Dažai dabar liečia abi puses.",
+        "firstAway": "Atstumas iki klostės abiem toks pat. Forma apversta kaip veidrodyje.",
+        "firstFold": "Dažų kraštas buvo ties kloste, todėl pusės susijungė.",
+        "away": "Kiek vietos liko tarp pusių?",
+        "atFold": "Tarp pusių nėra vietos: jos liečiasi.",
+        "same": "Sąlyga ta pati, todėl paveikslas toks pat.",
+        "changed": "Pasikeitė tik dažų vieta. Spausk ir palygink.",
+        "sameDist": "Šis atstumas jau rodomas.",
+        "sameGuess": "Šis spėjimas jau pasirinktas.",
+        "guessed": "Spėjimas jau palygintas.",
+        "done": "Palyginai abu atvejus.",
+        "doneNext": "Pabandyk dar kartą atstumą ties kloste.",
+        "again": "Spėjimas išvalytas. Pažanga liko."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Dažai uždėti per tris žingsnius nuo klostės. Kur atsiras atspaudas?",
+      "options": [
+        "Kitoje pusėje, per tris žingsnius",
+        "Toje pačioje pusėje",
+        "Kitoje pusėje, ties kloste"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk, kiek vietos liko tarp dažų ir klostės.",
+      "why": "Dažai persikelia į kitą pusę, o atstumas nepakinta."
+    },
+    {
+      "q": "Dažų kraštas uždėtas ties kloste. Ką pamatysi atvėręs lapą?",
+      "options": [
+        "Dvi atskiras puses su tarpu",
+        "Vieną ištisą formą per klostę",
+        "Nieko, nes dažai liko klostėje"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk, ar tarp abiejų pusių lieka tuščia vieta.",
+      "why": "Kai dažai liečia klostę, pusės susijungia į vieną formą."
+    },
+    {
+      "q": "Šlapiu batu užlipai ant grindų. Pėda liko ten, kur žengei. Kodėl atspaudas nuo lapo atsiranda kitoje pusėje?",
+      "options": [
+        "Nes dažai visada keliauja į kitą pusę",
+        "Nes pėda ir dažai yra tas pats atspaudas",
+        "Nes lapas buvo perlenktas, todėl dažai palietė kitą pusę"
+      ],
+      "answer": 2,
+      "hint": "Kas buvo daroma su lapu, ko nebuvo su grindimis?",
+      "why": "Lapas buvo perlenktas, todėl dažai palietė kitą pusę."
+    },
+    {
+      "q": "Dažai uždėti per tris žingsnius nuo klostės. Kiek žingsnių tuščios vietos liks tarp pusių?",
+      "options": [
+        "Tris žingsnius",
+        "Šešis žingsnius",
+        "Nė vieno"
+      ],
+      "answer": 1,
+      "hint": "Iš kurios pusės ta tuščia vieta atsiranda?",
+      "why": "Iš abiejų pusių po tris žingsnius, viso šeši.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip paaiškintum, kodėl atspaudas atsiranda kitoje pusėje?",
+  "teacher": {
+    "goal": "Atskleisti, kad atspaudas yra tas pats dažų sluoksnis, persikėlęs į kitą sulenkto lapo pusę: atstumas iki klostės nepakinta, o tarpas tarp pusių padvigubėja.",
+    "prompt": "Kodėl dažai atsiranda kitoje pusėje, nors tepei juos tik vienoje?",
+    "offline": "Duokite du lapus ir guašo. Pirmame lape vaikas užtepa dažų atokiau nuo būsimos klostės, sulenkia, prispaudžia delnu ir atverčia. Antrame lape užtepa dažų ties pat kloste ir pakartoja. Aptarkite, kur atsirado atspaudas ir kas nutiko tarpui tarp pusių. Mokytojas neklausia, kuris darbas gražesnis.",
+    "misconceptions": [
+      "„Atspaudas atsiras toje pačioje pusėje, kur uždėjau dažus.“ Modelis rodo, kad tas pats dažų sluoksnis atsiduria kitoje pusėje, o grįžimas į pradžią rodo pirmąją pusę tokią pat tuščią.",
+      "„Atspaudas yra antras piešinys.“ Vaikas dažus užtepa vieną kartą, o po prispaudimo abi pusės rodo tą patį sluoksnį. Antras piešinys neatsiranda niekur.",
+      "„Jei dažai ties kloste, atspaude nieko nesusijungs.“ Būtent ties kloste pusių kraštai liečiasi, todėl susijungia į vieną formą, o atokiau lieka matuojama tuščia juosta.",
+      "„Atspaudas visada atsiranda kitoje pusėje.“ Šlapi batai palieka pėdą ten, kur žengei, nes grindys nebuvo perlenktos. Taisyklė galioja tik sulenktam lapui.",
+      "„Monotipija ir sulenkto lapo atspaudas yra tas pats.“ Monotipija spaudžiama nuo dažyto stiklo ar plastiko, o sulenktas lapas dažus perkelia į savo antrą pusę. Abu yra vienkartiniai atspaudai, bet veiksmas kitas."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), dailė, 1–2 klasių reikšminiai žodžiai: „Grafika dailės rūšis: piešiniai, atspaudai ir dailios raidės“ ir „Tapyba: spalvos ir atspalviai, monotipija, molbertas, teptukai, paletė“.",
+    "NŠA (2024), dailė, pasiekimai A2 „Taiko pasiūlytas dailės technikas, saugiai naudoja kūrybos įrankius ir medžiagas. Eksperimentuoja, negalvodamas apie galutinį rezultatą“ ir B1 „Trumpai paaiškina išmoktas dailės sąvokas“.",
+    "NŠA (2024), pasaulio pažinimo veikla „Palik ant sniego savo bato atspaudą“: pėda lieka toje vietoje, kurioje buvo paliesta.",
+    "Uehara, I. (2013). Left-Right and Up-Down Mirror Image Confusion in 4-, 5- and 6-Year-Olds. Psychology, 4(10), 736–740. https://doi.org/10.4236/psych.2013.410104 — 6–7 metų vaikas veidrodinio atvaizdo dar netikrina, todėl veidrodiškumas lieka stebėjimu, o ne kriterijumi.",
+    "Clements, D. H., & Sarama, J. (2017/2019). Learning and Teaching with Learning Trajectories — Spatial Visualization: Beginning Slider, Flipper, Turner: vaikas žino, kad formą reikia apversti, bet apverčia ne ta kryptimi. https://www.learningtrajectories.org/math/spatial-visualization-and-imagery/slider-flipper-turner",
+    "research/wiki/grades/01/metodai.md — M-21 (atspaudo seka, config, būsenų lentelė, atspaudo vietos formulė); research/wiki/foundations/atspaudas-ir-veidrodis.md."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (dažai persikelia per klostę), o ne grafikos technikų sąrašas.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo taikyti taisyklę pėdai ant grindų ir atvirukui, o ne atkartoti sakinį.",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, o modelis leidžia bandyti dar kartą be baudimo ir be laikmačio.",
+    "T3.4 — praplėtimas: užduotis su tuščios juostos pločiu greitesniems vaikams."
+  ]
+}

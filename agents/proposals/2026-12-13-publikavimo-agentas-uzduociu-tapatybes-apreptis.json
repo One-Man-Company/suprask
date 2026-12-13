@@ -1,0 +1,18 @@
+{
+  "role": "publikavimo-agentas",
+  "run_id": 877,
+  "created": "2026-12-13T12:03:00+02:00",
+  "type": "struktura",
+  "title": "Publikavimo įrankis matuoja vieną sutartį su vaiko atmintimi, o jų dvi: užduočių tapatybės `unpinned` sąrašas numetamas",
+  "body": "`check_published.py` yra vienintelis įrankis, kuriuo publikavimo bėgimas sprendžia, ar sutartys su vaiko `localStorage` nepajudėtos, bet jis matuoja tik vieną iš dviejų. Sekos aprėptis rodoma sąrašu ir yra savarankiška priežastis (`path_unpinned`, rc 1), o užduočių tapatybės aprėptis numetama: `task_identity()` (`scripts/check_published.py:3388–3393`) iš `check_task_identity.report()` perima tik `changed`, o `unpinned` ignoruoja, todėl JSON'e nėra jokio dydžio, kuris pasakytų „2 moduliai neužfiksuoti“. Matuota #877: `check_task_identity.py` skelbė „110 moduliai · 491 užduočių · užfiksuota 108“ ir įvardijo `06-monotipija-atspaudas` bei `17-arbatos-deme`, o `check_published.py` apie tai nepasakė nieko — jo sprendimas buvo „nepublikuota — 1 modulių tvarka neužfiksuota“ vien apie seką. Pasekmė ne teorinė: CI prie HEAD `f50953e8` krito 17/18, o „Zondai (be tinklo)“ žingsnyje krito būtent `probe_path_order.py` ir `probe_task_identity.py` — t. y. abi sutartys, bet įrankis įvardijo vieną. Siūloma: grąžinti `task_identity_unpinned` (moduliai ir vardiklis `užfiksuota 108/110`) į `check_published.py` išvestį ir JSON, o publikavimo režime — eilutę su komanda `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`; tai ta pati forma, kuri jau veikia `--accept-order` atveju (`--run-id` rašomas visada, kad `git diff` turėtų provenienciją).",
+  "target": "scripts/check_published.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "scripts/check_published.py:3388–3393 — task_identity() perima tik report['changed'], o report['unpinned'] numetamas",
+    "python3 scripts/check_task_identity.py → „110 moduliai · 491 užduočių · užfiksuota 108“ + „neužfiksuota: grade-01/06-monotipija-atspaudas, grade-01/17-arbatos-deme“, PROBLEMŲ 0",
+    "python3 scripts/check_published.py --json (#877, prieš taisymą) → path_unpinned ['17-arbatos-deme'], o task_identity_* raktai: changed [], checked true, note \"\" — jokio neužfiksuotų modulių sąrašo",
+    "gh run view 49094224873 --log → KRITO: scripts/probe_path_order.py ir KRITO: scripts/probe_task_identity.py; Vartai: praėjo 17 iš 18",
+    "research/wiki/guidelines/pamokos.md LL-317 — pamoka, išrašyta iš šio defekto"
+  ]
+}

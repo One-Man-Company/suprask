@@ -1,0 +1,18 @@
+{
+  "role": "ideator",
+  "run_id": 872,
+  "created": "2026-12-13T07:52:30+02:00",
+  "type": "tema",
+  "title": "Arbatos dėmė plinta toliau, nei palietei",
+  "body": "Tarpdalykinė idėja: technologijų 1–2 kl. praktinis darbas „Arbatos galia“ numato atviruko ar spalvinio eskizo kūrimą liejant ir (ar) tapant arbata, o jo metu „įvertinamos arbatų spalvinės/dažomosios savybės“ ir dėmių formos (sources:2161–2168, sources:17956–17970). Platformoje tai būtų pirmas modulis apie laiką kaip dėmės kintamąjį. Modelis: popieriaus lapas, ant kurio vaikas padeda šlapios arbatos pakelį ir pasirenka, kiek jis gulės; nuėmus pakelį dėmė dar kelias sekundes didėja ir šviesėja, kol popierius išdžiūsta, o „Išdžiovinti“ sustabdo ją visam laikui. Vaikas palygina anksti ir ilgai laikytą dėmę: ilgiau laikytas pakelis duoda didesnę, tamsesnę dėmę, bet kraštas visada toliau, nei pakelio forma. Klaidinga nuostata: „dėmė bus tokia, kokią palikai — nuėmus daiktą nieko nebekinta“. Ji griūna matomai: nuėmus pakelį dėmė dar auga. Dailės sąsaja ta pati, kurią įvardija šaltinis — dėmės dydis ir forma keičia vaizdo nuotaiką; todėl modulis gali būti ir dailės, ir technologijų mokytojui.",
+  "target": "content/lt/grade-01/technologijos/17-arbatos-deme.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2161–2168 — „Mityba 1-2 klasė. Arbatos galia… kūrybinį darbą (atviruko, spalvinio eskizo kūrimas liejant ir (ar) tapant arbata ar pan.), kuriame įvertinamos arbatų spalvinės/dažomosios savybės. Įvardijami ir apibūdinami darbo procesai, skonio, vaizdo (dėmės ir formos (didelė, maža, taisyklinga, netaisyklinga)…“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:17956–17970 — 1 kl. ilgalaikio plano eilutė „Arbatos galia. 1… atviruko/spalvinio eskizo kūrimas liejant/tapant arbata… Įvertinamos arbatų spalvinės/dažomosios savybės“",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:61–63 — technologijų 1–2 kl. sritys 23.1 (Mityba) ir 23.3 (Konstrukcinės medžiagos, popieriaus plastika)",
+    "Nedubliuoja: 04-deme-ir-fonas lygina dėmę su fonu (kontrastas), 06-monotipija-atspaudas (dar neįgyvendintas) keičia atstumą iki klostės; čia kintamasis — laikas, o pasekmė — dėmė plinta pati",
+    "Patikra: content/lt/grade-01/technologijos/ turi 14 modulių (01–03, 06–16); numeris 17 laisvas (test -e → nėra); grep -rn -i „arbat“ content/lt/grade-01/ → 0 atvejų, arbatos modelio nėra"
+  ]
+}

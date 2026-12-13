@@ -569,3 +569,17 @@ Pasiūlyta:
 **Atmesta šiame paleidime:** likę dailės reikšminiai žodžiai sąmoningai neliesti — „linija (judri ir rami)“ ir „spalvos (linksma, liūdna)“ virstų „pasirink gražesnį“ (T5.1, T2.5); „simetriška kompozicija“ yra ta pati 2 kl. simetrijos eilė (`:327`, `:431`); „ritmas“ dailėje jau atsakytas `05-rasta-kuria-zingsnis`; spalvų maišymas — 2 kl. (`:110`). Kitos šiandienos temos iš atmestųjų sąrašo (orai, asmens higiena, nusiraminimo būdai, saugus eismas, ketvirtoji garso savybė, simetrija, laiko kryptis „vakar/šiandien/rytoj“, D:funkciniai judesiai) netikrintos iš naujo — atsakymai `:63–:77`, `:246`, `:327`, `:15`, `:137`, o `backlog.json` šiandien rodo 46 covered / 1 partial / 0 missing.
 
 **Eilės būsena šiandien:** PROGRAMOS PADENGTIS blokas vienintelę `partial` eilutę `D:funkciniai-judesiai` rodo su `(be srauto)` — tai ta pati struktūrinė spraga, jau užrašyta `:137`, `:196`, `:209`, `:331`. Penktą kartą neperrašau; kol platforma neturi fizinio ugdymo krypties ir sprendimo dėl vertinimo be palyginimo, modulio netinkamoje vietoje kurti negalima. Antra pastaba ta pati: prompt'o „KLASIŲ APIMTIS“ žymos „Asmens higiena / Orų reiškiniai / Nusiraminimo būdai — DAR NĖRA“ yra pasenusios (`:63`, `:64`, `:69`) ir generuojamos ne iš `backlog.json`.
+
+## Ideator, 2026-12-13 (#872): arbatos dėmė kaip laiko modelis
+
+**Pasiūlyta viena:** `agents/proposals/2026-12-13-ideator-arbatos-deme.json` → `content/lt/grade-01/technologijos/17-arbatos-deme.json`. Technologijų 1–2 kl. praktinis darbas „Arbatos galia“ (`sources:2161–2168`; 1 kl. ilgalaikis planas `:17956–17970`) numato atviruko / spalvinio eskizo kūrimą liejant ir (ar) tapant arbata ir „arbatų spalvinių/dažomųjų savybių“ vertinimą. Platformoje tai būtų pirmas modelis, kuriame kintamasis yra **laikas**, o pasekmė — dėmė, kuri plinta dar ir po to, kai pakelis nuimtas. Nuostata: „dėmė bus tokia, kokią palikai“. Nedubliuoja: `04-deme-ir-fonas` keičia foną (kontrastas), `06-monotipija-atspaudas` — atstumą iki klostės.
+
+**Atmesta šiame paleidime (priežastys užrašytos anksčiau, kartojamos tik nuorodos):**
+
+- **Dainuojamasis ir šnekamasis balsas** — `:455` tebegalioja: ekranas neturi dainuojančio balso šaltinio (TTS tik kalba), todėl modelis liktų dviejų įrašų pasirinkimas, o ne pasekmė.
+- **26.4.1 „tiesiai, lanku“** — `:534`: ta pati nuožulniosios plokštumos scena kaip `17-judevimas`, kintamasis — daikto forma.
+- **Augintinis (26.2.2)** — `:76`, `:370`: kartotų `09-augalo-gyvenimas` mechaniką (sąlyga → pasekmė).
+- **Muzikos kvėpavimas** — `:309`: ekrane tai tempomatis, ne modelis.
+- **Simetrija, laiko kryptis „vakar/šiandien/rytoj“, ketvirtoji garso savybė, orai, asmens higiena, nusiraminimo būdai** — `:327`, `:349`, `:15`, `:63–:69`.
+
+**Eilės būsena.** `backlog.json` rodo 46 covered / 1 partial / 0 missing, o vienintelė `partial` eilutė `D:funkciniai-judesiai` yra `(be srauto)` (`:137`, `:196`, `:209`, `:331`, `:571`). Todėl šiandien tema imta ne iš eilės, o iš programos teksto: žmogaus sąrašo „iš dalies“ eilutės (`backlog.json` jas vadina `covered`) jau patikrintos ir atsakytos, o likę smulkūs gebėjimai neturi savo pozicijos. Tai reiškia, kad 1 kl. programa praktiškai išeikvota, o ideatoriaus likutis — smulkūs tos pačios temos aspektai, ne naujos temos.

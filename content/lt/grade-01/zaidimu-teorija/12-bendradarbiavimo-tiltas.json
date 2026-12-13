@@ -22,7 +22,33 @@
   },
   "sim": {
     "component": "bendradarbiavimo-tiltas",
-    "config": {}
+    "config": {
+      "sentences": {
+        "pradzia": "Draugas duoda savo blokus. Tu sprendi, kiek duosi.",
+        "mazai": "Dar per mažai. Tiltas nepastatytas.",
+        "pastatyta": "Tiltas pastatytas. Perėjo abu.",
+        "kartu": "Kai dalijamės, kelias atsiranda abiem.",
+        "is-naujo": "Pradedam iš naujo.",
+        "riba": "Daugiau blokų neturi.",
+        "maziau": "Mažiau negu nulį blokų duoti negalima."
+      },
+      "labels": {
+        "give": "Kiek blokų duosi?",
+        "minus": "Vienu bloku mažiau",
+        "plus": "Vienu bloku daugiau",
+        "build": "Statyti tiltą",
+        "reset": "Iš naujo"
+      },
+      "notes": {
+        "pradzia": "Draugas visada duoda savo blokus. Tu sprendi, kiek duosi.",
+        "mazai": "Jei pasiliksi visus blokus sau, tiltas liks nepastatytas.",
+        "pastatyta": "Tiltas iš tavo ir draugo blokų.",
+        "abu": "Matei abu atvejus: vienam blokų nepakako, dviese pavyko.",
+        "is-naujo": "Vėl 0 blokų. Pabandyk kitaip.",
+        "riba": "Daugiau blokų neturi.",
+        "maziau": "Mažiausiai gali būti nulis blokų."
+      }
+    }
   },
   "tasks": [
     {

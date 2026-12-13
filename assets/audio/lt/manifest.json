@@ -2103,6 +2103,10 @@
   "n": "n/0b3a1e400bbf66ff-3484bf51.mp3",
   "s": "s/0b3a1e400bbf66ff-4cd147cc.mp3"
  },
+ "Dar per mažai. Tiltas nepastatytas.": {
+  "n": "n/e9f7a0dbf0930241-2a5f9706.mp3",
+  "s": "s/e9f7a0dbf0930241-192075b5.mp3"
+ },
  "Dar vienas kelias liko neišbandytas.": {
   "n": "n/428684d37efeb0a5-540280f7.mp3",
   "s": "s/428684d37efeb0a5-b5226f12.mp3"
@@ -2126,6 +2130,10 @@
  "Daugiau batų į lentyną netelpa.": {
   "n": "n/5294e871fbb2c20c-c61319fd.mp3",
   "s": "s/5294e871fbb2c20c-b3755086.mp3"
+ },
+ "Daugiau blokų neturi.": {
+  "n": "n/cbc30be44a0bd4a6-8c412f11.mp3",
+  "s": "s/cbc30be44a0bd4a6-1a5eae44.mp3"
  },
  "Daugiau judanti rodyklė ne visada rodo didesnį vienetą. Palygink, kiek pasislinko kiekviena rodyklė.": {
   "n": "n/80e3903f799e8b5c-fc63914a.mp3",
@@ -2442,6 +2450,10 @@
  "Draugas atsiuntė tik spalvotą lentos paveikslą. Ko paprašysi, kad gautum tokią pačią?": {
   "n": "n/cbb83adc45fa68d3-a72c6d89.mp3",
   "s": "s/cbb83adc45fa68d3-85553b35.mp3"
+ },
+ "Draugas duoda savo blokus. Tu sprendi, kiek duosi.": {
+  "n": "n/afef145101d7fb0a-0946bc75.mp3",
+  "s": "s/afef145101d7fb0a-ccb33103.mp3"
  },
  "Draugas nukrito nuo dviračio ir guli kelyje. Kas pirmas žingsnis?": {
   "n": "n/1a8e756ac0364441-4be39221.mp3",
@@ -3890,6 +3902,10 @@
  "Kai daiktas išmetamas, kas jam nutinka?": {
   "n": "n/718146207842687a-cad84ccf.mp3",
   "s": "s/718146207842687a-1eafb285.mp3"
+ },
+ "Kai dalijamės, kelias atsiranda abiem.": {
+  "n": "n/51931086459c6918-c93d4faf.mp3",
+  "s": "s/51931086459c6918-ac3905eb.mp3"
  },
  "Kai groja vienas atlikėjas": {
   "n": "n/6ed638c4d7d5e51c-0bd53f9c.mp3",
@@ -6110,6 +6126,10 @@
  "Mažiau negu nulis vienetų nebūna.": {
   "n": "n/0d5f71e17a45c92e-a6c0c71a.mp3",
   "s": "s/0d5f71e17a45c92e-173996ae.mp3"
+ },
+ "Mažiau negu nulį blokų duoti negalima.": {
+  "n": "n/3b9d406fa42f965b-bb9f553f.mp3",
+  "s": "s/3b9d406fa42f965b-232eec90.mp3"
  },
  "Mažiau negu viena dešimtis — tada skaičius būtų vienaženklis.": {
   "n": "n/962f057eecf421c6-01157fd8.mp3",
@@ -14282,6 +14302,10 @@
  "Tiltas pastatytas — perėjo abu!": {
   "n": "n/2e8cb9ac1abdb1f9-e3cafef7.mp3",
   "s": "s/2e8cb9ac1abdb1f9-df46d12c.mp3"
+ },
+ "Tiltas pastatytas. Perėjo abu.": {
+  "n": "n/8888b8c5c24112bf-7b1ef8f8.mp3",
+  "s": "s/8888b8c5c24112bf-895d49ae.mp3"
  },
  "Tiltelis turi išlaikyti vaiką. Kurią juostelę rinktis?": {
   "n": "n/9d116f32324a29a5-ee118585.mp3",

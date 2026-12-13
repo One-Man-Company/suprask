@@ -199,32 +199,194 @@ const saziningasDalijimasis = {
 /* ------------------------------------------------------------------ */
 /* 2. Bendradarbiavimo tiltas                                          */
 /* ------------------------------------------------------------------ */
+/* Modelis: draugas duoda SAVO blokus visada, o vaikas sprendžia, kiek  */
+/* duos savų. Tiltui reikia 6 blokų, todėl vienam (4 blokai) nepakanka, */
+/* o dviem — pakanka. Pasekmė matoma tiesiogiai: tiltas surenkamas iš   */
+/* abiejų kranto blokų, o trūkstamos vietos lieka tuščios.               */
+/*                                                                     */
+/* Ką šis perrašymas taiso (matuota 360 px ekrane, 2026-12-13):          */
+/*                                                                     */
+/* 1. LL-06 — sakiniai scenoje buvo 8,6–10 px („Tu“, „Draugas“,         */
+/*    „tiltui reikia 6 blokų“, „Surinkta 4 iš 6“, „Tiltas pastatytas“).  */
+/*    Šešių–septynių metų vaikas tokio dydžio telefone neperskaito.      */
+/*    Dabar scenoje nėra nė vieno `<text>`: vardai, kiekis ir taisyklė   */
+/*    yra HTML (rem), o scena neša prasmę forma — 6 lizdai tilte,       */
+/*    užpildyti blokai ir tuščios vietos.                                */
+/*                                                                     */
+/* 2. LL-17 / LL-29 — pažanga buvo įrašoma po PIRMO sėkmingo statymo,    */
+/*    nors modulio rezultatas yra „pastebiu, kad kai kurie tikslai        */
+/*    nepasiekiami vienam“. Vaikas, iš karto davęs 2 blokus, matydavo    */
+/*    „atlikta“, nė karto nepamatęs, kad vienam nepakanka. Dabar žyma    */
+/*    rašoma tik tada, kai pamatyti ABU atvejai: nepakako IR pavyko.      */
+/*                                                                     */
+/* 3. `api.progress` buvo iškviestas piešimo funkcijoje `draw()`, todėl  */
+/*    kartodavosi su kiekvienu perpiešimu (LL-16). Dabar jis kviečiamas   */
+/*    vieną kartą, veiksmo apdorojime, su `reported` apsauga.            */
+/*                                                                     */
+/* 4. Visi vaikui rodomi sakiniai buvo kode (`sim.config` buvo tuščias), */
+/*    todėl jų nematė nei garso vartai, nei vertimo sluoksnis, ir vaikas  */
+/*    negirdėjo nė vieno. Dabar tekstai — `config.sentences` /           */
+/*    `config.labels` / `config.notes` (LL-34, LL-42).                   */
+/*                                                                     */
+/* 5. Rezultatas nebuvo pasakomas `readout` kanalu: jis visada rodė      */
+/*    „2 + 4 = 6 blokų“, o tai, ar tiltas pastatytas, buvo tik mažame    */
+/*    pastraipoje, kurią slankiklis ištrindavo. Dabar `readout` sako       */
+/*    baigtį, o skaičius — modelio.                                      */
+/*                                                                     */
+/* 6. Vietoj slankiklio — du 56 px mygtukai. Slankiklio rankenėlė yra     */
+/*    ~20 px, tad 48 px taisyklė buvo tenkinama tik formaliai; vaikui     */
+/*    pirštu nutempti rankenėlę 360 px ekrane sunku.                      */
+/* ------------------------------------------------------------------ */
 const bendradarbiavimoTiltas = {
-  mount({ stage, controls, api }) {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences || {};
+    const L = config.labels || {};
+    const N = config.notes || {};
+    const line = (key, fallback = "") => (typeof S[key] === "string" ? S[key] : fallback);
+    const lab = (key, fallback) => (typeof L[key] === "string" ? L[key] : fallback);
+    const note = (key, fallback = "") => (typeof N[key] === "string" ? N[key] : fallback);
+
+    /* Sunkūs skaičiai — modelio, ne prozos. Todėl nė viename `config`
+       sakinyje nėra skaičiaus: pakeitus `NEED`, tekstas netaptų netiesa
+       (LL-21). Vaikui skaičius rodo `readout` ir HTML eilutės. */
     const NEED = 6;
     const MINE = 4;
     const THEIRS = 4;
-    let give = 0;
+
+    /* Lietuviškos formos. 0–8 blokų pakanka, bet funkcijos parašytos
+       taisyklingai, kad modelio pakeitimas nesugadintų kalbos. */
+    const blok = (n) => {
+      const d = n % 10;
+      const h = n % 100;
+      if (d === 1 && h !== 11) return "blokas";
+      if (d >= 2 && d <= 9 && !(h >= 11 && h <= 19)) return "blokai";
+      return "blokų";
+    };
+    const blokGen = (n) => (n % 10 === 1 && n % 100 !== 11 ? "bloko" : "blokų");
+    /* Galininkas: „duosi 1 bloką“, „duosi 2 blokus“, „duosi 0 blokų“. */
+    const blokAcc = (n) => {
+      if (n === 0) return "blokų";
+      if (n % 10 === 1 && n % 100 !== 11) return "bloką";
+      if (n % 10 >= 2 && n % 10 <= 9 && !(n % 100 >= 11 && n % 100 <= 19)) return "blokus";
+      return "blokų";
+    };
+
+    const SLOT = 26;
+    const SLOT_GAP = 6;
+    const DECK_W = NEED * SLOT + (NEED - 1) * SLOT_GAP;
+    const DECK_X = 92 + Math.round((236 - DECK_W) / 2);
+    const DECK_Y = 132;
+
+    let give = 0;          // kiek vaikas duoda (0..MINE)
+    let attempt = null;    // paskutinis statymas: { total, built } | null
+    let weakSeen = false;  // matė, kad neužteko
+    let builtSeen = false; // matė, kad užteko
+    let reported = false;
+    let said = "";
 
     stage.innerHTML = `
-      <div style="width:100%;max-width:44rem;text-align:center">
-        <svg id="bt-scene" viewBox="0 0 420 220" role="img" aria-label="Upė ir tiltas"></svg>
-        <p class="sim-note" id="bt-msg"></p>
+      <div id="bt-wrap" style="width:100%;max-width:44rem;min-width:0;text-align:center;box-sizing:border-box">
+        <svg id="bt-scene" viewBox="0 0 420 220" width="100%"
+             style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto"
+             role="img" aria-label=""></svg>
+        <div id="bt-who" style="display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:stretch;margin:.55rem 0 0"></div>
+        <p id="bt-sum" style="margin:.4rem 0 0;font-family:var(--font-head);font-weight:900;font-size:1.05rem"></p>
+        <p class="sim-note" id="bt-msg" style="margin:.3rem 0 0"></p>
       </div>`;
-    controls.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:.5rem;width:100%;max-width:26rem">
-        <label for="bt-range" style="font-weight:800;text-align:center">Kiek savo blokų duosi draugui? <span id="bt-val">0</span></label>
-        <input id="bt-range" type="range" min="0" max="${MINE}" value="0" step="1" style="width:100%;height:3rem" aria-label="Kiek blokų duosi draugui" />
-        <button class="btn secondary" id="bt-try">Statyti tiltą</button>
-      </div>`;
-    const svg = stage.querySelector("#bt-scene");
-    const msg = stage.querySelector("#bt-msg");
-    const range = controls.querySelector("#bt-range");
-    const val = controls.querySelector("#bt-val");
 
-    function draw(built) {
-      const total = give + THEIRS;
-      svg.innerHTML = `
+    controls.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:30rem;margin:0 auto;min-width:0">
+        <p id="bt-ask" style="margin:0;font-weight:800;text-align:center">${lab("give", "Kiek blokų duosi?")}</p>
+        <div role="group" aria-label="${lab("give", "Kiek blokų duosi?")}"
+             style="display:flex;gap:.6rem;justify-content:center;align-items:center;min-width:0">
+          <button class="btn secondary" type="button" id="bt-minus" aria-label="${lab("minus", "Vienu mažiau")}"
+                  style="min-width:56px;min-height:56px;padding:0;font-size:1.7rem;font-weight:900;line-height:1">−</button>
+          <span id="bt-count" aria-hidden="true"
+                style="min-width:2.6rem;font-family:var(--font-head);font-size:1.7rem;font-weight:900">0</span>
+          <button class="btn secondary" type="button" id="bt-plus" aria-label="${lab("plus", "Vienu daugiau")}"
+                  style="min-width:56px;min-height:56px;padding:0;font-size:1.7rem;font-weight:900;line-height:1">+</button>
+        </div>
+        <button class="btn" type="button" id="bt-build" style="min-height:56px">${lab("build", "Statyti tiltą")}</button>
+        <button class="btn ghost" type="button" id="bt-reset" style="min-height:48px">${lab("reset", "Iš naujo")}</button>
+      </div>`;
+
+    const svg = stage.querySelector("#bt-scene");
+    const whoEl = stage.querySelector("#bt-who");
+    const sumEl = stage.querySelector("#bt-sum");
+    const msgEl = stage.querySelector("#bt-msg");
+    const countEl = controls.querySelector("#bt-count");
+    const minusBtn = controls.querySelector("#bt-minus");
+    const plusBtn = controls.querySelector("#bt-plus");
+    const buildBtn = controls.querySelector("#bt-build");
+    const resetBtn = controls.querySelector("#bt-reset");
+
+    /* Užpildyti lizdai — VIENA vieta, iš kurios ima ir piešinys, ir
+       skaičiai. Prieš statymą lizdai tušti: blokai dar guli krantuose. */
+    function deckFilled() {
+      if (!attempt) return 0;
+      return Math.min(attempt.total, NEED);
+    }
+    function mineInDeck() {
+      /* Prieš statymą blokai dar guli krante, todėl tilte jų nėra: lizdai
+         tušti, kol vaikas nepaspaus „Statyti tiltą“. */
+      if (!attempt) return 0;
+      return Math.max(0, Math.min(give, NEED - THEIRS));
+    }
+    function theirsInDeck() {
+      return Math.min(THEIRS, Math.max(0, deckFilled() - mineInDeck()));
+    }
+    const built = () => Boolean(attempt && attempt.built);
+
+    function pile(x0, n, color, dark) {
+      return Array.from({ length: n })
+        .map((_, i) => art.block(x0 + i * 19, 58, 17, color, "", dark))
+        .join("");
+    }
+
+    function deckMarkup() {
+      const mine = mineInDeck();
+      const theirs = theirsInDeck();
+      let out = "";
+      for (let i = 0; i < NEED; i += 1) {
+        const x = DECK_X + i * (SLOT + SLOT_GAP);
+        if (i < mine + theirs) {
+          const color = i < mine ? "#ff8a3d" : "#4fc3a1";
+          const dark = i < mine ? "#a04d17" : "#2f8a72";
+          out += art.block(x, DECK_Y, SLOT, color, "", dark);
+        } else {
+          /* Tuščia vieta — ne spalva, o forma: brūkšniuotas lizdas rodo,
+             kiek blokų dar trūksta (LL-13, „spalva nėra vienintelis
+             informacijos nešėjas“). */
+          out += `<rect x="${x}" y="${DECK_Y}" width="${SLOT}" height="${SLOT}" rx="${(SLOT * 0.22).toFixed(1)}"
+                    fill="none" stroke="#1d5e8c" stroke-opacity=".55" stroke-width="2"
+                    stroke-dasharray="4 4"/>`;
+        }
+      }
+      if (built()) {
+        /* Turėklai atsiranda tik pastačius: tiltas yra ne tik blokai, bet
+           ir kelias. Vaikai stovi tilto galuose — jie jau eina. */
+        out += `<path d="M${DECK_X} ${DECK_Y - 12} H${DECK_X + DECK_W}" stroke="#8a5c33"
+                  stroke-width="3" stroke-linecap="round"/>`;
+        [0.04, 0.5, 0.96].forEach((t) => {
+          const px = DECK_X + DECK_W * t;
+          out += `<line x1="${px.toFixed(1)}" y1="${DECK_Y - 12}" x2="${px.toFixed(1)}" y2="${DECK_Y}"
+                    stroke="#8a5c33" stroke-width="3" stroke-linecap="round"/>`;
+        });
+        out += art.kid(DECK_X + 8, DECK_Y, 0.75, "#ff8a3d");
+        out += art.kid(DECK_X + DECK_W - 8, DECK_Y, 0.75, "#4fc3a1");
+      }
+      return out;
+    }
+
+    function sceneMarkup() {
+      /* Prieš statymą visi blokai guli krantuose, po statymo — panaudotieji
+         yra tilte, o pasilikusius vaikas mato savo krante. */
+      const leftPile = attempt ? Math.max(0, MINE - mineInDeck()) : MINE;
+      const rightPile = attempt ? Math.max(0, THEIRS - theirsInDeck()) : THEIRS;
+      const waiting = built()
+        ? ""
+        : `${art.kid(56, 196, 0.85, "#ff8a3d")}${art.kid(364, 196, 0.85, "#4fc3a1")}`;
+      return `
         ${art.defs("bt")}
         <rect x="0" y="0" width="420" height="220" rx="14" fill="url(#bt-sky)"/>
         ${art.hills(420, 82, "#b6d9a4", "#9cc78a")}
@@ -235,39 +397,146 @@ const bendradarbiavimoTiltas = {
         ${art.grass(18, 100, 1)}${art.grass(66, 101, 0.9)}
         ${art.grass(352, 100, 1)}${art.grass(398, 101, 0.9)}
         ${art.river(92, 96, 236, 124, "bt")}
-        ${Array.from({ length: MINE - give }).map((_, i) => art.block(14 + i * 19, 60, 17, "#ff8a3d", "", "#a04d17")).join("")}
-        ${Array.from({ length: THEIRS }).map((_, i) => art.block(336 + i * 19, 60, 17, "#4fc3a1", "", "#2f8a72")).join("")}
-        <text x="46" y="52" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#5f574d">Tu</text>
-        <text x="374" y="52" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#5f574d">Draugas</text>
-        ${built ? `
-          ${art.bridge(78, 112, 264)}
-          ${art.kid(104, 112, 0.9, "#ff8a3d")}
-          ${art.kid(316, 112, 0.9, "#4fc3a1")}
-          <rect x="104" y="190" width="212" height="24" rx="12" fill="#fff" opacity=".85"/>
-          <text x="210" y="206" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#1d5e8c">Tiltas pastatytas — perėjo abu!</text>` : `
-          <text x="210" y="118" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#1d5e8c">
-            tiltui reikia ${NEED} blokų
-          </text>
-          <rect x="120" y="190" width="180" height="24" rx="12" fill="#fff" opacity=".85"/>
-          <text x="210" y="206" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#1d5e8c">
-            Surinkta ${total} iš ${NEED} blokų
-          </text>`}`;
-      val.textContent = String(give);
-      api.readout(`${give} + ${THEIRS} = ${total} blokų`);
-      if (built) {
-        api.note("Kai dalijamės, tiltas pastatomas ir praeina abu. Ar galėjo laimėti tik vienas?");
-        api.progress({ correct: true });
-      } else if (total < NEED) {
-        msg.textContent = `Trūksta ${NEED - total} bloko (-ų). Jei pasiliksi visus blokus sau, tiltas nebus pastatytas.`;
+        ${pile(14, leftPile, "#ff8a3d", "#a04d17")}
+        ${pile(336, rightPile, "#4fc3a1", "#2f8a72")}
+        ${deckMarkup()}
+        ${waiting}`;
+    }
+
+    function sceneLabel() {
+      const filled = deckFilled();
+      const head = `Upė. Kairiajame krante vaikas, dešiniajame — draugas.`
+        + ` Tiltui reikia ${NEED} blokų.`;
+      if (!attempt) return `${head} Ant tilto dar nėra blokų. Duosi ${give} ${blokAcc(give)}.`;
+      if (attempt.built) return `${head} Ant tilto ${filled} ${blok(filled)}. Abu gali pereiti.`;
+      return `${head} Ant tilto ${filled} ${blok(filled)}, dar trūksta ${NEED - filled} ${blokGen(NEED - filled)}.`;
+    }
+
+    function chip(text, on) {
+      return `<span style="display:inline-flex;align-items:center;gap:.35rem;border:2px solid ${on ? "var(--ink-soft)" : "var(--line)"};`
+        + `border-radius:999px;padding:.2rem .6rem;background:var(--paper-2);font-weight:800;font-size:.95rem;line-height:1.25">`
+        + `${text}</span>`;
+    }
+
+    function render() {
+      svg.innerHTML = sceneMarkup();
+      svg.setAttribute("aria-label", sceneLabel());
+      countEl.textContent = String(give);
+      const mineLeft = MINE - (attempt ? mineInDeck() : 0);
+      const theirsLeft = THEIRS - (attempt ? theirsInDeck() : 0);
+      whoEl.innerHTML = [
+        chip(`Tu · ${mineLeft} ${blok(mineLeft)}`, false),
+        attempt
+          ? chip(`Įdėjai ${mineInDeck()} ${blokAcc(mineInDeck())}`, mineInDeck() > 0)
+          : chip(`Duosi ${give} ${blokAcc(give)}`, give > 0),
+        chip(`Draugas · ${theirsLeft} ${blok(theirsLeft)}`, false),
+      ].join("");
+      const filled = deckFilled();
+      sumEl.textContent = !attempt
+        ? `Tiltui reikia ${NEED} blokų. Duosi ${give}, draugas ${THEIRS}. Iš viso ${give + THEIRS}.`
+        : attempt.built
+          ? `Tiltui reikia ${NEED} blokų. Ant tilto ${filled} iš ${NEED}.`
+          : `Tiltui reikia ${NEED} blokų. Ant tilto ${filled} iš ${NEED}. Trūksta ${NEED - filled} ${blokGen(NEED - filled)}.`;
+    }
+
+    /* Balsas — tik pasikeitus sakiniai (LL-14): kiekviena būsena tariama
+       vieną kartą, o ne kiekvieną perpiešimą. Skaičių netariame, nes
+       dinaminiam tekstui manifestinio įrašo nebūna (LL-145). */
+    function say(text) {
+      if (!text || text === said) return;
+      said = text;
+      api.speak(text);
+    }
+
+    function setGive(n) {
+      const next = Math.max(0, Math.min(MINE, n));
+      if (next === give) {
+        /* Riba nėra tyli (LL-04): sakoma, kuri pusė baigėsi. Anksčiau abiem
+           kryptims būtų tekęs tas pats sakinys „Daugiau blokų neturi“, o
+           vaikas, spaudęs „−“ ties nuliu, būtų išgirdęs netiesą. */
+        const over = n > give;
+        const key = over ? "riba" : "maziau";
+        const fallback = over ? "Daugiau blokų neturi." : "Mažiau negu nulį blokų duoti negalima.";
+        msgEl.textContent = note(key, fallback);
+        api.readout(`${give} ${blok(give)}. ${fallback}`);
+        say(line(key, fallback));
+        return;
+      }
+      give = next;
+      attempt = null;   // pakeitus planą, senas statymas nebegalioja
+      said = "";
+      render();
+      const total = give + THEIRS;
+      api.readout(`Duosi ${give} ${blokAcc(give)}. Su draugo blokais bus ${total}.`);
+      msgEl.textContent = note("pradzia", "Draugas visada duoda savo blokus. Tu sprendi, kiek duosi.");
+      say(line("pradzia", "Draugas duoda savo blokus. Tu sprendi, kiek duosi."));
+    }
+
+    function build() {
+      const total = give + THEIRS;
+      attempt = { total, built: total >= NEED };
+      said = "";
+      render();
+
+      if (attempt.built) {
+        builtSeen = true;
+        const surplus = total - NEED;
+        api.readout(`Ant tilto ${NEED} iš ${NEED}. Tiltas pastatytas. Perėjo abu.`);
+        say(line("pastatyta", "Tiltas pastatytas. Perėjo abu."));
+        msgEl.textContent = surplus > 0
+          ? `Užteko blokų. Dar ${surplus} ${blok(surplus)} liko tau.`
+          : note("pastatyta", "Tiltas iš tavo ir draugo blokų.");
+        api.note(note("pastatyta", "Tiltas iš tavo ir draugo blokų."));
+        /* Abu atvejai — nepakako ir pavyko — turi būti pamatyti, todėl
+           pažanga žymima TIK dabar (LL-17, LL-29). */
+        if (weakSeen && builtSeen && !reported) {
+          reported = true;
+          api.progress({ correct: true });
+          api.note(note("abu", "Matei abu atvejus: vienam blokų nepakako, dviese pavyko."));
+          say(line("kartu", "Kai dalijamės, kelias atsiranda abiem."));
+        }
+      } else {
+        weakSeen = true;
+        const missing = NEED - total;
+        api.readout(`Ant tilto ${total} iš ${NEED}. Tiltas nepastatytas. Trūksta ${missing} ${blokGen(missing)}.`);
+        say(line("mazai", "Dar per mažai. Tiltas nepastatytas."));
+        msgEl.textContent = note("mazai", "Jei pasiliksi visus blokus sau, tiltas liks nepastatytas.");
+        api.note(note("mazai", "Jei pasiliksi visus blokus sau, tiltas liks nepastatytas."));
       }
     }
 
-    range.addEventListener("input", () => { give = Number(range.value); draw(false); msg.textContent = ""; api.speak(`${give} blokus`, { rate: 1 }); });
-    controls.querySelector("#bt-try").addEventListener("click", () => draw(give + THEIRS >= NEED));
+    function reset() {
+      give = 0;
+      attempt = null;
+      said = "";
+      render();
+      api.readout(`Naujas bandymas. Duosi 0 blokų, draugas ${THEIRS}. Iš viso ${THEIRS}.`);
+      msgEl.textContent = note("is-naujo", "Vėl 0 blokų. Pabandyk kitaip.");
+      say(line("is-naujo", "Pradedam iš naujo."));
+      plusBtn.focus({ preventScroll: true });
+    }
 
-    draw(false);
-    msg.textContent = "Draugas visada duoda savo 4 blokus. Kiek duosi tu?";
-    return null;
+    plusBtn.addEventListener("click", () => setGive(give + 1));
+    minusBtn.addEventListener("click", () => setGive(give - 1));
+    buildBtn.addEventListener("click", build);
+    resetBtn.addEventListener("click", reset);
+
+    /* Klaviatūra: rodyklės keičia blokų skaičių taip pat, kaip mygtukai —
+       valdikliai lieka pasiekiami ir be pelės. */
+    controls.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setGive(give + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        setGive(give - 1);
+      }
+    });
+
+    render();
+    api.readout(`Tiltui reikia ${NEED} blokų. Tu turi ${MINE}, draugas ${THEIRS}.`);
+    msgEl.textContent = note("pradzia", "Draugas visada duoda savo 4 blokus.");
+    return () => {};
   },
 };
 

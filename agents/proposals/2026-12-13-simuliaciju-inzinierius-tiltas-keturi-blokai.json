@@ -1,0 +1,18 @@
+{
+  "role": "simuliaciju-inzinierius",
+  "run_id": 876,
+  "created": "2026-12-13T11:40:00+02:00",
+  "type": "kritika",
+  "title": "12-bendradarbiavimo-tiltas 1 užduotis: „4“ yra teisingas gyvenime, o vartai jį laiko klaidu",
+  "body": "Modulio pirma užduotis klausia „Kiek turi duoti, kad tiltas būtų pastatytas?“ ir siūlo tris variantus: „Bent 2“, „0“, „4“; teisingas — „Bent 2“. Bet davus 4 blokus tiltas taip pat pastatomas: draugas duoda 4, vaikas 4, iš viso 8, o tiltui reikia 6 — simuliacija tą atvejį rodo sėkme („Ant tilto 6 iš 6. Tiltas pastatytas. Perėjo abu.“, likę 2 blokai lieka vaikui). Taigi antras variantas aprašo ne klaidą, o didesnį negu būtina indėlį, ir pirmokas, pasirinkęs 4, gauna „neteisingai“ už tai, ką modelis ką tik parodė kaip veikiantį. Tai LL-18 atvejis: klaidingas variantas, kuris gyvenime (ir šiame modelyje) teisingas. Užduotis turėtų klausti minimumo („Kiek mažiausiai turi duoti?“) ir palikti „4“ kaip galimą, bet ne minimalų atsakymą, arba trečias variantas turi būti toks, kuris tikrai nepastato tilto (pvz. „1“). Simuliacijos nekeičiau, nes užduočių tekstas yra kūrėjo, ne simuliacijų inžinieriaus failas; simuliacija atnaujinta 2026-12-13 (#876) ir tą patį atvejį dabar parodo aiškiai.",
+  "target": "content/lt/grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json:29–38 — klausimas „Kiek turi duoti, kad tiltas būtų pastatytas?“, variantai „Bent 2“ / „0“ / „4“, answer 0, why „Jei duodi 2, bendrai 2 + 4 = 6 — pakanka“",
+    "content/lt/grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json:13–21 — concept.big_idea ir steps mini tik 2 blokus, todėl variantas „4“ nepaaiškinamas nei sąvoka, nei pavyzdžiu",
+    "Išmatuota 360 px ekrane (.venv/bin/python, playwright, http://127.0.0.1:8987/#/modulis/1/zaidimu-teorija/12-bendradarbiavimo-tiltas): duoti 4 blokai → readout „Ant tilto 6 iš 6. Tiltas pastatytas. Perėjo abu.“, žymos „Tu · 2 blokai / Įdėjai 2 blokus / Draugas · 0 blokų“, note „Užteko blokų. Dar 2 blokai liko tau.“",
+    "scripts/check_task_identity.py → 110 modulių · 491 užduotis · PROBLEMŲ 0; python3 scripts/validate_content.py --grade 1 --strict → 0 klaidų — nė vienas vartas nelygina varianto su modelio elgsena, todėl defektas nematomas",
+    "docs/SVIETIMAS-1-GAIRES.md:38 (T2.3) ir LL-18 — klaidingas variantas neturi būti teisingas gyvenime"
+  ]
+}

@@ -9,8 +9,12 @@ persikelia. Tokios patikros negalima palikti vien docstring'e: teiginys
 repo (todėl `scratch/` zondai čia netinka — jų repo istorijoje nėra).
 
 Zondas tikrina `reordered_ids()`, `inserted_midsequence()`,
-`path_order_baseline()` ir `path_order_check()` su **laikinu** užfiksuotos
-tvarkos failu. Repo failai nekeičiami, tinklo užklausų nėra.
+`path_order_baseline()`, `pin_inserted()` ir `path_order_check()` su **laikinu**
+užfiksuotos tvarkos failu. Repo failai nekeičiami, tinklo užklausų nėra.
+
+M1–M3 (pasiūlymas #105013) tikrina matavimą, kuris lygina užfiksuotą seką su
+**ankstesne jos git versija**. Be jo įterpimas į vidurį, atliktas tame pačiame
+commite kaip užfiksuotos sekos perrašymas, išlieka nebematomas (LL-36).
 
 K1–K6 (paleidimas #486, pasiūlymas #42399) tikrina patį CI režimą
 `path_order_gate()`. Jam neužtenka „funkcija grąžina sąrašą“: vartai, kurie
@@ -28,6 +32,7 @@ import json
 import pathlib
 import re
 import sqlite3
+import subprocess
 import sys
 import tempfile
 
@@ -559,6 +564,78 @@ def main() -> int:
               and real_out["path_reordered"] == [],
               f"pin aprėptis {len(path_seq) - len(real_out['path_unpinned'])}/"
               f"{len(path_seq)}")
+
+        #    M1–M2 — #105013 / LL-36. Defektas: tas pats commit'as įterpia
+        #    modulį į VIDURĮ ir perrašo užfiksuotą seką, tad
+        #    `inserted_midsequence()` jo nebemato (lygina su jau perrašytu
+        #    sąrašu), o faktas lieka tik laisvoje pastaboje. Hermetinis
+        #    scenarijus — laikinas git repo su dviem commit'ais, kad lūkestis
+        #    nepriklausytų nuo tikros repo istorijos, kuri gali būti
+        #    perrašyta.
+        repo = tmp / "pin-repo"
+        (repo / "scripts").mkdir(parents=True, exist_ok=True)
+        git_cmd = ["git", "-C", str(repo), "-c", "user.name=zondas",
+                   "-c", "user.email=zondas@example.invalid",
+                   "-c", "commit.gpgsign=false"]
+
+        def git(*args: str) -> None:
+            subprocess.run(git_cmd + list(args), capture_output=True,
+                           text=True, timeout=60)
+
+        def write_repo_pin(seq: list[str]) -> None:
+            (repo / "scripts" / "known_path_order.json").write_text(
+                json.dumps({"grades": {"1": {
+                    "accepted_at": "2026-12-13T00:00:00+02:00",
+                    "sequence": seq}}}, ensure_ascii=False),
+                encoding="utf-8")
+
+        git("init", "-q")
+        old_seq = ["a-01", "a-02", "a-03"]
+        new_seq = ["a-01", "a-99", "a-02", "a-03"]  # įterpta į 2 vietą
+        write_repo_pin(old_seq)
+        git("add", "scripts/known_path_order.json")
+        git("commit", "-qm", "seka")
+        write_repo_pin(new_seq)          # tas pats commit'as: įterpimas + perrašymas
+        git("add", "scripts/known_path_order.json")
+        git("commit", "-qm", "iterpimas ir perrasymas")
+
+        real_root = cp.ROOT
+        cp.ROOT = repo
+        cp.PATH_ORDER = repo / "scripts" / "known_path_order.json"
+        try:
+            blind = cp.path_order_check(1, new_seq)
+        finally:
+            cp.ROOT = real_root
+            cp.PATH_ORDER = original
+
+        check("M1 įterpimas į vidurį, perrašius užfiksuotą seką, nematomas senu matavimu",
+              blind["path_inserted_midsequence"] == []
+              and blind["path_reordered"] == [],
+              f"inserted={blind['path_inserted_midsequence']} "
+              f"reordered={blind['path_reordered']}")
+
+        got = blind.get("path_pin_inserted") or []
+        check("M2 tas pats įterpimas matomas iš užfiksuotos sekos istorijos, su vieta",
+              [p["id"] for p in got] == ["a-99"]
+              and got[0]["position"] == 2 and got[0]["of"] == 4
+              and got[0]["before"] == "a-02"
+              and bool(blind.get("path_pin_history_rev")),
+              f"pin_inserted={got} rev={blind.get('path_pin_history_rev')}")
+
+        #    M3 — neigiama kontrolė: kai istorijos nėra, tai turi būti
+        #    pasakyta žodžiais, o ne tyli „įterpimo nebuvo“ (LL-37). Laikinas
+        #    sekos failas guli už repo katalogo, tad git istorijos neturi.
+        cp.PATH_ORDER = pin
+        try:
+            no_hist = cp.path_order_check(1, BASE)
+        finally:
+            cp.PATH_ORDER = original
+        check("M3 be git istorijos — „neišmatuota“, o ne tuščias sąrašas",
+              no_hist["path_pin_inserted"] == []
+              and no_hist["path_pin_history_checked"] is False
+              and "ne repo kataloge" in no_hist.get("path_pin_history_note", ""),
+              f"checked={no_hist['path_pin_history_checked']} "
+              f"note={no_hist.get('path_pin_history_note', '')[:40]!r}")
     finally:
         cp.PATH_ORDER = original
         # `CONTENT` gali likti nukreiptas į laikiną katalogą, jei lūkestis

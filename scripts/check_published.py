@@ -1496,6 +1496,131 @@ def pinned_sequence(grade: int) -> dict | None:
             "note": entry.get("note", "")}
 
 
+def pinned_sequence_at(grade: int, rev: str) -> list[str] | None:
+    """Klasės seka iš `scripts/known_path_order.json` **git revizijoje** `rev`.
+
+    `sequence_at()` čia netinka: jis skaito `path.json` formą (aukščiausias
+    raktas `sequence`), o užfiksuotoje sekoje yra `grades.<nr>.sequence`.
+    Grąžinama `None`, kai revizijoje failo nėra arba įrašo nėra — tai
+    „nėra su kuo lyginti“, o ne „tuščia seka“ (LL-37).
+    """
+    try:
+        rel = PATH_ORDER.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        return None
+    try:
+        blob = subprocess.run(
+            ["git", "show", f"{rev}:{rel}"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout
+        if not blob.strip():
+            return None
+        entry = (json.loads(blob).get("grades") or {}).get(str(grade))
+        if not isinstance(entry, dict):
+            return None
+        seq = [m for m in entry.get("sequence") or [] if isinstance(m, str) and m]
+        return seq or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def pin_previous(grade: int, current_seq: list[str], limit: int = 12) -> dict:
+    """Ankstesnė užfiksuotos sekos versija, kuri **skiriasi** nuo dabartinės.
+
+    Kodėl git istorija, o ne dabartinis užfiksuotas sąrašas (#105013, LL-36).
+    `inserted_midsequence()` lygina `path.json` su **dabartiniu**
+    `scripts/known_path_order.json`. Kai tas pats commit'as ir įterpia modulį
+    į vidurį, ir perrašo užfiksuotą seką, įterpimas tampa neišmatuojamas:
+    2026-12-14 (#892, `7e501250`) `44-augalas-naudingas-ne-tik-maistu`
+    atsidūrė 31 vietoje iš 111, o po to vartai rodė
+    `path_inserted_midsequence []` ir „senų ID tvarka nepajudėta“. Faktas
+    liko tik laisvoje `path_order_note` pastaboje, kurią parašė pats kūrėjas,
+    tad vėlesnis matavimas jo neberanda (LL-36). Todėl lyginama su ankstesne
+    **git** versija: imama pirmoji nuo viršaus, kurios seka skiriasi nuo
+    dabartinės. Taip pat veikia, kai užfiksuotas failas dar necommitintas —
+    tada pirmasis skirtumas yra būtent necommitintas pakeitimas.
+
+    `looked` — kiek versijų perskaityta. Be jo „nėra su kuo lyginti“ būtų
+    tvirtinimas apie istoriją, kurios nepamatėme (LL-37).
+    """
+    out: dict = {"seq": [], "rev": "", "when": "", "checked": False,
+                 "note": "", "looked": 0}
+    try:
+        rel = PATH_ORDER.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        out["note"] = "užfiksuotos sekos failas ne repo kataloge — ankstesnės versijos nėra"
+        return out
+    try:
+        log = subprocess.run(
+            ["git", "log", f"-n{int(limit)}", "--format=%H%x09%cI", "--", rel],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        )
+    except Exception as exc:  # noqa: BLE001
+        out["note"] = f"git istorija neperskaityta ({type(exc).__name__})"
+        return out
+    if log.returncode != 0:
+        out["note"] = "git istorija neperskaityta (git log baigėsi klaida)"
+        return out
+    rows = [ln.split("\t") for ln in log.stdout.splitlines() if "\t" in ln]
+    if not rows:
+        out["note"] = "nė vienas commit'as nelietė užfiksuotos sekos — ankstesnės versijos nėra"
+        return out
+    for sha, when in rows[:int(limit)]:
+        seq = pinned_sequence_at(grade, sha)
+        out["looked"] += 1
+        if not seq or seq == current_seq:
+            continue
+        out.update(seq=seq, rev=sha[:8], when=when, checked=True)
+        return out
+    if out["looked"] <= 1:
+        # Seklus klonas (arba vienas commit'as): palyginome tik su savimi.
+        # Pasakyti „įterpimo nebuvo“ būtų teiginys apie istoriją, kurios
+        # nepamatėme (LL-37) — toks pats defektas, kokį šis matavimas taiso.
+        out["note"] = (f"git istorija per sekla ({out['looked']} sekos versija) — "
+                       f"ankstesnės nėra, tad įterpimas NEIŠMATUOTAS")
+        return out
+    out["note"] = (f"visos {out['looked']} perskaitytos užfiksuotos sekos versijos "
+                   f"sutampa su dabartine — įterpimo į vidurį nebuvo")
+    return out
+
+
+def pin_inserted(grade: int, current_seq: list[str],
+                 already: list[str] | None = None) -> dict:
+    """Ką paskutinis sekos užfiksavimas padarė tvarkai — su vieta ir kaimynu.
+
+    Tai **ne** klaida ir ne raudona: įterpimas prie temos kaimyno yra
+    teisingas darbas. Bet jis perstumia kiekvieną po jo einantį žingsnį, o
+    `inserted_midsequence()` po užfiksavimo perrašymo to nebemato (#105013).
+    Todėl kiekvienas įterptasis įvardijamas su vieta („N iš M, prieš <id>“),
+    kad žmogus matytų, kam pasikeitė „kitas žingsnis“ (gairės T3.6), o ne
+    atrastų tai vaiko ekrane.
+    """
+    hist = pin_previous(grade, current_seq)
+    out: dict = {
+        "path_pin_inserted": [],
+        "path_pin_history_rev": hist.get("rev", ""),
+        "path_pin_history_when": hist.get("when", ""),
+        "path_pin_history_checked": bool(hist.get("checked")),
+        "path_pin_history_note": hist.get("note", ""),
+        "path_pin_history_looked": int(hist.get("looked", 0) or 0),
+    }
+    base = hist.get("seq") or []
+    if not base:
+        return out
+    base_set = set(base)
+    skip = set(already or [])
+    for mid in inserted_midsequence(current_seq, base):
+        if mid in skip:
+            # Jau pasakyta `path_inserted_midsequence` — antras sakinys apie
+            # tą patį ID būtų triukšmas, ne matavimas (LL-42).
+            continue
+        i = current_seq.index(mid)
+        nxt = next((m for m in current_seq[i + 1:] if m in base_set), "")
+        out["path_pin_inserted"].append(
+            {"id": mid, "position": i + 1, "of": len(current_seq), "before": nxt})
+    return out
+
+
 def path_order_baseline(grade: int, current_seq: list[str]) -> dict:
     """Seka, su kuria lyginama **santykinė** `path.json` tvarka, ir jos šaltinis.
 
@@ -1633,6 +1758,17 @@ def path_order_check(grade: int, current_seq: list[str]) -> dict:
         "path_reordered": [],
         "path_inserted_midsequence": [],
         "path_unpinned": [],
+        # Įterpimas, kurį paslėpė pats sekos užfiksavimas (#105013). Atskiri
+        # raktai, o ne `path_inserted_midsequence` pratęsimas: to lauko
+        # reikšmė yra sutartis su zondais ir CI, o čia matuojama kita aibė —
+        # skirtumas tarp **dabartinės** užfiksuotos sekos ir ankstesnės jos
+        # git versijos.
+        "path_pin_inserted": [],
+        "path_pin_history_rev": "",
+        "path_pin_history_when": "",
+        "path_pin_history_checked": False,
+        "path_pin_history_note": "",
+        "path_pin_history_looked": 0,
         # Kiek žingsnių iš viso yra (aprėpties vardiklis). Be jo pranešimas
         # galėtų pasakyti „17 neaprėpta“, o skaitytojas nežinotų, iš kiek.
         "path_order_steps": len(current_seq),
@@ -1641,15 +1777,24 @@ def path_order_check(grade: int, current_seq: list[str]) -> dict:
     }
     if baseline.get("note"):
         out["path_order_note"] = baseline["note"]
+    # Matuojama NEPRIKLAUSOMAI nuo to, ar yra su kuo lyginti `path.json`:
+    # užfiksuotos sekos istorija gyvena savo gyvenimą, o būtent jos
+    # perrašymas paslėpė #892 įterpimą.
     base = baseline.get("seq") or []
     if not base:
         # Be bazės `unpinned_ids()` pavadintų visus ID „neužfiksuotais“, o tai
         # būtų teiginys apie sąrašą, kurio nematėme (LL-37). Apie tai jau
         # pasako `path_order_note` / `path_order_checked`.
+        out.update(pin_inserted(grade, current_seq))
         return out
     out["path_reordered"] = reordered_ids(current_seq, base)
     out["path_inserted_midsequence"] = inserted_midsequence(current_seq, base)
     out["path_unpinned"] = unpinned_ids(current_seq, base)
+    # `already` — kad tas pats ID nebūtų įvardytas du kartus dviem raktais:
+    # jei užfiksuota seka dar neatnaujinta, įterpimą jau pasakė
+    # `path_inserted_midsequence`, o antras sakinys būtų triukšmas (LL-42).
+    out.update(pin_inserted(grade, current_seq,
+                            already=out["path_inserted_midsequence"]))
     return out
 
 
@@ -1684,6 +1829,11 @@ def path_order_gate(grade: int) -> dict:
         "grade": grade, "file": f"content/lt/{gd}/path.json", "ok": False,
         "checked": False, "baseline": "", "reordered": [], "inserted": [],
         "unpinned": [], "sequence_len": 0, "error": "", "note": "",
+        # Įterpimas, kurį paslėpė sekos užfiksavimo perrašymas (#105013).
+        # CI vartams tai yra vienintelė vieta, kur tokį įterpimą pamatyti:
+        # PR'e užfiksuota seka jau perrašyta, tad `inserted` tuščias.
+        "pin_inserted": [], "pin_history_rev": "", "pin_history_when": "",
+        "pin_history_checked": False, "pin_history_note": "",
     }
     try:
         seq = list(json.loads((CONTENT / gd / "path.json")
@@ -1710,6 +1860,12 @@ def path_order_gate(grade: int) -> dict:
     out["reordered"] = reordered_ids(seq, base)
     out["inserted"] = inserted_midsequence(seq, base)
     out["unpinned"] = unpinned_ids(seq, base)
+    hist = pin_inserted(grade, seq, already=out["inserted"])
+    out["pin_inserted"] = hist.get("path_pin_inserted") or []
+    out["pin_history_rev"] = hist.get("path_pin_history_rev", "")
+    out["pin_history_when"] = hist.get("path_pin_history_when", "")
+    out["pin_history_checked"] = bool(hist.get("path_pin_history_checked"))
+    out["pin_history_note"] = hist.get("path_pin_history_note", "")
     out["ok"] = not out["reordered"]
     return out
 
@@ -2026,6 +2182,23 @@ def path_order_main(grade: int, as_json: bool) -> int:
             print(f"  Nauji moduliai įterpti į vidurį (ne į pabaigą): "
                   f"{', '.join(r['inserted'])} — leidžiama, bet „kitas žingsnis“ "
                   f"pasikeitė po jų einantiems.")
+        if r.get("pin_inserted"):
+            # #105013: PR'e užfiksuota seka jau perrašyta, tad `inserted`
+            # tuščias — bet skirtumas tarp dviejų užfiksuotų versijų parodo,
+            # kad įterpimas buvo. Be šios eilutės CI vartai apie jį tyli.
+            items = ", ".join(
+                (f"{p['id']} ({p['position']} vieta iš {p['of']}, prieš {p['before']})"
+                 if p.get("before") else
+                 f"{p['id']} ({p['position']} vieta iš {p['of']})")
+                for p in r["pin_inserted"])
+            print(f"  Užfiksuota seka buvo perrašyta tame pačiame pakeitime ir "
+                  f"paslėpė įterpimą (lyginta su "
+                  f"{r.get('pin_history_rev') or '?'}, "
+                  f"{(r.get('pin_history_when') or '')[:10]}): {items}.")
+            print("  Tai ne klaida — įterpimas prie temos kaimyno yra teisingas "
+                  "darbas. Bet po jo einantiems moduliams pasislinko „kitas "
+                  "žingsnis“ ir eilės numeriai, tad šis faktas turi likti "
+                  "matomas, o ne tik pastaboje.")
         if r["unpinned"]:
             # Ne klaida, bet tyla būtų melas apie aprėptį: šiems ID
             # `reordered` negali suveikti, tad „tvarka nepajudėta“ apie juos
@@ -3828,6 +4001,23 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
         # „senų ID tvarka nepajudėta“ atrodytų kaip teiginys apie visą 87
         # žingsnių kelią, nors jis galiojo 72 (LL-37).
         "path_unpinned": merge("path_unpinned"),
+        # Įterpimas, kurį paslėpė pats sekos užfiksavimo perrašymas (#105013).
+        # Atskiras raktas, nes `path_inserted_midsequence` šio įterpimo
+        # nebemato: jis lygina su jau perrašytu užfiksuotu sąrašu.
+        "path_pin_inserted": merge("path_pin_inserted"),
+        "path_pin_history_checked": all(g.get("path_pin_history_checked", False)
+                                        for g in per_grade),
+        "path_pin_history_note": "; ".join(
+            g["path_pin_history_note"] for g in per_grade
+            if g.get("path_pin_history_note")),
+        # Su kuo lyginta — be šių dviejų raktų pranešimas rodė „lyginta su ?, “
+        # (matuota šiame paleidime), t. y. teiginys apie įrodymą be įrodymo.
+        "path_pin_history_rev": "; ".join(
+            g["path_pin_history_rev"] for g in per_grade
+            if g.get("path_pin_history_rev")),
+        "path_pin_history_when": "; ".join(
+            g["path_pin_history_when"] for g in per_grade
+            if g.get("path_pin_history_when")),
         # Sudedama, o ne imamas didžiausias: `path_unpinned` irgi sulietas iš
         # visų klasių, tad vardiklis turi būti tos pačios aibės (LL-21 —
         # skaičius turi atitikti matavimą, o ne būti „gražesnis“).
@@ -4630,6 +4820,27 @@ def main() -> int:
         print(f"Nauji moduliai įterpti į maršruto vidurį (ne į pabaigą) "
               f"({len(inserted)}): {', '.join(inserted)} — tai leidžiama, bet "
               f"„kitas žingsnis“ pasikeitė jiems ir po jų einantiems.")
+    pin_ins = data.get("path_pin_inserted") or []
+    if pin_ins:
+        # #105013 / LL-36: įterpimas, kurio nebeišmatuoja `path_inserted_midsequence`,
+        # nes tas pats commit'as perrašė užfiksuotą seką. Skaičiai imami iš
+        # matavimo (vieta `path.json`), o ne rašomi ranka (LL-21).
+        items = "; ".join(
+            (f"{p['id']} — {p['position']} vieta iš {p['of']}, prieš {p['before']}"
+             if p.get("before") else
+             f"{p['id']} — {p['position']} vieta iš {p['of']}")
+            for p in pin_ins)
+        print(f"ĮTERPIMAS, KURĮ PASLĖPĖ SEKOS UŽFIKSAVIMAS ({len(pin_ins)}): "
+              f"lyginta su {data.get('path_pin_history_rev') or '?'}, "
+              f"{(data.get('path_pin_history_when') or '')[:10]} — {items}. "
+              f"Tai ne klaida: įterpimas prie temos kaimyno yra teisingas, bet "
+              f"po jo einantiems moduliams pasislinko „kitas žingsnis“ ir eilės "
+              f"numeriai. `path_inserted_midsequence` to nebemato, nes "
+              f"užfiksuota seka buvo perrašyta tame pačiame commit'e.")
+    if data.get("path_pin_history_checked") is False and data.get("path_pin_history_note"):
+        # Ne „įterpimo nebuvo“, o „nebuvo su kuo lyginti“ — LL-37.
+        print(f"SEKOS UŽFIKSAVIMO ISTORIJA NEIŠMATUOTA — "
+              f"{data['path_pin_history_note']}. Tai ne „įterpimo nebuvo“.")
     unpinned = data.get("path_unpinned") or []
     if unpinned:
         # Aprėptis, o ne klaida. `reordered` lygina tik poras, kurių abu

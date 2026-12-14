@@ -8589,8 +8589,339 @@ const rankosMuilas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Lėtas iškvėpimas — kvėpavimo tempas keičia širdies ritmą (1 kl.)    */
+/* ------------------------------------------------------------------ */
+/* Modelio klausimas vienas: kaip kvėpavimas keičia širdį? Todėl kinta
+   TIK kvėpavimo tempas (greitas / įprastas / lėtas su ilgu iškvėpimu), o
+   matuojamas dydis — tvinksniai TAME PAČIAME dešimties sekundžių lange.
+   Skaičius imamas iš to lango (`beatsOf`), o ne iš paspausto mygtuko, todėl
+   sakinys negali prieštarauti tam, ką vaikas matė (LL-17, LL-42). Trys
+   tempai duoda 20, 15 ir 11 tvinksnių — skaičiai telpa į 1 kl. skaičių iki
+   dvidešimties programą, o skirtumą vaikas pamato pats.
+   Ribos: čia vienas kūno mechanizmas, o ne „būdų sąrašas“; kelių būdų
+   įvardijimas ir jausmų išreiškimas žodžiais yra 2 kl. A2.3/A2.4
+   (modulio `sources`), todėl neimami. Modelis rodo vidutinį ritmą, o ne
+   kiekvieno vaiko pulsą — savo pulsas matuojamas veikloje be ekrano.
+   Scena: grindys `art.plank`, vaikas `art.kid`; krūtinė ir širdis piešiamos
+   čia, nes tai kintama modelio būsena (kaip veidas `gyvenimas.js`, LL-13).
+   Tekstas scenoje nerašomas: skaitliukas ir laiko juosta yra HTML (LL-06). */
+const letasIsKvepimas = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences || {};
+    const MODES = (Array.isArray(config.modes) ? config.modes : []).filter(Boolean);
+    const GUESS = (Array.isArray(config.guess) ? config.guess : []).filter(Boolean);
+    const L = config.labels || {};
+    const WINDOW = Number(config.windowSeconds) || 10;
+    const esc = (t) => String(t ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* --- Sutarties vartai ------------------------------------------- */
+    const problems = [];
+    if (MODES.length !== 3) problems.push(`reikia trijų tempų (dabar ${MODES.length})`);
+    MODES.forEach((m) => {
+      if (!m.key || !m.label) problems.push("tempas be key ar užrašo");
+      const rate = Number(m.perMinute);
+      if (!Number.isFinite(rate) || rate < 30 || rate > 200) {
+        problems.push(`tempas „${m.key}“ be ritmo 30..200`);
+      }
+      if (!(Number(m.inhale) > 0) || !(Number(m.exhale) > 0)) {
+        problems.push(`tempas „${m.key}“ be įkvėpimo ar iškvėpimo trukmės`);
+      }
+    });
+    if (new Set(MODES.map((m) => m.key)).size !== MODES.length) problems.push("tempų raktai kartojasi");
+    if (!(WINDOW >= 5 && WINDOW <= 30)) problems.push("matavimo langas turi būti 5..30 sekundžių");
+    if (GUESS.length !== 2) problems.push(`reikia dviejų spėjimų (dabar ${GUESS.length})`);
+    ["start", "startNote", "askGuess", "locked", "lockedNote", "choose", "guessFast", "guessSlow",
+      "guessLocked", "repeat", "busy", "running", "runningNote", "band_high", "note_high",
+      "band_mid", "note_mid", "band_low", "note_low", "verdictRight", "verdictWrong",
+      "done", "again"].forEach((k) => {
+      if (typeof S[k] !== "string" || !S[k].trim()) problems.push(`sakinio „${k}“ nėra`);
+    });
+    if (problems.length) {
+      console.error(`letas-iskvepimas: ${problems.join("; ")}`);
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${esc("Scena nesuderinta.")}</p>`;
+      controls.innerHTML = "";
+      api.readout("Scena nesuderinta.");
+      return null;
+    }
+
+    /* --- būsena ------------------------------------------------------ */
+    const beatsOf = (m) => Math.round((Number(m.perMinute) * WINDOW) / 60);
+    const VALUES = MODES.map(beatsOf);
+    const minBeats = Math.min(...VALUES);
+    const maxBeats = Math.max(...VALUES);
+    const reduce = Boolean(window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    let guess = "";
+    const measured = new Map();   /* tempas -> tvinksniai */
+    let running = null;           /* { mode, t0, raf } */
+    let last = null;              /* paskutinis matuotas tempas */
+    let reported = false;
+
+    /* Ruožas imamas iš TŲ PAČIŲ skaičių, kuriuos vaikas mato (LL-42). */
+    const bandOf = (beats) => (beats >= maxBeats ? "high" : beats <= minBeats ? "low" : "mid");
+
+    stage.innerHTML = `
+      <div style="width:100%;max-width:30rem;margin:0 auto;min-width:0">
+        <svg id="lk-scene" viewBox="0 0 320 210" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label=""></svg>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;
+                    margin-top:.35rem;align-items:center;min-width:0">
+          <div style="font-weight:800;font-size:1rem;text-align:center;min-width:0">
+            <span aria-hidden="true">♥ </span><span id="lk-beats">—</span> <span style="font-weight:700;font-size:1rem;color:var(--ink-soft)">${esc(L.beats || "")}</span>
+          </div>
+          <div id="lk-phase" style="font-weight:800;font-size:1rem;text-align:center;min-width:0">—</div>
+        </div>
+        <div aria-hidden="true" style="height:10px;border-radius:99px;background:var(--paper-2);
+                    border:2px solid var(--line);margin-top:.4rem;overflow:hidden">
+          <div id="lk-bar" style="height:100%;width:0%;background:var(--sun)"></div>
+        </div>
+        <p style="margin:.35rem 0 0;text-align:center;font-size:1rem;font-weight:700;color:var(--ink-soft)">${esc(L.window || "")}</p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.55rem;width:100%;max-width:34rem;margin:0 auto;min-width:0">
+        <p id="lk-guess-title" style="margin:0;text-align:center;font-weight:800;font-size:1rem">${esc(S.askGuess)}</p>
+        <div id="lk-guess" role="group" aria-labelledby="lk-guess-title"
+             style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem;min-width:0"></div>
+        <p id="lk-modes-title" style="margin:0;text-align:center;font-weight:800;font-size:1rem">${esc(L.modesTitle || "")}</p>
+        <div id="lk-modes" role="group" aria-labelledby="lk-modes-title"
+             style="display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-width:0"></div>
+        <button class="btn ghost" type="button" id="lk-reset"
+                style="min-height:48px;font-size:.95rem">${esc(S.again)}</button>
+      </div>`;
+
+    const svg = stage.querySelector("#lk-scene");
+    const beatsEl = stage.querySelector("#lk-beats");
+    const phaseEl = stage.querySelector("#lk-phase");
+    const barEl = stage.querySelector("#lk-bar");
+    const guessBox = controls.querySelector("#lk-guess");
+    const modesBox = controls.querySelector("#lk-modes");
+    const resetBtn = controls.querySelector("#lk-reset");
+
+    guessBox.innerHTML = GUESS.map((g) => `<button type="button" class="btn secondary"
+      data-guess="${esc(g.key)}" aria-pressed="false"
+      style="min-height:56px;min-width:0;padding:.4rem .5rem;font-size:1rem;font-weight:800;
+      line-height:1.15;overflow-wrap:anywhere">${esc(g.label)}</button>`).join("");
+    modesBox.innerHTML = MODES.map((m) => `<button type="button" class="btn secondary"
+      data-mode="${esc(m.key)}" aria-pressed="false"
+      style="min-height:56px;min-width:0;padding:.4rem .5rem;font-size:1rem;font-weight:800;
+      line-height:1.15;overflow-wrap:anywhere">${esc(m.label)}</button>`).join("");
+
+    const guessBtns = Array.from(guessBox.querySelectorAll("button[data-guess]"));
+    const modeBtns = Array.from(modesBox.querySelectorAll("button[data-mode]"));
+
+    /* --- piešinys ---------------------------------------------------- */
+    function heartShape(cx, cy, s) {
+      const f = (v) => v.toFixed(2);
+      return `<g transform="translate(${f(cx)} ${f(cy)}) scale(${f(s)})">
+        <path d="M0 10 C -11 2 -13 -6 -6 -9.5 C -2 -11.5 0 -7.5 0 -5.5 C 0 -7.5 2 -11.5 6 -9.5 C 13 -6 11 2 0 10 Z"
+              fill="#d1495b" stroke="#8f2f3d" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>`;
+    }
+
+    /* Krūtinė auga nuo diafragmos į viršų, todėl įkvėpimas matomas kaip
+       kilimas, o ne kaip spalvos pokytis. Širdis plaka greičiau ar lėčiau
+       priklausomai nuo to paties tempo — tai antras matomas dydis. */
+    function draw({ mode = null, breath = 0, pulse = 1, beats = 0 } = {}) {
+      const chestH = 24 + 6 * Math.max(0, Math.min(1, breath));
+      const chestTop = 168 - chestH;
+      svg.innerHTML = `
+        ${art.plank(24, 198, 272, 13)}
+        ${art.kid(160, 198, 2.2, "#f0a04b")}
+        <rect x="147" y="${chestTop.toFixed(2)}" width="26" height="${chestH.toFixed(2)}" rx="9"
+              fill="#f7d2a8" stroke="#b5732a" stroke-width="2"/>
+        ${heartShape(160, chestTop + chestH / 2, 1.05 * pulse)}`;
+      svg.dataset.mode = mode ? mode.key : "";
+      svg.dataset.beats = String(beats);
+      svg.dataset.pulse = pulse.toFixed(3);
+    }
+
+    function breathAt(mode, t) {
+      const inhale = Number(mode.inhale);
+      const exhale = Number(mode.exhale);
+      const p = t % (inhale + exhale);
+      return p < inhale ? p / inhale : 1 - (p - inhale) / exhale;
+    }
+
+    function pulseAt(mode, t) {
+      if (reduce) return 1;   /* prefers-reduced-motion: skaičiuojam, ne pulsiojam */
+      const interval = 60 / Number(mode.perMinute);
+      const phase = (t % interval) / interval;
+      return 1 + 0.18 * Math.max(0, 1 - phase * 2.6);
+    }
+
+    function phaseText(mode, t) {
+      const inhale = Number(mode.inhale);
+      return (t % (inhale + Number(mode.exhale))) < inhale
+        ? (L.inhale || "Įkvepiu")
+        : (L.exhale || "Iškvėpiu");
+    }
+
+    function paintButtons() {
+      modeBtns.forEach((b) => {
+        const done = measured.has(b.dataset.mode);
+        b.setAttribute("aria-pressed", done ? "true" : "false");
+        b.style.opacity = done ? ".62" : "1";
+      });
+      guessBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", guess === b.dataset.guess ? "true" : "false");
+      });
+    }
+
+    function idleLabel() {
+      const mode = last;
+      const beats = mode ? beatsOf(mode) : 0;
+      svg.setAttribute("aria-label", mode
+        ? `${mode.label}. Širdis plakė ${beats} kartus per ${WINDOW} sekundžių.`
+        : `Vaikas stovi. Pasirink kvėpavimą.`);
+    }
+
+    /* --- bandymas ---------------------------------------------------- */
+    function finish(mode) {
+      const beats = beatsOf(mode);
+      running = null;
+      measured.set(mode.key, beats);
+      last = mode;
+      draw({ mode, beats });
+      beatsEl.textContent = String(beats);
+      phaseEl.textContent = "";
+      barEl.style.width = "100%";
+      idleLabel();
+      paintButtons();
+
+      const band = bandOf(beats);
+      const allDone = measured.size === MODES.length;
+      const verdict = allDone ? (guess === "letai" ? S.verdictRight : S.verdictWrong) : "";
+      /* Kai baigti visi trys, tariamas sprendimas apie spėjimą; ruožo sakinys
+         ir taisyklės santrauka lieka pastaboje. Taip vienas balsas nepertraukia
+         kito (LL-145), o pastaba neturi pasikartojančios eilutės. */
+      const spoken = verdict || S[`band_${band}`];
+      api.readout(spoken);
+      api.note(allDone
+        ? [S[`band_${band}`], S[`note_${band}`], verdict, S.done].filter(Boolean).join(" ")
+        : [S[`band_${band}`], S[`note_${band}`]].filter(Boolean).join(" "));
+      api.speak(spoken);
+
+      if (allDone && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function tick() {
+      if (!running) return;
+      const { mode, t0 } = running;
+      const t = Math.min(WINDOW, (performance.now() - t0) / 1000);
+      const beats = Math.min(beatsOf(mode), Math.floor((t * Number(mode.perMinute)) / 60));
+      draw({ mode, breath: breathAt(mode, t), pulse: pulseAt(mode, t), beats });
+      beatsEl.textContent = String(beats);
+      phaseEl.textContent = phaseText(mode, t);
+      barEl.style.width = `${(t / WINDOW) * 100}%`;
+      if (t < WINDOW) {
+        running.raf = requestAnimationFrame(tick);
+      } else {
+        finish(mode);
+      }
+    }
+
+    function stopTrial() {
+      if (running && running.raf) cancelAnimationFrame(running.raf);
+      running = null;
+    }
+
+    function startTrial(key) {
+      const mode = MODES.find((m) => m.key === key);
+      if (!mode) return;
+      if (!guess) {
+        api.readout(S.locked);
+        api.note(S.lockedNote);
+        api.speak(S.locked);
+        return;
+      }
+      if (running) {
+        /* Užraktas paaiškinamas, o ne tyliai praryjamas (LL-04). */
+        api.readout(S.busy);
+        api.speak(S.busy);
+        return;
+      }
+      if (measured.has(key)) {
+        api.readout(S.repeat);
+        api.note(`${mode.label}. ${S.repeat}`);
+        api.speak(S.repeat);
+        return;
+      }
+      measured.delete(key);
+      draw({ mode, beats: 0 });
+      beatsEl.textContent = "0";
+      barEl.style.width = "0%";
+      phaseEl.textContent = "";
+      paintButtons();
+      running = { mode, t0: performance.now(), raf: 0 };
+      svg.setAttribute("aria-label", `${mode.label}. Skaičiuoju dešimt sekundžių.`);
+      api.readout(S.running);
+      api.note(S.runningNote);
+      api.speak(S.running);
+      running.raf = requestAnimationFrame(tick);
+    }
+
+    function chooseGuess(key) {
+      if (!GUESS.some((g) => g.key === key)) return;
+      if (measured.size > 0) {
+        api.readout(S.guessLocked);
+        api.speak(S.guessLocked);
+        return;
+      }
+      guess = key;
+      paintButtons();
+      const text = key === "letai" ? S.guessSlow : S.guessFast;
+      api.readout(text);
+      api.note(S.choose);
+      api.speak(text);
+    }
+
+    guessBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-guess]");
+      if (b) chooseGuess(b.dataset.guess);
+    });
+    modesBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-mode]");
+      if (b) startTrial(b.dataset.mode);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stopTrial();
+      measured.clear();
+      guess = "";
+      last = null;
+      reported = false;
+      draw({});
+      beatsEl.textContent = "—";
+      phaseEl.textContent = "—";
+      barEl.style.width = "0%";
+      paintButtons();
+      idleLabel();
+      api.readout(S.start);
+      api.note(S.startNote);
+      api.speak(S.start);
+    });
+
+    draw({});
+    idleLabel();
+    paintButtons();
+    api.readout(S.start);
+    api.note(S.startNote);
+    api.speak(S.start);
+    return stopTrial;
+  },
+};
+
 export const SIMS = {
   "gyvybes-zenklai": gyvybesZenklai,
+  "letas-iskvepimas": letasIsKvepimas,
   "energijos-saltiniai": energijosSaltiniai,
   "dienos-juosta": dienosJuosta,
   "metu-laikai": metuLaikai,

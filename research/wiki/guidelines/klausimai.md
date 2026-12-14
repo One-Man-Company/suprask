@@ -654,3 +654,31 @@ Todėl pirmas šio paleidimo sprendimas buvo **nekurti** modulio: 1 kl. temų le
 Po modulio ta pati `backlog.json` eilutė tapo `covered` (`47-asmens-higiena`), o visas failas pergeneruotas: 51 pozicija, `covered 47`, `partial 2`, `missing 2` (`orse` ir `nusiraminimo` artefaktai liko).
 
 **Kam liko darbas (ne kūrėjo failai):** `pasaulio-pazinimas-1-klase.md:213` (§2.7) teigia „tik 3 kl. … priskirta vyresnei klasei“ — dabar tai prieštarauja moduliui, nors modulis tą temą ir įvardija kaip 3 kl. Todėl derintojas turi arba patikslinti eilutę (tema kaip tokia — 3 kl.; 1 kl. dengiama savirūpa per 26.1.2), arba pateikti argumentą, kodėl savirūpa 26.1.2 neapima švaros įpročio. Be to lieka #106266 (generatorius) ir #69708 (`agents/scope.json` `min_topics`): iki jų pataisymo kūrėjas turi atsisakyti ir `#106921`, `#106922`, `#106923` — jų `outcome` laukuose ta pati išvada parašyta ranka.
+
+## Kūrėjas, 2026-12-14 (#905): #106921 „Nusiraminimo būdai“ — vienas kūno mechanizmas 26.1.2 pagrindu, o ne būdų sąrašas
+
+Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json`. Pirmas sprendimas buvo atsisakyti: eilutė `gap:nusiraminimo-budai` yra generatoriaus artefaktas (#106266, LL-324), o tema kaip tokia — 2 kl. A2.3/A2.4 pasiekimas. Žmogus šiame paleidime nurodė darbą įgyvendinti, todėl sprendimas pakeistas taip, kaip #904: modulis pastatytas **kitos** 1 kl. pozicijos pagrindu, o 2 kl. turinys liko už ribos.
+
+| Tikrinta | Eilutė | Ką parodė |
+|---|---|---|
+| 2024 m. rekomendacijų užduotis „Aš jaučiu ir tu jauti“ | `sources/pradinio-bp-rekomendacijos-2024.txt:30003` (`Klasė: 2`), `:30004` (tema) | temos namai — **2 klasė** |
+| Tos pačios užduoties pasiekimų lygiai | `:30127–30130` — A2.3/A2.4: „žino keletą būdų kaip nusiraminti ir jas tinkamai išreikšti“ | „nusiraminimo būdai“ yra **2 kl. A2.3/A2.4 formuluotė**, ne 1 kl. |
+| Visos 1 kl. gyvenimo įgūdžių užduotys | `:30148` (A3 „Saugu-nesaugu“), `:30897`, `:31081`, `:31120`, `:31165`, `:31292` (visos `Klasė: 1`) | nė vienoje nėra nusiraminimo būdų; 1 kl. emocijų darbas — pavojaus atpažinimas ir „ne / stop“ |
+| 1 kl. pasaulio pažinimo temų lentelė ir planas | `:8384–8497`, `:17616–17670` | `grep -i "emocij\|jausm\|nusiram"` šiame ruože → **0** (matuota šiame paleidime) |
+| Teatro integracijos lentelė | `:11620` — „Emocijų valdymą skatinantys psichofiziniai pratimai 1–2, 3–4 kl.“ | 1–2 kl. vieta egzistuoja, bet tai **teatro pamoka**; platforma teatro krypties neturi, o `backlog` eilutė rodo į pasaulio pažinimą |
+| Gyvenimo įgūdžių 1 kl. turinys | `research/wiki/curriculum/kti-dalykai-1-klase.md:88–96` | dalyko turinio dalis dokumente „neparengta“ („Medžiaga rengiama“); yra tik bendroji sritis „atpažįsta, įvardija ir valdo emocijas“, o jos atpažinimo dalį jau dengia `02-emociju-zodynas` |
+| Pedagoginė riba | `klausimai.md:69` (2026-11-29): „kvėpavimo tempas yra tempomatis, ne modelis“ | šis modulis tą pastabą atsako: matuojami ne „įtampos“ taškai, o tvinksniai fiksuotame dešimties sekundžių lange, ir vaikas pats mato, kad jų mažiau — todėl modelis yra, o ne rodyklė |
+
+**Kas pastatyta:** `content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json` („Lėtas iškvėpimas lėtina širdį“), simuliacija `letas-iskvepimas` (`assets/js/sims/pasaulis.js`), 4 užduotys (4-a `optional`), `index.json` 113 įrašų, `path.json` papildytas, 102 nauji garso tekstai. Viena didelė idėja: kvėpavimo tempas keičia širdies ritmą, o lėtas iškvėpimas širdį lėtina. Modelis laiko tą patį dešimties sekundžių langą ir keičia tik tempą (120 / 90 / 66 k./min), todėl tvinksniai yra 20, 15 ir 11 — skaičiai telpa į 1 kl. „skaičių iki dvidešimties“ programą. Klaidinga nuostata viena: „greitas kvėpavimas padeda nusiraminti“; spėjimas įrašomas prieš bandymus (`greitai` / `letai`) ir palyginamas tik po trečio, o kiekvieno bandymo pastaba imama iš to bandymo skaičiaus (LL-42). Pažanga žymima tik įveikus visus tris tempus (LL-29).
+
+**Kaip tai patikrinta, ko vartai nemato:** `check_view.py --walk 6` pamato tik bėgančio bandymo išplanavimą (18 būsenų, 0 problemų), bet ne galutinius skaičius — jie priklauso nuo realaus dešimties sekundžių laiko. Todėl matuota atskiru playwright zondingu: po spėjimo „letai“ trys bandymai davė **11, 20, 15**, `simDone` buvo `null` po pirmo ir antro bei `true` tik po trečio, o `prefers-reduced-motion: reduce` atveju pulsas lieka 1.000 ir skaičiavimas nesustoja.
+
+**Eilės artefaktas (matuota, ne spėjama):**
+
+- `research/wiki/curriculum/backlog.json` (`generated 2026-12-14T21:27:44`, `counts {'covered': 47, 'partial': 2, 'missing': 2}`) eilutėje `gap:nusiraminimo-budai` yra `section: "Ko platformoje nėra"`, tušti `sritis`, `level`, `interactivity`, `svietimas`, o `outcome` lauke parašyta „programoje 1 kl. nėra…“; `source` rodo į `pasaulio-pazinimas-1-klase.md:214` — §2.7 eilutę, kuri pati skelbia, kad temos programoje nėra.
+- Numeris nesutampa: pasiūlymo tikslas `48-…`, `backlog.json` — `50-…`. Po #904 failas buvo pergeneruotas ir eilutės perskaičiuotos, todėl eilės numeris negali būti laikomas sutartimi (LL-324, LL-326).
+- `scripts/kurejas_queue.py:288–292` paleidžia `curriculum_backlog.py` **be sąlygos**, o `scripts/backlog_proposals.py:97–120` bet kurią ne `covered` eilutę su `target` verčia pasiūlymu. Nė vienas netikrina, ar eilutė turi programos kodą (`sritis` netuščias) ir ar `section` nėra „Ko platformoje nėra“. Todėl ši eilutė grįš kas paleidimą, kol bus `missing` (#106266).
+
+**Riba, kuri liko:** kelių būdų sąrašas ir jausmų išreiškimas žodžiais yra 2 kl. A2.3/A2.4 (`:30127–30130`), todėl modulyje jų nėra — jis moko vieno kūno mechanizmo. Atskiras klausimas ateičiai: modulis gyvena `pasaulio-pazinimas` kryptyje, nes jo sąvoka yra kūno ritmas (26.1.2); jei platforma kada nors atidarys teatro/dramos kryptį, šios temos vieta greičiausiai bus ten (`:11620`), o ne pasaulio pažinime.
+
+**Užregistruota:** `agents/proposals/2026-12-14-kurejas-eile-be-programos-kodo.json` — siūloma, kad eilė atmestų eilutes be programos kodo pati, nelaukiant generatoriaus pataisymo: `section` „Ko platformoje nėra“ ir tuščias `sritis` yra pakankami atmetimo požymiai, o `sritis` netuščias turi būti įėjimo sąlyga.

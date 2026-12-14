@@ -11,14 +11,13 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **51**
-- Modulių dabar: **112**
-- Padengta / iš dalies / nėra: **47 / 2 / 2**
+- Modulių dabar: **113**
+- Padengta / iš dalies / nėra: **48 / 2 / 1**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
-| missing | Nusiraminimo būdai | gap:nusiraminimo-budai | programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) | `pasaulio-pazinimas-1-klase.md:214` |
 | missing | Orų reiškiniai | gap:oru-reiskiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens p | `pasaulio-pazinimas-1-klase.md:212` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
 | partial | Žmogaus sąrašo tema | gap:zmogaus-saraso-tema | Kur dokumente iš tikrųjų yra | `pasaulio-pazinimas-1-klase.md:210` |
@@ -60,6 +59,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Medžiagų savybės | D:medziagu-savybes | 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui | `1-klases-temų-žemėlapis.md:75` |
 | covered | Virtualumas | D:virtualumas | „Draugiško elgesio internete taisyklės“ („Aš ir virtualumas“) | `1-klases-temų-žemėlapis.md:80` |
 | covered | Asmens higiena | gap:asmens-higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :881 | `pasaulio-pazinimas-1-klase.md:213` |
+| covered | Nusiraminimo būdai | gap:nusiraminimo-budai |  | `pasaulio-pazinimas-1-klase.md:214` |
 | covered | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
 | covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:201` |
 | covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:199` |
@@ -79,6 +79,7 @@ pataisyti tą eilutę, o ne statyti antrą modulį tai pačiai temai.
 - **26.1.2 sveikos mitybos lėkštė (:1530–1532)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198: „sveikos mitybos lėkštė (:1530–1532)“ šią poziciją rodo kaip `partial`, o moduliai 30-dienos-rezimas-mityba ją moko (šaltinis rašo: „padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 26.1.2) ir 18-kuprine-ir-kuno-dalys (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567)“)
 - **26.2.3 medžiai, krūmai, žolės** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)
 - **26.4.1 „daiktai juda tiesiai, lanku“ (:14982–14985)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197: „„daiktai juda tiesiai, lanku“ (:14982–14985)“ šią poziciją rodo kaip `partial`, o moduliai 20-kas-gyvas, 17-judejimas ją moko
+- **gap:nusiraminimo-budai Nusiraminimo būdai** — „Nusiraminimo būdai“: šaltinis teigia „programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620)“
 
 ## Kaip tai naudoti
 

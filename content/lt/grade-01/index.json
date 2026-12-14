@@ -638,6 +638,14 @@
           "file": "grade-01/pasaulio-pazinimas/47-asmens-higiena.json",
           "minutes": 9,
           "sim": "rankos-ir-muilas"
+        },
+        {
+          "id": "48-nusiraminimo-budai",
+          "title": "Lėtas iškvėpimas lėtina širdį",
+          "subtitle": "Greitas kvėpavimas širdį greitina, lėtas iškvėpimas — lėtina",
+          "file": "grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json",
+          "minutes": 9,
+          "sim": "letas-iskvepimas"
         }
       ]
     },

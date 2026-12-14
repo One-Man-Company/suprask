@@ -2027,6 +2027,10 @@
   "n": "n/958924bc709163cf-6d4b8a03.mp3",
   "s": "s/958924bc709163cf-99bc827a.mp3"
  },
+ "Dabar rinkis vieną iš trijų tempų.": {
+  "n": "n/27fe2b8e4798895b-148c22ed.mp3",
+  "s": "s/27fe2b8e4798895b-9d87e640.mp3"
+ },
  "Dabar spausk kitą vietą. Gaidos susikeis.": {
   "n": "n/3fbe9edebf2bbc15-ab2e34f3.mp3",
   "s": "s/3fbe9edebf2bbc15-03f2a672.mp3"
@@ -3107,6 +3111,14 @@
   "n": "n/64f855ab4cddeb70-027c8a24.mp3",
   "s": "s/64f855ab4cddeb70-5dbbd3e2.mp3"
  },
+ "Greitas kvėpavimas": {
+  "n": "n/88a2ae3566003939-537a132b.mp3",
+  "s": "s/88a2ae3566003939-deedd1b9.mp3"
+ },
+ "Greitas kvėpavimas širdį greitino.": {
+  "n": "n/6be9169b2c1ff582-e165279b.mp3",
+  "s": "s/6be9169b2c1ff582-114765e1.mp3"
+ },
  "Greitas šokis": {
   "n": "n/d7bf0144aa67ee7a-489f6b93.mp3",
   "s": "s/d7bf0144aa67ee7a-27e81ed4.mp3"
@@ -3475,6 +3487,10 @@
   "n": "n/cd6b6fa533f06630-6b82f34b.mp3",
   "s": "s/cd6b6fa533f06630-3e3cc79e.mp3"
  },
+ "Iškvėpti lėtai ir ilgai": {
+  "n": "n/548aa8b2cc07efdc-a51c2672.mp3",
+  "s": "s/548aa8b2cc07efdc-e076ce72.mp3"
+ },
  "Išmesiu": {
   "n": "n/fbb720fdb8de8edc-3605f717.mp3",
   "s": "s/fbb720fdb8de8edc-74ffc54e.mp3"
@@ -3807,6 +3823,10 @@
   "n": "n/89177ea90e148ecd-f304dac4.mp3",
   "s": "s/89177ea90e148ecd-6a10df51.mp3"
  },
+ "Kad greičiau prabėgtų laikas": {
+  "n": "n/4938a0fb477d7c9f-3ee20007.mp3",
+  "s": "s/4938a0fb477d7c9f-533735d2.mp3"
+ },
  "Kad gėlė kvėpuoja būtent burbuliukais": {
   "n": "n/c3d488180989d6ae-27314b92.mp3",
   "s": "s/c3d488180989d6ae-4f221330.mp3"
@@ -3911,6 +3931,10 @@
   "n": "n/61cd1452822c79f3-4fbd21b9.mp3",
   "s": "s/61cd1452822c79f3-d3b3842e.mp3"
  },
+ "Kad įkvėptų daugiau oro": {
+  "n": "n/63312810a3937201-fd318995.mp3",
+  "s": "s/63312810a3937201-184a81d3.mp3"
+ },
  "Kad šaltis jį sugadino": {
   "n": "n/17afc3ff1d83c0d6-bd404448.mp3",
   "s": "s/17afc3ff1d83c0d6-118a6a8b.mp3"
@@ -3918,6 +3942,10 @@
  "Kad šiluma jį keitė greičiau": {
   "n": "n/6be7ffc3fd166987-19f11fb5.mp3",
   "s": "s/6be7ffc3fd166987-2bfdccab.mp3"
+ },
+ "Kad širdis sulėtėtų": {
+  "n": "n/b83d29854804b7bc-f37dc554.mp3",
+  "s": "s/b83d29854804b7bc-1e357ceb.mp3"
  },
  "Kada Tomas išėjo į kiemą?": {
   "n": "n/b7f9a652d442c94a-b50ce7c0.mp3",
@@ -4346,6 +4374,10 @@
  "Kas žaidžia?": {
   "n": "n/9eb4558529b2e878-e0f81a83.mp3",
   "s": "s/9eb4558529b2e878-3d47c07e.mp3"
+ },
+ "Kas, tavo manymu, ramina labiau?": {
+  "n": "n/e88dedea57371a02-dda471dc.mp3",
+  "s": "s/e88dedea57371a02-2d291cf7.mp3"
  },
  "Katinas miega kieme. Žmogus jį maitina ir juo rūpinasi. Ar katinas naminis, ar laukinis? Kodėl?": {
   "n": "n/35e660aa8c41af18-df610b15.mp3",
@@ -5387,6 +5419,10 @@
   "n": "n/587ddf06e25f7d60-18a44fe2.mp3",
   "s": "s/587ddf06e25f7d60-ad3d26b0.mp3"
  },
+ "Kuris bandymas davė mažiausiai tvinksnių?": {
+  "n": "n/c89aa70c35d652a8-b34936e9.mp3",
+  "s": "s/c89aa70c35d652a8-19c9d6ee.mp3"
+ },
  "Kuris būdas nuima plėvelę nuo rankų?": {
   "n": "n/07a3944ef790da98-a60be35a.mp3",
   "s": "s/07a3944ef790da98-c61728d7.mp3"
@@ -5419,9 +5455,21 @@
   "n": "n/bd75562bf3b4dc1c-6fe4f093.mp3",
   "s": "s/bd75562bf3b4dc1c-a63afa78.mp3"
  },
+ "Kuris ilgai iškvėpė": {
+  "n": "n/23c9381833814c7c-6e21b3c7.mp3",
+  "s": "s/23c9381833814c7c-44528667.mp3"
+ },
  "Kuris klausimas nepasako jausmo už jį?": {
   "n": "n/72a4f2307a65dc98-8e5228c4.mp3",
   "s": "s/72a4f2307a65dc98-2c19cbbf.mp3"
+ },
+ "Kuris kvėpavo greitai": {
+  "n": "n/c578ae8344180de6-f0f3c81d.mp3",
+  "s": "s/c578ae8344180de6-ba2fb33b.mp3"
+ },
+ "Kuris kvėpavo įprastai": {
+  "n": "n/017d1d6033ba1ee8-ccd8643b.mp3",
+  "s": "s/017d1d6033ba1ee8-ae75813d.mp3"
  },
  "Kuris pasakojimas turi vidurinį įvykį, kuris paaiškina pabaigą?": {
   "n": "n/d3a7923ad070a973-eb501e65.mp3",
@@ -5538,6 +5586,14 @@
  "Kvėpuoja tik gyvūnai, o gėlė ne": {
   "n": "n/192524a70ea77e7a-d8d158f8.mp3",
   "s": "s/192524a70ea77e7a-08184b4d.mp3"
+ },
+ "Kvėpuoti dar greičiau": {
+  "n": "n/6a91d94f896750d2-de1172a1.mp3",
+  "s": "s/6a91d94f896750d2-c3cfed36.mp3"
+ },
+ "Kvėpuoti greitai ir giliai": {
+  "n": "n/5c67dcb0151a05fe-6a13cb2c.mp3",
+  "s": "s/5c67dcb0151a05fe-9c754c58.mp3"
  },
  "Ką berniukas padarė su pyragu: pasidalijo ar paslėpė?": {
   "n": "n/b650849868184adf-65adf536.mp3",
@@ -6091,9 +6147,21 @@
   "n": "n/89718dae397f87d3-5afec4dc.mp3",
   "s": "s/89718dae397f87d3-3ac5596e.mp3"
  },
+ "Lėtai iškvėpti kelis kartus": {
+  "n": "n/d3fd761decb2f575-b946eea1.mp3",
+  "s": "s/d3fd761decb2f575-21660eda.mp3"
+ },
  "Lėtai. Ši melodija lingiuoja kaip lopšinė.": {
   "n": "n/29f8875e75d346fa-bc7dc3df.mp3",
   "s": "s/29f8875e75d346fa-af13f2c6.mp3"
+ },
+ "Lėtas iškvėpimas": {
+  "n": "n/5afd02a33bbdd6bf-b3d29ee7.mp3",
+  "s": "s/5afd02a33bbdd6bf-0f67e699.mp3"
+ },
+ "Lėtas iškvėpimas širdį lėtino.": {
+  "n": "n/e693caebfe0f0008-10945149.mp3",
+  "s": "s/e693caebfe0f0008-2913297d.mp3"
  },
  "Lėtas lingavimas": {
   "n": "n/4c7b67349a14f936-8760f7cf.mp3",
@@ -6142,6 +6210,10 @@
  "Mama plovė lėkštę vien vandeniu. Ji dar blizga. Ko trūko?": {
   "n": "n/b8372c3dce9087a5-92e540b0.mp3",
   "s": "s/b8372c3dce9087a5-55da50a0.mp3"
+ },
+ "Mama įkvepia iki keturių, o iškvepia iki šešių. Kodėl ji taip daro?": {
+  "n": "n/2dcdf272f0ace875-1bdf4de2.mp3",
+  "s": "s/2dcdf272f0ace875-85e5c47a.mp3"
  },
  "Mamai": {
   "n": "n/9773842e3bc62a21-d470cfcb.mp3",
@@ -8175,6 +8247,10 @@
   "n": "n/17feeadda5f55f58-10657c86.mp3",
   "s": "s/17feeadda5f55f58-28139e9b.mp3"
  },
+ "Palauk, kol baigsis dešimt sekundžių.": {
+  "n": "n/be5843dee2dae7e3-5aee5116.mp3",
+  "s": "s/be5843dee2dae7e3-4e58cb8b.mp3"
+ },
  "Palauk, kol lempa nušvies lapą, ir pažiūrėk, ar atsiras taškas.": {
   "n": "n/55e5840199685df2-7364e3f8.mp3",
   "s": "s/55e5840199685df2-a6947364.mp3"
@@ -8186,6 +8262,10 @@
  "Palaukti, kol išdžius, tada ištiesinti": {
   "n": "n/2639cacbdc3d3fe7-0535932b.mp3",
   "s": "s/2639cacbdc3d3fe7-3c1a97c5.mp3"
+ },
+ "Palaukti, kol praeis": {
+  "n": "n/535d1545f6d3d963-fd87a6a0.mp3",
+  "s": "s/535d1545f6d3d963-e67e8e28.mp3"
  },
  "Paleisk": {
   "n": "n/8434826dd625cdf1-2c0070b0.mp3",
@@ -8807,6 +8887,10 @@
   "n": "n/9b7bf6750818503f-0faf97cc.mp3",
   "s": "s/9b7bf6750818503f-2af83b44.mp3"
  },
+ "Pažiūrėk į tris skaičius po scena.": {
+  "n": "n/41fcbd7919d4c1e6-cdbde4d6.mp3",
+  "s": "s/41fcbd7919d4c1e6-1eec071b.mp3"
+ },
  "Pažiūrėk į tuos vaikus, kuriems neteko kamuolio.": {
   "n": "n/896c573151456700-72df2465.mp3",
   "s": "s/896c573151456700-becf8a0b.mp3"
@@ -8862,6 +8946,10 @@
  "Pažiūrėk, ar žodžių skaičius pasikeitė.": {
   "n": "n/1788dbe4702476d0-d8e013da.mp3",
   "s": "s/1788dbe4702476d0-d40b6934.mp3"
+ },
+ "Pažiūrėk, kaip plaka širdis. Kiekvienas bandymas truks dešimt sekundžių.": {
+  "n": "n/93efe949905ae6ef-924a8c8a.mp3",
+  "s": "s/93efe949905ae6ef-b340331f.mp3"
  },
  "Pažiūrėk, kas jau nukėlė tas lėkštes.": {
   "n": "n/4f226fa9092fd558-9a4986c1.mp3",
@@ -9339,6 +9427,10 @@
   "n": "n/292e88542c997e14-1ddd1e29.mp3",
   "s": "s/292e88542c997e14-8e4afad4.mp3"
  },
+ "Pirma pasirink spėjimą.": {
+  "n": "n/2b5967579bba100e-64dc8f5a.mp3",
+  "s": "s/2b5967579bba100e-17979f37.mp3"
+ },
  "Pirma pasirink žodį.": {
   "n": "n/290261f561bf6ff0-b65dffa2.mp3",
   "s": "s/290261f561bf6ff0-3269216f.mp3"
@@ -9402,6 +9494,10 @@
  "Pirma spėk, tada plauk.": {
   "n": "n/116d23415467fa1d-06af2f90.mp3",
   "s": "s/116d23415467fa1d-83dcea74.mp3"
+ },
+ "Pirma spėk, tada rinkis kvėpavimą.": {
+  "n": "n/325d9e334f90fd28-ebb2f9ed.mp3",
+  "s": "s/325d9e334f90fd28-6a54f7fd.mp3"
  },
  "Pirma spėk, tada rinkis požymį.": {
   "n": "n/7ab89026461727d3-52b88b3e.mp3",
@@ -9630,6 +9726,10 @@
  "Po 5": {
   "n": "n/8c9a3f81e35e9cc2-02ba41d9.mp3",
   "s": "s/8c9a3f81e35e9cc2-a0fce69e.mp3"
+ },
+ "Po bėgimo kvėpuoji greitai, o širdis plaka dažnai. Ką daryti?": {
+  "n": "n/e9e231cbb5f4d983-315a1e7e.mp3",
+  "s": "s/e9e231cbb5f4d983-b0e430e3.mp3"
  },
  "Po devynių ėjimų buvo 4 laimėjimai ir 2 pralaimėjimai. Kiek buvo lygiųjų?": {
   "n": "n/08d6f2fd20f3c2c9-422d4af3.mp3",
@@ -9971,6 +10071,10 @@
   "n": "n/5578d6e70ccfa05f-f8231326.mp3",
   "s": "s/5578d6e70ccfa05f-b3dcf935.mp3"
  },
+ "Prieš atsakydamas prie lentos Tomas jaudinasi. Jo širdis plaka greitai. Ką patartum?": {
+  "n": "n/28cb54eb1809e4a8-e889a427.mp3",
+  "s": "s/28cb54eb1809e4a8-1b7fa46a.mp3"
+ },
  "Prieš eidamas per gatvę nusiimk ausinukus ir apsidairyk.": {
   "n": "n/e60ed4a1b11d798a-1ed32190.mp3",
   "s": "s/e60ed4a1b11d798a-c2fcda69.mp3"
@@ -10014,6 +10118,10 @@
  "Prisimink lentelę: kiek eilučių degė su kiekviena kortele.": {
   "n": "n/169af80bf083dae9-4476196f.mp3",
   "s": "s/169af80bf083dae9-c7c3b78e.mp3"
+ },
+ "Prisimink lėto bandymo skaičių.": {
+  "n": "n/83dbf471cb957f30-da5d8519.mp3",
+  "s": "s/83dbf471cb957f30-20bbe7e1.mp3"
  },
  "Prisimink modelį: keitėsi kelias, o kas liko?": {
   "n": "n/0051bd10ea98dd22-8ca9478a.mp3",
@@ -10210,6 +10318,10 @@
  "Prisimink, nuo kur dūmai pradeda sluoksnį.": {
   "n": "n/359d256265e9ea28-a75b9f0d.mp3",
   "s": "s/359d256265e9ea28-b2bd438d.mp3"
+ },
+ "Prisimink, po kurio bandymo širdis plakė rečiausiai.": {
+  "n": "n/bb9d6cf2451afa52-a096d2e8.mp3",
+  "s": "s/bb9d6cf2451afa52-f3d4238d.mp3"
  },
  "Prisimink: sunkus ir lengvas rutulys atrieda beveik kartu.": {
   "n": "n/55a59d96e6f6ef13-7bbdb4a5.mp3",
@@ -10979,6 +11091,10 @@
   "n": "n/31c79e9b8ee17eed-3dc8fac9.mp3",
   "s": "s/31c79e9b8ee17eed-33cf3fca.mp3"
  },
+ "Skaičiuoju dešimt sekundžių. Kvėpuok kartu.": {
+  "n": "n/6b294f6393e7d138-e5724aef.mp3",
+  "s": "s/6b294f6393e7d138-dd114411.mp3"
+ },
  "Skaičiuok balsus: kiekvienam balsui — po vieną širdelę.": {
   "n": "n/95da010d70812ecd-a54663ce.mp3",
   "s": "s/95da010d70812ecd-8662a633.mp3"
@@ -11391,6 +11507,14 @@
   "n": "n/0ced1ad1a5365d28-b1a1cdba.mp3",
   "s": "s/0ced1ad1a5365d28-c1e51605.mp3"
  },
+ "Spėjimas liko toks, koks buvo.": {
+  "n": "n/3f4355142ce76340-33d78a34.mp3",
+  "s": "s/3f4355142ce76340-b77f17a2.mp3"
+ },
+ "Spėjimas parodo, ką jau manai.": {
+  "n": "n/30a6fc549ec68bf6-e148831c.mp3",
+  "s": "s/30a6fc549ec68bf6-87876d5a.mp3"
+ },
  "Spėjimas parodo, ką jau žinai.": {
   "n": "n/6d0ab8983268d20b-04ce98f6.mp3",
   "s": "s/6d0ab8983268d20b-2681be4f.mp3"
@@ -11694,6 +11818,10 @@
  "Suknelė liks sausa": {
   "n": "n/65490b70909d830c-09b52f29.mp3",
   "s": "s/65490b70909d830c-29481c59.mp3"
+ },
+ "Sulaikyti kvėpą": {
+  "n": "n/afb1c0c2c4456b67-0c3eaab2.mp3",
+  "s": "s/afb1c0c2c4456b67-072c78cd.mp3"
  },
  "Sulankstyti harmonika": {
   "n": "n/cefb3d34bf0ca967-18eb1321.mp3",
@@ -12055,6 +12183,10 @@
   "n": "n/ba8cb74f673436c8-53fc588c.mp3",
   "s": "s/ba8cb74f673436c8-5c89699d.mp3"
  },
+ "Taip ir yra: lėtas iškvėpimas širdį lėtino.": {
+  "n": "n/19d59d9ae0cfdac5-4575d53a.mp3",
+  "s": "s/19d59d9ae0cfdac5-6a055f4f.mp3"
+ },
  "Taip ir yra: tarpai vienodi, tad juosta jau raštas.": {
   "n": "n/f025b2d3d3488fc2-1e9246b3.mp3",
   "s": "s/f025b2d3d3488fc2-c2e971ad.mp3"
@@ -12062,6 +12194,10 @@
  "Taip ir yra: šešėlio neliko.": {
   "n": "n/c8ed373fa5f28a4a-79139fe3.mp3",
   "s": "s/c8ed373fa5f28a4a-0aa53292.mp3"
+ },
+ "Taip kūnas kvėpuoja, kai nieko neveiki.": {
+  "n": "n/74342ea9a5ba489b-1fa21434.mp3",
+  "s": "s/74342ea9a5ba489b-ea8cd76b.mp3"
  },
  "Taip pat 8": {
   "n": "n/c8521daa787d3796-542bf34c.mp3",
@@ -13043,6 +13179,10 @@
   "n": "n/de4eeee7f7386d6d-cc7652f3.mp3",
   "s": "s/de4eeee7f7386d6d-4eb47067.mp3"
  },
+ "Teisingai! Ilgas iškvėpimas lėtina širdį, o tai padeda nusiraminti.": {
+  "n": "n/9acdd5f3689e2939-da9ab194.mp3",
+  "s": "s/9acdd5f3689e2939-fcff6fb5.mp3"
+ },
  "Teisingai! Ilgesnė atkarpa reiškia ilgesnį matą, todėl lenta ilgesnė.": {
   "n": "n/3edcd149d1316d45-9b055bbe.mp3",
   "s": "s/3edcd149d1316d45-8759a95a.mp3"
@@ -13463,6 +13603,14 @@
   "n": "n/61da84f40df47033-f3330972.mp3",
   "s": "s/61da84f40df47033-3985a6d3.mp3"
  },
+ "Teisingai! Lėtas iškvėpimas lėtina širdį, todėl lengviau nusiraminti.": {
+  "n": "n/fb43ff3398e2c6cb-9dff21a2.mp3",
+  "s": "s/fb43ff3398e2c6cb-61628e64.mp3"
+ },
+ "Teisingai! Lėtas iškvėpimas širdį lėtina, o greitas kvėpavimas greitina.": {
+  "n": "n/86d32db2c73d21d8-c5e29521.mp3",
+  "s": "s/86d32db2c73d21d8-9aa46765.mp3"
+ },
  "Teisingai! Lėtas tempas lingiuoja, todėl tinka lopšinei.": {
   "n": "n/bc5da9fded445d06-5cd1c139.mp3",
   "s": "s/bc5da9fded445d06-dfc9dec5.mp3"
@@ -13682,6 +13830,10 @@
  "Teisingai! Penki minus trys yra du. Nuskrido dviem paukščiais mažiau, negu liko.": {
   "n": "n/a1772b2a49f04dfe-739f70bf.mp3",
   "s": "s/a1772b2a49f04dfe-845e8f85.mp3"
+ },
+ "Teisingai! Per tą patį laiką greitas kvėpavimas davė daugiausia tvinksnių.": {
+  "n": "n/1164b93d13f63b99-41725067.mp3",
+  "s": "s/1164b93d13f63b99-22b74db0.mp3"
  },
  "Teisingai! Per upę be tilto plaukiama valtimi.": {
   "n": "n/fd8494c22935e9ea-c8e2d538.mp3",
@@ -14951,9 +15103,17 @@
   "n": "n/63126725f06b1f64-cf9c1615.mp3",
   "s": "s/63126725f06b1f64-77eff421.mp3"
  },
+ "Trys tempai, tas pats dešimties sekundžių langas.": {
+  "n": "n/ae6fc8871e08a8f4-cd263027.mp3",
+  "s": "s/ae6fc8871e08a8f4-2e5d1d11.mp3"
+ },
  "Trys trintukai": {
   "n": "n/f7f0f61bfcd44263-806425f3.mp3",
   "s": "s/f7f0f61bfcd44263-aeb9fa84.mp3"
+ },
+ "Trys vaikai dešimt sekundžių kvėpavo skirtingai. Kurio širdis plakė dažniausiai?": {
+  "n": "n/6a6e29ed1b621eef-c050673c.mp3",
+  "s": "s/6a6e29ed1b621eef-56909b0d.mp3"
  },
  "Trys vaikai prieš tą pačią lentą. Ar jie jaučiasi vienodai? Pasirink spėjimą.": {
   "n": "n/baf35fc7db3bf6e4-f2a866ad.mp3",
@@ -15126,6 +15286,14 @@
  "Tu sakei, kad šešėlis liks. O jis dingo.": {
   "n": "n/ed48514631929449-64134381.mp3",
   "s": "s/ed48514631929449-c558f22e.mp3"
+ },
+ "Tu sakei: greitas kvėpavimas ramina.": {
+  "n": "n/90a4ce47cc7e87fa-c5233c54.mp3",
+  "s": "s/90a4ce47cc7e87fa-ac1f15b7.mp3"
+ },
+ "Tu sakei: lėtas iškvėpimas ramina.": {
+  "n": "n/d28b36d5b24c9524-3c2be134.mp3",
+  "s": "s/d28b36d5b24c9524-9bf90fad.mp3"
  },
  "Tu sakei: reikia muilo.": {
   "n": "n/172d42528213388d-68c330a1.mp3",
@@ -16835,6 +17003,10 @@
   "n": "n/b544109cca0e2a69-781365f7.mp3",
   "s": "s/b544109cca0e2a69-0e883b4f.mp3"
  },
+ "Įprastas kvėpavimas": {
+  "n": "n/cc04786ec96e986c-04ed7ad0.mp3",
+  "s": "s/cc04786ec96e986c-fa5bd0bc.mp3"
+ },
  "Įrašų, ką matė ir kada": {
   "n": "n/05934c4e30f4da6c-460f743b.mp3",
   "s": "s/05934c4e30f4da6c-9fec7ac8.mp3"
@@ -17091,6 +17263,22 @@
   "n": "n/030eef6ef6dfa717-f45bee2e.mp3",
   "s": "s/030eef6ef6dfa717-6e3fb15c.mp3"
  },
+ "Širdis plakė dažniausiai.": {
+  "n": "n/a26d5b041e060e49-42d7c2bd.mp3",
+  "s": "s/a26d5b041e060e49-f9565a99.mp3"
+ },
+ "Širdis plakė rečiausiai.": {
+  "n": "n/437fa2abe2986c59-5cb64c88.mp3",
+  "s": "s/437fa2abe2986c59-77da0cb4.mp3"
+ },
+ "Širdis plakė įprastai.": {
+  "n": "n/a81c89dc66b4b762-88cc3443.mp3",
+  "s": "s/a81c89dc66b4b762-1bc64f68.mp3"
+ },
+ "Šis bandymas parodė kitaip: greitas kvėpavimas širdį greitino.": {
+  "n": "n/cf11ae1bbf188e06-9ee1118d.mp3",
+  "s": "s/cf11ae1bbf188e06-cac38cee.mp3"
+ },
  "Šis kamuoliukas jau turi numerį.": {
   "n": "n/cd1ff1efc238df1b-778ec704.mp3",
   "s": "s/cd1ff1efc238df1b-00c5c403.mp3"
@@ -17142,6 +17330,10 @@
  "Šitą naudą jau palyginai. Pasirink kitą.": {
   "n": "n/1ac905feae0d0c93-b7224ca0.mp3",
   "s": "s/1ac905feae0d0c93-e6994715.mp3"
+ },
+ "Šitą tempą jau bandei.": {
+  "n": "n/dbf6bf37d76afe27-18d93a25.mp3",
+  "s": "s/dbf6bf37d76afe27-e58e7a24.mp3"
  },
  "Šiuo požymiu jie skiriasi — todėl atskirai.": {
   "n": "n/6c89585db888bdf1-2cdb182e.mp3",
@@ -17470,6 +17662,10 @@
  "Žiūrėk ne į paveikslėlius, o į atstumus tarp jų.": {
   "n": "n/ad303ac00f782a6d-36bc81c9.mp3",
   "s": "s/ad303ac00f782a6d-986794e3.mp3"
+ },
+ "Žiūrėk į krūtinę ir į širdį.": {
+  "n": "n/79caa88b7ead7494-ff562fdc.mp3",
+  "s": "s/79caa88b7ead7494-100606e1.mp3"
  },
  "Žiūrėk į linijas ir dėmių formą, ne į spalvą.": {
   "n": "n/bf4ac24fdefe6778-41f8911e.mp3",

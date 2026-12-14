@@ -1,0 +1,169 @@
+{
+  "id": "48-nusiraminimo-budai",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Lėtas iškvėpimas lėtina širdį",
+  "subtitle": "Greitas kvėpavimas širdį greitina, lėtas iškvėpimas — lėtina",
+  "minutes": 9,
+  "outcomes": [
+    "Keičiu kvėpavimą ir skaičiuoju širdies tvinksnius per dešimt sekundžių.",
+    "Skaičiuoju tris tempus: greitą, įprastą ir lėtą.",
+    "Pasirenku lėtą iškvėpimą, kai kūnas įsitempęs."
+  ],
+  "concept": {
+    "title": "Kvėpavimas keičia širdies ritmą",
+    "big_idea": "Kvėpuojant greitai širdis plaka greičiau, o kūnas labiau įsitempia. Lėtas iškvėpimas širdį lėtina, todėl lengviau nuspręsti, ką daryti.",
+    "steps": [
+      "Pažiūrėk, kaip plaka širdis, kol kvėpuoji įprastai.",
+      "Pasirink greitą kvėpavimą ir skaičiuok dešimt sekundžių.",
+      "Pasirink lėtą iškvėpimą ir vėl skaičiuok tiek pat.",
+      "Palygink tris skaičius: kada širdis plakė rečiausiai?"
+    ],
+    "example": "Kai supyksti, kvėpuoji greitai, o širdis plaka kaip būgnas. Po kelių lėtų iškvėpimų būgnas sulėtėja."
+  },
+  "sim": {
+    "component": "letas-iskvepimas",
+    "config": {
+      "windowSeconds": 10,
+      "modes": [
+        {
+          "key": "greitas",
+          "label": "Greitas kvėpavimas",
+          "perMinute": 120,
+          "inhale": 0.8,
+          "exhale": 0.8
+        },
+        {
+          "key": "iprastas",
+          "label": "Įprastas kvėpavimas",
+          "perMinute": 90,
+          "inhale": 1.5,
+          "exhale": 1.5
+        },
+        {
+          "key": "letas",
+          "label": "Lėtas iškvėpimas",
+          "perMinute": 66,
+          "inhale": 2,
+          "exhale": 4
+        }
+      ],
+      "guess": [
+        {
+          "key": "greitai",
+          "label": "Greitas kvėpavimas"
+        },
+        {
+          "key": "letai",
+          "label": "Lėtas iškvėpimas"
+        }
+      ],
+      "labels": {
+        "beats": "tvinksniai",
+        "heart": "širdis",
+        "window": "10 sekundžių",
+        "inhale": "Įkvepiu",
+        "exhale": "Iškvėpiu",
+        "modesTitle": "Kuo kvėpuosi?"
+      },
+      "sentences": {
+        "start": "Pažiūrėk, kaip plaka širdis. Kiekvienas bandymas truks dešimt sekundžių.",
+        "startNote": "Pirma spėk, tada rinkis kvėpavimą.",
+        "askGuess": "Kas, tavo manymu, ramina labiau?",
+        "locked": "Pirma pasirink spėjimą.",
+        "lockedNote": "Spėjimas parodo, ką jau manai.",
+        "choose": "Dabar rinkis vieną iš trijų tempų.",
+        "guessFast": "Tu sakei: greitas kvėpavimas ramina.",
+        "guessSlow": "Tu sakei: lėtas iškvėpimas ramina.",
+        "guessLocked": "Spėjimas liko toks, koks buvo.",
+        "repeat": "Šitą tempą jau bandei.",
+        "busy": "Palauk, kol baigsis dešimt sekundžių.",
+        "running": "Skaičiuoju dešimt sekundžių. Kvėpuok kartu.",
+        "runningNote": "Žiūrėk į krūtinę ir į širdį.",
+        "band_high": "Širdis plakė dažniausiai.",
+        "note_high": "Greitas kvėpavimas širdį greitino.",
+        "band_mid": "Širdis plakė įprastai.",
+        "note_mid": "Taip kūnas kvėpuoja, kai nieko neveiki.",
+        "band_low": "Širdis plakė rečiausiai.",
+        "note_low": "Lėtas iškvėpimas širdį lėtino.",
+        "verdictRight": "Taip ir yra: lėtas iškvėpimas širdį lėtino.",
+        "verdictWrong": "Šis bandymas parodė kitaip: greitas kvėpavimas širdį greitino.",
+        "done": "Trys tempai, tas pats dešimties sekundžių langas.",
+        "again": "Iš naujo"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Po bėgimo kvėpuoji greitai, o širdis plaka dažnai. Ką daryti?",
+      "options": [
+        "Kvėpuoti dar greičiau",
+        "Iškvėpti lėtai ir ilgai",
+        "Sulaikyti kvėpą"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, po kurio bandymo širdis plakė rečiausiai.",
+      "why": "Lėtas iškvėpimas širdį lėtina, o greitas kvėpavimas greitina."
+    },
+    {
+      "q": "Trys vaikai dešimt sekundžių kvėpavo skirtingai. Kurio širdis plakė dažniausiai?",
+      "options": [
+        "Kuris kvėpavo greitai",
+        "Kuris kvėpavo įprastai",
+        "Kuris ilgai iškvėpė"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į tris skaičius po scena.",
+      "why": "Per tą patį laiką greitas kvėpavimas davė daugiausia tvinksnių."
+    },
+    {
+      "q": "Prieš atsakydamas prie lentos Tomas jaudinasi. Jo širdis plaka greitai. Ką patartum?",
+      "options": [
+        "Kvėpuoti greitai ir giliai",
+        "Palaukti, kol praeis",
+        "Lėtai iškvėpti kelis kartus"
+      ],
+      "answer": 2,
+      "hint": "Kuris bandymas davė mažiausiai tvinksnių?",
+      "why": "Lėtas iškvėpimas lėtina širdį, todėl lengviau nusiraminti."
+    },
+    {
+      "q": "Mama įkvepia iki keturių, o iškvepia iki šešių. Kodėl ji taip daro?",
+      "options": [
+        "Kad širdis sulėtėtų",
+        "Kad įkvėptų daugiau oro",
+        "Kad greičiau prabėgtų laikas"
+      ],
+      "answer": 0,
+      "hint": "Prisimink lėto bandymo skaičių.",
+      "why": "Ilgas iškvėpimas lėtina širdį, o tai padeda nusiraminti.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kada tau praverstų lėtas iškvėpimas? Pasakyk savais žodžiais.",
+  "teacher": {
+    "goal": "Viena sąvoka: kvėpavimo tempas keičia širdies ritmą. Modelis laiko tą patį dešimties sekundžių langą ir keičia tik kvėpavimo tempą, o tvinksnių skaičius imamas iš to lango, ne iš mygtuko. Ribos: tai vienas kūno mechanizmas, o ne „būdų sąrašas“ — kelių nusiraminimo būdų įvardijimas ir jausmų išreiškimas žodžiais yra 2 kl. A2.3/A2.4 pasiekimas (žr. sources), todėl sąmoningai neimamas. Antra riba: modelis rodo vidutinį ritmą, o ne kiekvieno vaiko pulsą; savo pulso matavimas lieka veikloje be ekrano.",
+    "prompt": "Paklausk: „Kodėl po greito kvėpavimo širdis plaka dažniau?“",
+    "offline": "Vaikas padeda du pirštus ant riešo ir skaičiuoja tvinksnius dešimt sekundžių. Tada tris kartus lėtai iškvėpia: įkvepia skaičiuodamas iki keturių, iškvepia iki šešių. Po to vėl skaičiuoja tuos pačius dešimt sekundžių. Lyginami du skaičiai — be vertinimo ir be įrašymo.",
+    "misconceptions": [
+      "„Kuo greičiau kvėpuosiu, tuo greičiau nusiraminsiu.“ Modelyje greitas kvėpavimas davė daugiausia tvinksnių (20 per 10 s), o lėtas iškvėpimas — mažiausiai (11).",
+      "„Reikia sulaikyti kvėpą.“ Ritmą lėtina ilgas iškvėpimas, ne pauzė: sulaikymas keičia tik tai, kiek oro lieka, o širdies ritmas modeliuojamas pagal kvėpavimo tempą.",
+      "„Nusiraminti — tai nieko neveikti.“ Lėtas iškvėpimas yra veiksmas: kūnas jį pajunta per kelias sekundes.",
+      "„Širdies negalima pajusti.“ Galima: du pirštai ant riešo parodo tvinksnius — tai veikla be ekrano."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Pasaulio pažinimas“, 1 klasė, 26.1.2 „Sveikas gyvenimas“ (sources/pradinio-bp-rekomendacijos-2024.txt, 1516–1527 eil.; planas 17627–17631 eil.): sveikos gyvensenos žinios turi tapti įpročiu, o ugdymas remiasi vaiko aktyvia veikla — todėl modelyje vaikas pats keičia kvėpavimo tempą, o ne klauso taisyklės.",
+    "NŠA ten pat, teatro integracijos lentelė: „Emocijų valdymą skatinantys psichofiziniai pratimai 1–2, 3–4 kl.“ (11618–11620 eil.) — vieta, kurioje programoje gyvena nusiraminimo pratimai 1–2 klasėje.",
+    "NŠA ten pat, gyvenimo įgūdžių pasiekimų sritis „Savęs pažinimas, kėlimas ir siekimas asmeninių tobulėjimo tikslų — atpažįsta, įvardija ir valdo emocijas, elgesį“ (research/wiki/curriculum/kti-dalykai-1-klase.md:96): modulis ima „valdymo“ dalį, o atpažinimo ir įvardijimo dalį jau dengia 02-emociju-zodynas.",
+    "NŠA ten pat, 2 klasės užduotis „Aš jaučiu ir tu jauti“, A2.3/A2.4 „žino keletą būdų kaip nusiraminti ir jas tinkamai išreikšti“ (30003, 30127–30130 eil.) — RIBOS šaltinis: kelių būdų sąrašas ir jausmų išreiškimas žodžiais yra 2 kl. pasiekimas, todėl šiame modulyje sąmoningai neimamas.",
+    "Zaccaro, A., Piarulli, A., Laurino, M., Garbella, E., Menicucci, D., Neri, B., & Gemignani, A. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353. https://doi.org/10.3389/fnhum.2018.00353 — lėtas kvėpavimas (apie 6 įkvėpimai per minutę) stiprina parasimpatinę veiklą, didina širdies ritmo kintamumą ir lėtina vidutinį ritmą; tuo remiasi trys modelio tempai.",
+    "Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895 — ilgesnis iškvėpimas (ciklinis atsidusimas) labiau gerino nuotaiką ir mažino kvėpavimo dažnį nei įprasta meditacija; tai remia modelio pasirinkimą: ilgas iškvėpimas, o ne greitas kvėpavimas."
+  ],
+  "svietimas1": [
+    "1 žingsnis — viena sąvoka: kvėpavimo tempas keičia širdies ritmą. Kelių būdų sąrašas ir jausmų įvardijimas sąmoningai neimti — tai 2 kl. A2.3/A2.4.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo palyginti skaičius ir perkelti taisyklę į naują situaciją (Tomas prie lentos, mamos skaičiavimas), o ne atkartoti sakinį.",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas prieš bandymus ir palyginamas po jų; kiekviena klaida turi užuominą, laikmačio nėra, ketvirta užduotis — praplėtimas.",
+    "P2 / T5.1 / T5.5: veiksmas prieš paaiškinimą, grįžtamasis ryšys apie bandymą („šis bandymas parodė“), o ne apie vaiką; skaičius rodomas ir žodžiu, ir tvinksnių skaitliuku, ne vien spalva."
+  ]
+}

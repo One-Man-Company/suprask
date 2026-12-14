@@ -1,0 +1,19 @@
+{
+  "role": "kurejas",
+  "run_id": 905,
+  "created": "2026-12-14T21:45:00",
+  "type": "struktura",
+  "title": "Eilė turi atmesti programos eilutes be kodo, o ne laukti generatoriaus pataisymo",
+  "body": "`scripts/backlog_proposals.py:97–120` bet kurią ne `covered` eilutę su `target` verčia kūrėjo užduotimi, o `scripts/kurejas_queue.py:288–292` prieš tai pergeneruoja `backlog.json` be jokios sąlygos. Todėl eilutė, kuri pati save apibūdina kaip „Ko platformoje nėra“, tampa darbu: šiandien `gap:nusiraminimo-budai` turi `section: \"Ko platformoje nėra\"`, tuščius `sritis`, `level`, `interactivity`, `svietimas` ir `outcome` lauke parašyta „programoje 1 kl. nėra“, o #905 gavo būtent ją. To pakanka, kad kas paleidimą grįžtų tas pats darbas — ir #106921, ir #106922, ir #106923 turi tą patį požymį. #106266 taiso skaitytuvą `curriculum_backlog.py`, bet vien to neužtenka: LL-326 rodo, kad vartas, kuris lygina failą su tuo pačiu skaitytuvu, klaidos nepamato iš principo, todėl atmetimo taisyklė turi gyventi producente ir būti nepriklausoma nuo skaitytuvo teisingumo. Siūloma: (1) `plan()` praleidžia eilutes, kurių `section` yra „Ko platformoje nėra“ arba `outcome` prasideda „programoje … nėra“; (2) įėjimo sąlyga — `sritis` netuščias (programos pozicija visada turi sritį, komentaro eilutė — ne); (3) `target` numeris tikrinamas prieš įrašant: jei toks failas jau yra arba numeris pasislinko nuo paskutinio generavimo, eilutė pranešama, o ne verčiama darbu. Pasekmė matuojama: po pataisymo `plan(1)` turi grąžinti 0 elementų, o ne 3 (šiandien matuota: `nusiraminimo-budai`, `oru-reiskiniai`, `zmogaus-saraso-tema`).",
+  "target": "scripts/backlog_proposals.py",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "scripts/backlog_proposals.py:97–120 — ne `covered` eilutė su `target` verčiama pasiūlymu be jokios programos kodo patikros",
+    "scripts/kurejas_queue.py:288–292 — `curriculum_backlog.py` paleidžiamas be sąlygos prieš kiekvieną eilės surinkimą",
+    "research/wiki/curriculum/backlog.json (generated 2026-12-14T21:27:44, counts {'covered': 47, 'partial': 2, 'missing': 2}) — `gap:nusiraminimo-budai` ir `gap:oru-reiskiniai`: `section: \"Ko platformoje nėra\"`, tušti `sritis`/`level`/`interactivity`/`svietimas`",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:212–214 — §2.7 lentelė, kuri pati skelbia, kad šių temų 1 kl. programoje nėra; būtent šios eilutės virsta `missing` pozicijomis",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:30003, :30127–30130 — „būdai, kaip nusiraminti“ yra 2 kl. A2.3/A2.4, o 1 kl. tokios eilutės nėra (#905 atsisakymo pagrindas)",
+    "research/wiki/guidelines/pamokos.md — LL-324 (komentarų lentelė kaip pozicijos) ir LL-326 (vartas lygina su tuo pačiu skaitytuvu); research/wiki/guidelines/klausimai.md — #905 įrašas"
+  ]
+}

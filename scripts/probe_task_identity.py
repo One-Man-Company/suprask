@@ -33,6 +33,15 @@ Zondas stato **tikrą laikiną repo** (ne mock) ir per tikrą `report()` /
       su vardikliu (`3/4`), o `verdict()` raudonas (LL-317 / #98861);
   E5  po `--accept` → `unpinned` tuščias, `4/4`, `verdict()` vėl žalias:
       uždarymas įmanomas tame pačiame kelyje, o ne ranka.
+  F1  tikras repo: saugyklos raktas (`progress.js` `const KEY`) palygintas su
+      etalonu `scripts/known_progress_key.json`;
+  F2  hermetinis repo su raktu `v2` → `progress_key_changed`, `verdict()`
+      raudonas ta pačia priežastimi, o ta pati fixtūra su `v1` — žalia;
+  F3  etalono nėra → „neišmatuota“ ir raudonas `verdict()` (be etalono
+      negalima pasakyti, ar vaiko pažanga išliks);
+  F4  dvi `const KEY` deklaracijos → „neišmatuota“, o ne pirmoji (LL-233);
+  F5  `--accept-key` be `--run-id` atsisako ir disko nekeičia; su numeriu
+      įrašo, o senas raktas lieka `history` su savo provenancija (F5a).
 
 Kodėl D1 turi „PRALEISTA“ šaką (LL-303, 2 punktas)
 --------------------------------------------------
@@ -427,7 +436,120 @@ def main() -> int:
           f"{closed['task_identity_pinned']}/{closed['task_identity_modules']} · "
           f"verdict={v_closed['ok']}")
 
-    for t in (tmp, tmp2):
+    # ---------------------------------------------------------------- F1
+    # Trečioji `localStorage` sutartis: saugyklos raktas (#902). Tikrame repo
+    # raktas turi būti palygintas su etalonu — ne „nežinomas“, ir ne
+    # „nepakitęs“ vien todėl, kad failo nerasta (LL-37).
+    rk = real["progress_key"]
+    check("F1 tikras repo: saugyklos raktas palygintas su etalonu",
+          rk["checked"] and not rk["changed"] and rk["key"] == rk["pinned"] != "",
+          f"{rk['key']} · etalonas {str(rk['pin_accepted_at'])[:10]} "
+          f"· run #{rk['pin_run']}")
+
+    # ---------------------------------------------------------------- F2
+    # Hermetinis „kitas repo“: tas pats `progress.js`, bet raktas v2.
+    # Tikrinama per `check_published.progress_key_contract()`, t. y. per tą
+    # kelią, kuriuo sprendžia publikavimas, o ne per savo formulę (LL-21).
+    fr = pathlib.Path(tempfile.mkdtemp(prefix="ti-key-"))
+    (fr / "assets" / "js").mkdir(parents=True)
+    (fr / "scripts").mkdir(parents=True)
+    shutil.copy(cti.PROGRESS_JS, fr / "assets" / "js" / "progress.js")
+    shutil.copy(cti.KEY_PIN, fr / "scripts" / "known_progress_key.json")
+    old_cp_root = cp.ROOT
+    try:
+        cp.ROOT = fr
+        same = cp.progress_key_contract()
+        text = (fr / "assets" / "js" / "progress.js").read_text(encoding="utf-8")
+        (fr / "assets" / "js" / "progress.js").write_text(
+            text.replace("suprask:progress:v1", "suprask:progress:v2"), encoding="utf-8")
+        bumped = cp.progress_key_contract()
+        v_bumped = cp.verdict(dict(base_ok, **bumped))
+    finally:
+        cp.ROOT = old_cp_root
+    check("F2 raktas v1 → v2: changed ir raudonas verdict, ta pati fixtūra žalia",
+          same["progress_key_checked"] and not same["progress_key_changed"]
+          and bumped["progress_key_changed"] and bumped["progress_key"] == "suprask:progress:v2"
+          and v_bumped["ok"] is False
+          and any("saugyklos raktas" in r for r in v_bumped["reasons"]),
+          f"{bumped['progress_key']} · verdict={v_bumped['ok']}")
+
+    # ---------------------------------------------------------------- F3
+    # Etalono nebuvimas yra NEIŠMATUOTA, o ne „raktas geras“. Ir priešingai
+    # nei užduočių tapatybėje (E3), čia `check_published` irgi raudonas:
+    # be etalono negalima pasakyti, ar vaiko pažanga išliks, o šis kelias yra
+    # vienintelis, pro kurį deploy'as praeina.
+    (fr / "assets" / "js" / "progress.js").write_text(text, encoding="utf-8")
+    (fr / "scripts" / "known_progress_key.json").unlink()
+    try:
+        cp.ROOT = fr
+        no_pin = cp.progress_key_contract()
+        v_nopin = cp.verdict(dict(base_ok, **no_pin))
+    finally:
+        cp.ROOT = old_cp_root
+    check("F3 nėra etalono → neišmatuota ir raudonas verdict (ne „nepakitęs“)",
+          no_pin["progress_key_checked"] is False and no_pin["progress_key_changed"] is False
+          and v_nopin["ok"] is False
+          and any("neįvyko" in r for r in v_nopin["reasons"]),
+          no_pin["progress_key_note"][:60])
+
+    # ---------------------------------------------------------------- F4
+    # Dvi `const KEY` deklaracijos — „neaišku, kuri galioja“, o ne pirmoji.
+    # Tai ta pati klaida, kurią `_version_of()` padarė su `?v=` (LL-233).
+    (fr / "assets" / "js" / "progress.js").write_text(
+        'const KEY = "suprask:progress:v1";\nconst KEY = "suprask:progress:v9";\n',
+        encoding="utf-8")
+    dup = cti.progress_key(js=fr / "assets" / "js" / "progress.js",
+                           pin=cti.KEY_PIN)
+    check("F4 dvi `const KEY` deklaracijos → neišmatuota, ne pirmoji",
+          dup["checked"] is False and dup["changed"] is False and "2 " in dup["note"],
+          dup["note"][:70])
+
+    # ---------------------------------------------------------------- F5
+    # Uždarymas tame pačiame kelyje: `--accept-key` be `--run-id` atsisako,
+    # o su numeriu įrašo ir **seną raktą palieka `history`** (kitaip migracija
+    # atrodytų kaip raktas, kuris visada buvo toks).
+    (fr / "assets" / "js" / "progress.js").write_text(
+        text.replace("suprask:progress:v1", "suprask:progress:v2"), encoding="utf-8")
+    shutil.copy(cti.KEY_PIN, fr / "scripts" / "known_progress_key.json")
+    js_f, pin_f = fr / "assets" / "js" / "progress.js", fr / "scripts" / "known_progress_key.json"
+    orig = pin_f.read_text(encoding="utf-8")
+    refused = cti.accept_key(None, True, js=js_f, pin=pin_f)
+    before = pin_f.read_text(encoding="utf-8")
+    accepted = cti.accept_key(77, True, js=js_f, pin=pin_f)
+    after = cti.progress_key(js=js_f, pin=pin_f)
+    hist = accepted.get("history") or []
+    check("F5 --accept-key: be run-id atsisako ir disko nekeičia; su run-id įrašo",
+          refused["ok"] is False and refused["error"].find("--run-id") >= 0
+          and before == orig
+          and accepted["ok"] is True and accepted["written"] is True
+          and after["checked"] and not after["changed"]
+          and json.loads(pin_f.read_text(encoding="utf-8"))["run"] == 77,
+          f"atsisakymas paliko failą tą patį={before == orig} · run=77 įrašytas")
+    check("F5a priėmimas saugo seną raktą su jo provenancija (`history`)",
+          len(hist) == 1 and hist[0].get("key") == "suprask:progress:v1"
+          and hist[0].get("run") == 902 and bool(hist[0].get("accepted_at")),
+          f"history={[(h.get('key'), h.get('run')) for h in hist]}")
+
+    # ---------------------------------------------------------------- F6
+    # Trečia būsena: veidrodis **be svetainės kodo** (`content/` yra,
+    # `assets/js/` nėra). Tai zondų fixtūra, o ne svetainė: nėra ko saugoti,
+    # tad `verdict()` neturi būti raudonas dėl įrankio — ta pati taisyklė
+    # kaip E3 užduočių tapatybei. Be šios šakos `probe_publish_sets.py`
+    # (50/63) krisdavo kiekvienas žingsnis, o priežastis būtų ne svetainė.
+    (fr / "assets" / "js" / "progress.js").unlink()
+    try:
+        cp.ROOT = fr
+        absent = cp.progress_key_contract()
+        v_absent = cp.verdict(dict(base_ok, **absent))
+    finally:
+        cp.ROOT = old_cp_root
+    check("F6 veidrodis be `progress.js` → netaikoma, verdict nebaudžia fixtūros",
+          absent["progress_key_applicable"] is False
+          and absent["progress_key_checked"] is False
+          and v_absent["ok"] is True,
+          f"applicable={absent['progress_key_applicable']} · verdict={v_absent['ok']}")
+
+    for t in (tmp, tmp2, fr):
         shutil.rmtree(t, ignore_errors=True)
 
     failed = [n for n, ok, _ in results if not ok]

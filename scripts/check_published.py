@@ -3613,6 +3613,46 @@ def task_identity(grade: int) -> dict:
     return out
 
 
+def progress_key_contract() -> dict:
+    """Ketvirtoji sutartis su vaiko `localStorage`: saugyklos **raktas**.
+
+    Modulio ID (`known_renames.json`), maršruto tvarka
+    (`known_path_order.json`) ir užduočių indeksai (`known_task_identity.json`)
+    jau saugomi; raktas, be kurio visi trys netenka prasmės, iki #902 nebuvo
+    matuojamas niekur. Jo pakeitimas ar versijos kėlimas (`v1` → `v2`) reiškia,
+    kad `getItem()` grąžina tuščią, tad **visi** moduliai atsidaro kaip
+    nebandyti. Jokios klaidos, jokio įspėjimo — tik tyliai išnykusi pažanga.
+
+    Ontologija nekuriama: lyginama `check_task_identity.progress_key()`
+    rezultatu, kad CI vartas ir šis kelias nematuotų skirtingų aibių (LL-38).
+    Katalogai vedami iš `ROOT`, o ne iš importo metu sustingusių konstantų —
+    zondai perjungia `ROOT` į laikiną repo.
+
+    Grąžinama `progress_key`, `progress_key_changed`, `progress_key_checked`,
+    `progress_key_applicable`, `progress_key_note`, `progress_key_pinned_at`,
+    `progress_key_pin_run`.
+    """
+    out: dict = {"progress_key": "", "progress_key_changed": False,
+                 "progress_key_checked": False, "progress_key_applicable": True,
+                 "progress_key_note": "", "progress_key_pinned_at": "",
+                 "progress_key_pin_run": None}
+    try:
+        import check_task_identity as cti  # noqa: PLC0415
+    except ImportError as exc:
+        out["progress_key_note"] = f"check_task_identity neįkeltas ({exc})"
+        return out
+    res = cti.progress_key(js=ROOT / "assets" / "js" / "progress.js",
+                           pin=ROOT / "scripts" / "known_progress_key.json")
+    out["progress_key"] = res.get("key", "")
+    out["progress_key_checked"] = bool(res.get("checked"))
+    out["progress_key_changed"] = bool(res.get("changed"))
+    out["progress_key_applicable"] = bool(res.get("applicable"))
+    out["progress_key_note"] = res.get("note", "") or ""
+    out["progress_key_pinned_at"] = res.get("pin_accepted_at", "") or ""
+    out["progress_key_pin_run"] = res.get("pin_run")
+    return out
+
+
 def _rev_range(spec: str) -> tuple[list[str], bool]:
     """(commit'ai pagal `git rev-list <spec>`, ar patikra įvyko)."""
     try:
@@ -3945,6 +3985,11 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
         "task_identity_unpinned": merge("task_identity_unpinned"),
         "task_identity_modules": sum(g.get("task_identity_modules", 0) for g in per_grade),
         "task_identity_pinned": sum(g.get("task_identity_pinned", 0) for g in per_grade),
+        # Saugyklos raktas: trečioji tos pačios sutarties dalis, bet **ne**
+        # per klasę — `localStorage` raktas yra vienas visai svetainei. Todėl
+        # matuojama kartą, o ne suliejama iš `per_grade` (kitaip tas pats
+        # faktas būtų skaičiuojamas 9 kartus ir „vardiklis“ netektų prasmės).
+        **progress_key_contract(),
         "audio": audio,
         # Vardo maišo patikra — vietinė, be tinklo (#426/#428). `audio` sako
         # „failas svetainėje yra“, o šis laukas — „tas failas yra tie baitai,
@@ -4221,6 +4266,20 @@ def verdict(data: dict) -> dict:
             f"{len(data['task_identity_unpinned'])} modulio užduočių tapatybė "
             f"neužfiksuota ({pinned}/{mods} užfiksuota, pvz. {first}{more}) — "
             f"jų klausimų sąrašo niekas su niekuo nelygino")
+    # Saugyklos raktas — ta pati `localStorage` garantija, tik trečiasis
+    # sutarties dydis. `task_identity_changed` sako „indeksas rodo kitą
+    # klausimą“; čia — „pažangos apskritai nebelieka“, nes `getItem()` ieško
+    # kitu adresu. Failų baitai abiem atvejais SUTAMPA, tad žalias „sutampa“
+    # būtų teiginys apie failus, o ne apie vaiką.
+    if data.get("progress_key_changed"):
+        reasons.append(
+            f"saugyklos raktas pasikeitė ({data.get('progress_key_pinned') or '?'} → "
+            f"{data.get('progress_key') or '?'}) — visų vaikų pažanga liktų po "
+            f"senu raktu, o moduliai atsidarytų kaip nebandyti")
+    elif data.get("progress_key_checked") is False and data.get("progress_key_applicable", True):
+        reasons.append("saugyklos rakto patikra neįvyko"
+                       + (f": {data['progress_key_note']}"
+                          if data.get("progress_key_note") else ""))
     unexplained = [v for v in data.get("vanished_ids", []) if not v.get("resolved")]
     if unexplained:
         reasons.append(f"{len(unexplained)} dingęs ID (pažanga liko be modulio)")
@@ -4737,6 +4796,19 @@ def main() -> int:
               f"{', '.join(tu[:8])}{' …' if len(tu) > 8 else ''}. "
               f"Užfiksuok: python3 scripts/check_task_identity.py "
               f"--accept --apply --run-id <nr.>")
+    if data.get("progress_key_changed"):
+        print(f"SAUGYKLOS RAKTAS PASIKEITĖ: {data.get('progress_key_pinned') or '?'} → "
+              f"{data.get('progress_key') or '?'} — vaiko pažanga liktų po senu raktu, "
+              f"o visi moduliai atsidarytų kaip nebandyti. Jei tai sąmoninga "
+              f"migracija, priimk: python3 scripts/check_task_identity.py "
+              f"--accept-key --apply --run-id <nr.>")
+    elif data.get("progress_key_checked") is False and data.get("progress_key_applicable", True):
+        print(f"SAUGYKLOS RAKTO PATIKRA NEĮVYKO — {data.get('progress_key_note') or 'nepalyginta'}. "
+              f"„Pažanga saugoma“ yra teiginys, kurio šiame bėgime niekas nepamatė.")
+    elif data.get("progress_key_applicable") is False:
+        # Veidrodis be `assets/js/` (zondų fixtūra) — nėra ko saugoti, bet
+        # sakoma žodžiais: tyla čia atrodytų kaip patikrintas raktas.
+        print(f"SAUGYKLOS RAKTAS NETAIKOMAS — {data.get('progress_key_note') or 'progress.js nėra'}")
     if unexplained:
         print(f"DINGĘ ID — vaiko pažanga liko be modulio ({len(unexplained)}):")
         for v in unexplained:
@@ -5112,6 +5184,13 @@ def main() -> int:
             tp = data.get("task_identity_pinned", 0)
             if tm:
                 task_tail = f", užduočių tapatybė {tp}/{tm} modulių užfiksuota"
+        # Saugyklos raktas sėkmės eilutėje: jis yra trečioji `localStorage`
+        # sutarties dalis, tad „pažanga saugoma“ be jo būtų nepilnas teiginys.
+        # Rašoma tik kai **palyginta** — „neišmatuota“ čia nevirsta tyla.
+        key_tail = ""
+        if data.get("progress_key_checked"):
+            key_tail = (f", saugyklos raktas {data.get('progress_key')} = etalonas "
+                        f"({str(data.get('progress_key_pinned_at') or '?')[:10]})")
         if data.get("bytes_checked", True):
             print(f"✔ Repo ir gyva svetainė sutampa (ID, seka, modulių ir pagrindinių failų baitai, "
                   f"svetainės kodas {data.get('shell_count', 0)} failų"
@@ -5122,6 +5201,7 @@ def main() -> int:
                   f"{version_tail}"
                   f"{order_tail}"
                   f"{task_tail}"
+                  f"{key_tail}"
                   f"{', rėmas ' + str((data.get('coverage') or {}).get('published_count', 0)) + ' publikuojami failai visi matuoti' if (data.get('coverage') or {}).get('published_count') else ''}"
                   f"{', gylio nuorodos ' + str(data.get('depth_checked', 0)) + ' tikrintos, visos absoliučios' if data.get('depth_checked') and not data.get('depth_relative') and not data.get('depth_skipped') else ''}"
                   f"{', versija ' + data['live_version'] if data.get('live_version') else ''}"
@@ -5133,7 +5213,7 @@ def main() -> int:
             # t. y. pranešdavo apie matavimą, kurio nebuvo (LL-37).
             print("✔ ID ir seka sutampa — DALINĖ PATIKRA: modulių baitai, pagrindinių failų baitai, "
                   "svetainės kodas ir garsas svetainėje NETIKRINTI (--no-bytes)"
-                  f"{name_tail}{refresh_tail}{stale_tail}{order_tail}{task_tail}.")
+                  f"{name_tail}{refresh_tail}{stale_tail}{order_tail}{task_tail}{key_tail}.")
 
     if problems(data):
         # Priežasčių sakinys yra tas pats, kurį skaito dashboard'as ir

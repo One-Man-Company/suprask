@@ -1,0 +1,7 @@
+{
+  "note": "Saugyklos raktas, po kuriuo `assets/js/progress.js` laiko vaiko pažangą (`localStorage`). Naršyklė šio failo neskaito — jis yra vartų etalonas. Pakeitus raktą (arba pakėlus versiją v1 → v2), visi moduliai atsidaro kaip nebandyti, nors darbas guli po senu raktu. Todėl keitimas priimamas sąmoningai: `python3 scripts/check_task_identity.py --accept-key --apply --run-id <nr.>`; senas raktas lieka `history` sąraše.",
+  "key": "suprask:progress:v1",
+  "accepted_at": "2026-12-14T19:53:16+02:00",
+  "run": 902,
+  "history": []
+}

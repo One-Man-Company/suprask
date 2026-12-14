@@ -177,6 +177,26 @@ modulio įrašas gali turėti neprivalomą lauką `renamed_from` — senų ID s�
   `.venv/bin/python scripts/check_route_alias.py` (atidaro tikrą naršyklę,
   kaip `check_view.py`; CI neturi nei playwright, nei Chrome).
 
+### 7.2. Saugyklos raktas — `suprask:progress:v1`
+
+Visas vaiko darbas guli viename `localStorage` įraše, po raktu, kurį nustato
+`assets/js/progress.js` (`const KEY = "suprask:progress:v1"`). Raktas yra
+**ne mažesnė sutartis** už modulio `id` ar užduoties indeksą: jo pakeitimas
+ar versijos kėlimas (`v1` → `v2`) reiškia, kad `getItem()` grąžina tuščią,
+tad visi moduliai atsidaro kaip nebandyti — be klaidos, be įspėjimo (gairės
+T3.5).
+
+- Raktas užfiksuotas `scripts/known_progress_key.json` kartu su `run` ir
+  `accepted_at`. Sąmoningas keitimas yra atskiras, `git diff` matomas
+  veiksmas: `python3 scripts/check_task_identity.py --accept-key --apply
+  --run-id <nr.>`; senas raktas lieka `history` sąraše su savo provenancija.
+- `progress.js` turi turėti **lygiai vieną** `const KEY = "…"` deklaraciją.
+  Jei jos nėra arba yra kelios, patikra sako „neišmatuota“, o ne „raktas
+  geras“ — pirmas radinys, praneštas kaip visuma, yra tyli žalia (LL-233).
+- Veidrodis be svetainės kodo (`content/` yra, `assets/js/` nėra) yra
+  „netaikoma“, o ne klaida: zondų fixtūros neturi ko saugoti (LL-37
+  atvirkštinė pusė — vartai, kurių neįmanoma praeiti, moko juos apeiti).
+
 ## 8. Patikra
 
 ```bash

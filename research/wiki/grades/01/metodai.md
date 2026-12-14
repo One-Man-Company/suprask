@@ -2263,10 +2263,12 @@ Atsakymų indeksai 0 / 1 / 2 / 1 — trys skirtingi indeksai, pasiskirstymas pat
     { "id": "kamienas", "label": "Kamienas", "fate": "nebuna" } ],
   "sentences": {
     "start": "Ką imsi iš ąžuolo? Pasirink vieną naudą.",
+    "startNote": "Pasirink vieną naudą. Tada spausk „Po metų“.",
     "first": "Pirma pasirink naudą.",
     "firstNote": "Laikas eina tik po veiksmo.",
+    "firstYearHint": "Pirma spausk „Po metų“.",
     "giles": "Paėmei gilių. Ąžuolas stovi toliau.",
-    "gilesNote": "Gilės buvo vainike. Kamienas liko.",
+    "gilesNote": "Gilės kabėjo ant šakų. Kamienas liko.",
     "seselis": "Sėdi šešėlyje. Šešėlio išsinešti negalima.",
     "seselisNote": "Šešėlis lieka, kol ąžuolas stovi.",
     "kamienas": "Nupjovei kamieną. Liko kelmas ir lentos.",
@@ -2277,6 +2279,9 @@ Atsakymų indeksai 0 / 1 / 2 / 1 — trys skirtingi indeksai, pasiskirstymas pat
     "guessRight": "Taip ir yra: šešėlio neliko.",
     "guessWrong": "Tu sakei, kad šešėlis liks. O jis dingo.",
     "locked": "Ąžuolo nebėra. Spausk „Iš naujo“.",
+    "already": "Šitą naudą jau palyginai. Pasirink kitą.",
+    "beforeCut": "Pirma paimk giles ir šešėlį. Tada pjauk kamieną.",
+    "cutNote": "Nupjovus kamieną medis nebeauga.",
     "yearGiles": "Po metų: vėl gilės.",
     "yearGilesNote": "Ąžuolas augo, todėl gilės vėl sunoko.",
     "yearSeselis": "Po metų: šešėlis tebėra.",
@@ -2286,25 +2291,32 @@ Atsakymų indeksai 0 / 1 / 2 / 1 — trys skirtingi indeksai, pasiskirstymas pat
     "rowGiles": "Gilės: paėmei. Po metų: vėl yra.",
     "rowSeselis": "Šešėlis: lieka vietoje. Po metų: tebėra.",
     "rowKamienas": "Kamienas: nupjautas. Po metų: medžio nebėra.",
-    "done": "Trys naudos, vienas šaltinis: stovintis ąžuolas.",
-    "doneNote": "Kiekviena nauda baigėsi savaip.",
+    "rowGilesCut": "Gilės: paėmei. Po metų: nebėra.",
+    "rowSeselisCut": "Šešėlis: buvai jame. Po metų: nebėra.",
+    "rowGilesNow": "Gilės: paėmei. Po metų: dar nežiūrėjai.",
+    "rowSeselisNow": "Šešėlis: sėdi jame. Po metų: dar nežiūrėjai.",
+    "rowKamienasNow": "Kamienas: nupjautas. Po metų: dar nežiūrėjai.",
+    "rowsEmpty": "Lentelė dar tuščia.",
+    "done": "Nupjovus kamieną dingo ir gilės, ir šešėlis.",
+    "doneNote": "Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.",
     "again": "Pradedam iš naujo.",
     "againNote": "Pažanga liko." } }
 ```
 
 | Būsena | Ką vaikas mato | `readout` | `api.note` |
 |---|---|---|---|
-| pradžia | ąžuolas vainike, trys gilės, žemė; trys naudų mygtukai; „Po metų“ neaktyvus | „Ką imsi iš ąžuolo? Pasirink vieną naudą.“ | — |
+| pradžia | ąžuolas vainike, trys gilės, žemė; trys naudų mygtukai; „Po metų“ neaktyvus | „Ką imsi iš ąžuolo? Pasirink vieną naudą.“ | „Pasirink vieną naudą. Tada spausk „Po metų“.“ |
 | paspausta „Po metų“ be pasirinkimo | ta pati scena, niekas nepasikeitė | „Pirma pasirink naudą.“ | „Laikas eina tik po veiksmo.“ |
-| paimtos gilės | gilių vainike neliko; trys gilės guli šalia medžio dešinėje | „Paėmei gilių. Ąžuolas stovi toliau.“ | „Gilės buvo vainike. Kamienas liko.“ |
-| sėdimas šešėlyje | po vainiku tamsus šešėlis, jame stovi vaiko figūrėlė | „Sėdi šešėlyje. Šešėlio išsinešti negalima.“ | „Šešėlis lieka, kol ąžuolas stovi.“ |
-| pjovimas, spėjimo nėra | kamienas pažymėtas, pjūklo ikonos nėra; du spėjimo mygtukai | „Pirma spėk: ar liks šešėlis?“ | „Spėk, tada pjauk.“ |
-| nupjauta | vietoj medžio kelmas, šalia dvi lentos; vainiko, gilių ir šešėlio nėra | „Nupjovei kamieną. Liko kelmas ir lentos.“ | „Iš kelmo gali ataugti ūgliai, bet kamieno nebebus.“ |
-| „Po metų“ po gilių | gilės vėl vainike | „Po metų: vėl gilės.“ | „Ąžuolas augo, todėl gilės vėl sunoko.“ |
-| „Po metų“ po šešėlio | vaizdas nepakito | „Po metų: šešėlis tebėra.“ | „Medis paaugo, o šešėlis liko.“ |
-| „Po metų“ po kirtimo | kelmas ir lentos, daugiau nieko | „Po metų: lentos liko, medžio nebėra.“ | „Lentos liko, o medis nebeauga.“ |
-| visos trys eilutės | trys lentelės eilutės po scena | „Trys naudos, vienas šaltinis: stovintis ąžuolas.“ | „Kiekviena nauda baigėsi savaip.“ |
-| „Iš naujo“ | pradžia, lentelė tuščia, spėjimas išvalytas | pradžios klausimas | „Pažanga liko.“ |
+| pakartotinai spaudžiama jau palyginta nauda | niekas nepasikeitė, mygtukas lieka fokusuojamas | „Šitą naudą jau palyginai. Pasirink kitą.“ | — |
+| paimtos gilės | trys gilės guli ant žemės šalia medžio kairėje; lentelėje eilutė `rowGilesNow` | „Paėmei gilių. Ąžuolas stovi toliau.“ | „Gilės kabėjo ant šakų. Kamienas liko.“ |
+| sėdimas šešėlyje | po vainiku tamsus šešėlis, jame stovi vaiko figūrėlė; lentelėje eilutė `rowSeselisNow` | „Sėdi šešėlyje. Šešėlio išsinešti negalima.“ | „Šešėlis lieka, kol ąžuolas stovi.“ |
+| „Po metų“ po gilių | gilės vėl vainike; lentelėje eilutė `rowGiles` | „Po metų: vėl gilės.“ | „Ąžuolas augo, todėl gilės vėl sunoko.“ |
+| „Po metų“ po šešėlio | vaizdas nepakito; lentelėje eilutė `rowSeselis` | „Po metų: šešėlis tebėra.“ | „Medis paaugo, o šešėlis liko.“ |
+| bandymas pjauti pirmu paspaudimu (dar nepalyginus gilių ir šešėlio) | kamieno mygtukas neaktyvus, scena nepakito; fokusas perkeliamas į pirmą nepalygintą naudą (paprastai „Gilės“) | „Pirma paimk giles ir šešėlį. Tada pjauk kamieną.“ | — |
+| pjovimas, spėjimo nėra | medis stovi su gilėmis ir vaiku šešėlyje; du spėjimo mygtukai; naudų mygtukai užrakinti | „Pirma spėk: ar liks šešėlis?“ | „Spėk, tada pjauk.“ |
+| nupjauta | vietoj medžio kelmas, šalia dvi lentos; vainiko, gilių ir šešėlio nėra; lentelėje `rowGilesCut` („Po metų: nebėra.“), `rowSeselisCut` („Po metų: nebėra.“) ir `rowKamienasNow` | „Nupjovei kamieną. Liko kelmas ir lentos.“ | `guessRight` arba `guessWrong` („Taip ir yra: šešėlio neliko.“ / „Tu sakei, kad šešėlis liks. O jis dingo.“) |
+| „Po metų“ po kirtimo (baigta) | kelmas ir lentos, daugiau nieko; lentelėje `rowGilesCut`, `rowSeselisCut` ir `rowKamienas` | „Nupjovus kamieną dingo ir gilės, ir šešėlis.“ | „Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.“ |
+| „Iš naujo“ | pradžia, lentelė tuščia (`rowsEmpty`), spėjimas išvalytas | pradžios klausimas | „Pažanga liko.“ |
 
 Aštuonios savybės, kurių negalima praleisti:
 
@@ -2317,7 +2329,7 @@ Aštuonios savybės, kurių negalima praleisti:
 - **Spalva nėra vienintelis informacijos nešėjas:** kiekviena nauda turi pavadinimą mygtuke ir žodį lentelėje, o gamtos maršrute gilės, šešėlis ir lentos skiriasi forma.
 - **Visi įvardijantys tekstai — iš `config.sentences`, o ne iš kodo** (LL-42): tada `scripts/generate_audio.py` juos mato ir balsas sutampa su tuo, ką vaikas skaito. Mygtukų užrašai („Po metų“, „Iš naujo“) yra sąsajos dalis, kaip kituose modeliuose, ir garsiai netariami; `api.note` taip pat garsiai nesakomas (mažas manifestas), todėl tas pats turinys netariamas du kartus.
 
-**Ką inžinierius turi patikrinti skaičiuotuvu, o ne akimis.** (1) Medis `art.tree(112, 214, 1.5, "vasara")`: kamieno x ruožas 100,0–122,5 px, kamieno viršus y = 142; vainiko rutuliai (88;127) r 22,5, (136;124) r 24, (112;100) r 27, (76;148) r 15, (148;145) r 15, (103;109) r 10,5 — vainikas telpa x 61–163, y 73–163. (2) Gilės `art.seed(…, 0.55)` — rx 6,05, ry 4,4; trys vietos (90;146), (136;146), (148;156) yra vainiko rutuliuose ir neliečia kamieno (x 100–122,5). (3) Šešėlio elipsė `cx 112, cy 216, rx 62, ry 11` telpa x 50–174, t. y. po vainiku, ir neliečia dešiniojo trečdalio, kuriame rodomos lentos. (4) Po kirtimo: kelmas `art.plank(100, 192, 22, 22)`, lentos `art.plank(196, 204, 110, 9)` ir `art.plank(200, 191, 96, 9)` → dešinysis lentos galas 306 px, telpa į 328. (5) Mygtukai: trys naudos 3 × 96 + 2 × 8 = 304 px iš 328; spėjimo pora 2 × 156 + 8 = 320 px; visi ≥ 48 px aukščio. (6) `config.sentences` — 29 raktai, kiekvienas sakinys ≤ 10 žodžių; garso įrašai generuojami abiem variantais (`n`, `s`), t. y. 58 mp3.
+**Ką inžinierius turi patikrinti skaičiuotuvu, o ne akimis.** (1) Medis `art.tree(112, 214, 1.5, "vasara")`: kamieno x ruožas 100,0–122,5 px, kamieno viršus y = 142; vainiko rutuliai (88;127) r 22,5, (136;124) r 24, (112;100) r 27, (76;148) r 15, (148;145) r 15, (103;109) r 10,5 — vainikas telpa x 61–163, y 73–163. (2) Gilės `art.seed(…, 0.55)` — rx 6,05, ry 4,4; trys vietos (90;146), (136;146), (148;156) yra vainiko rutuliuose ir neliečia kamieno (x 100–122,5). (3) Šešėlio elipsė `cx 112, cy 216, rx 62, ry 11` telpa x 50–174, t. y. po vainiku, ir neliečia dešiniojo trečdalio, kuriame rodomos lentos. (4) Po kirtimo: kelmas `art.plank(100, 192, 22, 22)`, lentos `art.plank(196, 204, 110, 9)` ir `art.plank(200, 191, 96, 9)` → dešinysis lentos galas 306 px, telpa į 328. (5) Mygtukai: trys naudos 3 × 96 + 2 × 8 = 304 px iš 328; spėjimo pora 2 × 156 + 8 = 320 px; visi ≥ 48 px aukščio. (6) `config.sentences` — 40 raktų, kiekvienas sakinys ≤ 8 žodžių (riba 10); garso įrašai generuojami abiem variantais (`n`, `s`), t. y. 80 mp3.
 
 **Užduotys.**
 

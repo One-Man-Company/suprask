@@ -8,7 +8,7 @@
   "outcomes": [
     "Pasakau tris dalykus, kuriuos duoda ąžuolas.",
     "Parodau, kad gilės, šešėlis ir lentos turi vieną šaltinį.",
-    "Paaiškinu, kodėl nupjovus kamieną dingsta visos naudos."
+    "Paaiškinu, kodėl nupjovus kamieną gilės ir šešėlis nebegrįš."
   ],
   "concept": {
     "title": "Nauda turi vieną šaltinį",
@@ -88,13 +88,13 @@
     {
       "q": "Nupjovei kamieną. Kurios naudos liko?",
       "options": [
-        "Šešėlis",
-        "Gilės",
+        "Lentos",
+        "Šešėlis ir gilės",
         "Nė viena"
       ],
-      "answer": 2,
-      "hint": "Šešėlis krinta nuo to, kas stovi virš tavęs.",
-      "why": "Nupjovus kamieną nelieka lapų, todėl nelieka ir šešėlio."
+      "answer": 0,
+      "hint": "Prisimink, ką scena parodė šalia kelmo.",
+      "why": "Lentos lieka, o gilės ir šešėlis nebegrįš, nes ąžuolo nebėra."
     },
     {
       "q": "Sode obelis. Nusiskinai obuolius. Kas bus su obelimi?",
@@ -129,7 +129,8 @@
       "„Medis naudingas tada, kai jį nupjovus gaunama mediena.“ Šešėlis ir gilės yra čia pat, kol medis stovi — nupjauti nereikia nė vieno kamieno.",
       "„Šešėlis, gilės ir lentos yra trys atskiri dalykai.“ Modelis rodo priešingai: nupjovus kamieną vienu metu dingo ir lapai, ir šešėlis.",
       "„Jei iš medžio ką nors paimi, jis nustoja naudingas.“ Paėmus gilių ąžuolas auga toliau, o po metų gilių vėl yra.",
-      "„Nupjautas ąžuolas miršta visam laikui.“ Iš kelmo gali ataugti ploni ūgliai, bet tokio kamieno nebebus — todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“."
+      "„Nupjautas ąžuolas miršta visam laikui.“ Iš kelmo gali ataugti ploni ūgliai, bet tokio kamieno nebebus — todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“.",
+      "„Nupjovus medį kieme nelieka nieko.“ Scenoje lieka kelmas ir dvi lentos: mediena lieka, tik ji nebepasikartos — po metų lentų nebus daugiau."
     ]
   },
   "sources": [

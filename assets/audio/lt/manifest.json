@@ -6107,6 +6107,10 @@
   "n": "n/99e32e686605aff9-96ac5ed5.mp3",
   "s": "s/99e32e686605aff9-8b70afad.mp3"
  },
+ "Lentos": {
+  "n": "n/6436b3ebdcef96b1-542365f5.mp3",
+  "s": "s/6436b3ebdcef96b1-c5438be6.mp3"
+ },
  "Lentos liko, o medis nebeauga.": {
   "n": "n/c83485da44e04a24-b4ccfd9a.mp3",
   "s": "s/c83485da44e04a24-a121df28.mp3"
@@ -7680,8 +7684,8 @@
   "s": "s/91aacd993fd6dd7e-2b75db5e.mp3"
  },
  "Nupjovei kamieną. Kurios naudos liko?": {
-  "n": "n/145dcb6a5a2f653b-1a5d80f7.mp3",
-  "s": "s/145dcb6a5a2f653b-f6fe3338.mp3"
+  "n": "n/145dcb6a5a2f653b-0befbb23.mp3",
+  "s": "s/145dcb6a5a2f653b-c7f55fcc.mp3"
  },
  "Nupjovei kamieną. Liko kelmas ir lentos.": {
   "n": "n/16bb720d0da5ecb8-1a8e4160.mp3",
@@ -7720,8 +7724,8 @@
   "s": "s/0198e7cbf10ff163-5904818d.mp3"
  },
  "Nė viena": {
-  "n": "n/e5b320c307a9786d-2070c61f.mp3",
-  "s": "s/e5b320c307a9786d-736bd56e.mp3"
+  "n": "n/e5b320c307a9786d-a508e1dc.mp3",
+  "s": "s/e5b320c307a9786d-43e70114.mp3"
  },
  "Nė viena dalis nėra žodis.": {
   "n": "n/94d2e38f44129b96-5364e2ae.mp3",
@@ -10502,6 +10506,10 @@
  "Prisimink, ką rodė lapo kraštas.": {
   "n": "n/bb20b774bccf253d-210adbb8.mp3",
   "s": "s/bb20b774bccf253d-dce38027.mp3"
+ },
+ "Prisimink, ką scena parodė šalia kelmo.": {
+  "n": "n/a40673a5c0759411-a0524447.mp3",
+  "s": "s/a40673a5c0759411-a563e58b.mp3"
  },
  "Prisimink, nuo kur dūmai pradeda sluoksnį.": {
   "n": "n/359d256265e9ea28-a75b9f0d.mp3",
@@ -13847,6 +13855,10 @@
   "n": "n/b732f5622f2cbfda-da7d8c2e.mp3",
   "s": "s/b732f5622f2cbfda-df2cbc00.mp3"
  },
+ "Teisingai! Lentos lieka, o gilės ir šešėlis nebegrįš, nes ąžuolo nebėra.": {
+  "n": "n/eddc107b48c1f3c8-f983ecdf.mp3",
+  "s": "s/eddc107b48c1f3c8-6293cf7f.mp3"
+ },
  "Teisingai! Lietus paaiškina, kodėl berniukas grįžo šlapias. Striukė ir šiluma to nepaaiškina.": {
   "n": "n/f5a5da5aab1f8e37-840ad47e.mp3",
   "s": "s/f5a5da5aab1f8e37-769c2d51.mp3"
@@ -13998,10 +14010,6 @@
  "Teisingai! Nuo kito galo numeriai atsiranda kita tvarka, o kiekis nesikeičia.": {
   "n": "n/0427294a4ded3a1b-7bd627c3.mp3",
   "s": "s/0427294a4ded3a1b-f4d64f2b.mp3"
- },
- "Teisingai! Nupjovus kamieną nelieka lapų, todėl nelieka ir šešėlio.": {
-  "n": "n/b663b211e159ebfa-955472cc.mp3",
-  "s": "s/b663b211e159ebfa-6fe17d29.mp3"
  },
  "Teisingai! Nusinešti kamuolį namo reiškia nepasidalyti. Tai gobšumas.": {
   "n": "n/d89a6fd49565b7e0-1c54bf70.mp3",
@@ -17483,9 +17491,9 @@
   "n": "n/a67a33f5064b302d-fe96a6d2.mp3",
   "s": "s/a67a33f5064b302d-b4b90dfb.mp3"
  },
- "Šešėlis krinta nuo to, kas stovi virš tavęs.": {
-  "n": "n/4946cf8f756ebba6-26e06b10.mp3",
-  "s": "s/4946cf8f756ebba6-99e8de83.mp3"
+ "Šešėlis ir gilės": {
+  "n": "n/38e7bcdba8b324be-7c97fbe7.mp3",
+  "s": "s/38e7bcdba8b324be-ed51d092.mp3"
  },
  "Šešėlis lieka, kol ąžuolas stovi.": {
   "n": "n/2c6351abd53eb28b-3ee37f80.mp3",

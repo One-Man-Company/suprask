@@ -1,0 +1,20 @@
+{
+  "role": "ideator",
+  "run_id": 890,
+  "created": "2026-12-14T07:53:00+02:00",
+  "type": "tema",
+  "title": "Ąžuolas duoda keturis dalykus — bet ne savo ruožtu",
+  "body": "1 klasės programos 26.2.3 sakinys turi dvi dalis: „Mokomasi skirti medžius, krūmus ir žoles… Aptariama augalų nauda žmonėms“ (sources:39580–39582; ta pati eilutė 1–2 kl. stulpelyje :12435–12436). Antrąją dalį platforma dengia tik iš maisto pusės: `41-augalo-dalys` trečias rezultatas — „Pasakau, kurią augalo dalį valgome“, ir jo `teacher.goal` pirmas sakinys tai įvardija kaip „antrą numanomą dalį“, kurios modulis neima. Siūlau modulį būtent tai daliai. Modelis: vienas ąžuolas aikštelėje, keturios naudos — gilės (maistas), šešėlis (vėsa), lapai (iš jų darosi žemė), kamienas (lentos). Vaikas pasirenka naudą ir mato, kas ja naudojasi: paukščiai lesa giles, šešėlyje sėdi vaikas, po lapais žemė patamsėja. Tada vaikas paspaudžia „Nupjauti kamieną“ ir mato pasekmę, kurios paveikslėlis neparodo: su kamienu dingsta visos keturios naudos iš karto — nelieka nei šešėlio, nei gilių, nei lapų, o lentos iškeliauja, bet medis nebeauga. Klaidinga nuostata: „medis naudingas tada, kai jį nupjovus paimama mediena, o kitos naudos — atskiri dalykai“. Antra modelio eiga: vaikas ima tik giles, lapus ir šešėlį, kamieno neliečia — po metų ąžuolas duoda tuos pačius dalykus vėl, nes tie trys šaltiniai atsinaujina, o kamienas ne. Grįžtamasis ryšys kalbamas apie veiksmą („kamienas nupjautas — šešėlio nebeliko“), be moralizavimo ir be „teisingo“ atsakymo; nupjovimas nebausdinamas, tik parodoma, kas dingo kartu. Tai ne `21-kas-sukure-dailka` (ten vieno daikto kelias atgal į gamtą), ne `41-augalo-dalys` (ten kurią dalį valgome) ir ne `35-gamtos-istekliai-tarsa-tausojimas` (ten kas lieka pievoje): kintamasis čia — kurią naudą imi, o pasekmė — kad viena iš jų yra visų kitų šaltinis. Amžius: 6–7 m. vaikui nereikia nei „ekosistemos“, nei „bioįvairovės“ sąvokų — tik vieno medžio ir jo davinių.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json",
+  "priority": "normal",
+  "status": "new",
+  "misconception": "„Medis naudingas tik tada, kai jį nupjovus paimama mediena, o kitos naudos (šešėlis, gilės, lapai) yra atskiri, viena nuo kitos nepriklausomi dalykai“ — modelis rodo, kad visos keturios naudos turi vieną šaltinį, todėl kamieno nupjovimas atima visas keturias iš karto.",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:39580–39582 — „1 klasė. Mokomasi skirti medžius, krūmus ir žoles, atpažinti artimiausius aplinkos medžius (klevą, ąžuolą, beržą, eglę, pušį ir 3−4 kitus iš savo aplinkos). Aptariama augalų nauda žmonėms.“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12435–12436 — ta pati formuluotė integracijos lentelės 1–2 kl. stulpelyje: „Aptarti augalų naudą žmonėms.“",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:104 — curriculum wiki cituoja tą sakinį kaip 1 klasės temą 26.2.3; :169 rodo, kad 26.2.3 padengta `22`, `41`, `09`, `33` moduliais — bet nė vienas neima „naudos“ už maisto ribų.",
+    "content/lt/grade-01/pasaulio-pazinimas/41-augalo-dalys.json:142,153 — modulio `teacher.goal` pats įvardija: „Antra numanoma dalis — augalų nauda žmonėms: kurią augalo dalį valgome“; `outcomes[2]` — „Pasakau, kurią augalo dalį valgome“. Vadinasi, „nauda“ jame redukuota į maistą.",
+    "Patikra: `content/lt/grade-01/index.json` — pasaulio pažinime 25 moduliai (08–43); numeris 44 laisvas (`test -e .../44-*.json` → nėra). `grep -rn -i „nauda“ content/lt/grade-01/pasaulio-pazinimas/*.json` → „naud“ sutinkama tik `23-ismestas-daiktas-nedingsta`, `35-gamtos-istekliai…`, `37-energijos-reikia-visiems` ir `10/18` šaltinių pastabose; apie medžio naudą — 0 modelių.",
+    "Patikra: `agents/proposals/` — pasiūlymo su tikslu `pasaulio-pazinimas/44` ar tema „augalų nauda“ nėra (`grep -rl „naudą žmonėms|augalo-nauda“` → tik `2026-11-24-ideator-augalo-dalys.json`, kuris jau įgyvendintas kaip `41`)."
+  ]
+}

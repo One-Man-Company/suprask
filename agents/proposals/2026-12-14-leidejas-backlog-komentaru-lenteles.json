@@ -1,0 +1,25 @@
+{
+  "role": "leidejas",
+  "run_id": 901,
+  "created": "2026-12-14T16:45:00+02:00",
+  "type": "struktura",
+  "title": "Backlog generatorius komentarų lentelę skaito kaip programos pozicijas: 4 išgalvoti tikslai content/ kataloge",
+  "body": "`scripts/curriculum_backlog.py` skaito `pasaulio-pazinimas-1-klase.md` kaip programos pozicijų šaltinį, bet ima NE TIK §2.2 lentelę, o visas failo lenteles, kurių pirma celė yra kodas `26.x.y`. Todėl #899 (2026-12-14) pridėjus §2.6 ir §2.7, generavimas duoda ne 47, o 51 eilutę: `_code_rows()` (:150–173) §2.6 komentaro eilutes (:197, :198) perskaito kaip pozicijas ir jomis PERVADINA teisingas — 26.4.1 „Judėjimas“ → „„daiktai juda tiesiai, lanku“ (:14982–14985)“, 26.1.2 „dienos režimas, mityba“ → „sveikos mitybos lėkštė (:1530–1532)“. Antra, `_gaps()` (:202–207) įjungia „spragų“ režimą ties `### … nėra` ir išjungia TIK ties `## `, o ne ties nauju `###`; todėl §2.7 „Žmogaus sąrašo temos, kurių 1 kl. programoje nėra“ (kuri pati pradeda žodžiais „nė viena jų nėra 1 kl. programos tema“) patenka į tą patį režimą: lentelės antraštė (:210) virsta pozicija „Žmogaus sąrašo tema“, o trys eilutės (:212–214) — trimis `missing` pozicijomis su tikslais `content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json`, `47-asmens-higiena.json`, `48-nusiraminimo-budai.json`. Tai tos pačios trys temos, kurias `klausimai.md:63`, `:64`, `:69` jau atmetė kaip 1 klasei nepriklausančias, o §2.7 buvo parašytas būtent tam, kad kitas paleidimas jų nebeieškotų. Pasekmė ne teorinė: `scripts/kurejas_queue.py:288` paleidžia generatorių BE jokios sąlygos, o `scripts/backlog_proposals.py:98–124` kiekvieną `missing` eilutę su `target` verčia pasiūlymu „Modulio šiai programos pozicijai NĖRA“ — tad kitas kūrėjo paleidimas gautų 4 išgalvotus darbus ir statytų 1 klasei modulius temomis, kurių programoje nėra. Siūlau: (1) `_code_rows()` imti tik §2.2 skyriaus lentelę (nuo `### 2.2` iki kito `###`), (2) `_gaps()` režimą išjungti ir ties bet kuriuo `#{2,3} ` skyriumi, (3) lentelės antraštės eilutes (`| Tema | … |`) praleisti pagal tą pačią taisyklę kaip `_map_rows()`:132, (4) po pataisymo pergeneruoti `backlog.json` ir palyginti: turi likti 47 pozicijos, 0 `missing`, o §2.6/§2.7 neturi nieko pervadinti. Iki pataisymo `backlog.json` pergeneruoti NEGALIMA — dabar jis sąmoningai pasenęs (47), ir tai vienintelė priežastis, kodėl išgalvoti tikslai dar ne eilėje.",
+  "target": "scripts/curriculum_backlog.py",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "python3 scripts/curriculum_backlog.py --json → 51 eilutė: counts {'covered': 46, 'partial': 2, 'missing': 3}; commit'intas research/wiki/curriculum/backlog.json → 47 eilutė: {'covered': 46, 'partial': 1, 'missing': 0}",
+    "scripts/curriculum_backlog.py:150–173 — _code_rows() eina per VISAS failo eilutes, ne per §2.2: `if not line.startswith('|')` / `re.match(r'^\\d+\\.\\d+\\.\\d+$', cells[0])`",
+    "scripts/curriculum_backlog.py:202–207 — `_gaps()`: `if line.startswith('###') and re.search(r'ko (platformoje )?n[ėe]ra', line)` įjungia režimą, o išjungia tik `line.startswith('## ')`",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197 — §2.6 eilutė `| 26.4.1 **„daiktai juda tiesiai, lanku“** …` → pozicija 26.4.1 pervadinta iš „Judėjimas“",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198 — §2.6 eilutė `| 26.1.2 **sveikos mitybos lėkštė** (:1530–1532) …` → pozicija 26.1.2 pervadinta iš „dienos režimas, mityba“",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:210 — lentelės antraštė `| Žmogaus sąrašo tema | Kur dokumente iš tikrųjų yra | Ką tai reiškia |` → pozicija `gap:zmogaus-saraso-tema`, target `45-zmogaus-saraso-tema.json`",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:212–214 — §2.7 trys eilutės → `missing` pozicijos `gap:oru-reiskiniai`, `gap:asmens-higiena`, `gap:nusiraminimo-budai` su target `46/47/48-*.json`",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:208 — §2.7 pradžia: „nė viena jų nėra 1 kl. programos tema, todėl jų kurti nereikia ir trūkumas nėra spraga“",
+    "scripts/kurejas_queue.py:288 — `subprocess.run([sys.executable, 'scripts/curriculum_backlog.py'])` be sąlygos, prieš `backlog_proposals.py`",
+    "scripts/backlog_proposals.py:98–124 — `missing` eilutė su `target` → pasiūlymas „Modulio šiai programos pozicijai NĖRA“ (status new)",
+    "gh run view 49307846512 — validate.yml @7bc0aa46: „Vartai: praėjo 16 iš 18“, ✘ „Zondai (be tinklo)“ (probe_backlog_merge 14/15) ir ✘ „Programos padengties eilė“ (curriculum_backlog.py --check)",
+    "research/wiki/guidelines/klausimai.md:63 (orų reiškiniai), :64 (asmens higiena), :69 (nusiraminimo būdai) — temos jau atsakytos kaip 1 kl. programai nepriklausančios"
+  ]
+}

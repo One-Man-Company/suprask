@@ -8004,6 +8004,352 @@ const pagalbosTvarka = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Ąžuolo naudos — trys naudos, vienas kamienas (1 kl. 26.2.3)         */
+/* ------------------------------------------------------------------ */
+/* Programos sakinys turi dvi dalis: skirti medžius, krūmus ir žoles bei
+   „Aptariama augalų nauda žmonėms“ (NŠA 2024, 39580–39582; ta pati
+   formuluotė 1–2 kl. integracijos lentelėje, 12435–12436). Platforma šią
+   antrą dalį iki šiol ėmė TIK iš maisto pusės (`41-augalo-dalys` trečias
+   rezultatas — „Pasakau, kurią augalo dalį valgome“), todėl čia imama kita
+   jos pusė: augalas duoda ne tik maistą.
+
+   Modelis laiko VIENĄ ąžuolą ir vieną kintamąjį — kurią naudą vaikas ima.
+   Trys naudos baigiasi ne vienodai, ir būtent tas skirtumas yra mokymosi
+   turinys:
+     gilės    — grįžta (nukrenta, o po metų vėl sunoksta);
+     šešėlis  — lieka (jis yra vieta po medžiu, jo išsinešti negalima);
+     kamienas — nebegrįžta (lentos lieka, o medis nebeauga).
+
+   Kodėl modelis, o ne paveikslėlis: paveikslas su trimis naudomis greta
+   parodytų tris daiktus DAR KARTĄ atskirai — būtent tą nuostatą, kurią
+   reikia griauti. Kad naudos turi vieną šaltinį, matosi tik pašalinus
+   šaltinį: nupjovus kamieną vienu metu dingsta ir lapai, ir šešėlis, ir
+   gilės. Pasekmė yra ne vaizdas, o TRIJŲ vaizdų netekimas vienu metu.
+
+   Antra, paveikslas negali parodyti metų: ar nauda sugrįžta, sprendžia
+   laikas. Todėl „Po metų“ yra to paties bandymo žingsnis, o ne antras
+   kintamasis: medis, vieta, gilių ir lentų skaičius nesikeičia nė karto.
+
+   Likimai imami iš `config.benefits[].fate`, o ne įrašyti kode: jei
+   turinyje nauda pakeistų likimą, keistųsi ir piešinys (LL-33, LL-21; ta
+   pati taisyklė kaip `agRipeStep` ar `pairTogether`). Todėl gilės į medį
+   grįžta ne todėl, kad taip parašyta šiame faile, o todėl, kad turinys
+   sako „grizta“.
+
+   Sąmoningai nesakoma „ekosistema“, „ištekliai“, „atsinaujinantys“ — tai
+   vyresnių klasių sąvokos (LL-23). Vaikui užtenka vieno medžio ir trijų
+   jo davinių.
+
+   Ribos, pasakomos žodžiu, o ne nutylimos: gilės sunoksta ne kasmet;
+   modelis nevaizduoja, kas jas lesa; iš kelmo gali ataugti ploni ūgliai,
+   todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“. */
+const MN_ORDER = ["giles", "seselis", "kamienas"];
+/* Rakto galūnė: `giles` → `Giles`, kad `config.sentences` raktai būtų
+   skaitomi kaip sakiniai (`rowGiles`, `yearGiles`), o ne kaip kodas. */
+const MN_KEY = { giles: "Giles", seselis: "Seselis", kamienas: "Kamienas" };
+const MN_FATES = ["grizta", "lieka", "nebuna"];
+
+const medzioNaudos = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const benefits = Array.isArray(config.benefits) ? config.benefits : [];
+    const valid = benefits.length === 3 && MN_ORDER.every((id) => {
+      const b = benefits.find((x) => x && x.id === id);
+      return b && b.label && MN_FATES.includes(b.fate);
+    });
+
+    /* Neteisinga konfigūracija nelūžta tyliai: be trijų naudų ir jų likimų
+       modelis nebeturi ką rodyti, o lentelė liktų tuščia be priežasties. */
+    if (!valid) {
+      console.error("medzio-naudos: reikia trijų naudų su id, label ir fate (grizta|lieka|nebuna).");
+      stage.innerHTML = '<p class="sim-note" style="text-align:center">Naudos nesuderintos su modeliu.</p>';
+      controls.innerHTML = "";
+      return null;
+    }
+
+    const FATE = {};
+    benefits.forEach((b) => { FATE[b.id] = b.fate; });
+    const labelOf = (id) => (benefits.find((b) => b.id === id) || {}).label || id;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* Visi įvardijantys sakiniai — iš `sim.config.sentences`. Kode nėra nė
+       vieno įrašyto sakinio, todėl garso įrašas ir ekranas negali išsiskirti
+       (LL-61). Trūkstamas raktas — matoma klaida konsolėje, o ne tyli
+       tuščia vieta ekrane (LL-37). */
+    const say = (key) => {
+      const t = S[key];
+      if (typeof t !== "string" || !t.trim()) {
+        console.error(`medzio-naudos: trūksta sim.config.sentences.${key}`);
+        return "";
+      }
+      return t;
+    };
+
+    let taken = { giles: false, seselis: false, kamienas: false };
+    let year = { giles: false, seselis: false, kamienas: false };
+    let awaitingGuess = false;
+    let reported = false;
+
+    stage.innerHTML = `
+      <div style="width:100%;min-width:0;max-width:30rem;margin:0 auto">
+        <svg id="mn-scene" viewBox="0 0 360 300" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label="Ąžuolo naudų modelis"></svg>
+        <p style="margin:.5rem 0 .25rem;font-size:.95rem;font-weight:800;text-align:center">Kas liko po metų</p>
+        <div id="mn-table" style="display:grid;gap:.3rem;min-height:1.5rem"></div>
+        <p class="sim-note" style="margin:.45rem 0 0">Modelis supaprastintas: lentos atsiranda iškart.</p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:32rem;min-width:0;margin:0 auto">
+        <div id="mn-benefits" role="group" aria-label="Kurią naudą imsi"
+             style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4rem),1fr));gap:.4rem;min-width:0">
+          ${MN_ORDER.map((id) => `<button class="btn secondary" type="button" data-benefit="${id}"
+              aria-pressed="false" style="min-height:48px;padding:.4rem .3rem;font-size:.95rem;line-height:1.15">${esc(labelOf(id))}</button>`).join("")}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;min-width:0">
+          <button class="btn" type="button" id="mn-year"
+                  style="flex:1 1 8rem;min-height:48px;padding:.45rem .7rem;font-size:.95rem">Po metų</button>
+          <button class="btn ghost" type="button" id="mn-reset"
+                  style="flex:0 1 auto;min-width:48px;min-height:48px;font-size:.95rem">Iš naujo</button>
+        </div>
+        <div id="mn-guess" style="display:none;min-width:0">
+          <p id="mn-guess-q" style="margin:0 0 .3rem;font-size:.95rem;font-weight:800;text-align:center"></p>
+          <div role="group" aria-label="Tavo spėjimas"
+               style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.4rem;min-width:0">
+            <button class="btn secondary" type="button" data-guess="keep"
+                    style="min-height:48px;padding:.4rem .3rem;font-size:.95rem;line-height:1.15">${esc(say("guessKeep"))}</button>
+            <button class="btn secondary" type="button" data-guess="gone"
+                    style="min-height:48px;padding:.4rem .3rem;font-size:.95rem;line-height:1.15">${esc(say("guessGone"))}</button>
+          </div>
+        </div>
+      </div>`;
+
+    const svg = stage.querySelector("#mn-scene");
+    const tableEl = stage.querySelector("#mn-table");
+    const guessBox = controls.querySelector("#mn-guess");
+    const guessQ = controls.querySelector("#mn-guess-q");
+    const yearBtn = controls.querySelector("#mn-year");
+    const resetBtn = controls.querySelector("#mn-reset");
+    const benefitBtn = (id) => controls.querySelector(`button[data-benefit="${id}"]`);
+    const guessBtn = (v) => controls.querySelector(`button[data-guess="${v}"]`);
+
+    /* Kas dar nebaigta: viena nauda imta, bet „Po metų“ dar nepaspausa.
+       Tai NE istorija, o dabartinė būsena — todėl „Iš naujo“ ją išvalo
+       (LL-17). */
+    const pending = () => MN_ORDER.find((id) => taken[id] && !year[id]) || null;
+
+    /* Kodėl mygtukas neveikia — grąžinamas SAKINIO raktas, ne `disabled`.
+       `disabled` numestų fokusą į `body` (LL-32), o tyli neveikianti
+       kontrolė yra defektas (LL-04). Todėl `aria-disabled` + pasakoma
+       priežastis, o mygtukas lieka fokusuojamas. */
+    function blockedBenefit(id) {
+      if (awaitingGuess) return "guessNote";
+      if (year[id]) return "already";
+      if (taken[id]) return "firstYearHint";
+      if (taken.kamienas) return ["locked", "cutNote"];
+      if (pending()) return "firstYearHint";
+      return "";
+    }
+
+    function paintScene() {
+      /* Trys išvedimai iš VIENO šaltinio. `canopy` — ar medis stovi, `shade`
+         — ar yra vieta po juo, `pile` — ar gilės guli ant žemės. Visi trys
+         skaičiuojami iš `taken`/`year` ir iš turinio likimų, o ne saugomi
+         atskirai: kitaip po „Iš naujo“ vienas jų liktų sena būsena (LL-16). */
+      const canopy = !(taken.kamienas && FATE.kamienas === "nebuna");
+      const shade = canopy && FATE.seselis !== "nebuna";
+      const pile = taken.giles && !(year.giles && FATE.giles === "grizta");
+      const acornsOnTree = canopy && !pile;
+      const kid = taken.seselis && shade;
+      const planks = taken.kamienas;
+
+      const stump = `${art.plank(100, 214, 24, 22)}
+        <ellipse cx="112" cy="193" rx="10.5" ry="3.2" fill="#e8cfa4" stroke="#8a5c33" stroke-width="1.6"/>`;
+
+      svg.innerHTML = `
+        ${art.defs("mn")}
+        <rect x="0" y="0" width="360" height="300" rx="18" fill="url(#mn-sky)"/>
+        ${art.sun(314, 44, 13, "mn")}
+        ${art.cloud(56, 46, 0.9)}
+        ${art.cloud(150, 28, 0.6, 0.8)}
+        ${art.hills(360, 198)}
+        ${art.soil(0, 214, 360, 86, "mn")}
+        ${shade ? `<ellipse cx="112" cy="218" rx="62" ry="11" fill="#3f5a26" opacity=".26"/>` : ""}
+        ${canopy ? art.tree(112, 214, 1.5, "vasara") : stump}
+        ${acornsOnTree ? art.seed(90, 146, 0.55) + art.seed(136, 146, 0.55) + art.seed(148, 156, 0.55) : ""}
+        ${kid ? art.kid(148, 214, 0.78) : ""}
+        ${pile ? art.seed(34, 254, 0.7) + art.seed(52, 262, 0.7) + art.seed(70, 254, 0.7) : ""}
+        ${planks ? art.plank(186, 296, 128, 9) + art.plank(196, 284, 112, 9) : ""}
+        ${art.grass(20, 220, 1)}${art.grass(300, 218, 0.9)}${art.grass(340, 224, 0.8)}`;
+
+      /* Tekstinis to paties piešinio atitikmuo: scena turi būti suprantama
+         ir be vaizdo, ir be garso. */
+      const bits = [canopy ? "Ąžuolas stovi" : "Ąžuolas nupjautas, liko kelmas"];
+      if (acornsOnTree) bits.push("ant šakų trys gilės");
+      if (pile) bits.push("ant žemės trys gilės");
+      if (kid) bits.push("šešėlyje stovi vaikas");
+      if (planks) bits.push("šalia dvi lentos");
+      svg.setAttribute("aria-label", `Ąžuolo naudų modelis: ${bits.join(", ")}.`);
+    }
+
+    function paintTable() {
+      const rows = MN_ORDER.filter((id) => taken[id]);
+      if (!rows.length) {
+        tableEl.innerHTML = `<p style="margin:0;font-size:.95rem;color:var(--ink-soft);text-align:center">${esc(say("rowsEmpty"))}</p>`;
+        return;
+      }
+      /* Eilutės tekstas keičiasi TIK paspaudus „Po metų“ — todėl kiekvienas
+         paspaudimas ką nors pakeičia, o tarpinis paspaudimas neperrašo
+         to paties sakinio (LL-14). */
+      tableEl.innerHTML = rows.map((id) => {
+        const key = `row${MN_KEY[id]}${year[id] ? "" : "Now"}`;
+        return `<p style="margin:0;padding:.35rem .55rem;font-size:1rem;line-height:1.3;font-weight:600;`
+          + `border-left:5px solid var(--ink);background:var(--paper-2);`
+          + `border-radius:0 var(--r-s) var(--r-s) 0">${esc(say(key))}</p>`;
+      }).join("");
+    }
+
+    function paintControls() {
+      MN_ORDER.forEach((id) => {
+        const b = benefitBtn(id);
+        const block = blockedBenefit(id);
+        const off = block !== "";
+        b.setAttribute("aria-pressed", String(taken[id]));
+        b.setAttribute("aria-disabled", String(off));
+        /* Užimtumas rodomas ir forma, ne vien `aria`: punktyras rėmelis
+           išlieka matomas ir tada, kai spalvos nematyti. Tekstas
+           neblankinamas — 55 % baltumo tekstas nepraeitų kontrasto ribos. */
+        b.style.borderStyle = off ? "dashed" : "solid";
+      });
+      const yearOff = awaitingGuess ? "guessNote" : (pending() ? "" : "first");
+      yearBtn.setAttribute("aria-disabled", String(yearOff !== ""));
+      yearBtn.style.borderStyle = yearOff ? "dashed" : "none";
+      guessBox.style.display = awaitingGuess ? "block" : "none";
+      guessQ.textContent = awaitingGuess ? say("guess") : "";
+    }
+
+    function render() {
+      paintScene();
+      paintTable();
+      paintControls();
+    }
+
+    function takeBenefit(id) {
+      const block = blockedBenefit(id);
+      if (block) {
+        const key = Array.isArray(block) ? block[0] : block;
+        const noteKey = Array.isArray(block) ? block[1] : "";
+        api.readout(say(key));
+        if (noteKey) api.note(say(noteKey));
+        api.speak(say(key), { rate: 0.9 });
+        return;
+      }
+      /* Kirtimas yra vienintelis veiksmas, kuris neatšaukiamas, todėl prieš
+         jį klausiama spėjimo: be jo vaikas tikrintų spaudydamas bandymų
+         būdu ir jo paaiškinimas būtų atsitiktinis. */
+      if (id === "kamienas") {
+        awaitingGuess = true;
+        render();
+        api.readout(say("guess"));
+        api.note(say("guessNote"));
+        api.speak(say("guess"), { rate: 0.9 });
+        guessBtn("keep").focus();
+        return;
+      }
+      taken[id] = true;
+      render();
+      api.readout(say(id));
+      api.note(say(`${id}Note`));
+      api.speak(say(id), { rate: 0.9 });
+      /* Kitas žingsnis yra laikas, o ne dar viena nauda: todėl fokusas
+         perkeliamas ten, kur vaikui reikia eiti (LL-04). */
+      yearBtn.focus();
+    }
+
+    controls.querySelector("#mn-benefits").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-benefit]");
+      if (b) takeBenefit(b.dataset.benefit);
+    });
+
+    guessBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-guess]");
+      if (!b || !awaitingGuess) return;
+      /* Kirtimas įvyksta IŠ KART po spėjimo — antro spaudimo nereikia.
+         Spėjimas palyginamas vieną kartą ir niekada nevadinamas klaida
+         (LL-15, T5.1). */
+      const lost = !taken.giles || !taken.seselis;
+      awaitingGuess = false;
+      taken.kamienas = true;
+      render();
+      api.readout(say("kamienas"));
+      const verdict = say(b.dataset.guess === "gone" ? "guessRight" : "guessWrong");
+      api.note(lost ? `${verdict} ${say("cutNote")}` : verdict);
+      api.speak(say("kamienas"), { rate: 0.9 });
+      yearBtn.focus();
+    });
+
+    yearBtn.addEventListener("click", () => {
+      if (awaitingGuess) {
+        api.readout(say("guessNote"));
+        guessBtn("keep").focus();
+        return;
+      }
+      const id = pending();
+      if (!id) {
+        /* „Po metų“ be veiksmo nekeičia nieko, bet ir ne tyli: vaikas turi
+           girdėti, kodėl laikas dar neėjo (LL-04). */
+        api.readout(say("first"));
+        api.note(say("firstNote"));
+        api.speak(say("first"), { rate: 0.9 });
+        controls.querySelector("#mn-benefits button").focus();
+        return;
+      }
+      year[id] = true;
+      render();
+      /* Sėkmės sąlyga — DABARTINĖ lentelė (trys užpildytos eilutės), o ne
+         tai, ką vaikas kada nors spaudė (LL-17, LL-29). */
+      if (MN_ORDER.every((x) => year[x])) {
+        if (!reported) { reported = true; api.progress({ correct: true }); }
+        api.readout(say("done"));
+        api.note(say("doneNote"));
+        api.speak(say("done"), { rate: 0.9 });
+        resetBtn.focus();
+        return;
+      }
+      api.readout(say(`year${MN_KEY[id]}`));
+      api.note(say(`year${MN_KEY[id]}Note`));
+      api.speak(say(`year${MN_KEY[id]}`), { rate: 0.9 });
+      const nextB = MN_ORDER.map(benefitBtn)
+        .find((b) => b.getAttribute("aria-disabled") === "false");
+      if (nextB) nextB.focus();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      taken = { giles: false, seselis: false, kamienas: false };
+      year = { giles: false, seselis: false, kamienas: false };
+      awaitingGuess = false;
+      reported = false;
+      render();
+      api.readout(say("start"));
+      api.note(say("againNote"));
+      api.speak(say("again"), { rate: 0.9 });
+      const firstB = controls.querySelector("#mn-benefits button");
+      if (firstB) firstB.focus();
+    });
+
+    /* Be laikmačių ir be animacijos: laikas keičiamas mygtuku, todėl
+       valymo funkcijos nereikia (standartas §4.7). */
+    render();
+    api.readout(say("start"));
+    api.note(say("startNote"));
+    api.speak(say("start"), { rate: 0.9 });
+    return null;
+  },
+};
+
 export const SIMS = {
   "gyvybes-zenklai": gyvybesZenklai,
   "energijos-saltiniai": energijosSaltiniai,
@@ -8030,4 +8376,5 @@ export const SIMS = {
   "augalo-dalys": augaloDalys,
   "transporto-priemone-marsrutui": transportoPriemoneMarsrutui,
   "pagalbos-tvarka": pagalbosTvarka,
+  "medzio-naudos": medzioNaudos,
 };

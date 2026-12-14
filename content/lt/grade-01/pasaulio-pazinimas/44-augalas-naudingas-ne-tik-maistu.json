@@ -1,0 +1,145 @@
+{
+  "id": "44-augalas-naudingas-ne-tik-maistu",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Trys ąžuolo naudos, vienas kamienas",
+  "subtitle": "Nupjovus kamieną dingsta ir gilės, ir šešėlis",
+  "minutes": 9,
+  "outcomes": [
+    "Pasakau tris dalykus, kuriuos duoda ąžuolas.",
+    "Parodau, kad gilės, šešėlis ir lentos turi vieną šaltinį.",
+    "Paaiškinu, kodėl nupjovus kamieną dingsta visos naudos."
+  ],
+  "concept": {
+    "title": "Nauda turi vieną šaltinį",
+    "big_idea": "Visos trys naudos turi vieną šaltinį — stovintį ąžuolą. Gilės sugrįžta, šešėlis lieka. Kamienas duoda lentas tik vieną kartą.",
+    "steps": [
+      "Pasirink vieną naudą: giles, šešėlį ar kamieną. Pažiūrėk, kas atsitiko medžiui.",
+      "Spausk „Po metų“ ir pažiūrėk, ar ta nauda sugrįžo.",
+      "Paskui nupjauk kamieną ir palygink. Kas dingo kartu su juo?",
+      "Trys naudos baigiasi savaip: gilės grįžta, šešėlis lieka, kamienas nebegrįžta."
+    ],
+    "example": "Senelis nupjovė ąžuolą lentoms. Šešėlio kieme nebeliko."
+  },
+  "sim": {
+    "component": "medzio-naudos",
+    "config": {
+      "benefits": [
+        { "id": "giles", "label": "Gilės", "fate": "grizta" },
+        { "id": "seselis", "label": "Šešėlis", "fate": "lieka" },
+        { "id": "kamienas", "label": "Kamienas", "fate": "nebuna" }
+      ],
+      "sentences": {
+        "start": "Ką imsi iš ąžuolo? Pasirink vieną naudą.",
+        "startNote": "Pasirink vieną naudą. Tada spausk „Po metų“.",
+        "first": "Pirma pasirink naudą.",
+        "firstNote": "Laikas eina tik po veiksmo.",
+        "firstYearHint": "Pirma spausk „Po metų“.",
+        "giles": "Paėmei gilių. Ąžuolas stovi toliau.",
+        "gilesNote": "Gilės kabėjo ant šakų. Kamienas liko.",
+        "seselis": "Sėdi šešėlyje. Šešėlio išsinešti negalima.",
+        "seselisNote": "Šešėlis lieka, kol ąžuolas stovi.",
+        "kamienas": "Nupjovei kamieną. Liko kelmas ir lentos.",
+        "kamienasNote": "Iš kelmo gali ataugti ūgliai, bet kamieno nebebus.",
+        "guess": "Pirma spėk: ar liks šešėlis?",
+        "guessNote": "Spėk, tada pjauk.",
+        "guessKeep": "Liks šešėlis",
+        "guessGone": "Dings ir šešėlis",
+        "guessRight": "Taip ir yra: šešėlio neliko.",
+        "guessWrong": "Tu sakei, kad šešėlis liks. O jis dingo.",
+        "locked": "Ąžuolo nebėra. Spausk „Iš naujo“.",
+        "already": "Šitą naudą jau palyginai. Pasirink kitą.",
+        "cutNote": "Nupjovus kamieną medis nebeauga.",
+        "yearGiles": "Po metų: vėl gilės.",
+        "yearGilesNote": "Ąžuolas augo, todėl gilės vėl sunoko.",
+        "yearSeselis": "Po metų: šešėlis tebėra.",
+        "yearSeselisNote": "Medis paaugo, o šešėlis liko.",
+        "yearKamienas": "Po metų: lentos liko, medžio nebėra.",
+        "yearKamienasNote": "Lentos liko, o medis nebeauga.",
+        "rowGiles": "Gilės: paėmei. Po metų: vėl yra.",
+        "rowSeselis": "Šešėlis: lieka vietoje. Po metų: tebėra.",
+        "rowKamienas": "Kamienas: nupjautas. Po metų: medžio nebėra.",
+        "rowGilesNow": "Gilės: paėmei. Po metų: dar nežiūrėjai.",
+        "rowSeselisNow": "Šešėlis: sėdi jame. Po metų: dar nežiūrėjai.",
+        "rowKamienasNow": "Kamienas: nupjautas. Po metų: dar nežiūrėjai.",
+        "rowsEmpty": "Lentelė dar tuščia.",
+        "done": "Trys naudos, vienas šaltinis: stovintis ąžuolas.",
+        "doneNote": "Kiekviena nauda baigėsi savaip.",
+        "again": "Pradedam iš naujo.",
+        "againNote": "Pažanga liko."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Paėmei giles. Kas bus su ąžuolu?",
+      "options": [
+        "Ąžuolas nustos augti",
+        "Ąžuolas augs toliau",
+        "Ąžuolas virs lenta"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk, ar kamienas liko stovėti.",
+      "why": "Gilės nukrenta, o medis auga toliau."
+    },
+    {
+      "q": "Nupjovei kamieną. Kurios naudos liko?",
+      "options": [
+        "Šešėlis",
+        "Gilės",
+        "Nė viena"
+      ],
+      "answer": 2,
+      "hint": "Šešėlis krinta nuo to, kas stovi virš tavęs.",
+      "why": "Nupjovus kamieną nelieka lapų, todėl nelieka ir šešėlio."
+    },
+    {
+      "q": "Sode obelis. Nusiskinai obuolius. Kas bus su obelimi?",
+      "options": [
+        "Obelis augs toliau ir obuolių bus vėl",
+        "Obelis nebeaugs, nes obuoliai paimti",
+        "Obelis virs lenta"
+      ],
+      "answer": 0,
+      "hint": "Ar obuolys yra tas pats, kas kamienas?",
+      "why": "Obuoliai nukrenta, o obelis auga toliau."
+    },
+    {
+      "q": "Parke vietoj ąžuolo pastatė suoliuką. Kas parke pasikeitė?",
+      "options": [
+        "Niekas, nes suoliukas medinis",
+        "Neliko šešėlio ir gilių",
+        "Šešėlio atsirado daugiau"
+      ],
+      "answer": 1,
+      "hint": "Iš kur atsirasdavo gilės?",
+      "why": "Suoliukas neauga, todėl gilių ir šešėlio nebebus.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kodėl šešėlio negalima išsinešti, o gilių galima?",
+  "teacher": {
+    "goal": "Gamtos mokslai, 26.2.3 sakinio antra dalis — „Aptariama augalų nauda žmonėms“ (1 klasei skirta 4 val.). Platforma šią dalį iki šiol ėmė tik iš maisto pusės (41-augalo-dalys — „Pasakau, kurią augalo dalį valgome“), todėl čia imama kita jos pusė: augalas duoda ne tik maistą. Modelyje vienas ąžuolas ir vienas kintamasis — kurią naudą vaikas ima (gilės / šešėlis / kamienas). Trys naudos turi tris skirtingus likimus, todėl po scena yra trys skirtingos eilutės, o ne ta pati tris kartus. Sąmoningai nevartojamos sąvokos „ekosistema“, „ištekliai“, „atsinaujinantys“ — jos priklauso vyresnėms klasėms (LL-23).",
+    "prompt": "Ką ąžuolas duoda, kol jis stovi?",
+    "offline": "Išeikite prie tikro kiemo medžio. Vaikas išvardija, ką tas medis duoda: giles, šešėlį, lazdas, lentas. Suaugęs užrašo jo žodžius, o ne savo. Tada paklauskite: jei rytoj medį nupjautume, ko nebebūtų? Veiklai ekrano nereikia.",
+    "misconceptions": [
+      "„Medis naudingas tada, kai jį nupjovus gaunama mediena.“ Šešėlis ir gilės yra čia pat, kol medis stovi — nupjauti nereikia nė vieno kamieno.",
+      "„Šešėlis, gilės ir lentos yra trys atskiri dalykai.“ Modelis rodo priešingai: nupjovus kamieną vienu metu dingo ir lapai, ir šešėlis.",
+      "„Jei iš medžio ką nors paimi, jis nustoja naudingas.“ Paėmus gilių ąžuolas auga toliau, o po metų gilių vėl yra.",
+      "„Nupjautas ąžuolas miršta visam laikui.“ Iš kelmo gali ataugti ploni ūgliai, bet tokio kamieno nebebus — todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Gamtos mokslai, 1 klasė: „Mokomasi skirti medžius, krūmus ir žoles, atpažinti artimiausius aplinkos medžius (klevą, ąžuolą, beržą, eglę, pušį ir 3−4 kitus iš savo aplinkos). Aptariama augalų nauda žmonėms.“ (sources/pradinio-bp-rekomendacijos-2024.txt:39580–39582).",
+    "Ten pat, 1–2 klasių integracijos lentelė: „Aptarti augalų naudą žmonėms“ (sources/pradinio-bp-rekomendacijos-2024.txt:12435–12436) — ta pati formuluotė, todėl tema priklauso 1–2, o ne vyresnei klasei.",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:104, :169 — temos „Augalai (26.2.3)“ vieta 1 klasės programoje (4 val.) ir tai, kad iki šiol ją dengė 22, 41, 09, 33 moduliai, o „naudos“ už maisto ribų nė vienas neėmė.",
+    "Rybska, E., Tunnicliffe, S. D., & Sajkowska, Z. A. (2017). Children's ideas about the internal structure of trees: cross-age studies. Journal of Biological Education, 51(4), 375–390. https://doi.org/10.1080/00219266.2016.1257500",
+    "Anderson, J. L., Ellis, J. P., & Jones, A. M. (2014). Understanding early elementary children's conceptual knowledge of plant structure and function through drawings. CBE—Life Sciences Education, 13(3), 375–386. https://doi.org/10.1187/cbe.13-12-0230"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (nauda turi vieną šaltinį) ir trys daviniai, o ne augalų naudų sąrašas (T1.1, T1.2).",
+    "2 žingsnis — vienodas vertinimas: užduotys perkelia taisyklę į obelį ir parką, o ne kartoja modelio sakinius (T2.2).",
+    "3 žingsnis — pagalba laiku: kiekvienas neteisingas variantas turi savo užuominą, o teisingas atsakymas neparodomas automatiškai (T3.1, T3.2).",
+    "8 žingsnis — veikla be ekrano prie tikro kiemo medžio, su popieriumi ir suaugusiojo užrašytais vaiko žodžiais (T8.1, T8.3)."
+  ]
+}

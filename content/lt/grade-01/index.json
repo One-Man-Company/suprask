@@ -512,6 +512,14 @@
           "sim": "augalo-dalys"
         },
         {
+          "id": "44-augalas-naudingas-ne-tik-maistu",
+          "title": "Trys ąžuolo naudos, vienas kamienas",
+          "subtitle": "Nupjovus kamieną dingsta ir gilės, ir šešėlis",
+          "file": "grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json",
+          "minutes": 9,
+          "sim": "medzio-naudos"
+        },
+        {
           "id": "23-ismestas-daiktas-nedingsta",
           "title": "Išmestas daiktas nedingsta",
           "subtitle": "Jis atsiduria krūvoje, kuri auga prieš akis",

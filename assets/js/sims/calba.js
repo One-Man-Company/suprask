@@ -2237,16 +2237,22 @@ const oroKelias = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 8. Garsinė sandara: du balsiai, tariami vienu balsu                 */
+/* 8. Garsinė sandara: du balsiai, vienas skiemuo                      */
 /* ------------------------------------------------------------------ */
 /* Modelis: vienintelis keičiamas dalykas — KUR vaikas stato pauzę, o
    rezultatas lyginamas su žodžio sandara, kuri imama iš
    `config.words[].syllables`. Skirtukas tarp raidžių yra vaiko
    sprendimas; dalių skaičius ekrane išvedamas iš tų pačių duomenų,
    kuriuos mato vaikas (LL-21), o ne įrašytas tekstu.
-   Nuostata, kurią modelis griauna: „du balsiai greta — du garsai“.
-   Todėl sąraše yra penki žodžiai, kuriuose balsių pora tariama vienu
-   balsu (sau-lė, lai-kas, duo-na, zui-kis, pie-nas), IR vienas
+   Nuostata, kurią modelis griauna: „du balsiai greta — du skiemenys“.
+   Sąmoningai NĖRA teiginio „du balsiai — vienas balsas“: bendrinėje
+   lietuvių kalboje ai, au, ei, ui yra DU garsai tame pačiame skiemenyje
+   (VLE „dvibalsiai“), o vienu balsu tariami tik ie ir uo. Todėl visi
+   tekstai sako „skiemuo“, ne „balsas“ — kitaip vaikas, girdintis a ir u
+   atskirai, išgirstų netiesą būtent tada, kai spaudžia teisingą ribą
+   (#99164, LL-318).
+   Todėl sąraše yra penki žodžiai, kuriuose balsių pora telpa viename
+   skiemenyje (sau-lė, lai-kas, duo-na, zui-kis, pie-nas), IR vienas
    prieštaraujantis žodis (pa-ė-mė), kuriame greta esantys balsiai
    priklauso skirtingiems skiemenims (LL-28: be priešpavyzdžio modelis
    teigtų netiesą „pora visada sulimpa“).

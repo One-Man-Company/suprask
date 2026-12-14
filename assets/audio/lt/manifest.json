@@ -9031,9 +9031,9 @@
   "n": "n/f3110ef8075993b4-aa87b01b.mp3",
   "s": "s/f3110ef8075993b4-8cb87b50.mp3"
  },
- "Peržiūrėjai visus žodžius. Viena pora sulimpa, kita ne.": {
-  "n": "n/6c377b5b0499b6eb-d5842a27.mp3",
-  "s": "s/6c377b5b0499b6eb-b20f0739.mp3"
+ "Peržiūrėjai visus žodžius. Balsių pora dažnai telpa viename skiemenyje. Skaičiuok plojimais.": {
+  "n": "n/d4c0fc6db658f50f-6ca01058.mp3",
+  "s": "s/d4c0fc6db658f50f-3ed1f7bf.mp3"
  },
  "Peržiūrėk bandymą: ką oras veikė, kai sakei „mmm“?": {
   "n": "n/7c6bf94406abcf44-816adc51.mp3",
@@ -10995,9 +10995,9 @@
   "n": "n/40afe225c3024c7a-90b36723.mp3",
   "s": "s/40afe225c3024c7a-57db47fe.mp3"
  },
- "Skiemenų per daug. Du balsiai greta skamba vienu balsu.": {
-  "n": "n/42e1a584c22b7ae6-910841aa.mp3",
-  "s": "s/42e1a584c22b7ae6-7f7a3dba.mp3"
+ "Skiemenų per daug. Žodis sustoja rečiau, negu pažymėjai.": {
+  "n": "n/157a5f8660d74c94-fa3ed3fd.mp3",
+  "s": "s/157a5f8660d74c94-2f0ff3b2.mp3"
  },
  "Skiemenų per mažai. Įsiklausyk, kur balsas sustoja.": {
   "n": "n/f3111ced0efc488e-20600217.mp3",
@@ -12515,6 +12515,10 @@
   "n": "n/59411a9c82ec5d9b-c4df120d.mp3",
   "s": "s/59411a9c82ec5d9b-fc28279f.mp3"
  },
+ "Teisingai! A ir u telpa viename skiemenyje, todėl skiemenys du.": {
+  "n": "n/6f73023b35119e15-25cd7ec7.mp3",
+  "s": "s/6f73023b35119e15-fc61a85b.mp3"
+ },
  "Teisingai! Abiejose pusėse tiek pat. Todėl dėžutėje yra 3 kubeliai.": {
   "n": "n/2fc9e5191f008724-671ede88.mp3",
   "s": "s/2fc9e5191f008724-94bd8f22.mp3"
@@ -12654,10 +12658,6 @@
  "Teisingai! Balsas pasako skambesį, o prasmę parodo paveikslėlis ar sakinys.": {
   "n": "n/0aeb1e5a75f1060a-cdfef4a6.mp3",
   "s": "s/0aeb1e5a75f1060a-dda3b6fa.mp3"
- },
- "Teisingai! Balsiai a ir u tariami vienu balsu, todėl skiemenys du.": {
-  "n": "n/6b2aa5fb785f8287-06fef201.mp3",
-  "s": "s/6b2aa5fb785f8287-52f0816e.mp3"
  },
  "Teisingai! Banguota siena yra aukšta, todėl linksta daug sunkiau.": {
   "n": "n/440fa60d45480896-6facad7f.mp3",
@@ -13571,9 +13571,9 @@
   "n": "n/258043a6ed81d594-fb5b4344.mp3",
   "s": "s/258043a6ed81d594-3abe54a3.mp3"
  },
- "Teisingai! Pie-nas turi du skiemenis, pora ie tariama vienu balsu.": {
-  "n": "n/8ecfedbecd3a447d-f0b4b0cb.mp3",
-  "s": "s/8ecfedbecd3a447d-a8280a1d.mp3"
+ "Teisingai! Pie-nas turi du skiemenis, pora ie telpa viename skiemenyje.": {
+  "n": "n/47beb260daea30e9-532ba59b.mp3",
+  "s": "s/47beb260daea30e9-74cc2efe.mp3"
  },
  "Teisingai! Piešinyje vienas atšvaitas prie kojos, kitas ant kuprinės.": {
   "n": "n/ca7dd44602bd5f93-f26aa371.mp3",
@@ -16847,10 +16847,6 @@
   "n": "n/da3759b4b41bce53-da3da478.mp3",
   "s": "s/da3759b4b41bce53-37ccc26a.mp3"
  },
- "Ši pora tariama vienu balsu, todėl ribos joje nėra.": {
-  "n": "n/435d286d49c9be7c-6feefd21.mp3",
-  "s": "s/435d286d49c9be7c-e503dc76.mp3"
- },
  "Ši priemonė jau rankoje.": {
   "n": "n/21a64571aacc560c-ed7a77e1.mp3",
   "s": "s/21a64571aacc560c-27dc4062.mp3"
@@ -16886,6 +16882,10 @@
  "Šiandien visi keturi sūriai dar šviesūs.": {
   "n": "n/a27fc186df0a75d0-57a176db.mp3",
   "s": "s/a27fc186df0a75d0-298e99d5.mp3"
+ },
+ "Šie balsiai telpa viename skiemenyje, ribos tarp jų nėra.": {
+  "n": "n/186ceb33fcdce1f5-9264748a.mp3",
+  "s": "s/186ceb33fcdce1f5-6e2e5ccd.mp3"
  },
  "Šie motyvai jau rodomi.": {
   "n": "n/43c17229ddee189e-c9d985fd.mp3",

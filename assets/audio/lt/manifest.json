@@ -827,6 +827,10 @@
   "n": "n/da397613c18fd806-2149a4d2.mp3",
   "s": "s/da397613c18fd806-1dd36f34.mp3"
  },
+ "Abu daiktai": {
+  "n": "n/bc51158ff710ca5b-ac9214ec.mp3",
+  "s": "s/bc51158ff710ca5b-adb88775.mp3"
+ },
  "Abu darbai": {
   "n": "n/86a998cb20f4e849-7404d873.mp3",
   "s": "s/86a998cb20f4e849-cf57bb2a.mp3"
@@ -1007,13 +1011,33 @@
   "n": "n/6238c64e4347c0e7-d64863b7.mp3",
   "s": "s/6238c64e4347c0e7-fcfde44f.mp3"
  },
+ "Akmuo liks vietoje": {
+  "n": "n/49b320868b96b7c8-897dae3d.mp3",
+  "s": "s/49b320868b96b7c8-dc5327e3.mp3"
+ },
  "Akmuo liks, o graužas suirs": {
   "n": "n/7c7070d99ff144a2-708d124a.mp3",
   "s": "s/7c7070d99ff144a2-eb4598e6.mp3"
  },
+ "Akmuo nepajudėjo. Jis per sunkus.": {
+  "n": "n/a92f43bc7eba5114-51fac4ba.mp3",
+  "s": "s/a92f43bc7eba5114-f7aac61b.mp3"
+ },
+ "Akmuo palinks kaip medis": {
+  "n": "n/572e5746f3d5eadd-064332dc.mp3",
+  "s": "s/572e5746f3d5eadd-6debe3f3.mp3"
+ },
+ "Akmuo skris kartu su lapais": {
+  "n": "n/97995f09627e615b-f812195c.mp3",
+  "s": "s/97995f09627e615b-f0f40d21.mp3"
+ },
  "Akmuo suirs, o graužas liks": {
   "n": "n/bb5fdc67dd1fc969-26d2c938.mp3",
   "s": "s/bb5fdc67dd1fc969-5393cc11.mp3"
+ },
+ "Akmuo vis tiek guli vietoje. Vėjas judina lengvus daiktus.": {
+  "n": "n/72b455ea471af7a1-a51ebf48.mp3",
+  "s": "s/72b455ea471af7a1-9e960d89.mp3"
  },
  "Alkūnės": {
   "n": "n/a7dad652691968d8-46757d61.mp3",
@@ -1095,6 +1119,10 @@
   "n": "n/ac34e282c9d2208a-fc321ecd.mp3",
   "s": "s/ac34e282c9d2208a-8f6fb71c.mp3"
  },
+ "Ant stalo guli popieriaus lapas ir akmenukas. Emilis į juos pučia. Kas pajudės?": {
+  "n": "n/e8fbc190327cb8c8-ec7047ee.mp3",
+  "s": "s/e8fbc190327cb8c8-cc8aa64f.mp3"
+ },
  "Ant stalo morka, kopūstas ir arbūzas. Kurią augalo dalį valgome arbūze?": {
   "n": "n/2a282de5270b0e74-02f7701f.mp3",
   "s": "s/2a282de5270b0e74-069d31f3.mp3"
@@ -1110,6 +1138,10 @@
  "Ant vienos dėžės parašyta 45. Kiek dėžių?": {
   "n": "n/02fdeee48db18f85-75271ae2.mp3",
   "s": "s/02fdeee48db18f85-f1afaead.mp3"
+ },
+ "Ant virvės kabo skalbiniai. Jie plevėsuoja, nors niekas jų neliečia. Kas juos judina?": {
+  "n": "n/94e9db094d30bab3-7e277ec9.mp3",
+  "s": "s/94e9db094d30bab3-5ce83a71.mp3"
  },
  "Ant vėsaus dangčio atsirado lašų. Iš kur jie atsirado?": {
   "n": "n/d8f8771278341fc2-22dcfbf7.mp3",
@@ -1222,6 +1254,10 @@
  "Apibėgti kamuolį": {
   "n": "n/ce2ba56c44c54a9e-5a36caa6.mp3",
   "s": "s/ce2ba56c44c54a9e-66590148.mp3"
+ },
+ "Apie vėją sprendi iš to, kas juda. Akmuo parodo, kad juda ne viskas.": {
+  "n": "n/16257d72f4de4aa2-875967b2.mp3",
+  "s": "s/16257d72f4de4aa2-139cc5b3.mp3"
  },
  "Apmokėta.": {
   "n": "n/24d5e93000980e92-ec3867b5.mp3",
@@ -4031,6 +4067,10 @@
   "n": "n/de6158f28323879e-d3f30971.mp3",
   "s": "s/de6158f28323879e-5cd616a3.mp3"
  },
+ "Kai vėjo nėra, niekas nejuda. Lapus ir medį judina tik vėjas.": {
+  "n": "n/6bb3cc64f8ea1b6c-107418b8.mp3",
+  "s": "s/6bb3cc64f8ea1b6c-f474c2d3.mp3"
+ },
  "Kaimo šventė": {
   "n": "n/1ce73d2630332022-b05b7a80.mp3",
   "s": "s/1ce73d2630332022-ed8a9f61.mp3"
@@ -4274,6 +4314,10 @@
  "Kas jam duoda maistą?": {
   "n": "n/321b34b9907971fe-24d33db1.mp3",
   "s": "s/321b34b9907971fe-73613a46.mp3"
+ },
+ "Kas judino lapus tada, kai jie skraidė?": {
+  "n": "n/16052f15704dbd97-16dd018f.mp3",
+  "s": "s/16052f15704dbd97-9ca6520f.mp3"
  },
  "Kas jį pajudino? Ar jis pajudėtų pats?": {
   "n": "n/0bbe3c6c0dc855ac-699d692d.mp3",
@@ -5763,6 +5807,10 @@
   "n": "n/6db51a78213b9bf8-b44db187.mp3",
   "s": "s/6db51a78213b9bf8-6aaa16c8.mp3"
  },
+ "Lapai dings visam laikui": {
+  "n": "n/c483ffa0c8c9b19c-821eadd9.mp3",
+  "s": "s/c483ffa0c8c9b19c-78e91d00.mp3"
+ },
  "Lapai gelsta ir krinta. Paukščiai ruošiasi skrydžiui.": {
   "n": "n/782dbd829e6e7ce2-9a5c8b14.mp3",
   "s": "s/782dbd829e6e7ce2-2905bff5.mp3"
@@ -5774,6 +5822,14 @@
  "Lapai krinta": {
   "n": "n/6a85a9d270a6532b-094aab62.mp3",
   "s": "s/6a85a9d270a6532b-24eec50e.mp3"
+ },
+ "Lapai liks gulėti": {
+  "n": "n/550fa3267744891d-711c9f32.mp3",
+  "s": "s/550fa3267744891d-da811b80.mp3"
+ },
+ "Lapai pakils ir skris": {
+  "n": "n/5fda9d34e5ca1830-d8d598c6.mp3",
+  "s": "s/5fda9d34e5ca1830-41e85bad.mp3"
  },
  "Lapas": {
   "n": "n/bf9c50102af9c0b3-d1dc072f.mp3",
@@ -7107,6 +7163,10 @@
   "n": "n/86c08cd43f6db8ff-dd0c3aa5.mp3",
   "s": "s/86c08cd43f6db8ff-ba4dab87.mp3"
  },
+ "Nes lapai šlapi": {
+  "n": "n/cae0ee7b52d2c21b-301cc85f.mp3",
+  "s": "s/cae0ee7b52d2c21b-3c73eb84.mp3"
+ },
  "Nes lapas buvo perlenktas, todėl dažai palietė kitą pusę": {
   "n": "n/6c0d7486a886e492-2a0bb991.mp3",
   "s": "s/6c0d7486a886e492-e26b47de.mp3"
@@ -7143,6 +7203,10 @@
   "n": "n/f3cad51b81262f10-6f9ed53d.mp3",
   "s": "s/f3cad51b81262f10-e7ca7857.mp3"
  },
+ "Nes medis pavargo nuo vėjo": {
+  "n": "n/4d7be3861df9947a-c78c55be.mp3",
+  "s": "s/4d7be3861df9947a-72ecc962.mp3"
+ },
  "Nes mokykloje buvo šalta": {
   "n": "n/961032bf5ab2dbf1-116b7a8a.mp3",
   "s": "s/961032bf5ab2dbf1-33e42d12.mp3"
@@ -7162,6 +7226,10 @@
  "Nes neparašyta, ko duoti katinui": {
   "n": "n/a3d29877cd10d120-ab45f022.mp3",
   "s": "s/a3d29877cd10d120-002c75ef.mp3"
+ },
+ "Nes nėra vėjo": {
+  "n": "n/9f01963dabb37512-b15f4a1c.mp3",
+  "s": "s/9f01963dabb37512-65ff55c5.mp3"
  },
  "Nes padeda numatyti, kas bus toliau": {
   "n": "n/894622644c93a9f2-206d09c2.mp3",
@@ -8287,6 +8355,10 @@
   "n": "n/9567e7f81b17ec44-419ba2cc.mp3",
   "s": "s/9567e7f81b17ec44-3b8c0d49.mp3"
  },
+ "Palyginai tris orus: vėjas judina ne viską.": {
+  "n": "n/f13ca13255710c80-1e192e7d.mp3",
+  "s": "s/f13ca13255710c80-51937544.mp3"
+ },
  "Palygink P ir R paveikslėlius. Ko R turi, o P neturi?": {
   "n": "n/72ee44b46f63a0fc-75290e79.mp3",
   "s": "s/72ee44b46f63a0fc-789d633f.mp3"
@@ -8335,6 +8407,10 @@
   "n": "n/a59ba10c757f3796-ddd7f0f0.mp3",
   "s": "s/a59ba10c757f3796-88e97a9b.mp3"
  },
+ "Palygink su kiemu: ką vėjas judina, o kas lieka vietoje.": {
+  "n": "n/e9a4a39d60eecf07-d0d46fc5.mp3",
+  "s": "s/e9a4a39d60eecf07-00f21c54.mp3"
+ },
  "Palygink su kitais tempais.": {
   "n": "n/ae6ad738b61c669a-a4bfb63d.mp3",
   "s": "s/ae6ad738b61c669a-d9629499.mp3"
@@ -8342,6 +8418,10 @@
  "Palygink su kitu atlikėju.": {
   "n": "n/a8022620320bfff9-d8925bf9.mp3",
   "s": "s/a8022620320bfff9-af4d0e71.mp3"
+ },
+ "Palygink su lapais kieme: jie irgi juda be niekieno rankų.": {
+  "n": "n/6dd2ee592ee4274a-9e5407cb.mp3",
+  "s": "s/6dd2ee592ee4274a-bf0a2ff2.mp3"
  },
  "Palygink su medine juostele: ji to paties storio.": {
   "n": "n/13f7378e4fc71c1f-347815f0.mp3",
@@ -8434,6 +8514,10 @@
  "Palygink, ką gauna vaikas ir ką gauna mašinėlė.": {
   "n": "n/66f3fd868fb70002-da6d7885.mp3",
   "s": "s/66f3fd868fb70002-4d71c9e2.mp3"
+ },
+ "Palygink, ką lapai daro, kai tylu ir kai pučia.": {
+  "n": "n/7477c81fb55bfbd5-45dd5e31.mp3",
+  "s": "s/7477c81fb55bfbd5-44d7ec79.mp3"
  },
  "Palygink, ką liežuvis veikia tariant kiekvieną garsą.": {
   "n": "n/999b29f3adb22d14-1889bade.mp3",
@@ -8643,6 +8727,10 @@
   "n": "n/543cf86cdeca6f69-9204c469.mp3",
   "s": "s/543cf86cdeca6f69-dd9a1ee3.mp3"
  },
+ "Pasirink orą: tylu, silpnas vėjas ar stiprus vėjas.": {
+  "n": "n/78d4c04af89141f8-da095020.mp3",
+  "s": "s/78d4c04af89141f8-718f4433.mp3"
+ },
  "Pasirink plytelę. Tada spėk, kur orui kelyje yra kliūtis.": {
   "n": "n/434bbeff547d4cbf-8b284f36.mp3",
   "s": "s/434bbeff547d4cbf-76a408cf.mp3"
@@ -8839,6 +8927,10 @@
   "n": "n/eff5fabe764240f7-d469de43.mp3",
   "s": "s/eff5fabe764240f7-10fd2b0c.mp3"
  },
+ "Pažiūrėk į akmenį, kai pučia stipriausias vėjas.": {
+  "n": "n/4d61c1b282895def-71a6f3c5.mp3",
+  "s": "s/4d61c1b282895def-5e71f588.mp3"
+ },
  "Pažiūrėk į antrą grupę. Kiek elementų joje yra?": {
   "n": "n/823783dba036883b-f67d99b2.mp3",
   "s": "s/823783dba036883b-18e98588.mp3"
@@ -8862,6 +8954,10 @@
  "Pažiūrėk į medį ir į žemę po juo.": {
   "n": "n/42b1695de0c0b730-e51ef7d1.mp3",
   "s": "s/42b1695de0c0b730-d5c0dda6.mp3"
+ },
+ "Pažiūrėk į medį, lapus ir akmenį. Tada pasirink kitą orą.": {
+  "n": "n/fd74dbd0dc76b004-677d465d.mp3",
+  "s": "s/fd74dbd0dc76b004-e30ec471.mp3"
  },
  "Pažiūrėk į mygtuką po paleidimo.": {
   "n": "n/a96f2ce25e9ba520-34a37dcc.mp3",
@@ -10691,6 +10787,10 @@
   "n": "n/e3796bc44ab0163b-bed86555.mp3",
   "s": "s/e3796bc44ab0163b-c487ea13.mp3"
  },
+ "Rudens rytas. Lapai guli ant tako. Papūtė vėjas. Ką pamatysi?": {
+  "n": "n/3cf3848282cef8b8-a60b11ea.mp3",
+  "s": "s/3cf3848282cef8b8-5704a5a1.mp3"
+ },
  "Rudenį": {
   "n": "n/adcb7ad20b821769-bdc5a15f.mp3",
   "s": "s/adcb7ad20b821769-cdd56683.mp3"
@@ -10983,6 +11083,14 @@
   "n": "n/c691b9a5b6ac20c0-b181253f.mp3",
   "s": "s/c691b9a5b6ac20c0-32fe43b3.mp3"
  },
+ "Silpnas vėjas": {
+  "n": "n/1bd24a1b2a9d7a89-8aef7a3b.mp3",
+  "s": "s/1bd24a1b2a9d7a89-43afac2a.mp3"
+ },
+ "Silpnas vėjas. Medis palinko, lapai pakilo.": {
+  "n": "n/3642d695a12a2c40-a300b274.mp3",
+  "s": "s/3642d695a12a2c40-4a6f4fac.mp3"
+ },
  "Simuliacijoje buvo 3 trikampiai ir 7 apskritimai. Kuris stulpelis aukštesnis?": {
   "n": "n/e6fd66dce373bc05-2aa00afb.mp3",
   "s": "s/e6fd66dce373bc05-643e390a.mp3"
@@ -11190,6 +11298,18 @@
  "Skaičių ant dėžės pavadink vardu. Dėžes skaičiuok akimis.": {
   "n": "n/e4ca2c01b8b83057-18c838ee.mp3",
   "s": "s/e4ca2c01b8b83057-dccfcde5.mp3"
+ },
+ "Skalbiniai juda patys": {
+  "n": "n/5103f47676605d2a-c681c264.mp3",
+  "s": "s/5103f47676605d2a-abc86ca4.mp3"
+ },
+ "Skalbinius judina virvė": {
+  "n": "n/39f05960ce54fa4c-0cd6cc86.mp3",
+  "s": "s/39f05960ce54fa4c-53f69ba3.mp3"
+ },
+ "Skalbinius judina vėjas": {
+  "n": "n/f57df4160eb3e2e6-3e41244d.mp3",
+  "s": "s/f57df4160eb3e2e6-e256a6f2.mp3"
  },
  "Skalbti atskirai": {
   "n": "n/5bdd8f1b7b151280-24f11147.mp3",
@@ -11686,6 +11806,18 @@
  "Stiklinę pasiėmei. Dabar ji ne pievoje.": {
   "n": "n/55b604eb44d59d1a-b6f5f28d.mp3",
   "s": "s/55b604eb44d59d1a-74f3513b.mp3"
+ },
+ "Stiprus vėjas": {
+  "n": "n/a521e129d3965096-db8e93e7.mp3",
+  "s": "s/a521e129d3965096-df1f8edd.mp3"
+ },
+ "Stiprus vėjas. Medis palinko labiau, lapai skraido.": {
+  "n": "n/a811e5d97bc1a246-04534bc4.mp3",
+  "s": "s/a811e5d97bc1a246-2bd053ac.mp3"
+ },
+ "Stiprus vėjas. Medis palinko, lapai skraido. Kas bus su akmeniu?": {
+  "n": "n/111b7ca53a16ad16-0fe93722.mp3",
+  "s": "s/111b7ca53a16ad16-e92e6267.mp3"
  },
  "Stora linija iš abiejų pusių uždengia daugiau vidaus.": {
   "n": "n/7441e786ab4bbad3-c6fcaf6f.mp3",
@@ -12939,6 +13071,10 @@
   "n": "n/525c0e77b26ac37e-503c1d0e.mp3",
   "s": "s/525c0e77b26ac37e-a1c32b01.mp3"
  },
+ "Teisingai! Be vėjo medis ir lapai stovi vietoje.": {
+  "n": "n/e3d5e2842bd30fba-cf8cfeb8.mp3",
+  "s": "s/e3d5e2842bd30fba-a91f405e.mp3"
+ },
  "Teisingai! Be šviesos daigas tiesiasi ir nepažaliuoja. Todėl jis ilgas ir blyškus.": {
   "n": "n/9906375d79ec3bba-132516f2.mp3",
   "s": "s/9906375d79ec3bba-6d854c1d.mp3"
@@ -13086,6 +13222,10 @@
  "Teisingai! Eglė žiemą lieka žalia, o klevas būna be lapų.": {
   "n": "n/770b43eb90339b0c-b19b49b1.mp3",
   "s": "s/770b43eb90339b0c-c21de6e5.mp3"
+ },
+ "Teisingai! Emilio pučiamas oras pakelia lengvą lapą, o akmenuko nepajudina.": {
+  "n": "n/5dc53dc3a0cd5c8c-020532bc.mp3",
+  "s": "s/5dc53dc3a0cd5c8c-61745ec7.mp3"
  },
  "Teisingai! Emilis priklauso trims bendruomenėms, nes kiekvienoje jį sieja kitas reikalas.": {
   "n": "n/54704acfd130ab92-6eafe929.mp3",
@@ -13574,6 +13714,10 @@
  "Teisingai! Ledas yra tas pats balos vanduo, tik sustingęs.": {
   "n": "n/37bb2f0bc426336b-d219cd21.mp3",
   "s": "s/37bb2f0bc426336b-65b9c7fb.mp3"
+ },
+ "Teisingai! Lengvus lapus vėjas pakelia, o sunkaus akmens nepajudina.": {
+  "n": "n/954bd8a950a045ad-99d162c9.mp3",
+  "s": "s/954bd8a950a045ad-d8210dd7.mp3"
  },
  "Teisingai! Lentelėje 29 stovi prieš 30, tame pačiame dešimtuke.": {
   "n": "n/b732f5622f2cbfda-da7d8c2e.mp3",
@@ -14087,6 +14231,10 @@
   "n": "n/d547c9b70db54de4-245d6f4b.mp3",
   "s": "s/d547c9b70db54de4-d38a4f33.mp3"
  },
+ "Teisingai! Skalbinius, kaip ir lapus, judina vėjas — jis pats nematomas.": {
+  "n": "n/5d803132c7d87ad5-183ef848.mp3",
+  "s": "s/5d803132c7d87ad5-ab31ced9.mp3"
+ },
  "Teisingai! Skambutis be atminties: garsą laiko tik pirštas.": {
   "n": "n/c08710631381bbc0-71d21ca1.mp3",
   "s": "s/c08710631381bbc0-e7d01cae.mp3"
@@ -14443,6 +14591,10 @@
   "n": "n/359a5b0d4cce527e-5c436b0c.mp3",
   "s": "s/359a5b0d4cce527e-6232208c.mp3"
  },
+ "Teisingai! Vėjas judina lengvus daiktus, o akmuo sunkus, todėl lieka vietoje.": {
+  "n": "n/23d40a593afb4ab8-66ae48e8.mp3",
+  "s": "s/23d40a593afb4ab8-2945d7e9.mp3"
+ },
  "Teisingai! Vėsesnėje vietoje maistas keičiasi lėčiau, net jei tai ne šaldytuvas.": {
   "n": "n/f67076f61e1365cb-445b5b21.mp3",
   "s": "s/f67076f61e1365cb-43a9926e.mp3"
@@ -14707,6 +14859,10 @@
   "n": "n/34daf89f6ba39b56-d4e5a1e3.mp3",
   "s": "s/34daf89f6ba39b56-98b4a022.mp3"
  },
+ "Tik akmenukas": {
+  "n": "n/9431632a9bb2d2c7-c5d96990.mp3",
+  "s": "s/9431632a9bb2d2c7-767305a7.mp3"
+ },
  "Tik ant vieno peties": {
   "n": "n/7321776fafc6d5f7-c8321d01.mp3",
   "s": "s/7321776fafc6d5f7-799e3ba1.mp3"
@@ -14738,6 +14894,10 @@
  "Tik pirmas": {
   "n": "n/116c58b4c270069c-df1c7e8f.mp3",
   "s": "s/116c58b4c270069c-8f8567c9.mp3"
+ },
+ "Tik popieriaus lapas": {
+  "n": "n/d70a0b0f2513962d-f155615a.mp3",
+  "s": "s/d70a0b0f2513962d-ba413e4d.mp3"
  },
  "Tik prie lempos, nes blikui reikia šviesos": {
   "n": "n/39b4b63643ad6715-04f3c112.mp3",
@@ -15414,6 +15574,18 @@
  "Tyliau": {
   "n": "n/50a192a31d5d4db0-5afd4ca2.mp3",
   "s": "s/50a192a31d5d4db0-c7a378d6.mp3"
+ },
+ "Tylu": {
+  "n": "n/877e53faf8f03a93-ecc871c2.mp3",
+  "s": "s/877e53faf8f03a93-46950bf6.mp3"
+ },
+ "Tylu. Medis stovi, lapai guli, akmuo guli.": {
+  "n": "n/4863ed6af275e397-d0ded151.mp3",
+  "s": "s/4863ed6af275e397-87659ffd.mp3"
+ },
+ "Tylu. Medis stovi, lapai guli. Kodėl niekas nejuda?": {
+  "n": "n/bab5d2d5b525226c-d9a3000b.mp3",
+  "s": "s/bab5d2d5b525226c-38ea5687.mp3"
  },
  "Tylus garsas": {
   "n": "n/645a08502b5efb30-3b2f8ba9.mp3",

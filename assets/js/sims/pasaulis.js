@@ -8919,7 +8919,199 @@ const letasIsKvepimas = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Vėjo darbai — orų reiškinys, kurio nematai (1 kl.)                  */
+/* ------------------------------------------------------------------ */
+/* Modelis: vienas kintamasis — oras (tylu / silpnas vėjas / stiprus
+   vėjas). Trys to paties kiemo objektai duoda tris skirtingas pasekmes:
+   medis linguoja, lapai kilsta, o akmuo lieka vietoje. Akmuo yra
+   prieštaraujantis pavyzdys (LL-28): be jo vaikas iš modelio išmoktų,
+   kad „pučiant vėjui juda viskas“. Visos formos — iš art.js (LL-13),
+   jokių savo stačiakampių dangaus ar žemės. Būsena keičiama mygtuku,
+   o ne laikmačiu, todėl valymo funkcijos nereikia (standartas §4.7). */
+
+const VD_ORDER = ["tylu", "silpnas", "stiprus"];
+
+/* Trys oro būsenos. `tilt` — medžio palinkimas laipsniais, `lift` —
+   kiek pakyla lapai (0 — guli ant žemės, 2 — skraido), `gusts` — kiek
+   vėjo brūkšnių rodoma. Visi trys dydžiai išvedami iš to paties `i`. */
+const VD_STATES = {
+  tylu: { tilt: 0, lift: 0, gusts: 0 },
+  silpnas: { tilt: -1.3, lift: 1, gusts: 2 },
+  stiprus: { tilt: -3.4, lift: 2, gusts: 3 },
+};
+
+const vejoDarbai = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const states = Array.isArray(config.states) ? config.states : [];
+    const valid = VD_ORDER.every((id) => {
+      const s = states.find((x) => x && x.id === id);
+      return s && typeof s.label === "string" && s.label.trim();
+    });
+
+    /* Neteisinga konfigūracija nelūžta tyliai: be trijų būsenų modelis
+       neturi ko rodyti, o tuščia scena atrodytų kaip lūžęs paveikslas. */
+    if (!valid) {
+      console.error("vejo-darbai: reikia trijų būsenų su id (tylu|silpnas|stiprus) ir label.");
+      stage.innerHTML = '<p class="sim-note" style="text-align:center">Oro būsenos nesuderintos su modeliu.</p>';
+      controls.innerHTML = "";
+      return null;
+    }
+
+    const labelOf = (id) => (states.find((s) => s.id === id) || {}).label || id;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* Visi įvardijantys sakiniai — iš `sim.config.sentences`, todėl
+       ekranas ir garso įrašas negali išsiskirti (LL-61). Trūkstamas
+       raktas — matoma klaida konsolėje, o ne tyli tuščia vieta (LL-37). */
+    const say = (key) => {
+      const t = S[key];
+      if (typeof t !== "string" || !t.trim()) {
+        console.error(`vejo-darbai: trūksta sim.config.sentences.${key}`);
+        return "";
+      }
+      return t;
+    };
+
+    let i = 0;                 // 0..2 — vienintelis modelio kintamasis
+    const seen = new Set();
+    let reported = false;
+
+    /* Judesys turi būti matomas, bet ne privalomas: kam nereikia
+       animacijos, tas pasirenka `prefers-reduced-motion` (T5.5). */
+    const reduce = !!(window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const ease = reduce ? "none" : "transform .5s ease";
+
+    stage.innerHTML = `
+      <div style="width:100%;min-width:0;max-width:30rem;margin:0 auto">
+        <svg id="vd-scene" viewBox="0 0 360 300" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label="Vėjo modelis"></svg>
+        <p class="sim-note" style="margin:.5rem 0 0;text-align:center">
+          Akmuo nejuda nė per stiprų vėją.
+        </p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:32rem;min-width:0;margin:0 auto">
+        <div id="vd-states" role="group" aria-label="Pasirink orą"
+             style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.6rem),1fr));gap:.4rem;min-width:0">
+          ${VD_ORDER.map((id) => `<button class="btn secondary" type="button" data-state="${id}"
+              aria-pressed="false" style="min-height:48px;padding:.4rem .3rem;font-size:.95rem;line-height:1.15">${esc(labelOf(id))}</button>`).join("")}
+        </div>
+      </div>`;
+
+    const svg = stage.querySelector("#vd-scene");
+    const stateBtn = (id) => controls.querySelector(`button[data-state="${id}"]`);
+
+    function paintScene() {
+      const st = VD_STATES[VD_ORDER[i]];
+      const lift = st.lift;
+
+      /* Vėjo brūkšniai: pats vėjas nematomas, todėl rodomas tik jo
+         judesys — kuo stipresnis, tuo daugiau brūkšnių. */
+      const wind = st.gusts
+        ? Array.from({ length: st.gusts }, (_, k) => art.stroke(
+          `M${44 + k * 30} ${88 + k * 24} q22 -10 44 0`, 2 + k * 0.8, "#7fa9c6",
+          { dash: "12 10", opacity: ".85" })).join("")
+        : "";
+
+      /* Lapai: tylu — guli ant žemės, pučiant — pakyla ir sukasi.
+         Ta pati forma, kita vieta — todėl vaikas mato, kad juda būtent
+         vėjas, o ne lapas „pats“. */
+      const leaves = [
+        { x: 208, y: 236, dir: 1, color: "#c8731f" },
+        { x: 232, y: 242, dir: -1, color: "#d98a2e" },
+        { x: 252, y: 232, dir: 1, color: "#b9641a" },
+      ].map((l, k) => art.leaf(
+        l.x - (lift ? 10 + k * 7 : 0),
+        l.y - (lift ? 24 + lift * 12 + k * 7 : 0),
+        0.52,
+        l.dir,
+        lift > 1,
+        l.color)).join("");
+
+      svg.innerHTML = `
+        ${art.defs("vd")}
+        <rect x="0" y="0" width="360" height="300" rx="18" fill="url(#vd-sky)"/>
+        ${art.sun(310, 46, 13, "vd", st.gusts ? 0.75 : 1)}
+        ${art.cloud(58, 48, 0.95)}${art.cloud(150, 30, 0.62, 0.85)}
+        ${wind}
+        ${art.hills(360, 198)}
+        ${art.soil(0, 214, 360, 86, "vd")}
+        <g transform="rotate(${st.tilt} 112 216)" style="transition:${ease}">
+          ${art.tree(112, 216, 1.35, "vasara")}
+        </g>
+        ${leaves}
+        ${art.materialCube("akmuo", 292, 224, 26)}
+        ${art.grass(32, 222, 1)}${art.grass(332, 222, 0.9)}
+        <text x="108" y="294" text-anchor="middle" font-family="system-ui" font-size="18"
+              font-weight="800" fill="#3a342b">Medis</text>
+        <text x="230" y="294" text-anchor="middle" font-family="system-ui" font-size="18"
+              font-weight="800" fill="#3a342b">Lapai</text>
+        <text x="304" y="294" text-anchor="middle" font-family="system-ui" font-size="18"
+              font-weight="800" fill="#3a342b">Akmuo</text>`;
+
+      /* Tekstinis to paties piešinio atitikmuo — scena turi būti
+         suprantama ir be vaizdo. */
+      const bits = [];
+      bits.push(st.tilt ? "medis palinkęs" : "medis stovi");
+      bits.push(lift === 0 ? "lapai guli ant žemės"
+        : lift === 1 ? "lapai pakilę" : "lapai skraido");
+      bits.push("akmuo guli vietoje");
+      svg.setAttribute("aria-label", `Vėjo modelis: ${labelOf(VD_ORDER[i])}. ${bits.join(", ")}.`);
+    }
+
+    function paintControls() {
+      VD_ORDER.forEach((id) => {
+        stateBtn(id).setAttribute("aria-pressed", String(id === VD_ORDER[i]));
+      });
+    }
+
+    function render() {
+      paintScene();
+      paintControls();
+    }
+
+    function choose(id) {
+      i = VD_ORDER.indexOf(id);
+      seen.add(id);
+      render();
+      /* Sakinys apie TĄ būseną, kuri dabar matoma. Suvestinė rašoma į
+         paaiškinimą, o ne vietoj būsenos sakinio — kitaip vaikas,
+         pasirinkęs trečią orą, nebeišgirstų, kas jame matoma. */
+      api.readout(say(id));
+      let note = say(`${id}Note`);
+      /* Sėkmės sąlyga — DABARTINIS palyginimas: vaikas pamatė visas tris
+         oro būsenas, t. y. turi su kuo palyginti. Žymima paskutinį
+         žingsnį, o ne po pirmo pasirinkimo (LL-29). */
+      if (seen.size === VD_ORDER.length && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+        note = `${say("done")} ${say("doneNote")}`;
+      }
+      api.note(note);
+      api.speak(say(id), { rate: 0.9 });
+    }
+
+    controls.querySelector("#vd-states").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-state]");
+      if (b) choose(b.dataset.state);
+    });
+
+    render();
+    api.readout(say("start"));
+    api.note(say("startNote"));
+    api.speak(say("start"), { rate: 0.9 });
+    return null;
+  },
+};
+
 export const SIMS = {
+  "vejo-darbai": vejoDarbai,
   "gyvybes-zenklai": gyvybesZenklai,
   "letas-iskvepimas": letasIsKvepimas,
   "energijos-saltiniai": energijosSaltiniai,

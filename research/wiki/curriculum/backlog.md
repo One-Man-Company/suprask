@@ -11,14 +11,13 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **51**
-- Modulių dabar: **113**
-- Padengta / iš dalies / nėra: **48 / 2 / 1**
+- Modulių dabar: **114**
+- Padengta / iš dalies / nėra: **49 / 2 / 0**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
-| missing | Orų reiškiniai | gap:oru-reiskiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens p | `pasaulio-pazinimas-1-klase.md:212` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
 | partial | Žmogaus sąrašo tema | gap:zmogaus-saraso-tema | Kur dokumente iš tikrųjų yra | `pasaulio-pazinimas-1-klase.md:210` |
 | covered | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
@@ -60,6 +59,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Virtualumas | D:virtualumas | „Draugiško elgesio internete taisyklės“ („Aš ir virtualumas“) | `1-klases-temų-žemėlapis.md:80` |
 | covered | Asmens higiena | gap:asmens-higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :881 | `pasaulio-pazinimas-1-klase.md:213` |
 | covered | Nusiraminimo būdai | gap:nusiraminimo-budai |  | `pasaulio-pazinimas-1-klase.md:214` |
+| covered | Orų reiškiniai | gap:oru-reiskiniai |  | `pasaulio-pazinimas-1-klase.md:212` |
 | covered | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
 | covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:201` |
 | covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:199` |
@@ -80,6 +80,7 @@ pataisyti tą eilutę, o ne statyti antrą modulį tai pačiai temai.
 - **26.2.3 medžiai, krūmai, žolės** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)
 - **26.4.1 „daiktai juda tiesiai, lanku“ (:14982–14985)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197: „„daiktai juda tiesiai, lanku“ (:14982–14985)“ šią poziciją rodo kaip `partial`, o moduliai 20-kas-gyvas, 17-judejimas ją moko
 - **gap:nusiraminimo-budai Nusiraminimo būdai** — „Nusiraminimo būdai“: šaltinis teigia „programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620)“
+- **gap:oru-reiskiniai Orų reiškiniai** — „Orų reiškiniai“: šaltinis teigia „1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mo“
 
 ## Kaip tai naudoti
 

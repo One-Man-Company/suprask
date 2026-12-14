@@ -682,3 +682,20 @@ Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-bu
 **Riba, kuri liko:** kelių būdų sąrašas ir jausmų išreiškimas žodžiais yra 2 kl. A2.3/A2.4 (`:30127–30130`), todėl modulyje jų nėra — jis moko vieno kūno mechanizmo. Atskiras klausimas ateičiai: modulis gyvena `pasaulio-pazinimas` kryptyje, nes jo sąvoka yra kūno ritmas (26.1.2); jei platforma kada nors atidarys teatro/dramos kryptį, šios temos vieta greičiausiai bus ten (`:11620`), o ne pasaulio pažinime.
 
 **Užregistruota:** `agents/proposals/2026-12-14-kurejas-eile-be-programos-kodo.json` — siūloma, kad eilė atmestų eilutes be programos kodo pati, nelaukiant generatoriaus pataisymo: `section` „Ko platformoje nėra“ ir tuščias `sritis` yra pakankami atmetimo požymiai, o `sritis` netuščias turi būti įėjimo sąlyga.
+
+## Orų reiškiniai (1 kl.): eilė padavė tai, ko programa nereikalauja (#906, 2026-12-14)
+
+Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json` (pasiūlymas #106922, eilutė `gap:oru-reiskiniai`). Situacija ta pati kaip su 48 moduliu (#905): §2.7 lentelė (`pasaulio-pazinimas-1-klase.md:212`) pati skelbia, kad „Orų reiškiniai“ 1 kl. programoje neturi eilutės, o `backlog.json` vis tiek rodo `missing`, nes eilutė turi `section: "Ko platformoje nėra"`, tuščią `sritis` ir `source` į tą pačią §2.7 eilutę. Žmogus šiame paleidime darbą nurodė įgyvendinti, todėl modulis pastatytas **kitos** 1–2 kl. pozicijos pagrindu, o ne „orų“ temos pavadinimu.
+
+| Tikrinta | Eilutė | Ką parodė |
+|---|---|---|
+| 1 kl. temų sąrašas ir planas | `sources/pradinio-bp-rekomendacijos-2024.txt:8384–8497`, `:17616–17670` | paieška „vėj/liet/debes/orų“ rado tik „minčių lietus“ (brainstorm'as) ir „Lietuvių kalba“ — nė vieno oro reiškinio |
+| Gamtamokslinis komunikavimas 1–2 kl. | `:12196–12199` — „Savais žodžiais papasakoti apie artimiausioje aplinkoje pastebėtus … gamtos objektus ir reiškinius, pvz., „Rudens požymiai mokyklos kieme““ | **tikroji modulio programa**: stebėti reiškinį kieme ir jį įvardyti |
+| 26.4.1 „Judėjimas“ (1 kl.) | `:1557–1565` — „Kas juos priverčia judėti?“ | antras pagrindas: medį ir lapus judina vėjas, o ne jie patys |
+| 2 kl. 27.1.1 | `:17679–17687` — saugus elgesys žaibuojant, pučiant stipriam vėjui, esant plikledžiui | RIBOS šaltinis: saugumo taisyklių modulyje nėra |
+
+**Kas pastatyta:** `content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json` („Vėjo nematome, matome jo darbą“), simuliacija `vejo-darbai` (`assets/js/sims/pasaulis.js`), 5 užduotys (5-a `optional`). Viena didelė idėja: vėjo nematome — apie jį sprendžiame iš judesio. Kintamasis vienas (tylu / silpnas / stiprus vėjas), o trys to kiemo objektai atsako skirtingai: medis palinksta, lapai pakyla, akmuo nejuda nė per stipriausią vėją. Būtent akmuo paneigia klaidingą nuostatą „kai pučia vėjas, juda viskas“ (LL-28). Termometro, laipsnių ir orų prognozės modulyje nėra — tai vyresnių klasių turinys (LL-23).
+
+**Kaip patikrinta:** `validate_content.py --strict` 0 klaidų; `check_view.py --module 46-oru-reiskiniai --viewports desktop,phone,small --walk 6` → 0 problemų, `walk_problems []`, 360 px `overflow 0`, mažiausias simuliacijos tekstas 15,1 px, `svgClip []`, `errors []`. Atskiru playwright zondingu: trys būsenos keičia `aria-pressed`, medžio pasukimą (0 / −1,3 / −3,4°) ir vėjo brūkšnius (0 / 2 / 3), o `simDone` įrašomas tik po trečios būsenos, ne po pirmos (LL-29).
+
+**Kas liko ne šio darbo:** §2.7 lentelė (`pasaulio-pazinimas-1-klase.md:206–216`) po šio paleidimo nebegalioja dviem eilutėms („Orų reiškiniai“ ir „Asmens higiena“) — ją turi atnaujinti programos derintojas, o eilė turi atmesti eiles be programos kodo (`agents/proposals/2026-12-14-kurejas-eile-be-programos-kodo.json`, #107536).

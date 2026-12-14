@@ -646,6 +646,14 @@
           "file": "grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json",
           "minutes": 9,
           "sim": "letas-iskvepimas"
+        },
+        {
+          "id": "46-oru-reiskiniai",
+          "title": "Vėjo nematome, matome jo darbą",
+          "subtitle": "Tas pats vėjas linguoja medį, o akmens nepajudina",
+          "file": "grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json",
+          "minutes": 9,
+          "sim": "vejo-darbai"
         }
       ]
     },

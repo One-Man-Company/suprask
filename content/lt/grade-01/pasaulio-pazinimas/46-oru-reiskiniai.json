@@ -1,0 +1,136 @@
+{
+  "id": "46-oru-reiskiniai",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Vėjo nematome, matome jo darbą",
+  "subtitle": "Tas pats vėjas linguoja medį, o akmens nepajudina",
+  "minutes": 9,
+  "outcomes": [
+    "Pasakau, kad vėjo nematau, o matau, ką jis judina.",
+    "Skiriu, ką vėjas judina, o ko nepajudina.",
+    "Paaiškinu, kodėl tylią dieną niekas nejuda."
+  ],
+  "concept": {
+    "title": "Vėją pažįstu iš judesio",
+    "big_idea": "Vėjo nematome. Apie jį sprendžiame iš judesio. Lapai kilsta, medis linguoja, o akmuo stovi. Kai tylu, nejuda niekas.",
+    "steps": [
+      "Pasirink orą: tylu, silpnas vėjas ar stiprus vėjas.",
+      "Pažiūrėk į medį, lapus ir akmenį.",
+      "Pasirink kitą orą. Pažiūrėk, kas juda, o kas ne."
+    ],
+    "example": "Kieme vėjas pakėlė lapus, o akmuo liko gulėti. Abu matė tą patį vėją."
+  },
+  "sim": {
+    "component": "vejo-darbai",
+    "config": {
+      "states": [
+        {
+          "id": "tylu",
+          "label": "Tylu"
+        },
+        {
+          "id": "silpnas",
+          "label": "Silpnas vėjas"
+        },
+        {
+          "id": "stiprus",
+          "label": "Stiprus vėjas"
+        }
+      ],
+      "sentences": {
+        "start": "Pasirink orą: tylu, silpnas vėjas ar stiprus vėjas.",
+        "startNote": "Pažiūrėk į medį, lapus ir akmenį. Tada pasirink kitą orą.",
+        "tylu": "Tylu. Medis stovi, lapai guli, akmuo guli.",
+        "tyluNote": "Kai vėjo nėra, niekas nejuda. Lapus ir medį judina tik vėjas.",
+        "silpnas": "Silpnas vėjas. Medis palinko, lapai pakilo.",
+        "silpnasNote": "Akmuo nepajudėjo. Jis per sunkus.",
+        "stiprus": "Stiprus vėjas. Medis palinko labiau, lapai skraido.",
+        "stiprusNote": "Akmuo vis tiek guli vietoje. Vėjas judina lengvus daiktus.",
+        "done": "Palyginai tris orus: vėjas judina ne viską.",
+        "doneNote": "Apie vėją sprendi iš to, kas juda. Akmuo parodo, kad juda ne viskas."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Stiprus vėjas. Medis palinko, lapai skraido. Kas bus su akmeniu?",
+      "options": [
+        "Akmuo liks vietoje",
+        "Akmuo skris kartu su lapais",
+        "Akmuo palinks kaip medis"
+      ],
+      "answer": 0,
+      "hint": "Pažiūrėk į akmenį, kai pučia stipriausias vėjas.",
+      "why": "Vėjas judina lengvus daiktus, o akmuo sunkus, todėl lieka vietoje."
+    },
+    {
+      "q": "Tylu. Medis stovi, lapai guli. Kodėl niekas nejuda?",
+      "options": [
+        "Nes medis pavargo nuo vėjo",
+        "Nes lapai šlapi",
+        "Nes nėra vėjo"
+      ],
+      "answer": 2,
+      "hint": "Kas judino lapus tada, kai jie skraidė?",
+      "why": "Be vėjo medis ir lapai stovi vietoje."
+    },
+    {
+      "q": "Ant virvės kabo skalbiniai. Jie plevėsuoja, nors niekas jų neliečia. Kas juos judina?",
+      "options": [
+        "Skalbiniai juda patys",
+        "Skalbinius judina vėjas",
+        "Skalbinius judina virvė"
+      ],
+      "answer": 1,
+      "hint": "Palygink su lapais kieme: jie irgi juda be niekieno rankų.",
+      "why": "Skalbinius, kaip ir lapus, judina vėjas — jis pats nematomas."
+    },
+    {
+      "q": "Rudens rytas. Lapai guli ant tako. Papūtė vėjas. Ką pamatysi?",
+      "options": [
+        "Lapai liks gulėti",
+        "Lapai dings visam laikui",
+        "Lapai pakils ir skris"
+      ],
+      "answer": 2,
+      "hint": "Palygink, ką lapai daro, kai tylu ir kai pučia.",
+      "why": "Lengvus lapus vėjas pakelia, o sunkaus akmens nepajudina."
+    },
+    {
+      "q": "Ant stalo guli popieriaus lapas ir akmenukas. Emilis į juos pučia. Kas pajudės?",
+      "options": [
+        "Abu daiktai",
+        "Tik popieriaus lapas",
+        "Tik akmenukas"
+      ],
+      "answer": 1,
+      "hint": "Palygink su kiemu: ką vėjas judina, o kas lieka vietoje.",
+      "why": "Emilio pučiamas oras pakelia lengvą lapą, o akmenuko nepajudina.",
+      "optional": true
+    }
+  ],
+  "reflect": "Ką vėjas judina tavo kieme, o kas ten lieka vietoje?",
+  "teacher": {
+    "goal": "Viena sąvoka: vėjo nematome, todėl apie jį sprendžiame iš judesio. Modelio kintamasis vienas — oras (tylu / silpnas / stiprus); trys to paties kiemo objektai atsako skirtingai: medis palinksta, lapai pakyla, o akmuo nejuda nė per stipriausią vėją. Akmuo yra prieštaraujantis pavyzdys (LL-28) — be jo vaikas išmoktų, kad „vėjas judina viską“. Programa: gamtamokslinis komunikavimas 1–2 klasei — savais žodžiais papasakoti apie artimiausioje aplinkoje pastebėtus gamtos reiškinius („Rudens požymiai mokyklos kieme“, :12196–12199) ir 26.4.1 „Judėjimas“ — „Kas juos priverčia judėti?“ (:1557–1565). Ribos: saugaus elgesio taisyklės pučiant stipriam vėjui yra 2 klasės 27.1.1 (:17679–17687) ir čia sąmoningai neimamos; termometro, laipsnių ir orų prognozės nėra — tai vyresnių klasių turinys.",
+    "prompt": "Kodėl akmuo nejuda, nors medis linguoja?",
+    "offline": "Išeikite į kiemą su popieriniu malūnėliu, lapu ir akmenuku. Vaikas padeda juos ant žemės ir laukia vėjo. Kai papučia, jis pasako, kas pajudėjo, o kas liko vietoje. Tada paklauskite: „Iš ko supratai, kad vėjas buvo?“ Veiklai ekrano nereikia.",
+    "misconceptions": [
+      "„Vėjas — tai medžio judesys.“ Medis linguoja tik tada, kai pučia; kai tylu, jis stovi. Judesį daro oras, ne medis.",
+      "„Kai pučia vėjas, juda viskas.“ Modelis rodo akmenį, kuris nejuda nė per stipriausią vėją: vėjas judina lengvus daiktus.",
+      "„Jei nieko nematau, vėjo nėra.“ Vėjo nematome niekada — matome tik tai, ką jis judina.",
+      "„Vėjas būna tik su lietumi ar debesimis.“ Saulė šviečia visose trijose modelio būsenose, o vėjas vis tiek pučia."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), gamtamokslinis komunikavimas, 1–2 klasių stulpelis: „Savais žodžiais papasakoti apie artimiausioje aplinkoje pastebėtus ir skaitmeninėmis priemonėmis užfiksuotus gamtos objektus ir reiškinius, pvz., „Rudens požymiai mokyklos kieme““ (sources/pradinio-bp-rekomendacijos-2024.txt:12196–12199).",
+    "Ten pat, 26.4.1 „Judėjimas“, 1 klasė: „Kokie daiktai juda skirtingu greičiu? Kas juos priverčia judėti?“ ir tyrimas „Daiktų judėjimo greičio tyrimas“ (sources/pradinio-bp-rekomendacijos-2024.txt:1557–1565; ilgalaikis planas :17662–17665).",
+    "Ten pat, 2 klasės 27.1.1 „Saugus elgesys“ — saugus elgesys žaibuojant, pučiant stipriam vėjui, esant plikledžiui (sources/pradinio-bp-rekomendacijos-2024.txt:17679–17687). RIBOS šaltinis: saugumo taisyklių šiame modulyje sąmoningai nėra, nes tai 2 klasės pasiekimas.",
+    "Piaget, J. (1930). The Child's Conception of Physical Causality. London: Routledge & Kegan Paul. — vaikų aiškinimuose judesys dažnai priskiriamas pačiam daiktui (medis „linguoja pats“), o ne jį judinančiai priežasčiai; tuo remiasi modulio klaidinga nuostata."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (vėją pažįstame iš judesio) ir vienas kintamasis (oras), o ne orų reiškinių sąrašas (T1.1, T1.2).",
+    "2 žingsnis — vienodas vertinimas: užduotys perkelia taisyklę į skalbinius, lapus ant tako ir malūnėlį, o ne kartoja modelio sakinius (T2.2).",
+    "3 žingsnis — pagalba laiku: kiekviena užduotis turi užuominą, nukreipiančią į klaidą, o teisingas atsakymas neparodomas automatiškai (T3.1, T3.2).",
+    "8 žingsnis — veikla be ekrano kieme su malūnėliu, lapu ir akmenuku, be kompiuterio (T8.1, T8.3)."
+  ]
+}

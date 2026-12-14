@@ -3047,6 +3047,10 @@
   "n": "n/e85c15fd9b2d727c-1243e824.mp3",
   "s": "s/e85c15fd9b2d727c-4952d477.mp3"
  },
+ "Gilės: paėmei. Po metų: nebėra.": {
+  "n": "n/bd65f94c90a25294-b9763a85.mp3",
+  "s": "s/bd65f94c90a25294-90082250.mp3"
+ },
  "Gilės: paėmei. Po metų: vėl yra.": {
   "n": "n/f23046cb1d79c43c-8097a189.mp3",
   "s": "s/f23046cb1d79c43c-af75f643.mp3"
@@ -4566,10 +4570,6 @@
  "Kiekviena gaida gali būti pirma. Kiek eilių tada lieka?": {
   "n": "n/894cbd2763caef53-8f0e2a55.mp3",
   "s": "s/894cbd2763caef53-c35d54b5.mp3"
- },
- "Kiekviena nauda baigėsi savaip.": {
-  "n": "n/770001c5cc767b9d-2086e53a.mp3",
-  "s": "s/770001c5cc767b9d-fc89346d.mp3"
  },
  "Kiekvienas suka savo kūno atžvilgiu. Pažiūrėk, kur nukrypsta kiekvieno kairė.": {
   "n": "n/bad73c5675773381-25594ed5.mp3",
@@ -7439,6 +7439,10 @@
   "n": "n/16bb720d0da5ecb8-1a8e4160.mp3",
   "s": "s/16bb720d0da5ecb8-42f8e406.mp3"
  },
+ "Nupjovus kamieną dingo ir gilės, ir šešėlis.": {
+  "n": "n/47665807a15440da-c07bbe59.mp3",
+  "s": "s/47665807a15440da-749b9cc9.mp3"
+ },
  "Nupjovus kamieną medis nebeauga.": {
   "n": "n/d65a83c2068da906-1d1895a8.mp3",
   "s": "s/d65a83c2068da906-821170ce.mp3"
@@ -9206,6 +9210,10 @@
  "Pirma nuėjai nuo stiklo.": {
   "n": "n/3d3a2c308b28eb3e-b22cba38.mp3",
   "s": "s/3d3a2c308b28eb3e-3555d8e9.mp3"
+ },
+ "Pirma paimk giles ir šešėlį. Tada pjauk kamieną.": {
+  "n": "n/d494734aafd02a09-68f9fea2.mp3",
+  "s": "s/d494734aafd02a09-b3884736.mp3"
  },
  "Pirma paklausyk antro žodžio.": {
   "n": "n/b111fb6c1870ee6d-2d9effa5.mp3",
@@ -14779,10 +14787,6 @@
   "n": "n/7d5bc63f491aee43-0e6e3f81.mp3",
   "s": "s/7d5bc63f491aee43-95d94538.mp3"
  },
- "Trys naudos, vienas šaltinis: stovintis ąžuolas.": {
-  "n": "n/fad194911242bb1e-9fe830e3.mp3",
-  "s": "s/fad194911242bb1e-e0d5521f.mp3"
- },
  "Trys plokštės: metalas, popierius ir mediena.": {
   "n": "n/8d4e50889ceb3012-855ff2bb.mp3",
   "s": "s/8d4e50889ceb3012-8ea096ae.mp3"
@@ -15835,6 +15839,10 @@
   "n": "n/25bb23089d96dbde-d9f360d0.mp3",
   "s": "s/25bb23089d96dbde-1b62ea5d.mp3"
  },
+ "Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.": {
+  "n": "n/97c38cacb12e0d95-a9b1a6f5.mp3",
+  "s": "s/97c38cacb12e0d95-d2a33818.mp3"
+ },
  "Visos trys vandenyje. Medis plaukia, akmuo ir metalas dugne.": {
   "n": "n/f42e2afc12600ac5-8c9803ce.mp3",
   "s": "s/f42e2afc12600ac5-090caee8.mp3"
@@ -16798,6 +16806,10 @@
  "Šešėlis lieka, kol ąžuolas stovi.": {
   "n": "n/2c6351abd53eb28b-3ee37f80.mp3",
   "s": "s/2c6351abd53eb28b-87e17b6b.mp3"
+ },
+ "Šešėlis: buvai jame. Po metų: nebėra.": {
+  "n": "n/63a2bd5f4f2ed9fb-06798187.mp3",
+  "s": "s/63a2bd5f4f2ed9fb-c2c97cf3.mp3"
  },
  "Šešėlis: lieka vietoje. Po metų: tebėra.": {
   "n": "n/58fbda8a4457bfbc-5c4b5613.mp3",

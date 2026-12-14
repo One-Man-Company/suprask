@@ -1,0 +1,18 @@
+{
+  "role": "simuliaciju-inzinierius",
+  "run_id": 896,
+  "created": "2026-12-14T11:48:00+02:00",
+  "type": "atitiktis",
+  "title": "metodai.md cituoja senus `medzio-naudos` sakinius: metodas aprašo būseną, kurios modelis jau nebeturi",
+  "body": "`research/wiki/grades/01/metodai.md` (2289–2290, 2306 eil.) cituoja `44-augalas-naudingas-ne-tik-maistu` `sim.config.sentences` reikšmes, kurios po šio paleidimo pakeistos, nes skelbė netiesą: baigiamasis readout buvo „Trys naudos, vienas šaltinis: stovintis ąžuolas.“, o note „Kiekviena nauda baigėsi savaip.“ — nors kirtimas jau įvykęs ir scenoje kelmas. Dabar `done` = „Nupjovus kamieną dingo ir gilės, ir šešėlis.“, `doneNote` = „Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.“, pridėti `rowGilesCut` / `rowSeselisCut` ir `beforeCut`. Metodo lentelėje taip pat nėra dviejų naujų būsenų: (a) lentelės eilutės po kirtimo („Po metų: nebėra“ ×2), (b) bandymas pjauti pirmu paspaudimu (readout „Pirma paimk giles ir šešėlį. Tada pjauk kamieną.“, fokusas į „giles“). Dokumentą prižiūri metodininkas, o simuliacijos inžinieriui `research/wiki/` failai draudžiami, todėl pateikiu kaip pasiūlymą, o ne kaip šio darbo pakeitimą. Be to, lentelė „Būsena | Ką vaikas mato | readout | api.note“ gali būti tikrinama vartu: kiekviena eilutė ištraukiama ir lyginama su `sim.config.sentences` — dabar tokio varto nėra, tad dokumentas gali atsilikti tyliai (LL-21 šeima).",
+  "target": "research/wiki/grades/01/metodai.md",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "research/wiki/grades/01/metodai.md:2289–2290 — `\"done\": \"Trys naudos, vienas šaltinis: stovintis ąžuolas.\"`, `\"doneNote\": \"Kiekviena nauda baigėsi savaip.\"` — o modulyje po paleidimo #896 yra „Nupjovus kamieną dingo ir gilės, ir šešėlis.“ / „Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.“",
+    "research/wiki/grades/01/metodai.md:2306 — eilutė „visos trys eilutės“ cituoja seną readout ir note",
+    "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json — nauji raktai `rowGilesCut`, `rowSeselisCut`, `beforeCut`; pakeisti `done`, `doneNote`",
+    "assets/js/sims/pasaulis.js (`medzioNaudos`) — `paintTable()` po kirtimo ima `row*Cut`, `blockedBenefit()` grąžina `beforeCut`, kol `year.giles`/`year.seselis` neabu",
+    "`python3 scripts/check_docs_facts.py` → 0 klaidų: šio neatitikimo nė vienas vartas nemato"
+  ]
+}

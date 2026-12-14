@@ -8151,6 +8151,14 @@ const medzioNaudos = {
       if (taken[id]) return "firstYearHint";
       if (taken.kamienas) return ["locked", "cutNote"];
       if (pending()) return "firstYearHint";
+      /* Kirtimas yra modelio pabaiga: po jo gilės ir šešėlis nebetenka
+         „Po metų“ eigos. Todėl pjauti leidžiama tik tada, kai abi kitos
+         naudos jau palygintos. Anksčiau vaikas galėjo pjauti pirmu
+         paspaudimu ir patekti į aklavietę: visi trys mygtukai užrakinti,
+         o bandymą užbaigti neįmanoma (reikia visų trijų „Po metų“),
+         todėl likdavo tik „Iš naujo“ — darbas prarastas be paaiškinimo
+         (LL-04). */
+      if (id === "kamienas" && !(year.giles && year.seselis)) return "beforeCut";
       return "";
     }
 
@@ -8203,9 +8211,19 @@ const medzioNaudos = {
       }
       /* Eilutės tekstas keičiasi TIK paspaudus „Po metų“ — todėl kiekvienas
          paspaudimas ką nors pakeičia, o tarpinis paspaudimas neperrašo
-         to paties sakinio (LL-14). */
+         to paties sakinio (LL-14).
+
+         Nupjovus kamieną gilės ir šešėlis nebeturi savo „Po metų“ eigos:
+         medžio nebėra, todėl jų eilutės rodo TĄ PAČIĄ dabartį, kaip ir
+         scena. Anksčiau lentelėje likdavo seni sakiniai „Po metų: vėl
+         yra“ ir „Po metų: tebėra“ greta kelmo — modelis paskutinėje,
+         pažangą įrašančioje būsenoje teigė priešingai, negu rodo
+         paveikslas (LL-25), ir prieštaravo savo paties modulio klaidingai
+         nuostatai „šešėlis, gilės ir lentos yra trys atskiri dalykai“. */
       tableEl.innerHTML = rows.map((id) => {
-        const key = `row${MN_KEY[id]}${year[id] ? "" : "Now"}`;
+        const cut = taken.kamienas && id !== "kamienas";
+        const key = cut ? `row${MN_KEY[id]}Cut`
+          : `row${MN_KEY[id]}${year[id] ? "" : "Now"}`;
         return `<p style="margin:0;padding:.35rem .55rem;font-size:1rem;line-height:1.3;font-weight:600;`
           + `border-left:5px solid var(--ink);background:var(--paper-2);`
           + `border-radius:0 var(--r-s) var(--r-s) 0">${esc(say(key))}</p>`;
@@ -8245,6 +8263,14 @@ const medzioNaudos = {
         api.readout(say(key));
         if (noteKey) api.note(say(noteKey));
         api.speak(say(key), { rate: 0.9 });
+        /* Paaiškinimas be veiksmo būtų tuščias (LL-04): jei pjauti dar
+           negalima, fokusas keliamas į pirmą naudą, kurios dar
+           nepalyginai. */
+        if (key === "beforeCut") {
+          const next = MN_ORDER.find((x) => x !== "kamienas" && !year[x]);
+          const b = next && benefitBtn(next);
+          if (b) b.focus();
+        }
         return;
       }
       /* Kirtimas yra vienintelis veiksmas, kuris neatšaukiamas, todėl prieš

@@ -1,0 +1,156 @@
+{
+  "id": "47-asmens-higiena",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Rankos švarios ne tada, kai atrodo",
+  "subtitle": "Vien vanduo riebalų nenuneša — reikia muilo ir trynimo",
+  "minutes": 9,
+  "outcomes": [
+    "Paaiškinu, kodėl vien vandens rankoms neužtenka.",
+    "Palyginu tris plovimo būdus pagal likusią plėvelę.",
+    "Nurodau, kada rankas plauti su muilu."
+  ],
+  "concept": {
+    "title": "Muilas padeda riebalams atsiskirti",
+    "big_idea": "Vanduo vienas riebalų nenuneša: jie laikosi ant odos ir blizga. Muilas padeda riebalams atsiskirti, o trynimas ir vanduo juos nuima.",
+    "steps": [
+      "Spėk, ar užteks vien vandens.",
+      "Plauk vienu būdu ir žiūrėk į plėvelę.",
+      "Pabandyk kitą būdą ir palygink plėvelę.",
+      "Rask būdą, po kurio plėvelė išyra."
+    ],
+    "example": "Po sviestinu sumuštiniu rankos atrodo švarios. Prie šviesos jos blizga ir slidžios."
+  },
+  "sim": {
+    "component": "rankos-ir-muilas",
+    "config": {
+      "guess": [
+        {
+          "key": "vanduo",
+          "label": "Užteks vien vandens"
+        },
+        {
+          "key": "muilas",
+          "label": "Reikia muilo"
+        }
+      ],
+      "actions": [
+        {
+          "key": "vanduo",
+          "label": "Tik vanduo"
+        },
+        {
+          "key": "trynimas",
+          "label": "Vanduo ir trynimas"
+        },
+        {
+          "key": "muilas",
+          "label": "Muilas, vanduo ir trynimas"
+        }
+      ],
+      "keep": {
+        "start": 0.85,
+        "vanduo": 0.73,
+        "trynimas": 0.5,
+        "muilas": 0.07
+      },
+      "labels": {
+        "actionsTitle": "Kuo plausi?",
+        "hands": "rankos",
+        "film": "plėvelė"
+      },
+      "sentences": {
+        "start": "Rankos riebios. Pirma spėk, tada plauk.",
+        "startNote": "Plėvelė matoma ant abiejų delnų.",
+        "askGuess": "Ar vien vandens užteks?",
+        "locked": "Pirma spėk, tada plauk.",
+        "lockedNote": "Spėjimas parodo, ką jau žinai.",
+        "guessWater": "Tu sakei: užteks vien vandens.",
+        "guessSoap": "Tu sakei: reikia muilo.",
+        "repeat": "Jau bandei šį būdą.",
+        "band_high": "Plėvelė beveik visa.",
+        "note_high": "Vanduo riebalų neima.",
+        "band_mid": "Plėvelė plonesnė, bet dar liko.",
+        "note_mid": "Trynimas padeda, bet riebalai tebėra.",
+        "band_low": "Plėvelė beveik iširo.",
+        "note_low": "Dar truputis liko ant odos.",
+        "band_none": "Plėvelė iširo. Rankos neblizga.",
+        "note_none": "Muilas padėjo riebalams atsiskirti.",
+        "doneNote": "Trys bandymai, viena taisyklė.",
+        "leftNote": "Palygink, po kurio būdo plėvelė iširo.",
+        "again": "Iš naujo"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Po žaidimo su šunimi rankos atrodo švarios. Ką daryti?",
+      "options": [
+        "Plauti su muilu ir vandeniu",
+        "Nieko, jos švarios",
+        "Nušluostyti į marškinius"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, kas liko ant delnų pirmame bandyme.",
+      "why": "Vanduo vienas plėvelės nenuneša, o muilas padeda."
+    },
+    {
+      "q": "Mama plovė lėkštę vien vandeniu. Ji dar blizga. Ko trūko?",
+      "options": [
+        "Daugiau vandens",
+        "Šluostė",
+        "Muilas"
+      ],
+      "answer": 2,
+      "hint": "Žiūrėk, ko nebuvo pirmame bandyme.",
+      "why": "Muilas padeda riebalams atsiskirti nuo lėkštės."
+    },
+    {
+      "q": "Kuris būdas nuima plėvelę nuo rankų?",
+      "options": [
+        "Vien vanduo",
+        "Muilas, vanduo ir trynimas",
+        "Vanduo ir trynimas"
+      ],
+      "answer": 1,
+      "hint": "Palygink tris bandymus pagal tai, kas liko.",
+      "why": "Tik su muilu plėvelė išyra, o vanduo ją nuplauna."
+    },
+    {
+      "q": "Keptuvė riebi. Kas joje sujungia riebalus su vandeniu?",
+      "options": [
+        "Druska",
+        "Indų ploviklis",
+        "Vanduo"
+      ],
+      "answer": 1,
+      "hint": "Prisimink, ką rankose veikė muilas.",
+      "why": "Ploviklis, kaip ir muilas, riebalus sujungia su vandeniu.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kada tu plauni rankas su muilu? Pasakyk savais žodžiais.",
+  "teacher": {
+    "goal": "Suprasti, kad švarumas priklauso nuo priemonės, o ne nuo vandens kiekio: vien vanduo riebalų plėvelės nenuneša, muilas padeda riebalams atsiskirti, o trynimas ir vanduo juos nuima. Modelyje kinta vienas dydis — priemonė (vanduo / vanduo ir trynimas / muilas), o matoma pasekmė — plėvelė ant delnų. Ribos: mikrobai, užkratas ir ligos čia nepristatomi — tai 3 kl. 28.1.2 turinys (asmens higienos plakatas, :8815); modulis lieka 1 kl. savirūpa.",
+    "prompt": "Paklausk: „Kodėl rankos blizga, nors jas ką tik ploviau?“",
+    "offline": "Du lėkštutes sutepli aliejumi. Vieną vaikas plauna tik vandeniu, kitą — su muilu, abi trina pirštu tiek pat laiko. Po to abi laiko prieš šviesą: aliejus lėkštėje lieka, o muilo lėkštėje jis suskyla į lašelius ir nusiplauna. Klausimas — kas pasikeitė, jei vandens buvo tiek pat.",
+    "misconceptions": [
+      "„Jei rankos atrodo švarios, jos švarios.“ Modelyje plėvelė lieka net tada, kai oda atrodo įprastai — matoma tik prieš šviesą.",
+      "„Reikia tik daugiau vandens.“ Vandens kiekis modelyje nesikeičia nė karto; keičiasi tik priemonė, o po vien vandens plėvelė lieka.",
+      "„Muilas pats nuplauna riebalus.“ Muilas jų nenuneša: jis padeda riebalams atsiskirti, o nuima trynimas ir vanduo.",
+      "„Čia apie mikrobus ir ligas.“ Ne — mikrobų ir užkrečiamųjų ligų šiame modelyje nėra (3 kl. 28.1.2); klausimas lieka matomas nešvarumas ir plovimo įprotis."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Pasaulio pažinimas“, 1 klasė, 26.1.2 „Sveikas gyvenimas“ (sources/pradinio-bp-rekomendacijos-2024.txt, 1516–1527 eil.): „Žinios apie sveiką gyvenseną turėtų tapti įpročiu“; tos pačios eilutės integracijos stulpelis nurodo gyvenimo įgūdžių programą „(savirūpa, slauga ir pirmoji pagalba, prevencija)“ (8406 eil.), o plane temai skiriamos 3 val. (17627–17631 eil.).",
+    "NŠA ten pat, 1–2 kl. technologijų skyrius „Mityba“: higiena įvardijama kaip įprotis — „higieną (švarios rankos, artimiausia aplinka ir kt.) … peraugtų į kasdienius įpročius“ (2205 eil.).",
+    "NŠA ten pat, 3 klasė, 28.1.2 „Užkrečiamosios ligos“ (8815 eil.) ir „lankstinuką, kada reikia plautis rankas“ (1688 eil.) — RIBOS šaltinis: ten mokoma užkrečiamųjų ligų ir asmens higienos taisyklių plakato; šiame modulyje šis turinys sąmoningai neimtas.",
+    "Pasaulio sveikatos organizacija ir UNICEF (2025). Guidelines on hand hygiene in community settings. Ženeva: PSO. https://iris.who.int/server/api/core/bitstreams/2b52c0e4-8bb4-4d5a-9caf-ccd85bb8a59a/content — rekomendacija: plauti paprastu muilu ir vandeniu tiek, kad muilas padengtų abi rankas, ir stipriai trinti; penki įvardyti laikai (prieš ruošiant maistą, prieš valgant, po tualeto, po kosėjimo/čiovėjimo, kai rankos matomai nešvarios) remia trečią rezultatą ir ketvirtą užduotį."
+  ],
+  "svietimas1": [
+    "1 žingsnis — viena sąvoka: švarumas priklauso nuo priemonės, ne nuo vandens kiekio. Mikrobai, užkratas, ligos ir plovimo trukmė sąmoningai neimami — jie būtų antra sąvoka tame pačiame kadre.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo perkelti taisyklę į lėkštę ir keptuvę, o ne atkartoti sakinį; ketvirta užduotis — perkėlimas į indų ploviklį.",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas ir palyginamas su pirmu bandymu, kiekviena klaida turi užuominą, kuri nurodo į praėjusį bandymą; nėra laikmačio, ketvirta užduotis — praplėtimas.",
+    "P2 / T3.1 / T5.1 / T5.5: veiksmas prieš paaiškinimą, grįžtamasis ryšys apie plėvelę, o ne apie vaiką, 56 px taikiniai, būsena pasakoma žodžiu ir plėvelės sluoksniu, ne vien spalva."
+  ]
+}

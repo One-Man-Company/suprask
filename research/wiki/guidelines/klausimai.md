@@ -635,3 +635,22 @@ Pasekmė metodininkui: metodas, parašytas pagal tokį įrašą, būtų **esamo 
 Antras radinys, kurio nesprendžiau: `backlog-d-elektronika-elektronika.json` rodo į `technologijos/04-elektronika.json`, kurio nėra, nors elektronikos tema jau pastatyta kaip `07-elektronika` (mygtukas ir jungiklis). Tai ne spraga, o pasenęs numeris backloge — jo savininkas yra `scripts/backlog_proposals.py` / `research/wiki/curriculum/backlog.json`, ne turinio autorius.
 
 Ko trūksta, kad taisyklė veiktų: eilės vartas turi atskirti „pasiūlymas, kurio tikslas dar neegzistuoja“ nuo „pasiūlymas, kurį jau įgyvendino kitas paleidimas, bet statusas liko `new`“. Tai ta pati šeima kaip #100081 (eilė skaičiuoja amžių, o ne įrodymą) ir #100080 (deklaracija ne tame tekste).
+
+## Kūrėjas, 2026-12-14 (#904): „Asmens higiena“ 1 klasei — modulis sukurtas 26.1.2 savirūpos pagrindu, o ne 28.1.2
+
+Eilutė `research/wiki/curriculum/backlog.json` (`gap:asmens-higiena`) yra generatoriaus artefaktas: ji atsirado, kai `curriculum_backlog.py` §2.7 komentarų lentelę perskaitė kaip programos pozicijas (#106266, LL-324). Tai matuojama, ne spėjama: komite (`ed5cd7c4`) dabar guli 51 eilutė (`{'covered': 46, 'partial': 2, 'missing': 3}`, `generated 2026-12-14T20:52:28`), o prieš pergeneravimą (`265f87b9`) buvo 47 eilutės ir `missing: 0`; eilutės `sritis`, `level`, `interactivity`, `svietimas` tušti, o `outcome` lauke ranka parašyta, kad tema yra 3 kl. 28.1.2.
+
+Todėl pirmas šio paleidimo sprendimas buvo **nekurti** modulio: 1 kl. temų lentelėje (`sources/pradinio-bp-rekomendacijos-2024.txt:8384–8497`) ir plane (`:17616–17670`) higienos temos nėra, o kaip tema ji priklauso 3 kl. 28.1.2 (plakatas „Asmens higienos taisyklių sudarymas“ `:8815`, „lankstinuką, kada reikia plautis rankas“ `:1688`). Žmogus šiame paleidime nurodė darbą įgyvendinti, todėl sprendimas pakeistas — bet ne gairių sąskaita: modulis paremtas **kita** 1 kl. pozicija, o 3 kl. turinys liko už ribos.
+
+| Kuo remtasi | Eilutė | Ką tai duoda |
+|---|---|---|
+| 26.1.2 „Sveikas gyvenimas“ (1 kl.) | `:1516–1527` („Žinios apie sveiką gyvenseną turėtų tapti įpročiu“), planas `:17627–17631` | 1 kl. sveikatos tema, kurios programos sąsaja egzistuoja |
+| Tos pačios eilutės integracijos stulpelis | `:8406` — gyvenimo įgūdžių programa „(savirūpa, slauga ir pirmoji pagalba, prevencija)“ | savirūpa = švaros įprotis; tai ne pasiekimo kodas, todėl `sources` tai pasako atvirai |
+| Technologijų „Mityba 1-2 klasė“ bendroji dalis | `:2205` — „higieną (švarios rankos, artimiausia aplinka ir kt.) … peraugtų į kasdienius įpročius“ | antra 1–2 kl. vieta, kur higiena įvardyta kaip įprotis |
+| 3 kl. 28.1.2 | `:8815`, `:1688` | RIBOS šaltinis: mikrobai, užkratas ir higienos plakatas modulyje **sąmoningai neimti** |
+
+**Kas pastatyta:** `content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json` („Rankos švarios ne tada, kai atrodo“), simuliacija `rankos-ir-muilas` (`assets/js/sims/pasaulis.js`, scenos dalis `art.hands` — `assets/js/sims/art.js`), 4 užduotys (4-a `optional`), `index.json` 112 įrašų, `path.json` papildytas, 82 + 16 garso įrašų. Klaidinga nuostata viena: „rankos švarios, jei atrodo švarios“ (ir jos atmaina „reikia tik daugiau vandens“) — modelis rodo riebalų plėvelę, kuri po vien vandens lieka, o su muilu išyra. Plėvelė tik mažėja (`keep`: 0,85 → 0,73 → 0,5 → 0,07), todėl jokia bandymų tvarka negrąžina „nešvarumo“ atgal (LL-17), o tekstas imamas iš plėvelės ruožo, ne iš paspausto mygtuko (LL-42).
+
+Po modulio ta pati `backlog.json` eilutė tapo `covered` (`47-asmens-higiena`), o visas failas pergeneruotas: 51 pozicija, `covered 47`, `partial 2`, `missing 2` (`orse` ir `nusiraminimo` artefaktai liko).
+
+**Kam liko darbas (ne kūrėjo failai):** `pasaulio-pazinimas-1-klase.md:213` (§2.7) teigia „tik 3 kl. … priskirta vyresnei klasei“ — dabar tai prieštarauja moduliui, nors modulis tą temą ir įvardija kaip 3 kl. Todėl derintojas turi arba patikslinti eilutę (tema kaip tokia — 3 kl.; 1 kl. dengiama savirūpa per 26.1.2), arba pateikti argumentą, kodėl savirūpa 26.1.2 neapima švaros įpročio. Be to lieka #106266 (generatorius) ir #69708 (`agents/scope.json` `min_topics`): iki jų pataisymo kūrėjas turi atsisakyti ir `#106921`, `#106922`, `#106923` — jų `outcome` laukuose ta pati išvada parašyta ranka.

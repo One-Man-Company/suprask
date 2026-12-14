@@ -11,14 +11,13 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **51**
-- Modulių dabar: **111**
-- Padengta / iš dalies / nėra: **46 / 2 / 3**
+- Modulių dabar: **112**
+- Padengta / iš dalies / nėra: **47 / 2 / 2**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
-| missing | Asmens higiena | gap:asmens-higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :881 | `pasaulio-pazinimas-1-klase.md:213` |
 | missing | Nusiraminimo būdai | gap:nusiraminimo-budai | programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) | `pasaulio-pazinimas-1-klase.md:214` |
 | missing | Orų reiškiniai | gap:oru-reiskiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens p | `pasaulio-pazinimas-1-klase.md:212` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
@@ -60,6 +59,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Komandų seka | D:komandu-seka | „Sudaro ir vykdo komandų sekas, naudojasi žaidybinėmis programavimo priemonėmis“ (B3.3) | `1-klases-temų-žemėlapis.md:79` |
 | covered | Medžiagų savybės | D:medziagu-savybes | 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui | `1-klases-temų-žemėlapis.md:75` |
 | covered | Virtualumas | D:virtualumas | „Draugiško elgesio internete taisyklės“ („Aš ir virtualumas“) | `1-klases-temų-žemėlapis.md:80` |
+| covered | Asmens higiena | gap:asmens-higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :881 | `pasaulio-pazinimas-1-klase.md:213` |
 | covered | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
 | covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:201` |
 | covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:199` |

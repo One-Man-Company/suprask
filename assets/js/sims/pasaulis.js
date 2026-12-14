@@ -8376,6 +8376,219 @@ const medzioNaudos = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Rankos ir muilas — riebalų plėvelė nuimama tik su muilu (1 kl.)     */
+/* ------------------------------------------------------------------ */
+/* Modelio klausimas vienas: ar vien vandens užtenka? Todėl kinta TIK
+   priemonė (vanduo / vanduo ir trynimas / muilas, vanduo ir trynimas), o
+   matomas dydis — plėvelės storis ant delnų. Kiekviena priemonė plėvelę
+   tik SUMAŽINA (`keep` < 1), todėl ji negali „ataugti“ išbandžius kitą
+   būdą atvirkščia tvarka. Tekstas imamas iš DABARTINĖS plėvelės, ne iš
+   paspausto mygtuko — kitaip sakinys „plėvelė liko“ atsirastų po to, kai
+   jos jau nebėra (LL-17, LL-42).
+   Ribos: mikrobai ir ligos nepristatomi — tai 3 kl. 28.1.2 turinys; čia
+   lieka savirūpa (1 kl. 26.1.2 integracija). */
+const rankosMuilas = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences || {};
+    const ACTIONS = (Array.isArray(config.actions) ? config.actions : []).filter(Boolean);
+    const GUESS = (Array.isArray(config.guess) ? config.guess : []).filter(Boolean);
+    const L = config.labels || {};
+    const KEEP = config.keep || {};
+    const esc = (t) => String(t ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    /* --- Sutarties vartai ------------------------------------------- */
+    const problems = [];
+    if (ACTIONS.length !== 3) problems.push(`reikia trijų priemonių (dabar ${ACTIONS.length})`);
+    ACTIONS.forEach((a) => { if (!a.key || !a.label) problems.push("priemonė be key ar užrašo"); });
+    if (GUESS.length !== 2) problems.push(`reikia dviejų spėjimų (dabar ${GUESS.length})`);
+    const keepOf = (key) => Number(KEEP[key]);
+    if (!(keepOf("start") > 0) || keepOf("start") > 1) problems.push("pradinė plėvelė turi būti 0..1");
+    ACTIONS.forEach((a) => {
+      const k = keepOf(a.key);
+      if (!Number.isFinite(k) || !(k > 0) || k > 1) {
+        problems.push(`priemonė „${a.key}“ be daliklio 0..1 (plėvelė negali augti)`);
+      }
+    });
+    ["start", "startNote", "askGuess", "locked", "lockedNote", "guessWater", "guessSoap",
+      "repeat", "band_high", "note_high", "band_mid", "note_mid", "band_low", "note_low",
+      "band_none", "note_none", "doneNote", "leftNote", "again"].forEach((k) => {
+      if (typeof S[k] !== "string" || !S[k].trim()) problems.push(`sakinio „${k}“ nėra`);
+    });
+    if (problems.length) {
+      console.error(`rankos-ir-muilas: ${problems.join("; ")}`);
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${esc("Scena nesuderinta.")}</p>`;
+      controls.innerHTML = "";
+      api.readout("Scena nesuderinta.");
+      return null;
+    }
+
+    /* --- būsena ------------------------------------------------------ */
+    let film = keepOf("start");
+    let tried = [];          // panaudotų priemonių raktai, eilės tvarka
+    let guess = "";          // "vanduo" | "muilas"
+    let reported = false;
+
+    /* Keturi plėvelės ruožai: sakinys visada aprašo tai, kas dabar matoma. */
+    const bandOf = (v) => (v > 0.5 ? "high" : v > 0.2 ? "mid" : v > 0.1 ? "low" : "none");
+    const sayState = () => {
+      const b = bandOf(film);
+      return [S[`band_${b}`], S[`note_${b}`]];
+    };
+
+    stage.innerHTML = `
+      <div style="width:100%;max-width:30rem;margin:0 auto;min-width:0">
+        <svg id="rm-scene" viewBox="0 0 360 300" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label=""></svg>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.55rem;width:100%;max-width:34rem;margin:0 auto;min-width:0">
+        <p id="rm-guess-title" style="margin:0;text-align:center;font-weight:800;font-size:1rem">${esc(S.askGuess)}</p>
+        <div id="rm-guess" role="group" aria-labelledby="rm-guess-title"
+             style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem;min-width:0"></div>
+        <p id="rm-actions-title" style="margin:0;text-align:center;font-weight:800;font-size:1rem">${esc(L.actionsTitle || "")}</p>
+        <div id="rm-actions" role="group" aria-labelledby="rm-actions-title"
+             style="display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-width:0"></div>
+        <button class="btn ghost" type="button" id="rm-reset"
+                style="min-height:48px;font-size:.95rem">${esc(S.again)}</button>
+      </div>`;
+
+    const svg = stage.querySelector("#rm-scene");
+    const guessBox = controls.querySelector("#rm-guess");
+    const actionsBox = controls.querySelector("#rm-actions");
+    const resetBtn = controls.querySelector("#rm-reset");
+
+    guessBox.innerHTML = GUESS.map((g) => `<button type="button" class="btn secondary"
+      data-guess="${esc(g.key)}" aria-pressed="false"
+      style="min-height:56px;min-width:0;padding:.4rem .5rem;font-size:1rem;font-weight:800;
+      line-height:1.15;overflow-wrap:anywhere">${esc(g.label)}</button>`).join("");
+    actionsBox.innerHTML = ACTIONS.map((a) => `<button type="button" class="btn secondary"
+      data-action="${esc(a.key)}" aria-pressed="false"
+      style="min-height:56px;min-width:0;padding:.4rem .5rem;font-size:1rem;font-weight:800;
+      line-height:1.15;overflow-wrap:anywhere">${esc(a.label)}</button>`).join("");
+
+    const guessBtns = Array.from(guessBox.querySelectorAll("button[data-guess]"));
+    const actionBtns = Array.from(actionsBox.querySelectorAll("button[data-action]"));
+
+    /* --- piešinys ---------------------------------------------------- */
+    function caption(text, x, y, color = "#3a342b") {
+      return `<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui, sans-serif"
+        font-size="18" font-weight="800" fill="${color}">${esc(text)}</text>`;
+    }
+
+    /* Plaukimo plokštė — `art.plank`, dubuo — `art.bowl`, vanduo — `art.drops`,
+       rankos su plėvele — `art.hands`. Savo stačiakampių nėra (LL-13). */
+    function drawScene() {
+      const b = bandOf(film);
+      const soapiness = tried.includes("muilas") ? 1 : 0;
+      svg.innerHTML = `
+        ${art.plank(70, 236, 220, 12)}
+        ${art.bowl(180, 236, 3.2)}
+        ${art.hands(180, 214, 1.5, film)}
+        ${art.drops(96, 176, 4 + soapiness * 2, "#8fd3e8")}
+        ${caption(L.hands || "", 180, 276)}
+        ${caption(b === "none" ? "" : (L.film || ""), 180, 62, "#7a5a2a")}`;
+      svg.setAttribute("aria-label",
+        b === "high" ? `${L.hands || "rankos"}: ${L.film || "plėvelė"} beveik visa.`
+          : b === "none" ? `${L.hands || "rankos"} švarios, ${L.film || "plėvelės"} nebėra.`
+            : `${L.hands || "rankos"}: ${L.film || "plėvelė"} plonesnė.`);
+      svg.dataset.film = film.toFixed(3);
+    }
+
+    function paintState() {
+      actionBtns.forEach((b) => {
+        const on = tried.includes(b.dataset.action);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.style.opacity = on ? ".62" : "1";
+      });
+      guessBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", guess === b.dataset.guess ? "true" : "false");
+      });
+      drawScene();
+    }
+
+    const say = (readout, note) => {
+      api.readout(readout);
+      api.note(note);
+      api.speak(note);
+    };
+
+    function chooseGuess(key) {
+      if (!GUESS.some((g) => g.key === key)) return;
+      guess = key;
+      paintState();
+      const t = key === "muilas" ? S.guessSoap : S.guessWater;
+      api.readout(t);
+      api.note(S.lockedNote);
+      api.speak(t);
+    }
+
+    function choose(key) {
+      const action = ACTIONS.find((a) => a.key === key);
+      if (!action) return;
+      /* Užraktas paaiškinamas, o ne tyliai praryjamas (LL-04). */
+      if (!guess) {
+        api.readout(S.locked);
+        api.note(S.lockedNote);
+        api.speak(S.locked);
+        return;
+      }
+      if (tried.includes(key)) {
+        api.note(`${action.label}. ${S.repeat}`);
+        api.speak(S.repeat);
+        return;
+      }
+      tried = tried.concat(key);
+      /* Tik mažiname: ta pati priemonė negali „grąžinti“ plėvelės, todėl
+         jokia bandymų tvarka neduoda prieštaravimo tarp sakinio ir piešinio. */
+      film = Math.round(film * keepOf(key) * 1000) / 1000;
+      paintState();
+      const [r, n] = sayState();
+      const first = tried.length === 1;
+      const all = tried.length === ACTIONS.length;
+      let note = n;
+      if (all) note = `${n} ${film <= 0.1 ? S.doneNote : S.leftNote}`;
+      if (first && guess === "muilas" && key !== "muilas") note = `${S.guessSoap} ${note}`;
+      if (first && guess === "vanduo" && key === "vanduo") note = `${S.guessWater} ${note}`;
+      say(r, note);
+      if (all && film <= 0.1 && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    guessBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-guess]");
+      if (b) chooseGuess(b.dataset.guess);
+    });
+    actionsBox.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-action]");
+      if (b) choose(b.dataset.action);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      /* Atstatymas grąžina VISĄ būseną, ne tik paveikslą (LL-280). */
+      film = keepOf("start");
+      tried = [];
+      guess = "";
+      reported = false;
+      paintState();
+      api.readout(S.start);
+      api.note(S.startNote);
+      api.speak(S.again);
+    });
+
+    paintState();
+    api.readout(S.start);
+    api.note(S.startNote);
+    api.speak(S.startNote);
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "gyvybes-zenklai": gyvybesZenklai,
   "energijos-saltiniai": energijosSaltiniai,
@@ -8402,5 +8615,6 @@ export const SIMS = {
   "augalo-dalys": augaloDalys,
   "transporto-priemone-marsrutui": transportoPriemoneMarsrutui,
   "pagalbos-tvarka": pagalbosTvarka,
+  "rankos-ir-muilas": rankosMuilas,
   "medzio-naudos": medzioNaudos,
 };

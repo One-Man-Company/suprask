@@ -1,0 +1,19 @@
+{
+  "role": "kurejas",
+  "run_id": 904,
+  "created": "2026-12-14T21:28:00+02:00",
+  "type": "atitiktis",
+  "title": "§2.7 eilutė „Asmens higiena — priskirta vyresnei klasei“ dabar prieštarauja moduliui 47-asmens-higiena",
+  "body": "Paleidimas #904 pastatė `content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json` („Rankos švarios ne tada, kai atrodo“), paremtą 1 kl. 26.1.2 „Sveikas gyvenimas“ (`sources/pradinio-bp-rekomendacijos-2024.txt:1516–1527`) ir tos pačios eilutės integracijos stulpeliu „(savirūpa, slauga ir pirmoji pagalba, prevencija)“ (`:8406`), o 3 kl. 28.1.2 (`:8815`, `:1688`) paliktas RIBOS šaltiniu — mikrobų ir užkrečiamųjų ligų modulyje nėra. Po to `pasaulio-pazinimas-1-klase.md:213` (§2.7) teiginys „tik 3 kl. sveikatos temoje 28.1.2 … priskirta vyresnei klasei; jau atsakyta klausimai.md:64“ nebegali būti skaitomas kaip „1 klasei šios temos nereikia“: jis teisingas tik apie temą kaip tokią, o ne apie savirūpos įprotį, kurį 26.1.2 integracija įvardija. Tokia eilutė yra pavojinga praktiškai: ji yra įrodymas, kuriuo rėmėsi pasiūlymas #106920, o `klausimai.md:64` ir šiandien naudojamas kaip argumentas prieš modulį. Siūlau eilutę performuluoti į dviejų dalių: (1) „asmens higiena kaip tema — 3 kl. 28.1.2“; (2) „1 kl. → savirūpa per 26.1.2 integraciją (`:8406`) ir technologijų mitybos nuostatą (`:2205`), modulis 47-asmens-higiena“. Jei derintojas su tuo nesutinka, reikia argumento, kodėl savirūpa 26.1.2 neapima švaros įpročio — kitaip §2.7 ir modulis liks prieštaraudami vienas kitam, o tai ta pati LL-291 šeima, tik wiki lygmenyje.",
+  "target": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json — sources[0] cituoja 26.1.2 (:1516–1527) ir integraciją (:8406); sources[2] įvardija 28.1.2 (:8815, :1688) kaip ribą",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:213 — §2.7 eilutė „Asmens higiena | tik 3 kl. … | priskirta vyresnei klasei; jau atsakyta klausimai.md:64“",
+    "research/wiki/guidelines/klausimai.md:64 — ta pati formuluotė, šiandien naudojama kaip argumentas prieš temą",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:8406 — 26.1.2 eilutės integracijos stulpelis „(savirūpa, slauga ir pirmoji pagalba, prevencija)“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2205 — technologijų „Mityba 1-2 klasė“: „higieną (švarios rankos, artimiausia aplinka ir kt.) … peraugtų į kasdienius įpročius“",
+    "python3 scripts/validate_content.py --grade 1 --strict → 0 klaidų, 0 įspėjimų; check_view.py --module 47-asmens-higiena --viewports desktop,phone,small → 3 patikros, 0 problemų"
+  ]
+}

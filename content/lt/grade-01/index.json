@@ -630,6 +630,14 @@
           "file": "grade-01/pasaulio-pazinimas/43-pagalba-prasideda-nuo-saugios-vietos.json",
           "minutes": 9,
           "sim": "pagalbos-tvarka"
+        },
+        {
+          "id": "47-asmens-higiena",
+          "title": "Rankos švarios ne tada, kai atrodo",
+          "subtitle": "Vien vanduo riebalų nenuneša — reikia muilo ir trynimo",
+          "file": "grade-01/pasaulio-pazinimas/47-asmens-higiena.json",
+          "minutes": 9,
+          "sim": "rankos-ir-muilas"
         }
       ]
     },

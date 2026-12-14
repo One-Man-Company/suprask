@@ -499,6 +499,38 @@ export const art = {
     </g>`;
   },
 
+  /**
+   * Du delnai, palmėmis į viršų, ir riebalų plėvelė ant jų.
+   *
+   * `film` 0..1 — kiek rankos riebios: 0 — plėvelės nėra, 1 — visa. Plėvelė
+   * piešiama atskiru sluoksniu, o ne keičiama odos spalva, kad vaikas matytų
+   * tą patį, apie ką kalba modelis: švarumas ne iš blizgesio, o iš to, ar
+   * sluoksnis liko (1 kl. 26.1.2 „Sveikas gyvenimas“, savirūpa).
+   */
+  hands(x, y, s = 1, film = 0) {
+    const k = Math.max(0, Math.min(1, film));
+    const palm = (dx) => `
+        <rect x="${dx - 18}" y="-21" width="36" height="27" rx="13" fill="#f2c9a0"/>
+        <rect x="${dx - 15}" y="-35" width="7" height="17" rx="3.5" fill="#f2c9a0"/>
+        <rect x="${dx - 6}" y="-38" width="7" height="20" rx="3.5" fill="#f2c9a0"/>
+        <rect x="${dx + 3}" y="-36" width="7" height="18" rx="3.5" fill="#f2c9a0"/>
+        <rect x="${dx + 12}" y="-30" width="6" height="12" rx="3" fill="#f2c9a0"/>`;
+    /* Plėvelė — ta pati palmės forma, tik permatoma; taškai yra nešvarumai,
+       o jų dydis ir skaičius nesikeičia, kai keičiasi plėvelės stiprumas,
+       todėl vaikas lygina sluoksnį, o ne piešinio detales. */
+    const filmLayer = (dx) => (k <= 0.02 ? "" : `
+        <g opacity="${(0.18 + 0.62 * k).toFixed(2)}">
+          <rect x="${dx - 16}" y="-19" width="32" height="23" rx="11" fill="#8a6432"/>
+          <circle cx="${dx - 8}" cy="-9" r="1.7" fill="#5f4423"/>
+          <circle cx="${dx + 4}" cy="-13" r="2.1" fill="#5f4423"/>
+          <circle cx="${dx + 9}" cy="-3" r="1.6" fill="#5f4423"/>
+          <circle cx="${dx - 1}" cy="1" r="1.9" fill="#5f4423"/>
+        </g>`);
+    return `<g transform="translate(${x} ${y}) scale(${s})">
+      ${palm(-24)}${palm(24)}${filmLayer(-24)}${filmLayer(24)}
+    </g>`;
+  },
+
   snow(x, y, n = 10) {
     const flakes = Array.from({ length: n }, (_, i) => {
       const fx = 20 + ((i * 71) % 320);

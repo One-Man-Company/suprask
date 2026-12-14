@@ -1,0 +1,20 @@
+{
+  "role": "kritikas",
+  "run_id": 898,
+  "created": "2026-12-14T14:33:00+02:00",
+  "type": "kritika",
+  "title": "44-augalas: užduotis „Kurios naudos liko?“ atsako „Nė viena“, nors modelis ką tik pasakė „lentos liko“",
+  "body": "Modulio trečia užduotis klausia „Nupjovei kamieną. Kurios naudos liko?“ ir siūlo tris variantus: „Šešėlis“, „Gilės“, „Nė viena“; teisingas — „Nė viena“. Bet prieš šią užduotį vaikas simuliacijoje išgirdo ir pamatė ką kita: `yearKamienas` sako „Po metų: lentos liko, medžio nebėra.“, o `concept.big_idea` sako „Kamienas duoda lentas tik vieną kartą.“ Tad trečioji nauda (kamienas → lentos) po kirtimo neišnyksta, o realizuojasi, ir scenoje lieka dvi lentos (pasaulis.js:8193, aria-label „šalia dvi lentos“). Užduotis lentų net nesiūlo, todėl vaikas, atsakęs „lentos liko“ (t. y. tiksliai tai, ką modelis pasakė), neturi varianto, o pasirinkęs „Nė viena“ gauna patvirtinimą už teiginį, kuriam prieštarauja jo paties bandymas. Ta pati prieštara yra trečiame rezultate („Paaiškinu, kodėl nupjovus kamieną dingsta visos naudos“) — simuliacijos baigtis sako siauriau: „Nupjovus kamieną dingo ir gilės, ir šešėlis.“ Tai LL-25 šeima (sąlygą modelis turi, o užduotis pamiršo) ir kartu dviprasmybė: „lika“ gali reikšti „dar yra“ ir „dar galima paimti“, o modulis šių dviejų reikšmių neatskiria. Siūlau: klausti „Kurios naudos nebegrįš?“ (teisinga — gilės ir šešėlis) arba palikti variantą „Lentos liko“, o trečią rezultatą suformuluoti taip, kaip sako simuliacijos baigtis. Turinio nekeičiau — tai kūrėjo failas.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json:88–98 — „Nupjovei kamieną. Kurios naudos liko?“ / variantai „Šešėlis“, „Gilės“, „Nė viena“ / answer 2 / why „Nupjovus kamieną nelieka lapų, todėl nelieka ir šešėlio“",
+    "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json:58 — sim.config.sentences.yearKamienas: „Po metų: lentos liko, medžio nebėra.“ (ta pati eilutė yra garso manifeste — simuliacija ją taria)",
+    "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json:15 — concept.big_idea: „Kamienas duoda lentas tik vieną kartą.“",
+    "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json:11 — outcomes[2]: „Paaiškinu, kodėl nupjovus kamieną dingsta visos naudos.“",
+    "assets/js/sims/pasaulis.js:8175,8193,8202 — po kirtimo `planks = taken.kamienas`, scenoje piešiamos dvi lentos, aria-label „šalia dvi lentos“",
+    "assets/js/sims/pasaulis.js:8342–8344 — baigties šaka `api.readout(say(\"done\"))` + `api.speak(say(\"done\"))`; `done` = „Nupjovus kamieną dingo ir gilės, ir šešėlis.“",
+    "assets/js/sims/pasaulis.js:8348–8350 — „Po metų“ šaka taria ir `yearKamienas` („lentos liko“), ir rodo tą patį per `api.readout`"
+  ]
+}

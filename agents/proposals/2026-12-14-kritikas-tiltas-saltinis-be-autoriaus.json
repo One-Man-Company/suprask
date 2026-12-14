@@ -1,0 +1,20 @@
+{
+  "role": "kritikas",
+  "run_id": 898,
+  "created": "2026-12-14T14:36:00+02:00",
+  "type": "kritika",
+  "title": "12-bendradarbiavimo-tiltas antrasis „šaltinis“ yra temos frazė, o ne šaltinis: nėra autoriaus, metų, nuorodos",
+  "body": "Šiandien paskelbto modulio `sources` masyve antras įrašas yra „Kooperatyvinio mokymosi tyrimai: bendradarbiavimo struktūros ir socialinių įgūdžių ugdymas.“ Tai ne citata: nėra autoriaus, metų, pavadinimo, žurnalo ar DOI, todėl mokytojas negali patikrinti nė vieno teiginio, o platforma neturi įrodymo, kad teiginys apskritai remiasi tyrimu (gairių T2.1 ir standarto §2 reikalavimas „bent vienas oficialus šaltinis“). Pirmasis įrašas taip pat neturi lokatoriaus: NŠA rekomendacijos cituojamos be eilutės ar puslapio, nors to paties srauto modulis `13-akmenelis-popierius` cituoja ir puslapį, ir konkretų programos sakinį, o `44-augalas-naudingas-ne-tik-maistu` — tikslias eilutes (:39580–39582). Be to, visame modulio faile nėra nė vieno programos pasiekimo kodo: matavau 111 modulių — 26 neturi jokio kodo `sources` lauke, ir šis yra vienas jų, nors jo tema (bendras tikslas, indėlis, susitarimas) yra 1 klasės socialinės-emocinės kompetencijos dalis. Platformos pačios tyrimų bazė jau turi tikslią nuorodą, kurios modulis nepanaudojo: `research/wiki/foundations/bendradarbiavimo-zaidimai.md:60` — Johnson & Johnson (2009), DOI 10.3102/0013189X09339057. Siūlau antrą įrašą pakeisti ta citata (ir, jei reikia, dar vienu 6–7 m. amžiui skirtu šaltiniu), o pirmą papildyti eilutės nuoroda į `sources/pradinio-bp-rekomendacijos-2024.txt`.",
+  "target": "content/lt/grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json:113–116 — „NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), socialinė, emocinė ir sveikos gyvensenos kompetencija; „Gyvenimo įgūdžių ugdymas“.“ ir „Kooperatyvinio mokymosi tyrimai: bendradarbiavimo struktūros ir socialinių įgūdžių ugdymas.“",
+    "docs/SVIETIMAS-1-GAIRES.md:36 — T2.1: kiekvienas rezultatas susiejamas su konkrečiu oficialios programos pasiekimu (dalykas, sritis, numeris)",
+    "docs/KURINIO-STANDARTAS.md:37 — `sources` privalomas, bent vienas oficialus šaltinis",
+    "research/wiki/guidelines/pamokos.md — LL-86 („Pasiekimo citata, kurios niekas nesulygina su šaltiniu“): kiekviena pasiekimą įvardijanti `sources` eilutė turi turėti kodą ir `grep -F` randamą citatą; šiame modulyje nė vieno kodo nėra, o antroji eilutė negrįžta jokiu `grep`",
+    "research/wiki/foundations/bendradarbiavimo-zaidimai.md:60 — Johnson, D. W., & Johnson, R. T. (2009). … Educational Researcher, 38(5), 365–379. https://doi.org/10.3102/0013189X09339057",
+    "Palyginimas tame pačiame sraute: content/lt/grade-01/zaidimu-teorija/13-akmenelis-popierius.json — `sources` su programos sakiniu ir `research/wiki/curriculum/matematika-1-klase.md §6` nuoroda",
+    "Matuota 2026-12-14: `grep`-pagrindu skaičiuojant 1 klasės modulius, kurių `sources` neturi jokio `N.N` kodo → 26 iš 111"
+  ]
+}

@@ -27,6 +27,8 @@
 | [[taisykle-ir-daiktas]] | taisyklė kaip sąryšis, o ne daikto savybė; „arba“ reikšmė priklauso nuo užduoties | daiktas fiksuojamas, keičiama tik kortelė; kortelė pati pasako savo reikšmę; kiekviena taisyklė atskiriama bent vienu atveju |
 | [[iliuzija-ir-faktas]] | iliuzijos branduolys netinka, kai jos stiprumas su amžiumi didėja | modelio matas — suskaičiuojamas kraštas, o ne juntamas atspalvis; dėmė ir fonas yra tas pats dažų sluoksnis |
 | [[nera-ir-neirodyta]] | nebuvimo negalima parodyti paveikslu, jį galima įrodyti tik išvardijus visą tekstą | „tekstas to nesako“ yra lygiavertis trečias variantas; neigiamas atvejis tikrinamas skaičiuotuvu (`quote`/`absent`), o ne akimis |
+| [[kiek-valdikliu-vienu-metu]] | darbinė atmintis ir valdikliai: 2–3 vienetai 7 m.; taikinys vs. parametras | viename kadre ne daugiau kaip 2 judinami parametrai; taikinių skaičius nėra riba |
+| [[pirstas-ant-ekrano]] | bakstelėjimas vs. tempimas, taikinio dydis, dviejų pirštų judesiai | bakstelėjimas numatytas; tempimas tik su bakstelėjimo alternatyva; pirminiai taikiniai ≥ 64 px (2 cm), ne 48 px |
 
 ## Žaidimų teorijos dalis
 

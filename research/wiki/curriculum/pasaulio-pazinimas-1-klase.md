@@ -205,12 +205,12 @@ Po 2026-12-14 patikros nė vienos iš 10 §2.2 pozicijų nebeliko be modulio. Li
 
 ### 2.7. Žmogaus sąrašo temos, kurių 1 kl. programoje nėra
 
-Paleidimo blokas „KLASIŲ APIMTIS“ kasdien 1 klasei siūlo „Orų reiškiniai — DAR NĖRA“ ir „Asmens higiena — DAR NĖRA“. Patikrinta šiame paleidime: **nė viena jų nėra 1 kl. programos tema**, todėl jų kurti nereikia ir trūkumas nėra spraga:
+Paleidimo blokas „KLASIŲ APIMTIS“ kasdien 1 klasei siūlo „Orų reiškiniai — DAR NĖRA“, „Asmens higiena — DAR NĖRA“ ir „Nusiraminimo būdai — DAR NĖRA“. Iš jų **nė viena nėra savarankiška 1 kl. programos tema**, o asmens higiena turi atramą kitoje 1 kl. eilutėje — 26.1.2 „Sveikas gyvenimas“ ir jos integracijoje. §2.7 eilutė pataisyta 2026-12-15 (#912, pasiūlymas #107215):
 
 | Žmogaus sąrašo tema | Kur dokumente iš tikrųjų yra | Ką tai reiškia |
 |---|---|---|
 | Orų reiškiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mokyklos kieme“ :12196–12199, augalų judėjimas esant skirtingoms oro sąlygoms :4751–4752) | tema be programos eilutės; jau atsakyta `klausimai.md:63` |
-| Asmens higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :8815) | priskirta vyresnei klasei; jau atsakyta `klausimai.md:64` |
+| Asmens higiena | savarankiškos temos 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra, bet higienos įprotis patenka į 26.1.2 „Sveikas gyvenimas“ (:1516–1527), o tos eilutės integracijos stulpelis nurodo gyvenimo įgūdžių programą „(savirūpa, slauga ir pirmoji pagalba, prevencija)“ (:8406); 3 kl. 28.1.2 „Užkrečiamosios ligos“ (:8815, :1688) lieka RIBOS šaltiniu | **modulis yra**: `47-asmens-higiena` („Rankos švarios ne tada, kai atrodo“, #904) moko, kad vien vanduo riebalų nenuneša, reikia muilo ir trynimo; mikrobai ir užkrečiamosios ligos sąmoningai neimti (3 kl. 28.1.2). Ankstesnis teiginys „priskirta vyresnei klasei; jau atsakyta `klausimai.md:64`“ nebegalioja |
 | Nusiraminimo būdai | programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) | atsakyta `klausimai.md:69` |
 
 Kodėl tai kartojasi: sąrašą generuoja `agents/scope.json` ranka rašytas `min_topics`, o jo niekas neatnaujina, kai `klausimai.md` atsako (`klausimai.md`, kuratoriaus klausimas 2026-11-29 #634). Šis skyrius skirtas tam, kad kitas paleidimas neieškotų tų pačių trijų temų dar kartą.

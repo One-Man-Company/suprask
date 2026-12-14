@@ -120,13 +120,13 @@
   ],
   "reflect": "Suplok savo vardą. Kiek skiemenų? O draugo vardas — kiek? Kuris ilgesnis?",
   "teacher": {
-    "goal": "Skiemeninio skaitymo įgūdis: sintezė (skiemenų jungimas) ir analizė (skiemenų skaičiavimas). Programa jo atskiru 1–2 kl. pasiekimu neįvardija — jis remia B.1.2 skaitymo technikos prielaidą.",
+    "goal": "Skiemuo skaičiuojamas plojimais pagal tariamą žodį, o ne pagal balsių raides: dvibalsis (ai, au, ei, ui, ie, uo) telpa viename skiemenyje, nors rašomas dviem raidėmis, todėl „saulė“ turi du skiemenis, o balsių raidžių tris. Skiemeninio skaitymo įgūdis: sintezė (skiemenų jungimas) ir analizė (skiemenų skaičiavimas). Programa jo atskiru 1–2 kl. pasiekimu neįvardija — jis remia B.1.2 skaitymo technikos prielaidą. Dvibalsio garsinę sandarą nagrinėja 10-garsine-sandara.",
     "prompt": "Kaip skaitysi žodį, kurį matai pirmą kartą?",
     "offline": "Žaisk „plojimų krepšį“: vardink daiktus klasėje, vaikas ploja skiemenis. Sudėk į dvi krūvas — vieno ir dviejų skiemenų.",
     "misconceptions": [
       "Vaikai skiemenis skaitydami padaro pauzę, todėl žodis lieka nesuprastas — svarbu kartoti jungimą be pauzių.",
       "Skiemuo painiojamas su raide: „ma“ yra du garsai, vienas skiemuo.",
-      "Balsių skaičius skiemenyje gali klaidinti — skiemenų tiek, kiek balsių.",
+      "„Kiek balsių raidžių, tiek skiemenų.“ Netiesa: dvibalsis (ai, au, ei, ui, ie, uo) telpa viename skiemenyje, nors rašomas dviem raidėmis. Todėl „saulė“ turi du skiemenis, o balsių raidžių tris; skaičiuok plojimais, o ne raidėmis.",
       "Skiemens riba tariant ir žodžio kėlimas į kitą eilutę — ne tas pats. Tariant du priebalsiai tarp balsių dalijami: pirmasis lieka pirmame skiemenyje. Todėl „mokykla“ tariama mo-kyk-la. Keliant žodį į kitą eilutę galimi abu skaidymai, tad vaiko, pasakiusio „mo-kyk-la“, taisyti nereikia."
     ]
   },

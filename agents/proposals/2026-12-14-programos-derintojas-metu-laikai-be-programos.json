@@ -1,0 +1,24 @@
+{
+  "role": "programos-derintojas",
+  "run_id": 899,
+  "created": "2026-12-14T15:21:00+02:00",
+  "type": "atitiktis",
+  "title": "08-metu-laikai: du iš trijų rezultatų neturi nė vienos programos eilutės, o šaltiniai — vieninteliai sraute be kodo",
+  "body": "Modulis moko „Įvardiju keturis metų laikus ir jų požymius“ ir „Susieju metų laiką su gyvūnų elgesiu ir žmonių darbais“, bet 1 klasės programoje metų laikų temos nėra: 10 temų lentelėje (:8384–8497) ir ilgalaikiame plane (:17616–17670) ji neįrašyta, o artimiausias 1 klasei priklausantis sakinys yra komunikavimo pavyzdys „Rudens požymiai mokyklos kieme“ (:12196–12199) ir šokio stebėjimas „augalai juda, esant skirtingiems metų laikams“ (:4751–4752) — abu apie stebėjimą, ne apie keturių sezonų išvardijimą. Kaip savarankiška tema metų laikai dokumente priskirti 3 klasei (muzikos kultūrinis kontekstas, „kalendorinis metų ratas ir su metų laikais susijusi muzika“, :3932–3934). Todėl modulio pirmas rezultatas yra sąrašo logika (T1.6), o trečias (gyvūnų elgesys ir žmonių darbai) programoje neturi jokio pagrindo — tai ne „platesnis kontekstas“, o išgalvotas turinys. Antra, objektyvi ir lengvai patikrinama problema: `sources` (:98–99) yra vieninteliai visame 26 modulių sraute be programos kodo ir be eilučių („Gamtos mokslai ir Visuomeninis ugdymas, 1–2 kl.“; „Pasaulio pažinimo programos turinys: … metų laikai …“), nors gairių T2.1 reikalauja sąsajos su konkrečiu pasiekimu (dalykas, sritis, numeris) — be jos modulis neskelbiamas. Siūlau ne naikinti modulį, o susiaurinti iki to, ką programa 1 klasei tikrai duoda: vienas didelis dalykas — „tas pats medis rudenį ir pavasarį: lapai krinta ir vėl išleidžia lapus, nes medis ne miršta, o ilsisi“; pirmą rezultatą pakeisti į „Pastebi ir pasako, kas tame pačiame medyje pasikeitė rudenį ir pavasarį“ (šaltinis :12196–12199), trečią pašalinti, o `sources` perrašyti su eilutėmis :12196–12199 ir :12431–12433 („paaiškinti, kokių sąlygų reikia, kad vyktų reiškinys“). Riba su `33-stebejimas` turi būti pasakyta `teacher.goal`: 33 moko metodo (įrašai, kuriuos galima palyginti), o 08 turi likti prie vieno įvykio priežasties (šviesa ir šiluma), todėl modulis neturi pridėti antro žurnalo ar antros lentelės.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/08-metu-laikai.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/08-metu-laikai.json:9 — outcomes[0]: „Įvardiju keturis metų laikus ir jų požymius.“",
+    "content/lt/grade-01/pasaulio-pazinimas/08-metu-laikai.json:11 — outcomes[2]: „Susieju metų laiką su gyvūnų elgesiu ir žmonių darbais.“",
+    "content/lt/grade-01/pasaulio-pazinimas/08-metu-laikai.json:98–99 — sources be programos kodo ir be eilučių (vieninteliai tokie tarp 26 srauto modulių)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:8384–8497 — 1 kl. 10 temų lentelė (26.1.1–26.5.1), metų laikų nėra",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:17616–17670 — 1 kl. ilgalaikio plano pavyzdys, metų laikų nėra",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12196–12199 — 1–2 kl. gamtamokslinis komunikavimas: „Savais žodžiais papasakoti apie artimiausioje aplinkoje pastebėtus … gamtos objektus ir reiškinius, pvz., „Rudens požymiai mokyklos kieme““",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12431–12433 — 1–2 kl. gebėjimas: „paaiškinti, kokių sąlygų reikia, kad vyktų reiškinys“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:3932–3934 — 3 kl. muzika: „kalendorinis metų ratas ir su metų laikais susijusi muzika“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:4751–4752 — 1–2 kl. šokio stebėjimas: augalai juda „esant skirtingiems metų laikams ir oro sąlygoms“ (stebėjimas, ne sezonų sąrašas)",
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md §2.4 — ankstesnė išvada: „metų laikai 1 klasėje yra kontekstas stebėjimui ir komunikavimui, o ne atskira įsimintina tema“",
+    "docs/SVIETIMAS-1-GAIRES.md T2.1 — rezultatas susiejamas su konkrečiu programos pasiekimu (dalykas, sritis, numeris); be šios sąsajos modulis neskelbiamas"
+  ]
+}

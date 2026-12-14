@@ -2,9 +2,9 @@
 title: "Pasaulio pažinimas, 1 klasė (visuomeninis ugdymas ir gamtos mokslai)"
 tipas: curriculum
 klase: 1
-atnaujinta: 2026-11-16
+atnaujinta: 2026-12-14
 saltinis: "Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (NŠA, 2024)"
-patikra: "programos-derintojas #318 (2026-11-16): 1 kl. temų sąrašas perskaitytas iš naujo, 8 pasaulio pažinimo modulių atitiktis"
+patikra: "programos-derintojas #899 (2026-12-14): visi 26 pasaulio pažinimo moduliai perskaityti ir sugretinti su šaltinio eilutėmis; §1.3 klasės priskyrimas pataisytas (religijos — 2 kl., ne 1 kl.); §2.7 pridėtas žmogaus sąrašo temų, kurių 1 kl. programoje nėra, paaiškinimas"
 ---
 
 # Pasaulio pažinimas, 1 klasė
@@ -43,8 +43,12 @@ Kita formuluotė, kuri nusako tikslą: visuomeninis ugdymas skirtas „padėti m
 
 Dokumentas 1 klasei tiesiogiai priskiria vieną temą — iš etikos sąsajų lentelės:
 
-> „7. **Pilietinės visuomenės savikūra.** Ugdant šią temą svarbu atkreipti dėmesį, kad vaikas suprastų **bendruomenių skirtingumus**… **1 kl.** Šiame etape vaikas mokosi **atpažinti skirtingas bendruomenes, religijas, aplinkas**, susipažįsta su jų išskirtinumu ir **tolerancijos kitybei** reiškiniu. Tokiai veiklai būdinga **situacinė diskusija, refleksija**.“
-> — *Etika, tarpdalykinių ir turinio temų sąsajos, 1–4 klasėms*
+> „7. **Pilietinės visuomenės savikūra.** Ugdant šią temą svarbu atkreipti dėmesį, kad vaikas suprastų **bendruomenių skirtingumus, aptariant skirtingus pavyzdžius**. **1 kl.**“
+> „Šiame etape vaikas mokosi **atpažinti skirtingas bendruomenes, religijas, aplinkas**, susipažįsta su jų išskirtinumu ir **tolerancijos kitybei** reiškiniu. Tokiai veiklai būdinga **situacinė diskusija, refleksija**. **2 kl.**“
+> „Nagrinėjamas klausimus apie kitas religines, tautines, socialines bendruomenes… **3–4 kl.**“
+> — *Etika, tarpdalykinių ir turinio temų sąsajos, 1–4 klasėms* (`sources/pradinio-bp-rekomendacijos-2024.txt:7057–7067`)
+
+**Pataisyta 2026-12-14 (programos-derintojas #899).** Ankstesnė šio skyriaus versija visas tris eilutes citavo kaip **1 kl.** sakinį. Šaltinyje klasė stovi **eilutės gale**, o ne pradžioje: 1 kl. yra tik „bendruomenių skirtingumus, aptariant skirtingus pavyzdžius“ (:7060), o „religijos, aplinkos, tolerancijos kitybei“ yra **2 kl.** (:7061–7063) ir „kitos religinės, tautinės, socialinės bendruomenės“ — **3–4 kl.** (:7064–7067). Tai ta pati defekto šeima kaip LL-158 (citata teisinga, bet paimta iš kitos klasės pastraipos): citata vartams atrodė tvarkinga, nes sakinys dokumente tikras — tik ne toje klasėje.
 
 Kitos temos dokumente priskirtos kitoms klasėms: „Aš ir mano šeimos istorija“ (projektas, be klasės nuorodos), „Praeitis, dabartis ir ateitis“ (socialinis tyrimas), „Verslas ir verslumas“ (verslo planas — akivaizdžiai ne 1 kl.).
 
@@ -54,7 +58,7 @@ Kitos temos dokumente priskirtos kitoms klasėms: „Aš ir mano šeimos istorij
 
 - Prisistatyti ir papasakoti apie save bei šeimą (šalia dokumento pateiktos atvejo analizės: berniukas, besiruošiantis eiti į mokyklą, ir klausimai „Kaip jautėtės, kai ruošėtės lankyti mokyklą?“, „Ar sunku prisistatyti kitiems?“ — *Visuomeninis ugdymas, Pasiūlymai veikloms*).
 - Atpažinti savo artimiausią aplinką (mokykla, kiemas, gatvė, biblioteka) ir joje esančius objektus.
-- Atpažinti skirtingas bendruomenes ir jų išskirtinumą.
+- Suprasti bendruomenių skirtingumus per konkrečius pavyzdžius (religijų ir aplinkų lyginimas — 2 kl., §1.3).
 - Klausytis, klausti, dalyvauti situacinėje diskusijoje.
 
 ## 2. Gamtos mokslai
@@ -147,32 +151,69 @@ Dokumente **nėra** „metų laikų“ kaip savarankiškos 1 klasės temos (jų 
 
 Išvada: metų laikai 1 klasėje yra **kontekstas stebėjimui ir komunikavimui**, o ne atskira įsimintina tema. Platformoje tai turėtų būti „stebėk ir fiksuok / papasakok“, ne „išvardyk keturis metų laikus“.
 
-### 2.5. Modulių atitiktis (2026-11-16)
+### 2.5. Modulių atitiktis (2026-12-14, #899)
 
-Patikrinti visi 8 `content/lt/grade-01/pasaulio-pazinimas/` moduliai. Šaltinis — `sources/pradinio-bp-rekomendacijos-2024.txt`, eilutės nurodytos.
+Perskaityti visi 26 `content/lt/grade-01/pasaulio-pazinimas/` moduliai (`content/lt/grade-01/index.json`, srautas `pasaulio-pazinimas`). Šaltinis — `sources/pradinio-bp-rekomendacijos-2024.txt`, eilutės patikrintos `sed`/`grep` šiame paleidime, ne atmintimi.
 
 | Modulis | Ką moko | Programos vieta | Verdiktas |
 |---|---|---|---|
-| `08-metu-laikai` | keturi metų laikai ir jų požymiai | 10 temų sąraše nėra; sezonai — 1–2 kl. komunikavimo pavyzdys (:12194–12199), 3–4 kl. muzikos projektas (:15339–15342) | **iš dalies**: kontekstas, ne tema; 1 rezultatas — sąrašas (T1.6); šaltiniai be kodo ir be eilučių (T2.1) |
-| `09-augalo-gyvenimas` | sąlygos (vanduo, šviesa, šiluma) ir ciklas iki vaisiaus su sėklomis | 26.2.3 (:35165–35166, :39950–39951, :35411–35412) | **atitinka** (pataisyta 2026-11-18, #19996: ciklas pratęstas iki vaisiaus, pirmoji užduotis perkelta į obelį, šaltiniai su kodu ir eilutėmis; sąlygų klausimas liko kaip 1–2 kl. gebėjimas :12431–12433) |
-| `10-gyvunu-grupes` | naminiai ir laukiniai gyvūnai: grupę pasako, kas duoda maistą, o ne vieta | 1 kl. 26.2.2 (:8419–8426, :17636–17640) | **atitinka** (pataisyta 2026-11-18, #348: anksčiau mokė 4 kl. 29.1.1) |
-| `16-vandens-busenos` | garavimas ir lašai | 26.3.2 (:1547–1552) | **iš dalies**: kietosios būsenos formos (snaigė, šerkšnas, ledas) ir šaldymo kryptis neįtraukta |
-| `17-judejimas` | greitį lemia plokštumos aukštis | 26.4.1 (:1557–1565, :35219–35229) | **atitinka**; pastaba: „svoris greičio nekeičia“ — modulio prielaida, ne programos tekstas |
-| `18-kuprine-ir-kuno-dalys` | svorį laiko ta vieta, kur kuprinė remiasi | 26.1.2 (:1516–1527) | **atitinka** |
-| `19-dumai-ir-isejimas` | dūmai kyla, kelias lauk prie grindų | 26.1.1 (:14960–14966) | **atitinka** |
-| `20-kas-gyvas` | gyvybę rodo pokytis, ne judėjimas | 26.2.4 (:8442–8448, :17645–17648) | **atitinka** (simuliacijos defektas — atskira kritika, #18245) |
+| `09-augalo-gyvenimas` | ko augalui reikia ir ciklas iki vaisiaus su sėklomis | 26.2.3 (:35165–35166, :39950–39951, :35411–35412); sąlygos — 1–2 kl. gebėjimas :12431–12433 | **atitinka** |
+| `22-medziai-krumai-zoles` | medis / krūmas / žolė pagal stiebą, ne pagal aukštį | 26.2.3 (:39580–39581 „skirti medžius, krūmus ir žoles“) | **atitinka** (rūšių vardai sąmoningai ne vartojami — `guidelines/klausimai.md:27`) |
+| `41-augalo-dalys` | dalis rodo vieta augale, ne išvaizda | 26.2.3 (:39580–39582, :39950) | **atitinka** |
+| `44-augalas-naudingas-ne-tik-maistu` | trys to paties ąžuolo naudos, vienas šaltinis | 26.2.3 (:39580–39582 „Aptariama augalų nauda žmonėms“), :12435–12436 | **atitinka** |
+| `33-stebejimas` | stebėjimas — tai įrašai, kuriuos galima palyginti | 1–2 kl. gamtamokslinis komunikavimas (:12196–12199) + 26.2.3 stebėjimo lapas (:1534–1542) | **atitinka** |
+| `08-metu-laikai` | keturi metų laikai, jų požymiai, gyvūnų elgesys ir žmonių darbai | 1 kl. 10 temų sąraše (:8384–8497) ir ilgalaikiame plane (:17616–17670) metų laikų nėra; artimiausia — komunikavimo pavyzdys :12196–12199 („Rudens požymiai mokyklos kieme“) ir šokio stebėjimas :4751–4752; kaip tema priskirta 3 kl. muzikai (:3932–3934) | **neatitinka**: 2 iš 3 rezultatų (keturi metų laikai; gyvūnų elgesys ir žmonių darbai) neturi nė vienos programos eilutės; `sources` — vieninteliai sraute be kodo ir be eilučių (T2.1) |
+| `20-kas-gyvas` | gyvybę rodo pokytis, ne judėjimas | 26.2.4 (:8445–8448, :17645–17648, :12629–12632) | **atitinka** |
+| `39-bendri-gyvu-organizmu-pozymiai` | penki ženklai: juda, kvėpuoja, auga, maitinasi, dauginasi | 26.2.4 (:8445–8448, :12629–12632) | **atitinka** (sąmoningai skaidoma su `20`: vienas klausia „ar gyva“, kitas — „kokių ženklų viso“; 1 val. temai du modeliai leidžiami 2 taisykle) |
+| `10-gyvunu-grupes` | naminis ar laukinis rodo maistas, o ne vieta | 26.2.2 (:8419–8426, :17636–17640) | **atitinka** |
+| `36-zmoniu-ivairove` | skirtingi vaikai moka skirtingus darbus | 26.2.1 (:8408–8413, :17632–17635) | **atitinka** (draugų apibūdinimo atsisakyta dėl asmens duomenų — `klausimai.md:71`) |
+| `25-traumu-prevencija` | trauma turi priežastį vietoje | 26.1.1 (:14960–14966, :17618–17626) | **atitinka** |
+| `38-traumu-prevencija` | apsauga dengia tik tą vietą, kuri krenta | 26.1.1 (:14960–14966) | **atitinka** |
+| `19-dumai-ir-isejimas` | dūmai kyla, kelias lauk eina prie grindų | 26.1.1 (:14960–14966 „kaip elgtis kilus gaisrui“) | **atitinka** |
+| `43-pagalba-prasideda-nuo-saugios-vietos` | pirma saugi vieta, paskui pagalba | 26.1.1 (:14960–14966) + bendra pirmosios pagalbos rekomendacija (:22544–22550) | **atitinka** (pastaba: :22544–22550 yra bendra rekomendacija, ne 1 kl. eilutė — modulis remiasi ja kaip veiksmų seka, o ne kaip klasės turiniu) |
+| `18-kuprine-ir-kuno-dalys` | tas pats svoris spaudžia ten, kur remiasi | 26.1.2 (:1516–1524) | **atitinka** |
+| `30-dienos-rezimas-mityba` | vėlesnis kėlimasis atima pusryčių laiką | 26.1.2 (:1516–1531 „parengti savo poilsio ir mokymosi režimą“, :17626–17631) | **atitinka** (mitybos lėkštė :1530–1532 lieka ne modulyje — maisto grupavimas atmestas kaip žymėjimas be pasekmės, `klausimai.md:112`) |
+| `21-kas-sukure-dailka` | daiktas prasideda gamtoje, parduotuvė — kelio gale | 26.3.1 (:8452–8463, :17649–17656) | **atitinka** |
+| `23-ismestas-daiktas-nedingsta` | išmestas daiktas ne dingsta, o augina krūvą | 26.3.1 (:8452–8463) | **atitinka** |
+| `35-gamtos-istekliai-tarsa-tausojimas` | gamta suyra tai, kas buvo gyva | 26.3.1 (:8452–8463, :78–80, :127–131) | **atitinka** |
+| `16-vandens-busenos` | išgaravęs vanduo neišnyksta, o virsta lašais | 26.3.2 (:1547–1553) | **atitinka** |
+| `24-kieta-vandens-forma` | ledas, snaigė ir šerkšnas — tas pats vanduo | 26.3.2 (:1547–1553, :8470–8474) | **atitinka** (kartu su `16` uždaro abi 26.3.2 dalis: dujinę ir kietąją) |
+| `17-judejimas` | greitį keičia plokštumos aukštis, ne rutulio svoris | 26.4.1 (:1557–1565) | **atitinka** (imta tik greičio dalis; „daiktai juda tiesiai, lanku“ :14982–14985 liko ne modulyje — sąmoningas sprendimas, `klausimai.md:534`, #671) |
+| `42-transporto-priemone-marsrutui` | priemonė parenkama pagal kelią, ne pagal greitį | 26.4.1 (:1564–1567 „Kelionių agentūra“), :14985–14987 | **atitinka** |
+| `37-energijos-reikia-visiems` | kiekvienas turi savo šaltinį, be jo sustoja | 26.5.1 (:17665–17670, :8490–8496) | **atitinka** |
+| `34-bendruomenes` | bendruomenę sieja bendras reikalas | pilietinės visuomenės savikūra, **1 kl.** (:7059–7060) | **atitinka** (religijų ir aplinkų lyginimas — 2 kl. :7061–7063, modulyje sąmoningai neimtas) |
+| `40-as-ir-mano-seima` | giminę rodo tėvų ryšys, ne išvaizda | Visuomeninis ugdymas C.1.2 (:39663) ir 1–2 kl. slenkstinis lygis (:40013–40017) | **atitinka** |
+
+Santrauka: **25 atitinka, 1 neatitinka** (`08-metu-laikai`).
 
 ### 2.6. Ko platformoje nėra
+
+Po 2026-12-14 patikros nė vienos iš 10 §2.2 pozicijų nebeliko be modulio. Likę neuždengti programos sakiniai yra sąmoningi sprendimai, ne spragos:
 
 | Tema | Būsena |
 |---|---|
 | 26.2.3 **medžiai, krūmai, žolės** | padengta `22-medziai-krumai-zoles`; augalo dalys — `41-augalo-dalys`, ciklas — `09-augalo-gyvenimas`, stebėjimas — `33-stebejimas` (visų `sources` cituoja 26.2.3; 2026-11-25, #542) |
+| 26.2.3 **medžių rūšių atpažinimas** (klevas, ąžuolas, beržas, eglė, pušis) | **sąmoningai ne ekrane**: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (`klausimai.md:26–27`, ideator #312) |
+| 26.4.1 **„daiktai juda tiesiai, lanku“** (:14982–14985) | **sąmoningai ne modeliuojama**: tai ta pati nuožulniosios plokštumos scena kaip `17-judejimas`, kintamasis — daikto forma; atsakyta `klausimai.md:534` ir ideator #671 |
+| 26.1.2 **sveikos mitybos lėkštė** (:1530–1532) | mitybos grupavimas atmestas kaip žymėjimas be pasekmės (`klausimai.md:112`); `30` ima tik laiko dalį |
 | 26.3.1 **gamtos ištekliai, tarša, tausojimas** | padengta `35-gamtos-istekliai-tarsa-tausojimas`, „kas sukūrė daiktą“ — `21-kas-sukure-dailka`, „išmestas daiktas nedingsta“ — `23-ismestas-daiktas-nedingsta` (2026-11-25, #542) |
 | 26.2.1 **žmonių įvairovė** | padengta `36-zmoniu-ivairove` (`sources` cituoja 26.2.1). Pastaba: `guidelines/klausimai.md:71` buvo atmesta dėl asmens duomenų — modulis taisyklių nepažeidžia, nes renka ne duomenis, o požymio atpažinimą (2026-11-25, #542) |
 | 26.5.1 **energijos reikia visiems** | padengta `37-energijos-reikia-visiems` (`sources` cituoja 26.5.1; 2026-11-25, #542) |
 | 26.2.2 **naminiai ir laukiniai gyvūnai** | padengta `10-gyvunu-grupes` (perrašytas 2026-11-18, #348: kriterijus — kas duoda maistą, ne vieta) |
-| 26.1.1 **traumų prevencija** | padengta `25-traumu-prevencija` („Trauma turi priežastį“) ir `38-traumu-prevencija` („Apsauga dengia tik savo vietą“), abiejų `sources` cituoja 26.1.1; gaisro dalis — `19-dumai-ir-isejimas` (2026-11-25, #542) |
+| 26.1.1 **traumų prevencija** | padengta `25-traumu-prevencija` („Trauma turi priežastį“), `38-traumu-prevencija` („Apsauga dengia tik savo vietą“) ir `43-pagalba-prasideda-nuo-saugios-vietos`; gaisro dalis — `19-dumai-ir-isejimas` (2026-11-25, #542; 43 pridėtas vėliau) |
 | 26.1.2 **dienos režimas, mityba** | padengta `30-dienos-rezimas-mityba` („Vėliau keltis — trumpesni pusryčiai“, sim `dienos-juosta`, `sources` cituoja 26.1.2) ir `18-kuprine-ir-kuno-dalys` (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567) |
+
+### 2.7. Žmogaus sąrašo temos, kurių 1 kl. programoje nėra
+
+Paleidimo blokas „KLASIŲ APIMTIS“ kasdien 1 klasei siūlo „Orų reiškiniai — DAR NĖRA“ ir „Asmens higiena — DAR NĖRA“. Patikrinta šiame paleidime: **nė viena jų nėra 1 kl. programos tema**, todėl jų kurti nereikia ir trūkumas nėra spraga:
+
+| Žmogaus sąrašo tema | Kur dokumente iš tikrųjų yra | Ką tai reiškia |
+|---|---|---|
+| Orų reiškiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mokyklos kieme“ :12196–12199, augalų judėjimas esant skirtingoms oro sąlygoms :4751–4752) | tema be programos eilutės; jau atsakyta `klausimai.md:63` |
+| Asmens higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :8815) | priskirta vyresnei klasei; jau atsakyta `klausimai.md:64` |
+| Nusiraminimo būdai | programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) | atsakyta `klausimai.md:69` |
+
+Kodėl tai kartojasi: sąrašą generuoja `agents/scope.json` ranka rašytas `min_topics`, o jo niekas neatnaujina, kai `klausimai.md` atsako (`klausimai.md`, kuratoriaus klausimas 2026-11-29 #634). Šis skyrius skirtas tam, kad kitas paleidimas neieškotų tų pačių trijų temų dar kartą.
 
 ## 3. Ką 1-okas turi mokėti metų gale
 
@@ -189,7 +230,7 @@ Patikrinti visi 8 `content/lt/grade-01/pasaulio-pazinimas/` moduliai. Šaltinis 
 - [ ] Paaiškina, iš ko atsirado paprastas daiktas (popierius, stiklas, plastikas) ir kaip jį tausoti.
 - [ ] Skiria mechaninius ir elektrinius daiktus; pasako, kad prietaisui reikia energijos.
 - [ ] Stebi ir savais žodžiais papasakoja apie artimos aplinkos objektus („Rudens požymiai mokyklos kieme“).
-- [ ] Atpažįsta skirtingas bendruomenes ir jų išskirtinumą; dalyvauja situacinėje diskusijoje.
+- [ ] Supranta bendruomenių skirtingumus per pavyzdžius ir dalyvauja situacinėje diskusijoje (religijų ir aplinkų lyginimas — 2 kl., :7061–7063).
 
 ## 4. Platformos gairės (6–7 m.)
 

@@ -553,17 +553,65 @@ def main() -> int:
               f"ok={corrupt['ok']} error={corrupt['error'][:60]!r}")
         cp.CONTENT = real_content
 
-        #    L7 — tikras repo: užfiksuota seka turi aprėpti VISĄ `path.json`,
-        #    t. y. `unpinned` tuščias. Šis lūkestis po #592 pataisos žalias,
-        #    o prieš ją būtų buvęs 15.
+        #    L7 — tikras repo: lyginama su **dokumentuotu** CI režimo
+        #    kontraktu (`path_order_gate()`), ne su „galutine“ būsena.
+        #    Kontraktas (žr. `path_order_gate()` docstring ir #592) sako:
+        #    `unpinned` yra **geltona** ir rc nekeičia, nes ką tik prirašyto
+        #    modulio tvarkos dar neužfiksavo niekas — užfiksuoja publikavimo
+        #    agentas, o ne kūrėjo commit'as. Iki šios pataisos L7 reikalavo
+        #    `unpinned == []`, tad kiekvienas kūrėjo commit'as, pridėjęs
+        #    modulį į `path.json` galą, buvo raudonas iki sekančio
+        #    publikavimo bėgimo. Matuota 2026-12-14 (#905–#907: 4 moduliai
+        #    gale): CI žingsnis „Zondai (be tinklo)“ krito tris commit'us iš
+        #    eilės su `pin aprėptis 111/115` — vartas baudė teisingą darbą
+        #    (LL-38 forma: slenkstis griežtesnis už standartą).
         cp.PATH_ORDER = original
         real_out = cp.path_order_check(1, path_seq)
-        check("L7 repo seka aprėpia visus path.json ID",
+        pin_real = cp.pinned_sequence(1)
+        pinned = list((pin_real or {}).get("seq") or [])
+        gone = [m for m in pinned if m not in path_seq]
+        check("L7 repo tvarka išmatuota: seni ID nepajudėti ir neprapuolę",
               real_out["path_order_checked"] is True
-              and real_out["path_unpinned"] == []
-              and real_out["path_reordered"] == [],
+              and real_out["path_reordered"] == []
+              and not gone,
               f"pin aprėptis {len(path_seq) - len(real_out['path_unpinned'])}/"
-              f"{len(path_seq)}")
+              f"{len(path_seq)}, pajudėta {real_out['path_reordered'] or '—'}, "
+              f"prapuolę {gone or '—'}")
+
+        #    L8 — neužfiksuoti ID turi būti **įvardijami**, o ne tyliai
+        #    praleisti, IR jie rc nekeičia. Būtent tai yra dokumentuota
+        #    geltona, kuria remiasi CI žingsnis `--path-order`; L7 anksčiau
+        #    reikalavo priešingai. L8 saugo, kad L7 sušvelninus neliktų
+        #    tylios žalios: pranešimas privalo pasakyti, kurių ID seka dar
+        #    neaprėpia.
+        cp.PATH_ORDER = pin
+        write_pin(pin, 1, path_seq[:-2])
+        tail = path_seq[-2:]
+        buf_unp = io.StringIO()
+        with contextlib.redirect_stdout(buf_unp):
+            rc_unp = cp.path_order_main(1, False)
+        gate_unp = cp.path_order_gate(1)
+        cp.PATH_ORDER = original
+        check("L8 neužfiksuoti ID įvardyti, rc 0 (dokumentuota geltona)",
+              rc_unp == 0 and gate_unp["ok"] is True
+              and gate_unp["unpinned"] == tail
+              and all(m in buf_unp.getvalue() for m in tail),
+              f"rc={rc_unp} unpinned={gate_unp['unpinned']}")
+
+        #    L9 — L7 trečiasis dėmuo („neprapuolę“) turi būti išmatuotas, ne
+        #    tuščias: `reordered_ids()` matuoja tik poras, kurių abu nariai
+        #    yra `path.json`, tad ištrintas modulis jam yra **tyli žalia**.
+        #    Šiandien tokį atvejį publikavimo režime randa `not_in_path`; L9
+        #    įrodo, kad L7 sąlyga jį mato bent jau kaip sakinį.
+        cp.PATH_ORDER = pin
+        write_pin(pin, 1, path_seq[:-1] + ["zz-dinges"])
+        out_gone = cp.path_order_check(1, path_seq)
+        gone_l9 = [m for m in (cp.pinned_sequence(1) or {}).get("seq", [])
+                   if m not in path_seq]
+        cp.PATH_ORDER = original
+        check("L9 užfiksuoto ID dingimas iš path.json matomas, ne tyli žalia",
+              gone_l9 == ["zz-dinges"] and out_gone["path_reordered"] == [],
+              f"gone={gone_l9} reordered={out_gone['path_reordered']}")
 
         #    M1–M2 — #105013 / LL-36. Defektas: tas pats commit'as įterpia
         #    modulį į VIDURĮ ir perrašo užfiksuotą seką, tad

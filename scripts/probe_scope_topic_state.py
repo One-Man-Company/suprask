@@ -31,8 +31,10 @@ tikrinimas žaliuotų savaime ir neįrodytų nieko (LL-36).
       temai (šiandien tai 29 žmogaus temos, palygintos su programos eilute)
   T5  neigiama kontrolė: senasis `covered = matched >= need` (be failo
       vardo) turi duoti „partial“ ten, kur naujasis duoda „covered“
-  T6  „Orų reiškiniai“ nepasidaro padengti iš „metų laikų“ modulio
-      (prefiksų lyginimo spąstai: „reisk“ neturi sutapti su „reiškia“)
+  T6  „Orų reiškiniai“ nepasiimama iš kitų modulių (prefiksų lyginimo
+      spąstai: „reisk“ neturi sutapti su „reiškia“); T6b — ją dengia
+      būtent tam skirtas `46-oru-reiskiniai`, tad T6 nėra „tema be
+      modulio“ patikra
   T7  `check_agents`-nepriklausoma: sakinio tekste nėra šių temų —
       rezultatas gaunamas iš tikrų `content/lt/grade-01` failų
 
@@ -148,13 +150,28 @@ case("T5 neigiama kontrolė — senasis sprendimas bent vieną temą rodo kitaip
                                         " (senasis ir naujasis niekur nesiskyrė)"))
 
 # ---------------------------------------------------------------------------
-# T6 — „Orų reiškiniai“ nepasidaro padengti iš „metų laikų“
+# T6 — „Orų reiškiniai“ nepasiima iš kitų modulių (prefiksų spąstai)
 # ---------------------------------------------------------------------------
-weather = scope.topic_state("Orų reiškiniai", real_modules)
-case("T6 „Orų reiškiniai“ lieka be modulio (nėra prefikso spąstų)",
+# Iki #905–#907 realiame kataloge nebuvo nė vieno modulio šiai temai, tad
+# zondas klausė „ar tema be modulio“ ir tikėjosi `not covered`. Po #905–#907
+# yra `46-oru-reiskiniai` — tema **padengta teisingai**, ir senoji forma
+# („lieka be modulio“) būtų raudona dėl teisingo darbo (LL-38 atvirkštinė
+# pusė). Todėl klausimas išskaidytas: T6 — ar kiti moduliai jos nepasiima
+# (spąstai `14-blizgi-dar-nereiskia-sviesi` id'e „nereiskia“ turi „reisk“,
+# o temos žodis „reiskiniai“ neturi sutapti su „reiškia“); T6b — ar ją
+# dengia būtent tas modulis, kuris tam skirtas.
+trap_modules = [(mid, blob) for mid, blob in real_modules
+                if mid != "46-oru-reiskiniai"]
+weather = scope.topic_state("Orų reiškiniai", trap_modules)
+case("T6 „Orų reiškiniai“ nepasiimama iš kitų modulių (prefiksų spąstai)",
      not weather["covered"] and not weather["partial"],
      f"covered={weather['covered']} partial={weather['partial']} "
      f"mods={weather['modules']}")
+
+real_weather = scope.topic_state("Orų reiškiniai", real_modules)
+case("T6b tą temą dengia būtent 46-oru-reiskiniai",
+     real_weather["covered"] and real_weather["modules"][:1] == ["46-oru-reiskiniai"],
+     f"covered={real_weather['covered']} mods={real_weather['modules'][:2]}")
 
 # ---------------------------------------------------------------------------
 # T7 — rezultatas iš tikrų failų, ne iš sąrašo šiame zonde

@@ -1807,10 +1807,6 @@
   "n": "n/70db15f491b5cf81-2b544841.mp3",
   "s": "s/70db15f491b5cf81-50f0ea75.mp3"
  },
- "Bent 2": {
-  "n": "n/c14a83d9a03652d5-063d0494.mp3",
-  "s": "s/c14a83d9a03652d5-6813b275.mp3"
- },
  "Berniukai nubėgo į klasę.": {
   "n": "n/bd34d7a1abb9d7c2-38606c33.mp3",
   "s": "s/bd34d7a1abb9d7c2-35296061.mp3"
@@ -4474,10 +4470,6 @@
  "Kiek atšvaitų turi berniukas?": {
   "n": "n/6e57d8e4d1eb04ae-d2eed0e6.mp3",
   "s": "s/6e57d8e4d1eb04ae-4a7ca2b7.mp3"
- },
- "Kiek blokų davus, iš viso surinksime 6?": {
-  "n": "n/a630f217bd38393e-36dabab2.mp3",
-  "s": "s/a630f217bd38393e-7dfd8297.mp3"
  },
  "Kiek darbų reikia šventei? Ar juos atlieka tas pats vaikas?": {
   "n": "n/b991b956b7647e66-27de0719.mp3",
@@ -11719,6 +11711,10 @@
   "n": "n/da40ebe26ad223e1-f7ead799.mp3",
   "s": "s/da40ebe26ad223e1-5be1bfff.mp3"
  },
+ "Suskaičiuok, kiek blokų ant tilto jau bus su draugo blokais. Kiek vietų liks tuščių?": {
+  "n": "n/66bc9927b153715c-b86d61a3.mp3",
+  "s": "s/66bc9927b153715c-02786b75.mp3"
+ },
  "Suskaičiuok, kiek gauni kairėje ir kiek dešinėje.": {
   "n": "n/534f4ec79856b31d-e463fc3f.mp3",
   "s": "s/534f4ec79856b31d-13e5f009.mp3"
@@ -12963,10 +12959,6 @@
   "n": "n/e7fa20a37c292d80-74fc7264.mp3",
   "s": "s/e7fa20a37c292d80-4d4478be.mp3"
  },
- "Teisingai! Jei duodi 2, bendrai 2 + 4 = 6 — pakanka.": {
-  "n": "n/c42fa39046c986b3-208cbea2.mp3",
-  "s": "s/c42fa39046c986b3-4fadd7a5.mp3"
- },
  "Teisingai! Jei kitas rinksis pirmas, dalijantysis norės padalinti lygiai.": {
   "n": "n/4774195c5bc59f30-d7d1428e.mp3",
   "s": "s/4774195c5bc59f30-d65b5ee0.mp3"
@@ -13166,6 +13158,10 @@
  "Teisingai! Keturi ir trys yra septyni. Iš viso septyni obuoliai.": {
   "n": "n/131018703d3ddcf7-0b12d267.mp3",
   "s": "s/131018703d3ddcf7-95a1ee89.mp3"
+ },
+ "Teisingai! Keturi irgi pastatytų tiltą, bet užtenka dviejų: 2 + 4 = 6.": {
+  "n": "n/539f6e2133787d62-8ee856e1.mp3",
+  "s": "s/539f6e2133787d62-957332a2.mp3"
  },
  "Teisingai! Keturi yra daugiausia, todėl ilgiausia laimėjimų juosta.": {
   "n": "n/55eed96dfae74697-04b7a43c.mp3",
@@ -14503,9 +14499,9 @@
   "n": "n/61f777678fd0e6a7-c4ed2554.mp3",
   "s": "s/61f777678fd0e6a7-2a4e12df.mp3"
  },
- "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek turi duoti, kad tiltas būtų pastatytas?": {
-  "n": "n/c7bfdff0d6eb0550-be39e485.mp3",
-  "s": "s/c7bfdff0d6eb0550-5002541c.mp3"
+ "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek mažiausiai blokų turi duoti, kad tiltas būtų pastatytas?": {
+  "n": "n/2d2e083be8723700-6cdb7042.mp3",
+  "s": "s/2d2e083be8723700-dceafecb.mp3"
  },
  "Tinka:": {
   "n": "n/bfdd3580d320f60e-f14b2dcd.mp3",

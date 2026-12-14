@@ -16,7 +16,8 @@
     "steps": [
       "Tikslas: pastatyti tiltą. Reikia 6 blokų.",
       "Tu turi 4, draugas turi 4. Vienas nepastatysi — trūksta 2.",
-      "Kai duodi 2, draugas duoda 4 — bendrai 6. Tiltas pastatytas ir abu pereina."
+      "Kai duodi 2, draugas duoda 4 — bendrai 6. Tiltas pastatytas ir abu pereina.",
+      "Duoti 4 irgi galima. Tiltas stovės, o 2 blokai liks tau."
     ],
     "example": "Kai pasilieki visus keturis blokus, tiltas nebaigtas ir įstrigote abu. Kai pasidalini, laimi abu — nors vienas jų atidavė daugiau."
   },
@@ -52,15 +53,15 @@
   },
   "tasks": [
     {
-      "q": "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek turi duoti, kad tiltas būtų pastatytas?",
+      "q": "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek mažiausiai blokų turi duoti, kad tiltas būtų pastatytas?",
       "options": [
-        "Bent 2",
-        "0",
-        "4"
+        "2",
+        "4",
+        "0"
       ],
       "answer": 0,
-      "hint": "Kiek blokų davus, iš viso surinksime 6?",
-      "why": "Jei duodi 2, bendrai 2 + 4 = 6 — pakanka."
+      "hint": "Suskaičiuok, kiek blokų ant tilto jau bus su draugo blokais. Kiek vietų liks tuščių?",
+      "why": "Keturi irgi pastatytų tiltą, bet užtenka dviejų: 2 + 4 = 6."
     },
     {
       "q": "Kai pasilieki visus savo blokus, kas nutinka?",
@@ -105,7 +106,8 @@
     "misconceptions": [
       "Vaikai mano, kad dalyvauti sąžininga tik tada, kai indėlis lygus (po 3), nors tikslui pakanka ir 2.",
       "Bendradarbiavimas painiojamas su „mano blokai — mano sprendimas“.",
-      "Kai rezultatas bendras, pralaimėjimas suvokiamas kaip „kito kaltė“ — padeda bendro tikslo formulavimas."
+      "Kai rezultatas bendras, pralaimėjimas suvokiamas kaip „kito kaltė“ — padeda bendro tikslo formulavimas.",
+      "„Daugiau“ atrodo visada geriau: 4 blokai irgi pastato tiltą, todėl klausiama ne kiek duoti, o kiek mažiausiai užtenka."
     ]
   },
   "sources": [

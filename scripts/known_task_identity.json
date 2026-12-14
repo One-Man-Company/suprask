@@ -2,8 +2,8 @@
   "note": "Užfiksuota užduočių tapatybė. Įrašas čia reiškia: kiekvieno modulio `tasks[]` klausimai šia tvarka yra sutartis su vaiko `localStorage` (`solved` saugo INDEKSUS, ne klausimus). Naršyklė šio failo neskaito — jis yra vartų etalonas. Įterpus užduotį į vidurį ar pakeitus klausimą toje pačioje vietoje, vaiko žyma ima rodyti kitą klausimą, todėl tokį pakeitimą reikia priimti sąmoningai: `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`. Naujos užduotys gale yra saugios ir priimamos be klausimų.",
   "grades": {
     "grade-01": {
-      "accepted_at": "2026-12-13T11:53:28+02:00",
-      "run": 877,
+      "accepted_at": "2026-12-14T10:05:10+02:00",
+      "run": 893,
       "modules": {
         "01-dovana-ir-noras": [
           "b580e97365",
@@ -285,7 +285,7 @@
           "05c3ec2922"
         ],
         "12-bendradarbiavimo-tiltas": [
-          "765587be3b",
+          "f917a94d79",
           "973d6fe522",
           "83ec2589ce",
           "93a325c693"
@@ -715,6 +715,12 @@
           "02b6f5af0e",
           "bcfdc85a1e",
           "214e86cbf5"
+        ],
+        "44-augalas-naudingas-ne-tik-maistu": [
+          "9d63773adb",
+          "5c38a7b2d9",
+          "d99c9a4ed2",
+          "b5e0e211f4"
         ]
       }
     }

@@ -3467,6 +3467,57 @@ def unpushed() -> tuple[list[str], bool]:
     return _rev_range("origin/main..HEAD")
 
 
+def origin_version() -> str:
+    """`origin/main` trumpasis SHA — commit'as, iš kurio svetainė **gali** būti pastatyta.
+
+    Reikia LL-139 atvejui: jei neišstumti commit'ai neliečia nė vieno publikuojamo
+    kelio, gyva svetainė lyginama su `origin/main`, o ne su HEAD — kitaip `?v=`
+    niekada nepasiveja HEAD ir įrankis skelbia „deploy nepasivijo“ dėl failo,
+    kurio vaikas nemato.
+    """
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short=8", "origin/main"],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+        ).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _published_path(rel: str) -> bool:
+    """Ar kelias patenka į publikavimo sutartį (`pages.yml` jį įkelia į svetainę).
+
+    Sąrašas imamas iš tų pačių taisyklių, kaip `published_files()`:
+    `PUBLISHED_ROOTS` katalogai ir šaknies `*.html`. `AGENTS.md` neįkeliamas
+    (`find _site -name AGENTS.md -delete`), tad irgi nėra publikuojamas.
+    """
+    if "/" not in rel:
+        return rel.endswith(".html") and not rel.startswith(".")
+    root, _, tail = rel.partition("/")
+    return root in PUBLISHED_ROOTS and tail.rsplit("/", 1)[-1] != "AGENTS.md"
+
+
+def changed_since_origin() -> tuple[list[str], bool]:
+    """(`origin/main` → HEAD medžio skirtumas, ar matavimas įvyko).
+
+    LL-139: verdiktas apie publikavimą matuoja **failų rinkinį**, o ne commit'ų
+    skaičių. Bėgiklis prieš kiekvieną vaidmens paleidimą sukuria `[sistema]`
+    likučio commit'ą (agents/log/, research/, docs/, scripts/), kuris perkelia
+    HEAD, bet vaikui nieko nekeičia; `origin/main..HEAD` todėl niekada nebūna
+    tuščias ir senoji sąlyga degindavo raudoną kiekvieną kartą.
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "diff", "--name-only", "origin/main", "HEAD"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        )
+    except Exception:  # noqa: BLE001
+        return [], False
+    if proc.returncode != 0:
+        return [], False
+    return [line.strip() for line in proc.stdout.splitlines() if line.strip()], True
+
+
 def behind() -> tuple[list[str], bool]:
     """(commit'ai, kurie yra `origin/main`, o šioje kopijoje jų nėra, ar įvyko).
 
@@ -3524,6 +3575,14 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
     # Neišsiųsti commit'ai skaičiuojami **prieš** laukimą: jei HEAD dar
     # neišstumtas, svetainė jo net negauna, tad laukti būtų be prasmės.
     unpushed_list, unpushed_ok = unpushed()
+    # LL-139: „nepaskelbta“ sprendžiama pagal **publikuojamų failų rinkinį**, ne
+    # pagal commit'ų skaičių. Bėgiklis prieš kiekvieną vaidmens paleidimą sukuria
+    # `[sistema]` likučio commit'ą (`agents/log/`, `research/`, `docs/`,
+    # `scripts/`), kuris perkelia HEAD, bet vaikui nieko nekeičia — senoji
+    # sąlyga dėl to degindavo raudoną kiekvieną kartą. Jei skirtumo išmatuoti
+    # nepavyko (git klaida), `changed_ok` False ir galioja senasis matavimas.
+    changed_paths, changed_ok = changed_since_origin()
+    published_changed = [p for p in changed_paths if _published_path(p)]
     # Priešingos krypties skirtumas (LL-198). `unpushed()` atsako „ko neturi
     # `origin/main`“, o čia — „ką turi `origin/main`, o ši kopija ne“. Abi
     # kryptys reiškia, kad `live_version != repo_version` gali būti teisingas
@@ -3537,9 +3596,16 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
     # HEAD. `--no-bytes` režime baitai nelyginami, tad ir laukti nereikia.
     live_v = live_version() if live_bytes_ok else ""
     repo_v = repo_version()
+    # Kai neišstumti commit'ai publikuojamų failų neliečia, svetainė turi būti
+    # pastatyta iš `origin/main`, o ne iš HEAD: kitaip `?v=` niekada nepasiveja
+    # HEAD ir atsiranda LL-139 „deploy nepasivijo“ be pasekmės vaikui.
+    publish_target = repo_v
+    if changed_ok and not published_changed:
+        publish_target = origin_version() or repo_v
     live_v, deploy_waited, deploy_pending = await_deploy(
-        live_v, repo_v,
-        skip=(not live_bytes_ok) or bool(unpushed_list) or bool(behind_list))
+        live_v, publish_target,
+        skip=(not live_bytes_ok) or bool(published_changed)
+        or (bool(unpushed_list) and not changed_ok) or bool(behind_list))
     per_grade = [check_grade(g, compare_bytes) for g in grades]
 
     def merge(key: str) -> list:
@@ -3774,6 +3840,11 @@ def report(grades: list[int] | None = None, compare_bytes: bool = True,
             g["path_order_note"] for g in per_grade if g.get("path_order_note")),
         "unpushed_commits": len(unpushed_list),
         "unpushed_checked": unpushed_ok,
+        # LL-139: ką iš tikrųjų reiškia tie commit'ai. `unpushed_commits` yra
+        # informacinis skaičius, o verdiktas remiasi šiuo sąrašu — publikuojamų
+        # failų skirtumu tarp `origin/main` ir HEAD.
+        "published_changed": published_changed,
+        "published_changed_checked": changed_ok,
         # Priešingos krypties skirtumas (LL-198): kiek commit'ų yra
         # `origin/main`, o šioje kopijoje ne. Atskiras raktas nuo
         # `unpushed_commits`, nes priežastis ir veiksmas kiti: ten reikia
@@ -4171,8 +4242,17 @@ def verdict(data: dict) -> dict:
     # anksčiau grąžino žalią „sutampa“).
     if not data.get("unpushed_checked", False):
         reasons.append("neišsiųstų commit'ų patikra neįvyko")
-    elif data.get("unpushed_commits"):
-        reasons.append(f"{data['unpushed_commits']} neišsiųstas commit")
+    # LL-139: commit'ų skaičius nėra priežastis. Raudona tik tada, kai
+    # neišstumtas commit'as tikrai keičia publikuojamą failą; jei skirtumo
+    # išmatuoti nepavyko (senas snapshot'as be naujo raktų), skaitomas
+    # commit'ų skaičius, bet ir tai pasakoma žodžiais, o ne tyliai.
+    elif data.get("published_changed"):
+        items = ", ".join(data["published_changed"][:3])
+        more = f" (+{len(data['published_changed']) - 3})" if len(data["published_changed"]) > 3 else ""
+        reasons.append(f"{len(data['published_changed'])} neišstumtas publikuojamas failas: {items}{more}")
+    elif data.get("unpushed_commits") and not data.get("published_changed_checked", False):
+        reasons.append(f"{data['unpushed_commits']} neišsiųstas commit "
+                       f"(publikuojamų failų skirtumas neišmatuotas)")
     return {"ok": not reasons, "reasons": reasons,
             "label": "sutampa" if not reasons else reasons[0]}
 
@@ -4709,7 +4789,15 @@ def main() -> int:
         if len(name.get("mismatch", [])) > 10:
             print(f"  … ir dar {len(name['mismatch']) - 10}")
     if data["unpushed_commits"]:
-        print(f"Neišstumta commit'ų: {data['unpushed_commits']}")
+        # LL-139: commit'ų skaičius vienas nieko nesako — pasakoma, ar jie
+        # liečia publikuojamą failą. Vaikui nematomas commit'as (agents/log/)
+        # nėra „nepaskelbtas turinys“, tad ir raudonos eilutės nekuria.
+        note = ""
+        if data.get("published_changed_checked"):
+            changed = data.get("published_changed") or []
+            note = (f" (publikuojamų failų: {len(changed)})" if changed
+                    else " (publikuojamų failų neliečia — vaikui nematoma)")
+        print(f"Neišstumta commit'ų: {data['unpushed_commits']}{note}")
     if not data.get("unpushed_checked", False):
         print("Neišstumtų commit'ų patikra NEĮVYKO — git negalėjo palyginti su origin/main "
               "(tai ne „0“, o nežinoma; patikrink `git fetch`).")

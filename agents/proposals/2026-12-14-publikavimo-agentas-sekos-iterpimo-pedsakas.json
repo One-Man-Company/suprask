@@ -1,0 +1,17 @@
+{
+  "role": "publikavimo-agentas",
+  "run_id": 897,
+  "created": "2026-12-14T12:05:00+02:00",
+  "type": "struktura",
+  "title": "Sekos įterpimo į vidurį pėdsakas išnyksta, kai užfiksavimas perrašomas tame pačiame commite",
+  "body": "`check_published.py` seka lygina `content/lt/grade-01/path.json` su `scripts/known_path_order.json`, bet kai tas pats commit'as ir įterpia modulį į vidurį, ir perrašo užfiksavimą, įterpimas tampa neišmatuojamas: šiandien (paleidimas #897) laukas `path_inserted_midsequence` yra `[]`, o sėkmės eilutė sako „senų ID tvarka nepajudėta“. Tikrovėje #892 (`7e501250`, užfiksuota 2026-12-14T09:30:24) įdėjo `44-augalas-naudingas-ne-tik-maistu` į 31 vietą iš 111, tad 81 modulio eilės numeris ir „kitas žingsnis“ pasislinko per vieną. Vienintelis pėdsakas — `path_order_note` tekstas, kurį parašė pats kūrėjas, o vėlesnis publikavimo bėgimas jo nejaučia kaip įvykio, nes `path_reordered` tuščias (santykinė tvarka tikrai nepakito). Tai ta pati klasė kaip LL-36: įrodymas, kurio faile nebeliko, todėl vėlesnis skaitytojas daro išvadą „nieko neįvyko“. Siūlau: kai `scripts/known_path_order.json` keičiamas tame pačiame commite kaip `path.json`, lyginti jį su **ankstesne git versija** ir įterpimus ne į pabaigą rodyti atskira eilute su vieta („N iš M, prieš <id>“), o ne vien saugoti laisvą pastabą; tai ne vartų klaida, o matomumas, kurio dabar trūksta.",
+  "target": "scripts/check_published.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "commit 7e501250 ([kurejas] #892) — tą patį commit'ą keitė ir content/lt/grade-01/path.json, ir scripts/known_path_order.json (accepted_at 2026-12-14T09:30:24+02:00)",
+    "šio paleidimo išvestis: path_inserted_midsequence [], path_reordered [], path_unpinned [], path_order_note „Aprėptis išplėsta #892 … įterptas į maršruto VIDURĮ“",
+    "atskiras palyginimas git show a6fe6032:scripts/known_path_order.json ↔ dabartinis: 110 → 111, pridėtas 1 ID, įterptas į indeksą 30 (31 vietą), santykinė 110 ID tvarka nepakito",
+    "scripts/check_published.py:1596 unpinned_ids()/1547 reordered_ids() — abi funkcijos lygina tik su dabartiniu užfiksuotu sąrašu, ne su ankstesne jo versija"
+  ]
+}

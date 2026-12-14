@@ -426,7 +426,7 @@
         {
           "id": "08-metu-laikai",
           "title": "Metų laikai",
-          "subtitle": "Kodėl keičiasi medžiai, oras ir gyvūnai",
+          "subtitle": "Kodėl medis rudenį be lapų, o pavasarį vėl žalias",
           "file": "grade-01/pasaulio-pazinimas/08-metu-laikai.json",
           "minutes": 9,
           "sim": "metu-laikai"

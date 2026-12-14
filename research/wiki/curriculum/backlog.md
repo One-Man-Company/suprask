@@ -1,7 +1,7 @@
 ---
 title: "1 klasės programos padengties eilė"
 tipas: padengtis
-atnaujinta: 2026-12-14
+atnaujinta: 2026-12-15
 saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curriculum/"
 ---
 
@@ -77,7 +77,7 @@ moko, o `curriculum/*.md` vis dar rašo „nėra“, teisingas sprendimas yra
 pataisyti tą eilutę, o ne statyti antrą modulį tai pačiai temai.
 
 - **26.1.2 sveikos mitybos lėkštė (:1530–1532)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198: „sveikos mitybos lėkštė (:1530–1532)“ šią poziciją rodo kaip `partial`, o moduliai 30-dienos-rezimas-mityba ją moko (šaltinis rašo: „padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 26.1.2) ir 18-kuprine-ir-kuno-dalys (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567)“)
-- **26.2.3 medžiai, krūmai, žolės** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)
+- **26.2.3 medžiai, krūmai, žolės** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 12-kieta-dar-nereiskia-tvirta, 13-minksta-dar-nereiskia-plastiska ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)
 - **26.4.1 „daiktai juda tiesiai, lanku“ (:14982–14985)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197: „„daiktai juda tiesiai, lanku“ (:14982–14985)“ šią poziciją rodo kaip `partial`, o moduliai 20-kas-gyvas, 17-judejimas ją moko
 - **gap:nusiraminimo-budai Nusiraminimo būdai** — „Nusiraminimo būdai“: šaltinis teigia „programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620)“
 - **gap:oru-reiskiniai Orų reiškiniai** — „Orų reiškiniai“: šaltinis teigia „1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mo“

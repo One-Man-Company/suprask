@@ -3,23 +3,22 @@
   "grade": 1,
   "strand": "pasaulio-pazinimas",
   "title": "Metų laikai",
-  "subtitle": "Kodėl keičiasi medžiai, oras ir gyvūnai",
+  "subtitle": "Kodėl medis rudenį be lapų, o pavasarį vėl žalias",
   "minutes": 9,
   "outcomes": [
-    "Įvardiju keturis metų laikus ir jų požymius.",
-    "Paaiškinu, kas nutinka medžiui kiekvienu metų laiku.",
-    "Susieju metų laiką su gyvūnų elgesiu ir žmonių darbais."
+    "Pastebi, kas tame pačiame medyje pasikeitė rudenį ir pavasarį.",
+    "Paaiškinu, kodėl rudenį lapai krinta, o pavasarį vėl išleidžia lapus."
   ],
   "concept": {
-    "title": "Metai turi keturis skyrius",
-    "big_idea": "Metai sukasi ratu: pavasaris, vasara, ruduo, žiema ir vėl pavasaris. Šviesa, šiluma ir maistas keičia augalus ir gyvūnus.",
+    "title": "Tas pats medis rudenį ir pavasarį",
+    "big_idea": "Rudenį lapai gelsta ir krinta. Pavasarį tas pats medis vėl išleidžia lapus. Medis nemirė — jis ilsėjosi, nes žiemą mažai šviesos ir šilumos.",
     "steps": [
-      "Pavasarį šilta, sniegas tirpsta, sprogsta pumpurai, grįžta paukščiai.",
-      "Vasarą daug šviesos ir šilumos — augalai auga, vaisiai noksta.",
-      "Rudenį vėsta. Lapai gelsta ir krinta, paukščiai skrenda į šiltus kraštus.",
-      "Žiemą šalta ir mažai šviesos. Medžiai ilsisi, kai kurie gyvūnai miega."
+      "Rudenį diena trumpėja ir vėsta. Lapai gelsta, tada krinta. Medis lieka be lapų.",
+      "Žiemą medis ilsisi. Jo šakose nėra lapų, bet medis gyvas.",
+      "Pavasarį diena ilgėja ir šilta. Ant tų pačių šakų sprogsta pumpurai.",
+      "Iš pumpurų išsiskleidžia lapai, todėl medis vėl žalias."
     ],
-    "example": "Tas pats medis per metus atrodo keturiais būdais. Tai ne skirtingi medžiai, o vienas medis skirtingu metų laiku."
+    "example": "Tas pats medis prie mokyklos spalį stovi be lapų. Gegužę jis vėl žalias. Čia ne du medžiai, o vienas medis skirtingu metu."
   },
   "sim": {
     "component": "metu-laikai",
@@ -34,8 +33,8 @@
         "Vasarą"
       ],
       "answer": 0,
-      "hint": "Kada paukščiai ruošiasi skrydžiui?",
-      "why": "Rudenį dienos trumpėja, lapai gelsta ir krinta."
+      "hint": "Kurį mėnesį matai daugiausia kritusių lapų kieme?",
+      "why": "Rudenį diena trumpėja, todėl lapai gelsta ir krinta."
     },
     {
       "q": "Kodėl žiemą medžiai atrodo „be lapų“?",
@@ -49,15 +48,15 @@
       "why": "Medis nemirė — jis ilsisi ir pavasarį vėl išleis lapus."
     },
     {
-      "q": "Kurie paukščiai rudenį skrenda į šiltus kraštus?",
+      "q": "Kovo mėnesį medis dar be lapų, bet pumpurai jau dideli. Kodėl jie pradeda augti?",
       "options": [
-        "Žvirbliai ir balandžiai",
-        "Vištos",
-        "Gandrai ir gervės"
+        "Nes diena trumpėja",
+        "Nes pučia stiprus vėjas",
+        "Nes diena ilgėja ir šilta"
       ],
       "answer": 2,
-      "hint": "Kuriuos paukščius vasarą matai prie namų? Žiemą jų nebūna.",
-      "why": "Gandrai, gervės ir kiti migrantai rudenį išskrenda."
+      "hint": "Pažiūrėk į modelį: ką rodo juosta virš medžio?",
+      "why": "Pavasarį diena ilgėja ir atšyla, todėl pumpurai skleidžiasi."
     },
     {
       "q": "Rugsėjį dar šilta, bet vakarais temsta anksčiau. Kodėl?",
@@ -71,23 +70,23 @@
       "why": "Rugsėjį diena trumpėja, todėl vakaras ateina anksčiau."
     },
     {
-      "q": "Kodėl pavasarį paukščiai grįžta?",
+      "q": "Vasario mėnesį nupjauta obels šakelė kambaryje išleido lapus. Ką tai rodo?",
       "options": [
-        "Nes atšyla ir yra maisto",
-        "Nes jie pavargo",
-        "Nes žiema ilga"
+        "Kad obelis buvo gyva ir laukė šilumos",
+        "Kad obelis žiemą buvo mirusi",
+        "Kad lapai išaugo iš vandens"
       ],
       "answer": 0,
-      "hint": "Pagalvok, ko paukščiui reikia, kad galėtų perėti jauniklius.",
-      "why": "Šiluma ir maistas leidžia perėti jauniklius.",
+      "hint": "Pagalvok, ar žiemą medis visai nustoja gyventi.",
+      "why": "Šakelė buvo gyva visą žiemą. Šiluma jai leido išleisti lapus.",
       "optional": true
     }
   ],
-  "reflect": "Kuris metų laikas tau labiausiai patinka? Pasakyk du dalykus, kodėl.",
+  "reflect": "Ką tavo kieme veikia medis rudenį ir pavasarį? Papasakok savais žodžiais.",
   "teacher": {
-    "goal": "Metų laikų kaitos ir jos poveikio gyvajai gamtai supratimas; stebėjimo įgūdis.",
+    "goal": "Vieno įvykio priežasties supratimas: tas pats medis rudenį numeta lapus, o pavasarį vėl juos išleidžia, nes keičiasi šviesa ir šiluma; stebėjimo įgūdis. Riba su 33-stebejimas: 33 moko įrašų metodo, o čia aiškinama vieno įvykio priežastis, todėl modulyje nėra lentelės ar žurnalo.",
     "prompt": "Kaip pasikeistų tavo kiemas, jei visus metus būtų vasara?",
-    "offline": "Eikite į kiemą ir surinkite po vieną požymį kiekvienam metų laikui (pvz., lapą, pumpurą). Sudėkite į „metų laikų ratą“ ant grindų.",
+    "offline": "Nueikite prie to paties medžio rudenį ir pavasarį. Nupieškite jį abu kartus ir palyginkite, kas pasikeitė.",
     "misconceptions": [
       "Vaikai mano, kad žiemą medis miršta, o ne ilsisi.",
       "Metų laikai siejami tik su oru, nepastebint šviesos trukmės pokyčio.",
@@ -95,12 +94,14 @@
     ]
   },
   "sources": [
-    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Gamtos mokslai“ ir „Visuomeninis ugdymas“ (Pasaulio pažinimas), 1–2 kl.",
-    "Pasaulio pažinimo programos turinys: gyvoji ir negyvoji gamta, metų laikai, augalai ir gyvūnai."
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Gamtos mokslai, 26.2.3 „Augalai“, 1 klasė: „Mokomasi atpažinti augalo dalis (šaknys, stiebas / kamienas, lapai, žiedas, vaisius, sėkla). Stebimas augalų augimas“ (sources/pradinio-bp-rekomendacijos-2024.txt:39580–39582, :39950–39951).",
+    "Ten pat, 1–2 kl. gamtamokslinis komunikavimas (B4): „Savais žodžiais papasakoti apie artimiausioje aplinkoje pastebėtus … gamtos objektus ir reiškinius, pvz., „Rudens požymiai mokyklos kieme““ (:12196–12199) — artimiausia 1 klasei metų laikų eilutė, todėl modulis lieka prie vieno įvykio stebėjimo.",
+    "Ten pat, 1–2 kl. gebėjimas: „paaiškinti, kokių sąlygų reikia, kad vyktų reiškinys“ (:12431–12433) — lapų kritimą rudenį ir lapų skleidimąsi pavasarį modulis sieja su šviesa ir šiluma.",
+    "Ten pat, 1 klasės 10 temų lentelė (:8384–8497) ir ilgalaikio plano pavyzdys (:17616–17670): savarankiškos metų laikų temos 1 klasėje nėra, o kaip tema ji priskirta 3 kl. muzikai (:3932–3934). Todėl modulyje neliko „keturių metų laikų“ sąrašo ir gyvūnų elgesio rezultato."
   ],
   "svietimas1": [
-    "1 žingsnis — gylis: vienas modelis (metų ratas) jungia orą, augalus ir gyvūnus",
-    "2 žingsnis — perkėlimas: šviesos trukmė tikrinama naujoje situacijoje (rugsėjis, mokslo metų pradžia), o ne atkartojamas simuliacijos sakinys",
-    "5 žingsnis — saugi aplinka: klaidingas spėjimas aptariamas, o ne taisomas be paaiškinimo"
+    "1 žingsnis — gylis: vienas modelis (tas pats medis ir dienos ilgio juosta) jungia lapų kritimą ir lapų skleidimąsi",
+    "2 žingsnis — perkėlimas: ta pati sąlyga tikrinama naujoje situacijoje (nupjauta šakelė kambaryje), o ne atkartojamas simuliacijos sakinys",
+    "5 žingsnis — saugi aplinka: klaidingas spėjimas „medis mirė“ aptariamas, o ne taisomas be paaiškinimo"
   ]
 }

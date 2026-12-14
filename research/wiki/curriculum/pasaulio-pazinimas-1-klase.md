@@ -149,7 +149,7 @@ Dokumente **nėra** „metų laikų“ kaip savarankiškos 1 klasės temos (jų 
 - „Paros ir metų laikų kaita“ minima aiškinantis Žemės judėjimą — tai vyresnių klasių turinys (:12664–12669).
 - Kalendorinis metų ratas minimas **muzikos** kontekste, 3–4 klasių projektas (:15339–15342).
 
-Išvada: metų laikai 1 klasėje yra **kontekstas stebėjimui ir komunikavimui**, o ne atskira įsimintina tema. Platformoje tai turėtų būti „stebėk ir fiksuok / papasakok“, ne „išvardyk keturis metų laikus“.
+Išvada: metų laikai 1 klasėje yra **kontekstas stebėjimui ir komunikavimui**, o ne atskira įsimintina tema. Platformoje tai turėtų būti „stebėk ir fiksuok / papasakok“, ne „išvardyk keturis metų laikus“. Modulis `08-metu-laikai` pagal šią išvadą susiaurintas 2026-12-15 (#911): lieka vienas įvykis — tas pats medis rudenį ir pavasarį.
 
 ### 2.5. Modulių atitiktis (2026-12-14, #899)
 
@@ -162,7 +162,7 @@ Perskaityti visi 26 `content/lt/grade-01/pasaulio-pazinimas/` moduliai (`content
 | `41-augalo-dalys` | dalis rodo vieta augale, ne išvaizda | 26.2.3 (:39580–39582, :39950) | **atitinka** |
 | `44-augalas-naudingas-ne-tik-maistu` | trys to paties ąžuolo naudos, vienas šaltinis | 26.2.3 (:39580–39582 „Aptariama augalų nauda žmonėms“), :12435–12436 | **atitinka** |
 | `33-stebejimas` | stebėjimas — tai įrašai, kuriuos galima palyginti | 1–2 kl. gamtamokslinis komunikavimas (:12196–12199) + 26.2.3 stebėjimo lapas (:1534–1542) | **atitinka** |
-| `08-metu-laikai` | keturi metų laikai, jų požymiai, gyvūnų elgesys ir žmonių darbai | 1 kl. 10 temų sąraše (:8384–8497) ir ilgalaikiame plane (:17616–17670) metų laikų nėra; artimiausia — komunikavimo pavyzdys :12196–12199 („Rudens požymiai mokyklos kieme“) ir šokio stebėjimas :4751–4752; kaip tema priskirta 3 kl. muzikai (:3932–3934) | **neatitinka**: 2 iš 3 rezultatų (keturi metų laikai; gyvūnų elgesys ir žmonių darbai) neturi nė vienos programos eilutės; `sources` — vieninteliai sraute be kodo ir be eilučių (T2.1) |
+| `08-metu-laikai` | tas pats medis rudenį ir pavasarį: lapai gelsta ir krinta, pavasarį vėl išsiskleidžia; medis nemiršta, o ilsisi | 1–2 kl. gamtamokslinis komunikavimas (:12196–12199 „Rudens požymiai mokyklos kieme“) + 1–2 kl. gebėjimas :12431–12433 („kokių sąlygų reikia, kad vyktų reiškinys“) + 26.2.3 (:39580–39582 lapai kaip augalo dalis) | **atitinka** (2026-12-15, #911: modulis susiaurintas iki vieno įvykio, `sources` perrašyti su eilutėmis; keturių metų laikų sąrašas ir gyvūnų elgesys pašalinti — 1 kl. programoje jų nėra: :8384–8497, :17616–17670) |
 | `20-kas-gyvas` | gyvybę rodo pokytis, ne judėjimas | 26.2.4 (:8445–8448, :17645–17648, :12629–12632) | **atitinka** |
 | `39-bendri-gyvu-organizmu-pozymiai` | penki ženklai: juda, kvėpuoja, auga, maitinasi, dauginasi | 26.2.4 (:8445–8448, :12629–12632) | **atitinka** (sąmoningai skaidoma su `20`: vienas klausia „ar gyva“, kitas — „kokių ženklų viso“; 1 val. temai du modeliai leidžiami 2 taisykle) |
 | `10-gyvunu-grupes` | naminis ar laukinis rodo maistas, o ne vieta | 26.2.2 (:8419–8426, :17636–17640) | **atitinka** |
@@ -184,7 +184,7 @@ Perskaityti visi 26 `content/lt/grade-01/pasaulio-pazinimas/` moduliai (`content
 | `34-bendruomenes` | bendruomenę sieja bendras reikalas | pilietinės visuomenės savikūra, **1 kl.** (:7059–7060) | **atitinka** (religijų ir aplinkų lyginimas — 2 kl. :7061–7063, modulyje sąmoningai neimtas) |
 | `40-as-ir-mano-seima` | giminę rodo tėvų ryšys, ne išvaizda | Visuomeninis ugdymas C.1.2 (:39663) ir 1–2 kl. slenkstinis lygis (:40013–40017) | **atitinka** |
 
-Santrauka: **25 atitinka, 1 neatitinka** (`08-metu-laikai`).
+Santrauka: **26 atitinka, 0 neatitinka** (`08-metu-laikai` susiaurintas ir atitinka 2026-12-15, #911).
 
 ### 2.6. Ko platformoje nėra
 

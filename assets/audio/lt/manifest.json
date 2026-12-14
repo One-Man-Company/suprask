@@ -3027,10 +3027,6 @@
   "n": "n/3853654d01c731b9-099d1706.mp3",
   "s": "s/3853654d01c731b9-4495ab60.mp3"
  },
- "Gandrai ir gervės": {
-  "n": "n/d424b13a6036b000-a683c6b2.mp3",
-  "s": "s/d424b13a6036b000-f23b2f0b.mp3"
- },
  "Gandras": {
   "n": "n/24761e03e8dddd5e-2e851785.mp3",
   "s": "s/24761e03e8dddd5e-7fb9a8eb.mp3"
@@ -3931,6 +3927,10 @@
   "n": "n/348a1fd0385f97af-d84a8d70.mp3",
   "s": "s/348a1fd0385f97af-d419bd5d.mp3"
  },
+ "Kad lapai išaugo iš vandens": {
+  "n": "n/cfded6ba305f6935-455934a4.mp3",
+  "s": "s/cfded6ba305f6935-95e59bc8.mp3"
+ },
  "Kad lapas vandenyje pradeda pūti": {
   "n": "n/0a91c3342b8720ba-42cbc260.mp3",
   "s": "s/0a91c3342b8720ba-60eb425f.mp3"
@@ -3950,6 +3950,14 @@
  "Kad nereikėtų ciferblato.": {
   "n": "n/c7265762c2ac11d9-cb999300.mp3",
   "s": "s/c7265762c2ac11d9-40fd2468.mp3"
+ },
+ "Kad obelis buvo gyva ir laukė šilumos": {
+  "n": "n/db7cd5b8196e7375-d9550124.mp3",
+  "s": "s/db7cd5b8196e7375-c6f0ab11.mp3"
+ },
+ "Kad obelis žiemą buvo mirusi": {
+  "n": "n/6970d9805be6a5e5-89a2314e.mp3",
+  "s": "s/6970d9805be6a5e5-39742fe6.mp3"
  },
  "Kad piešinyje būna papildomos informacijos.": {
   "n": "n/da953d9c13789ac8-fc1eaf5f.mp3",
@@ -4026,10 +4034,6 @@
  "Kada oda dar lanksti: dabar ar po paros?": {
   "n": "n/8d329dad0bc4e1f5-3b116b33.mp3",
   "s": "s/8d329dad0bc4e1f5-cbafe68d.mp3"
- },
- "Kada paukščiai ruošiasi skrydžiui?": {
-  "n": "n/0f7665fd9dbb1113-ec12f9a7.mp3",
-  "s": "s/0f7665fd9dbb1113-e8ec3339.mp3"
  },
  "Kada sunkiau išgirsti melodiją?": {
   "n": "n/bce8e58f39cd073d-da0fe386.mp3",
@@ -5055,10 +5059,6 @@
   "n": "n/b848e32181ec2dd7-dce0e419.mp3",
   "s": "s/b848e32181ec2dd7-b717c118.mp3"
  },
- "Kodėl pavasarį paukščiai grįžta?": {
-  "n": "n/168984eeb48e612a-641c8519.mp3",
-  "s": "s/168984eeb48e612a-b470596b.mp3"
- },
  "Kodėl plisdama dėmė šviesėja?": {
   "n": "n/78b0f1503cab377b-664a200b.mp3",
   "s": "s/78b0f1503cab377b-6197d9bb.mp3"
@@ -5242,6 +5242,10 @@
  "Kortelės nesimato. Su vienu jungikliu lempa nedega. Su abiem — dega. Kuri kortelė buvo?": {
   "n": "n/c10397da880ce74c-5846d6e3.mp3",
   "s": "s/c10397da880ce74c-ead21c2a.mp3"
+ },
+ "Kovo mėnesį medis dar be lapų, bet pumpurai jau dideli. Kodėl jie pradeda augti?": {
+  "n": "n/88812fd5c2c4b431-e4f187f8.mp3",
+  "s": "s/88812fd5c2c4b431-7528b2aa.mp3"
  },
  "Kratyti žaislą, kol vėl važiuos": {
   "n": "n/d904c6552bfc426e-4f72147f.mp3",
@@ -5483,10 +5487,6 @@
   "n": "n/ae7fbd3021f2c966-472eafd2.mp3",
   "s": "s/ae7fbd3021f2c966-ea415718.mp3"
  },
- "Kurie paukščiai rudenį skrenda į šiltus kraštus?": {
-  "n": "n/e249de422e0e85f2-0711d2eb.mp3",
-  "s": "s/e249de422e0e85f2-336251f2.mp3"
- },
  "Kurio paveikslėlio pavadinimas prasideda tuo pačiu garsu kaip 🌳 medis?": {
   "n": "n/a56de49785f6d776-2ffe7559.mp3",
   "s": "s/a56de49785f6d776-cc529c40.mp3"
@@ -5639,10 +5639,6 @@
   "n": "n/0f73892572ad5071-d575bae0.mp3",
   "s": "s/0f73892572ad5071-ada06334.mp3"
  },
- "Kuriuos paukščius vasarą matai prie namų? Žiemą jų nebūna.": {
-  "n": "n/b2107eb3baffc52c-45339420.mp3",
-  "s": "s/b2107eb3baffc52c-81d97a1b.mp3"
- },
  "Kurių daiktų masę patogu pasakyti kilogramais?": {
   "n": "n/4f50d1e3e5680edb-a9453c06.mp3",
   "s": "s/4f50d1e3e5680edb-dc4bc8fa.mp3"
@@ -5658,6 +5654,10 @@
  "Kurį garsą gali tempti ilgai?": {
   "n": "n/552b8d4e455e747b-b80d578d.mp3",
   "s": "s/552b8d4e455e747b-5ec91cf3.mp3"
+ },
+ "Kurį mėnesį matai daugiausia kritusių lapų kieme?": {
+  "n": "n/27491f64107f37f7-017757b5.mp3",
+  "s": "s/27491f64107f37f7-54e4096d.mp3"
  },
  "Kurį skaičių pasieksi nuo 63 trimis langeliais žemyn?": {
   "n": "n/bd87950065701f92-9ffce2f6.mp3",
@@ -7015,10 +7015,6 @@
   "n": "n/6e821973986e96fb-c6ee5a54.mp3",
   "s": "s/6e821973986e96fb-2b816ceb.mp3"
  },
- "Nes atšyla ir yra maisto": {
-  "n": "n/19eff4d8b45edcc1-889b34ac.mp3",
-  "s": "s/19eff4d8b45edcc1-2c3ff735.mp3"
- },
  "Nes blokai priklauso tam vaikui": {
   "n": "n/20c3b1c74da76a5a-2904a386.mp3",
   "s": "s/20c3b1c74da76a5a-b5136b59.mp3"
@@ -7042,6 +7038,14 @@
  "Nes dažo atsiranda vis daugiau": {
   "n": "n/e7ae9018d255cd04-ff17fb4b.mp3",
   "s": "s/e7ae9018d255cd04-e4bce40b.mp3"
+ },
+ "Nes diena ilgėja ir šilta": {
+  "n": "n/555decf2095f37ff-958a9562.mp3",
+  "s": "s/555decf2095f37ff-a6502da0.mp3"
+ },
+ "Nes diena trumpėja": {
+  "n": "n/e1e47f1a39d50fc9-96acb95f.mp3",
+  "s": "s/e1e47f1a39d50fc9-932998e3.mp3"
  },
  "Nes dėžutė didelė": {
   "n": "n/38ccef9926b1816c-f06ccf66.mp3",
@@ -7114,10 +7118,6 @@
  "Nes jie nesuyra ir lieka ilgai": {
   "n": "n/e8457e764f95abf4-40f7841f.mp3",
   "s": "s/e8457e764f95abf4-cacc21e4.mp3"
- },
- "Nes jie pavargo": {
-  "n": "n/bc27b60abe7d2478-9d4c2240.mp3",
-  "s": "s/bc27b60abe7d2478-645ecf45.mp3"
  },
  "Nes jie sunkesni": {
   "n": "n/eb0c4b34cbd07050-9b8c5347.mp3",
@@ -7311,6 +7311,10 @@
   "n": "n/eb41c5dce91201f4-84c83fec.mp3",
   "s": "s/eb41c5dce91201f4-8c2e8a63.mp3"
  },
+ "Nes pučia stiprus vėjas": {
+  "n": "n/652b9c4480f2d7b2-d80de807.mp3",
+  "s": "s/652b9c4480f2d7b2-c5fe7b3e.mp3"
+ },
  "Nes pėda ir dažai yra tas pats atspaudas": {
   "n": "n/c6f5df07430a75fa-75a19153.mp3",
   "s": "s/c6f5df07430a75fa-566f2b13.mp3"
@@ -7414,10 +7418,6 @@
  "Nes visi stato tą patį bokštą": {
   "n": "n/73e99dead08c23e4-973ecd08.mp3",
   "s": "s/73e99dead08c23e4-0c39ae13.mp3"
- },
- "Nes žiema ilga": {
-  "n": "n/32bfbcf8920de6a0-7543b293.mp3",
-  "s": "s/32bfbcf8920de6a0-e2c920ee.mp3"
  },
  "Nes žiemą jis nekvėpuoja": {
   "n": "n/28222c9c9a9af483-c9f7c16d.mp3",
@@ -8059,6 +8059,10 @@
   "n": "n/30eeb9d0c6af2cd1-601c32b8.mp3",
   "s": "s/30eeb9d0c6af2cd1-5bb59df1.mp3"
  },
+ "Pagalvok, ar žiemą medis visai nustoja gyventi.": {
+  "n": "n/ef77b0e6f93b256a-43e60abb.mp3",
+  "s": "s/ef77b0e6f93b256a-33e83bd3.mp3"
+ },
  "Pagalvok, iš ko vaikas gauna jėgų bėgti.": {
   "n": "n/388a71efd27e8545-c0a25f3a.mp3",
   "s": "s/388a71efd27e8545-a58a662d.mp3"
@@ -8182,10 +8186,6 @@
  "Pagalvok, ko negirdi ausis, o ką turi parodyti raidės.": {
   "n": "n/c10f38eeb32ee625-a0f2f700.mp3",
   "s": "s/c10f38eeb32ee625-0078292e.mp3"
- },
- "Pagalvok, ko paukščiui reikia, kad galėtų perėti jauniklius.": {
-  "n": "n/799582faa314197d-80bfcbf9.mp3",
-  "s": "s/799582faa314197d-8de67151.mp3"
  },
  "Pagalvok, kur išėjo spalva iš audinio.": {
   "n": "n/af9d0bce9bc3a64f-2727ace2.mp3",
@@ -9030,6 +9030,10 @@
  "Pažiūrėk į medį, lapus ir akmenį. Tada pasirink kitą orą.": {
   "n": "n/fd74dbd0dc76b004-677d465d.mp3",
   "s": "s/fd74dbd0dc76b004-e30ec471.mp3"
+ },
+ "Pažiūrėk į modelį: ką rodo juosta virš medžio?": {
+  "n": "n/ff2456a1b2f187bb-344732ca.mp3",
+  "s": "s/ff2456a1b2f187bb-11da7367.mp3"
  },
  "Pažiūrėk į mygtuką po paleidimo.": {
   "n": "n/a96f2ce25e9ba520-34a37dcc.mp3",
@@ -13383,10 +13387,6 @@
   "n": "n/a715c59dfcb6616b-0d3da3ac.mp3",
   "s": "s/a715c59dfcb6616b-9925939d.mp3"
  },
- "Teisingai! Gandrai, gervės ir kiti migrantai rudenį išskrenda.": {
-  "n": "n/b913bf08c6a05ba1-e0f75775.mp3",
-  "s": "s/b913bf08c6a05ba1-39a2ed15.mp3"
- },
  "Teisingai! Gandras laukinis, todėl maisto ieško kitur. Karvė lieka, nes jai šieną duoda žmogus.": {
   "n": "n/bb878163237ce6a1-cedd417c.mp3",
   "s": "s/bb878163237ce6a1-4a0da519.mp3"
@@ -14091,6 +14091,10 @@
   "n": "n/417cdb6f912016ad-cef0bc47.mp3",
   "s": "s/417cdb6f912016ad-b5ebc829.mp3"
  },
+ "Teisingai! Pavasarį diena ilgėja ir atšyla, todėl pumpurai skleidžiasi.": {
+  "n": "n/7aa32e3801cdd4dc-378a7ddc.mp3",
+  "s": "s/7aa32e3801cdd4dc-04cc6344.mp3"
+ },
  "Teisingai! Paveiksle yra spalva, o žymės nėra. Todėl meistras nupjauna savaip.": {
   "n": "n/767e5624b2daf7ca-13dee4a5.mp3",
   "s": "s/767e5624b2daf7ca-94bef6d6.mp3"
@@ -14295,9 +14299,9 @@
   "n": "n/fd67448eca9b6323-0a223d39.mp3",
   "s": "s/fd67448eca9b6323-b89a9505.mp3"
  },
- "Teisingai! Rudenį dienos trumpėja, lapai gelsta ir krinta.": {
-  "n": "n/34a5ec87c9e50ad6-09d5f0ec.mp3",
-  "s": "s/34a5ec87c9e50ad6-954e289f.mp3"
+ "Teisingai! Rudenį diena trumpėja, todėl lapai gelsta ir krinta.": {
+  "n": "n/1adfd720ccfb3835-94d9395e.mp3",
+  "s": "s/1adfd720ccfb3835-8d6a16b0.mp3"
  },
  "Teisingai! Rugsėjį diena trumpėja, todėl vakaras ateina anksčiau.": {
   "n": "n/8eebc055174f601d-d16a45f9.mp3",
@@ -14783,6 +14787,10 @@
   "n": "n/867f78261b65ff8f-958872fa.mp3",
   "s": "s/867f78261b65ff8f-dd9e0499.mp3"
  },
+ "Teisingai! Šakelė buvo gyva visą žiemą. Šiluma jai leido išleisti lapus.": {
+  "n": "n/37b7cc7721f25a1f-ff6b17aa.mp3",
+  "s": "s/37b7cc7721f25a1f-5e38995d.mp3"
+ },
  "Teisingai! Šaldytuve jogurtas išlieka ilgiau negu šiltoje vietoje.": {
   "n": "n/b142378d0ee277a7-cab5d0e7.mp3",
   "s": "s/b142378d0ee277a7-a2e183f4.mp3"
@@ -14826,10 +14834,6 @@
  "Teisingai! Šiltoje vietoje tas pats sūris keičiasi greičiau.": {
   "n": "n/8a7b6fa4b02d2e5f-b3e2b0f4.mp3",
   "s": "s/8a7b6fa4b02d2e5f-ab4f9807.mp3"
- },
- "Teisingai! Šiluma ir maistas leidžia perėti jauniklius.": {
-  "n": "n/346301e4c614c9f0-536ace19.mp3",
-  "s": "s/346301e4c614c9f0-9e4efe64.mp3"
  },
  "Teisingai! Šlapias batas susmunka, o džiūdamas sukietėja jau sulinkęs.": {
   "n": "n/5edbbade1f00d207-473d02b8.mp3",
@@ -16079,6 +16083,10 @@
   "n": "n/b1f38dc98b8a43cc-7d4984ec.mp3",
   "s": "s/b1f38dc98b8a43cc-e2dc74b7.mp3"
  },
+ "Vasario mėnesį nupjauta obels šakelė kambaryje išleido lapus. Ką tai rodo?": {
+  "n": "n/102ad95fc9342e8f-6ccbec77.mp3",
+  "s": "s/102ad95fc9342e8f-df14db9e.mp3"
+ },
  "Vasarą": {
   "n": "n/186c7152fa5d0f9f-de3356ea.mp3",
   "s": "s/186c7152fa5d0f9f-cbcdb975.mp3"
@@ -16554,10 +16562,6 @@
  "Višta": {
   "n": "n/27921aa62149b214-3ae929ce.mp3",
   "s": "s/27921aa62149b214-e930e68c.mp3"
- },
- "Vištos": {
-  "n": "n/cfb9bc6318dd3f5b-d37122f8.mp3",
-  "s": "s/cfb9bc6318dd3f5b-0ffc5748.mp3"
  },
  "Vytautas braukė nagu per šukas. Kurį modelio veiksmą jis atliko?": {
   "n": "n/73af9601edb25162-efa85dbc.mp3",
@@ -18090,10 +18094,6 @@
  "Žuvys": {
   "n": "n/a1793e00054053a4-d3300224.mp3",
   "s": "s/a1793e00054053a4-a76237b9.mp3"
- },
- "Žvirbliai ir balandžiai": {
-  "n": "n/afaa8a5d65d504a9-6e7bcff9.mp3",
-  "s": "s/afaa8a5d65d504a9-8a30c70d.mp3"
  },
  "Žydi!": {
   "n": "n/cdfe993b8d2eb096-20ff13d0.mp3",

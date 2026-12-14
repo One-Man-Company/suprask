@@ -1,14 +1,14 @@
 {
  "grade": 1,
- "generated": "2026-12-14T23:29:52",
- "source_hash": "306dcf1c15e0b989",
+ "generated": "2026-12-15T00:54:48",
+ "source_hash": "c30f880ce1719983",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
   "README.md": "f3dce4d7012404f0",
   "kti-dalykai-1-klase.md": "25b1831c4d8d4d77",
   "lietuviu-kalba-1-klase.md": "20327bb5eafddabb",
   "matematika-1-klase.md": "e51d1bf352397494",
-  "pasaulio-pazinimas-1-klase.md": "7f9f593ae1bfcb86"
+  "pasaulio-pazinimas-1-klase.md": "92fafbce9893bc18"
  },
  "curriculum_positions": 51,
  "counts": {
@@ -32,12 +32,12 @@
    "modules": [
     "22-medziai-krumai-zoles",
     "02-medziagu-bandymas",
-    "08-metu-laikai",
-    "12-kieta-dar-nereiskia-tvirta"
+    "12-kieta-dar-nereiskia-tvirta",
+    "13-minksta-dar-nereiskia-plastiska"
    ],
    "status": "covered",
    "target": "",
-   "stale_claim": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)",
+   "stale_claim": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 12-kieta-dar-nereiskia-tvirta, 13-minksta-dar-nereiskia-plastiska ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)",
    "hours": "4"
   },
   {
@@ -111,7 +111,6 @@
    "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:200",
    "modules": [
     "36-zmoniu-ivairove",
-    "08-metu-laikai",
     "34-bendruomenes"
    ],
    "status": "covered",
@@ -151,8 +150,7 @@
    "svietimas": "",
    "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:202",
    "modules": [
-    "10-gyvunu-grupes",
-    "08-metu-laikai"
+    "10-gyvunu-grupes"
    ],
    "status": "covered",
    "target": "",
@@ -191,9 +189,9 @@
    "strand": "pasaulio-pazinimas",
    "modules": [
     "39-bendri-gyvu-organizmu-pozymiai",
-    "08-metu-laikai",
     "01-susitarimas-ir-zaidimas",
-    "10-gyvunu-grupes"
+    "10-gyvunu-grupes",
+    "34-bendruomenes"
    ],
    "status": "covered",
    "target": ""
@@ -702,8 +700,8 @@
    "modules": [
     "22-medziai-krumai-zoles",
     "02-medziagu-bandymas",
-    "08-metu-laikai",
-    "09-augalo-gyvenimas"
+    "09-augalo-gyvenimas",
+    "12-kieta-dar-nereiskia-tvirta"
    ],
    "status": "covered",
    "target": ""
@@ -889,7 +887,7 @@
     "14-blizgi-dar-nereiskia-sviesi",
     "01-garso-aukstis",
     "02-medziagu-bandymas",
-    "08-metu-laikai"
+    "12-kieta-dar-nereiskia-tvirta"
    ],
    "status": "covered",
    "target": ""

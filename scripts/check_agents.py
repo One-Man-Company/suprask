@@ -214,30 +214,65 @@ def main() -> int:
     # neima, o architektas paleidžiamas kartą per dieną. 2026-11-09 tokių buvo
     # 8, seniausias — 1 d.; jei jie laukia ilgiau nei 3 d., tai jau ne eilė, o
     # pamirštas darbas, kuris tyliai palieka vartus aklus.
+    #
+    # Nuo 2026-12-14 (#100081) eilė matuojama VISŲ `new` įrašų, ne tik
+    # sisteminių: amžius buvo skaičiuojamas tik tiems, kurių `target`
+    # prasideda sistemos prefiksu, o priedas rodė 4 pavadinimus be amžiaus ir
+    # be prioriteto. Du `new` įrašai nurodė failą, kurio nėra (#42973 →
+    # `scripts/AGENTS.md`, #55248 → `scripts/check_scene_text.py`) — tokio
+    # pasiūlymo `mark_implemented()` neuždarytų net gerai jį įgyvendinus
+    # (LL-319), todėl tai atskira, vardais pasakoma eilutė.
+    queue_line = ""
     try:
         import db as _db2
         from kurejas_queue import SYSTEM_PREFIXES as _sys_prefixes
 
-        cutoff = dt.datetime.now().astimezone() - dt.timedelta(days=3)
+        now = dt.datetime.now().astimezone()
+        cutoff = now - dt.timedelta(days=3)
         waiting: list[str] = []
+        phantom: list[int] = []
+        oldest: tuple[float, dict] | None = None
+        seen = 0
         for r in _db2.proposals(500, status="new"):
+            seen += 1
             target = (r.get("target") or "").strip()
-            paths = [p.strip() for p in target.replace(";", ",").split(",") if p.strip()]
-            if not paths or not all(p.startswith(_sys_prefixes) for p in paths):
-                continue
+            try:
+                paths = runner.target_paths(target)
+            except Exception:  # noqa: BLE001
+                paths = []
             try:
                 stamp = dt.datetime.fromisoformat(r.get("created") or "")
             except ValueError:
-                continue
-            if stamp.tzinfo is None:
-                stamp = stamp.replace(tzinfo=cutoff.tzinfo)
-            if stamp < cutoff:
-                waiting.append(f"#{r['id']} {(r.get('title') or '')[:60]}")
+                stamp = None
+            age_d = 0.0
+            if stamp is not None:
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=now.tzinfo)
+                age_d = (now - stamp).total_seconds() / 86400
+                if oldest is None or age_d > oldest[0]:
+                    oldest = (age_d, r)
+            if paths and any(not (ROOT / p).exists() for p in paths):
+                phantom.append(int(r["id"]))
+            systemic = bool(paths) and all(p.startswith(_sys_prefixes) for p in paths)
+            if systemic and stamp is not None and stamp < cutoff:
+                waiting.append(f"#{r['id']} ({age_d:.0f} d., {r.get('priority') or '?'}) "
+                               f"{(r.get('title') or '')[:50]}")
+        if oldest:
+            age_d, row = oldest
+            queue_line = (f"Eilė: {seen} new · seniausias #{row['id']} "
+                          f"({age_d:.0f} d., {row.get('priority') or '?'})")
         if waiting:
             warnings.append(f"sisteminiai pasiūlymai laukia >3 d. ({len(waiting)}): "
                             + "; ".join(waiting[:4]))
+        if phantom:
+            warnings.append(f"tikslas dar nesukurtas: {len(phantom)} įrašų ("
+                            + ", ".join(f"#{i}" for i in phantom[:4])
+                            + ") — `mark_implemented()` tokių neuždarys (LL-319)")
     except Exception:  # noqa: BLE001
         pass
+
+    if queue_line and not args.json:
+        print(queue_line)
 
     # Turinio sastings: sistemos tikslas — pamoka vaikui, ne paleidimų skaičius.
     # Pauzė atrodė kaip sveika sistema (pristabdyti paleidimai skaitėsi kaip
@@ -283,7 +318,8 @@ def main() -> int:
 
     if args.json:
         print(json.dumps({"ok": not problems, "problems": problems, "warnings": warnings,
-                          "roles": len(roles)}, ensure_ascii=False, indent=2))
+                          "queue": queue_line, "roles": len(roles)},
+                         ensure_ascii=False, indent=2))
         return 0 if not problems else 1
 
     if problems:

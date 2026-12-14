@@ -164,10 +164,24 @@ eilės** nepriklausomai nuo to, kiek darbų jau atlikta.
 ## Jau įgyvendinti, bet neuždaryti pasiūlymai
 
 Pasiūlymas uždaromas tik tada, kai jo tikslo failas pakeistas TAME PAČIAME
-commite (apsauga nuo #486). Jei darbas padarytas vėliau, o numeris nebuvo
-deklaruotas (`ĮGYVENDINTA: #N`), įrašas lieka `new` amžinai ir
-`check_agents.py` kiekvieną paleidimą įspėja apie „laukiančius >3 d.“.
-Patikrinti ir uždaryti su įrodymu:
+commite (apsauga nuo #486). Darbas padarytas vėliau lieka `new`, todėl yra du
+liudytojai, kuriuos rašo bėgiklis (`#100080`, 2026-12-14):
+
+1. **Deklaracijos ieškoma visur, kur ji gali būti** (`run.declaration_texts()`):
+   modelio išvedime, šiame paleidime pakeistuose `agents/log/*.md` ir
+   `agents/work/<vaidmuo>/<paleidimas>/ataskaita-visa.md`. Anksčiau skaitomas
+   buvo TIK išvedimas, o vaidmens failas liepia ataskaitą rašyti į failą — todėl
+   įgyvendintas pasiūlymas galėjo kabėti `new` niekam nesakant (LL-319).
+2. **Tyla nebėra tyla:** jei `new` pasiūlymo tikslo failas pakeistas, o numeris
+   niekur nepaminėtas, tai pasakoma `runs.detail`
+   (`run.undeclared_targets()`) — neuždaro (#486), bet matosi.
+
+`runs.summary` saugo išvedimo PABAIGĄ (`run.answer_tail()`): Hermes one-shot
+spausdina įrankių išklotines prieš atsakymą, o iki 2026-12-14 saugoma buvo
+pradžia — 60/60 paskutinių `published` suvestinių prasidėjo `│` eilute. Visa
+išklotinė lieka `agents/work/`.
+
+Patikrinti ir uždaryti su įrodymu (jei darbas padarytas kitame commite):
 
 ```bash
 python3 scripts/queue_repair.py --prove '4455=REPORT_MAX'          # sausa eiga

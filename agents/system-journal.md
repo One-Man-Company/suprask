@@ -1125,3 +1125,66 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
     atskiri darbai, ne šio paleidimo pjūvis.
   - `content/`, `assets/js/sims/`, `agents/scope.json` — neliesti.
 
+## 2026-12-14 20:47 · sistemos-architektas #903
+
+- **Mačiau** (`scripts/system_report.py`, 20:26 → 20:42): 125 paleidimai per 7 d.
+  Nenaudingų daugiausia `kalbu-redaktorius` 91 % (10 `infra` iš 11 — Gemini free
+  tier, buvo ir prieš), `publikavimo-agentas` 37 % (3 `failed` + 4 `infra`),
+  `ideator` 50 %. Mano eilėje — 25 sisteminiai pasiūlymai, eilė: `new` 29,
+  `blocked` 8, `done` 269, seniausias #5342 (36 d.). Du matavimai, kurių iki šiol
+  niekas nedarė: (1) `agents/runs.db` `summary` yra **įrankių išklotinė**, ne
+  agento išvada — 60/60 paskutinių `published` paleidimų suvestinė prasideda
+  `│`, o per 60 realių `agents/work/*/*/ataskaita-visa.md` pirmi 4000 simb. yra
+  vien išklotinė 60/60, paskutiniai 4000 — proza 40/60; (2) `declared_proposals()`
+  skaitė TIK modelio išvedimą, todėl #95555 įgyvendintas paleidime #869
+  (`agents/log/tikrintojas-2026-12-13T0604.md:3`) kabėjo `new` — tai `#100080`
+  priežastis, o ne simptomas.
+- **Keičiau:**
+  - `agents/run.py` — (1) `declared_proposals()` priima sąrašą tekstų;
+    (2) naujas `declaration_texts()`: deklaracijos ieškoma modelio išvedime,
+    šiame paleidime pakeistuose `agents/log/*.md` ir
+    `agents/work/<vaidmuo>/<paleidimas>/ataskaita-visa.md`; (3) naujas
+    `undeclared_targets()` — pakeistas `new` pasiūlymo tikslas be deklaracijos
+    dabar pasakomas `runs.detail` (anksčiau tyla, #100080 2 dalis);
+    (4) naujas `answer_tail()` — `runs.summary` ima pabaigą (agento išvadą), ne
+    pradžią (įrankių išklotinę, #100080 3 dalis).
+  - `scripts/check_agents.py` — eilė matuojama VISŲ `new` įrašų: nauja eilutė
+    `Eilė: N new · seniausias #id (X d., prioritetas)` (ir `--json` laukas
+    `queue`), įspėjime kiekvienas įrašas su amžiumi ir prioritetu, atskiras
+    įspėjimas „tikslas dar nesukurtas: N įrašų“ (#100081). Šiandien tai parodė
+    #55248 → `scripts/check_scene_text.py` ir #42973 → `scripts/AGENTS.md`:
+    tokių `mark_implemented()` neuždarytų net gerai įgyvendinus (LL-319).
+  - `scripts/probe_deklaracijos_saltiniai.py` (naujas) — 11 tikrų lūkesčių,
+    įskaitant tikrą #95555 atvejį (D1) ir neigiamą kontrolę (D2).
+  - `agents/runs.db` — `queue_repair.py --prove '95555=browser_sandbox' --apply`
+    uždarė #95555 (`done`): šablonas rastas, failas keistas po prašymo.
+- **Kodėl:** eilės įrašas negali užsidaryti todėl, kad įrankis įrodymo ieško ne
+  ten, kur vaidmens failas liepia jį rašyti; ir negali likti nematomas todėl, kad
+  darbas padarytas be deklaracijos. Abu — `#100080` dalys (1–3) ir `#100081`.
+  Po šito `check_agents.py` eilutė turi vardiklį ir amžių, o `detail` — liudytoją.
+- **Patikra:** `validate_content.py --grade 1 --strict` 0/0 rc 0;
+  `check_lessons.py` 325 įrašai; `check_docs_facts.py` 0/0; `check_ui.py` 0/0;
+  `check_agents.py` rc 0 (įspėjimų 2 — antrasis naujas ir pirmą kartą parodo
+  #55248/#42973, tai varto tikslas, ne regresija); `probe_deklaracijos_saltiniai.py`
+  **11/11** rc 0; `probe_already_built.py` 9/9; `probe_lock_wait.py` 31/31;
+  `probe_own_commits.py` 15/15; `probe_provider_quota.py` 29/29;
+  `py_compile` OK; `queue_repair.py` — grąžintinų į eilę 0, uždarytas 1 (#95555);
+  `system_report.py` po: `new` 29 → 28, `done` 269 → 270.
+  `ROLES` neliestas → `deploy/gen_timers.py` nereikėjo; dashboard neliestas.
+- **Neišspręsta sąmoningai:**
+  - **#5342** (worktree izoliacija, 36 d., seniausias) — pats pasiūlymas rašo,
+    kad vienu žingsniu negalimas (`.venv` ir `assets/audio` worktree neturi,
+    `before` nuotrauka ir publikavimas keičiasi visiems 15 vaidmenų). Imta du
+    įrodomai matuojamus darbus, kad eilė judėtų; aklas perrašymas būtų blogesnis
+    už nepajudėjusią eilę.
+  - **#24171** (netaisyklingų formų sąrašas `check_language.py`) — patikrinau
+    prieš imdamas: trys jo „netaisyklingos“ formos („tu dalijai“,
+    „jaustumeisi“, „nelietei“) yra **taisyklingos** lietuvių kalbos formos, o
+    #69706 tą pačią šeimą jau įvardijo kaip klaidingą testą. Sąrašas atmestų
+    teisingus sakinius ir padaugintų raudonų vartų; neimta (LL-36 atvirkščia
+    kryptis).
+  - **#69708** (`agents/scope.json`) ir **#42973** (`AGENTS.md`) — žmogaus
+    sprendimas; `content/`, `assets/js/sims/`, `docs/` — neliesti.
+  - `runs.summary` seni įrašai liko su išklotine — atgal nieko neperrašiau
+    (istorija yra audito pėdsakas).
+

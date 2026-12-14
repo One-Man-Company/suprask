@@ -470,6 +470,23 @@ def exhausted_reason(*texts: str) -> str:
 
 
 
+def answer_tail(text: str, limit: int = 4000) -> str:
+    """Pabaiga, ne pradžia: agento išvada yra išvedimo GALE (#100080, 3 dalis).
+
+    `agents/runs.db` saugo `summary[:4000]`, o Hermes one-shot atspausdina
+    įrankių išklotines PIRIAU atsakymo — todėl saugoma suvestinė buvo vien
+    `│` eilutės: 60 iš 60 paskutinių `published` paleidimų `summary` prasidėjo
+    `│`. Matuota 2026-12-14 per 60 realių `agents/work/*/*/ataskaita-visa.md`:
+    pirmi 4000 simb. yra vien įrankių išklotinė 60/60 atvejų, o paskutiniai
+    4000 — proza (agento išvada) 40/60. Todėl į `summary` imama pabaiga, o
+    visa išklotinė lieka `agents/work/` (katalogas į repo neįtraukiamas).
+    """
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[-limit:]
+
+
 def work_files(files: list[str]) -> list[str]:
     """Failai, kurie yra šio paleidimo DARBAS (be jo paties ataskaitos).
 
@@ -1691,7 +1708,7 @@ def reopen_after_infra(proposal_id: int, reason: str) -> tuple[bool, int]:
     return True, attempt
 
 
-def declared_proposals(text: str) -> list[int]:
+def declared_proposals(text: str | list[str] | None) -> list[int]:
     """Pasiūlymų numeriai, kuriuos modelis PATS pasakė įgyvendinęs.
 
     Eilutė `ĮGYVENDINTA: #4455` yra vienintelis būdas uždaryti eilės įrašą
@@ -1710,19 +1727,103 @@ def declared_proposals(text: str) -> list[int]:
     `mark_implemented()` dar patikrina, ar tas failas tikrai pakeistas šiame
     commit'e. Deklaracija be pakeitimo neuždaroma, o pakeitimas be deklaracijos
     taip pat — abu įrodymai privalomi.
+
+    Nuo 2026-12-14 (`#100080`) numerio ieškoma VISUOSE šio paleidimo
+    ataskaitos artefaktuose, ne tik modelio išvedime: vaidmens failas liepia
+    ataskaitą rašyti į `agents/log/`, tad modelis taip ir padarė, o išvedime
+    liko įrankių išklotinė. Todėl `#95555` buvo įgyvendintas, bet eilėje
+    kabėjo `new` (LL-319).
     """
+    if isinstance(text, str) or text is None:
+        texts: list[str] = [text or ""]
+    else:
+        texts = [t or "" for t in text]
     found: list[int] = []
-    for line in (text or "").splitlines():
-        clean = BOX_RE.sub("", ANSI_RE.sub("", line)).strip()
-        clean = LEAD_MARKUP_RE.sub("", clean)
-        m = DECLARED_RE.match(clean)
-        if not m:
-            continue
-        for sharp, bare in re.findall(r"#(\d{1,6})|(\d{4,6})", m.group(1)):
-            pid = int(sharp or bare)
-            if pid not in found:
-                found.append(pid)
+    for chunk in texts:
+        for line in chunk.splitlines():
+            clean = BOX_RE.sub("", ANSI_RE.sub("", line)).strip()
+            clean = LEAD_MARKUP_RE.sub("", clean)
+            m = DECLARED_RE.match(clean)
+            if not m:
+                continue
+            for sharp, bare in re.findall(r"#(\d{1,6})|(\d{4,6})", m.group(1)):
+                pid = int(sharp or bare)
+                if pid not in found:
+                    found.append(pid)
     return found[:3]
+
+
+def declaration_texts(role: str, run_id: int, out: str, files: list[str]) -> list[str]:
+    """Visi šio paleidimo tekstai, kuriuose modelis galėjo parašyti `ĮGYVENDINTA:`.
+
+    `#100080`: `declared_proposals()` skaitė TIK modelio išvedimą, o vaidmens
+    failas liepia ataskaitą rašyti į `agents/log/*.md`. Modelis taip ir padarė —
+    failas `tikrintojas-2026-12-13T0604.md:3` turi `ĮGYVENDINTA: #95555`, o
+    bėgiklio saugoma suvestinė prasideda įrankių išklotine (`│ …`), tad
+    įgyvendintas pasiūlymas liko eilėje niekam nesakant (60 iš 60 paskutinių
+    `published` paleidimų suvestinių prasidėjo `│`). Deklaracija yra įrodymas,
+    o įrodymo ieškome visur, kur jis gali būti:
+
+    1. modelio išvedimas (`out`),
+    2. šiame paleidime pakeisti `agents/log/*.md` — bėgiklio ataskaita ir
+       modelio pačio parašyti failai,
+    3. visa ataskaita `agents/work/<vaidmuo>/<paleidimas>/ataskaita-visa.md`
+       (be `REPORT_MAX` ribos; katalogas į repo neįtraukiamas).
+
+    Sąrašas, o ne sujungtas tekstas: kiekvienas šaltinis skaitomas atskirai,
+    kad vieno didelio failo įrankių išklotinė neatimtų vietos kitam.
+    """
+    texts: list[str] = []
+    if out and out.strip():
+        texts.append(out)
+    full = WORK_DIR / role / f"{run_id:05d}" / "ataskaita-visa.md"
+    try:
+        if full.is_file():
+            texts.append(full.read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        pass
+    for rel in files or []:
+        if not (rel.startswith(LOG_PREFIX) and rel.endswith(".md")):
+            continue
+        try:
+            path = ROOT / rel
+            if path.is_file():
+                texts.append(path.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+    return texts
+
+
+def undeclared_targets(files: list[str], declared: list[int] | None = None,
+                       closed: list[int] | None = None,
+                       rows: list[dict] | None = None) -> list[int]:
+    """Nauji pasiūlymai, kurių tikslas pakeistas, bet numeris NIEKUR nepasakytas.
+
+    LL-319 atvirkštinė pusė: uždaryti negalima be deklaracijos (#486), bet
+    tyla irgi neturi būti nematoma. `#100080` prašo, kad toks atvejis patektų
+    į `runs.detail` — kitaip darbas atrodytų atliktas, o eilė to paties darbo
+    duotų dar kartą. Sąmoningai NEuždaro: pakeistas failas gali būti kito
+    pasiūlymo šalutinis poveikis.
+    """
+    done = set(int(x) for x in (declared or [])) | set(int(x) for x in (closed or []))
+    files_set = set(files or [])
+    out: list[int] = []
+    if rows is None:
+        try:
+            rows = db.proposals(500, status="new")
+        except Exception:  # noqa: BLE001
+            return []
+    for row in rows:
+        try:
+            pid = int(row["id"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if pid in done:
+            continue
+        wanted = target_paths((row.get("target") or "").strip())
+        if wanted and set(wanted) & files_set:
+            out.append(pid)
+    return out
 
 
 def close_proposals(files: list[str], commit_sha: str, implemented_id: int | None = None,
@@ -2504,6 +2605,12 @@ def _publish(role: str, run_id: int, files: list[str], summary: str, allow_rever
     git("branch", "-f", "main", "HEAD")
     closed = close_proposals(files, sha, implemented_id, declared)
 
+    # #100080 (2 dalis): pakeistas tikslo failas be jokios deklaracijos buvo
+    # tyla. Dabar tai pasakoma `runs.detail` — ne uždarymas (failas gali būti
+    # kito pasiūlymo šalutinis poveikis, #486), bet matoma eilutė, pagal kurią
+    # galima atskirti „įgyvendinta, bet niekas nepasakė“ nuo „neliesta“.
+    silent = undeclared_targets(files, declared, closed)
+
     # Skaičiuojame tai, kas TIKRAI pateko, o ne tai, ką prašėme. Anksčiau
     # `detail` rodė `len(files)`, nors komituota būdavo mažiau (LL-37, LL-21).
     # Jei kas nors vis dar nešvaru po publikavimo — pasakome tai garsiai.
@@ -2516,6 +2623,9 @@ def _publish(role: str, run_id: int, files: list[str], summary: str, allow_rever
         detail += f", {len(left)} liko nešvarūs ({', '.join(left[:2])})"
     if closed:
         detail += f", uždaryta {', '.join(f'#{i}' for i in closed)}"
+    if silent:
+        detail += (f", dėmesio: pakeistas {', '.join(f'#{i}' for i in silent[:3])} "
+                   "tikslo failas be deklaracijos — eilėje liks")
     if notes:
         detail += "; " + "; ".join(notes)
     return {"status": "published", "detail": detail, "sha": sha, "validation": validation}
@@ -2892,7 +3002,10 @@ def main() -> int:
         result = publish(args.role, run_id, files, out or args.role,
                          implemented_id=int(proposal["id"]) if proposal else None,
                          foreign_roles=foreign, notes=notes,
-                         declared=declared_proposals(out or ""),
+                         # #100080: deklaracijos ieškome visuose ataskaitos
+                         # artefaktuose, ne tik modelio išvedime.
+                         declared=declared_proposals(
+                             declaration_texts(args.role, run_id, out or "", files)),
                          own_base=head_before, own_shas=own_shas)
         # LL-10 vienu lygmeniu aukščiau: paleidimo rezultatas yra PASKELBTI
         # failai, o ne modelio išėjimo kodas. `hermes` one-shot dažnai išeina su
@@ -2932,7 +3045,10 @@ def main() -> int:
                 db.set_proposal_status(pid, "blocked", f"{status}: {result['detail'][:120]}")
 
         db.finish_run(
-            run_id, status, code, elapsed, str(log_path.relative_to(ROOT)), out, work,
+            # #100080 (3 dalis): `summary` — agento išvada, ne įrankių išklotinė;
+            # visa išklotinė lieka `agents/work/` (`cap_report`).
+            run_id, status, code, elapsed, str(log_path.relative_to(ROOT)),
+            answer_tail(out), work,
             commit_sha=result["sha"], validation=result["validation"], detail=result["detail"],
         )
         update_state(args.role, cfg, status, log_path)

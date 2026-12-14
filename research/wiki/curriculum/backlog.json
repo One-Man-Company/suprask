@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-12-14T22:49:35",
+ "generated": "2026-12-14T23:29:52",
  "source_hash": "306dcf1c15e0b989",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -12,11 +12,11 @@
  },
  "curriculum_positions": 51,
  "counts": {
-  "covered": 49,
-  "partial": 2,
+  "covered": 50,
+  "partial": 1,
   "missing": 0
  },
- "modules_now": 114,
+ "modules_now": 115,
  "rows": [
   {
    "key": "26.2.3",
@@ -251,13 +251,13 @@
    "svietimas": "",
    "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:210",
    "modules": [
+    "45-zmogaus-saraso-tema",
     "02-emociju-zodynas",
     "02-virtualumas",
-    "10-gyvunu-grupes",
-    "17-kryptys-ir-vieta"
+    "10-gyvunu-grupes"
    ],
-   "status": "partial",
-   "target": "content/lt/grade-01/pasaulio-pazinimas/49-zmogaus-saraso-tema.json"
+   "status": "covered",
+   "target": ""
   },
   {
    "key": "gap:oru-reiskiniai",

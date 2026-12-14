@@ -699,3 +699,30 @@ Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.
 **Kaip patikrinta:** `validate_content.py --strict` 0 klaidų; `check_view.py --module 46-oru-reiskiniai --viewports desktop,phone,small --walk 6` → 0 problemų, `walk_problems []`, 360 px `overflow 0`, mažiausias simuliacijos tekstas 15,1 px, `svgClip []`, `errors []`. Atskiru playwright zondingu: trys būsenos keičia `aria-pressed`, medžio pasukimą (0 / −1,3 / −3,4°) ir vėjo brūkšnius (0 / 2 / 3), o `simDone` įrašomas tik po trečios būsenos, ne po pirmos (LL-29).
 
 **Kas liko ne šio darbo:** §2.7 lentelė (`pasaulio-pazinimas-1-klase.md:206–216`) po šio paleidimo nebegalioja dviem eilutėms („Orų reiškiniai“ ir „Asmens higiena“) — ją turi atnaujinti programos derintojas, o eilė turi atmesti eiles be programos kodo (`agents/proposals/2026-12-14-kurejas-eile-be-programos-kodo.json`, #107536).
+
+## Kūrėjas, 2026-12-14 (#907): #106923 „Žmogaus sąrašo tema“ — modulis pastatytas 26.2.2 pagrindu, o ne lentelės antrašte
+
+Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json` (pasiūlymas #106923, eilutė `gap:zmogaus-saraso-tema`). Patikra parodė, kad tai ne „tema be programos eilutės“ (#904–#906), o **ne tema**: eilutės `topic` yra §2.7 lentelės antraštės celė, o `outcome` — tos lentelės antrojo stulpelio pavadinimas. Programos dokumente šios temos nėra nė karto. Žmogus šiame paleidime nurodė darbą įgyvendinti, todėl sprendimas pakeistas taip pat, kaip #904 ir #905: modulis pastatytas **kitos** 1 kl. pozicijos pagrindu, o §2.7 eilutė ir jos tema paliktos už turinio ribos.
+
+| Tikrinta (matuota šiame paleidime) | Rezultatas | Ką tai įrodo |
+|---|---|---|
+| `backlog.json`, eilutė `gap:zmogaus-saraso-tema` | `topic: "Žmogaus sąrašo tema"`, `outcome: "Kur dokumente iš tikrųjų yra"`, `section: "Ko platformoje nėra"`, tušti `sritis`/`level`/`interactivity`/`svietimas` | abu laukai — lentelės tekstas, ne programa |
+| `pasaulio-pazinimas-1-klase.md:210` | `\| Žmogaus sąrašo tema \| Kur dokumente iš tikrųjų yra \| Ką tai reiškia \|` — antraštė; duomenų eilutės :212–214 | generatorius antraštę perskaitė kaip poziciją, `outcome` ėmė iš stulpelio pavadinimo |
+| Programos dokumentas | `grep -in "žmogaus sąraš" sources/pradinio-bp-rekomendacijos-2024.txt` → **0 eilučių** | tokios temos programoje nėra |
+| Eilutės `modules` | `02-emociju-zodynas`, `02-virtualumas`, `10-gyvunu-grupes`, `17-kryptys-ir-vieta`; `02-virtualumas` gyvena `dorinis-ugdymas` | `partial` atsirado iš **tarpkryptinio** fuzzy atitikimo |
+| `target` | pasiūlyme `45-…`, `backlog.json` — `49-…` | numeris nėra sutartis (LL-324) |
+| 26.2.2 „Gyvūnai“ (1 kl., 2 val.) | `sources/pradinio-bp-rekomendacijos-2024.txt:8419–8426`; planas `:17636–17641` — minčių lietus „Kaip rūpinuosi savo augintiniu“, diskusija „Kodėl augintiniai atsiranda gyvūnų prieglaudose?“ | **tikroji modulio programa**: priežiūros dalis, kurios nė vienas modulis neima |
+| 10 „Kas gyvena tvarte?“ | `sources` cituoja 26.2.2, bet modelis — „kas duoda maistą“ (grupė), ne priežiūra | naujas modelis grupavimo nekartoja |
+| 1 kl. tarpdalykinė integracija „Augintiniai“ | `:12080–12086` | antra 1 kl. vieta, kur augintinio priežiūra įvardyta |
+| Pasiekimo formuluotė | `:8427–8429` — „tyrinėja, įvardija savo ir bendruomenės poreikius ir veikia juos tenkinant“ | modulio tikslas telpa į oficialią formuluotę |
+
+**Kas pastatyta:** `content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json` („Vieno pripylimo neužtenka“), simuliacija `dubenelio-vanduo` (`assets/js/sims/pasaulis.js`), 5 užduotys (5-a `optional`), `index.json` 115 įrašų, `path.json` papildytas, 86 nauji garso įrašai (Piper). Viena didelė idėja: dubenėlis telpa du gurkšnius, o per dieną katei reikia trijų — todėl vieno pripylimo neužtenka. Kintamasis vienas (kada vaikas pripila: ryte / per pietus / vakare), o pasekmė skaičiuojama iš modelio: be pripylimo 0 iš 3, su vienu ryte — 2 iš 3, su dviem — 3 iš 3. Klaidinga nuostata viena: „Vandens pripyliau ryte, todėl visai dienai užteks“ — modelis rodo 2 iš 3 ir tai pasako po scena žodžiu, o ne ženklu. Ketvirtas ir penktas klausimai yra perkėlimas (pripylimas kitais metais; tuščias dubenėlis grįžus namo), o ne modelio sakinio kartojimas.
+
+**Kodėl priežiūra, o ne grupelės ar prieglaudos diskusija:** 26.2.2 grupavimą pagal maistą jau daro 10 modulis, o diskusija apie prieglaudas yra pokalbis, ne modelis (gairės 4 sk., 2 klausimas) — ji liko `teacher.misconceptions` ir `teacher.goal`. 3 kl. higienos plakatas (`:8815`) modulyje sąmoningai neimtas.
+
+**Kaip patikrinta (tikra išvestis):** `validate_content.py --strict` 0 klaidų; `check_registry.py --grade 1` index 115 · failai 115 · užduotys 513 · sim 115 · našlaičiai 0 · PROBLEMŲ 0; `check_audio.py` 4557 tekstų / 9114 įrašų, visi yra; `check_art.py` ✔; `check_language.py --grade 1` 0 klaidų; `check_docs_facts.py` 0 klaidų; `check_view.py --module 45-zmogaus-saraso-tema --viewports desktop,phone,small --walk 6` → `problems []`, `walk_states 9`, 360 px `overflow 0`, `svgClip []`, `errors []`, mažiausias scenos tekstas 15,1 px. Atskiru playwright zondingu: 0 / 2 / 3 gurkšniai trijuose bandymuose, `simDone` įrašomas tik po trečio, dubenėlis pilnas antro pripylimo nepakeičia, Enter ant mygtuko veikia ir fokusas lieka (LL-32).
+
+**Kaina ir ribos:** failo numeris ir `id` liko `45-zmogaus-saraso-tema`, nes pasiūlymo `target` yra būtent tas kelias — kitaip #106923 neužsidarytų. Po modulio `backlog` eilutė tapo `covered`, bet **ne todėl, kad tema programoje yra**: ją uždengė to paties vardo failas. Todėl liko:
+
+- **#107215 / §2.7** — derintojas turi perrašyti §2.7 lentelę to paties failo konvencija (`| Tema | Būsena |`, kaip §2.2 ir §2.6); jei skyrius bus taisomas, modulį verta pervadinti į `45-vieno-pripylimo-neuztenka` su `renamed_from`, kad `id` nebeturėtų lentelės antraštės.
+- **#107536 / #106266** — eilė turi atmesti eilutes be programos kodo (`sritis` tuščias, `outcome` — lentelės antraštė); šiandien patikra rodo, kad toks įrašas buvo vienintelis su `target` ir tuščiu `sritis`.

@@ -11,15 +11,14 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **51**
-- Modulių dabar: **114**
-- Padengta / iš dalies / nėra: **49 / 2 / 0**
+- Modulių dabar: **115**
+- Padengta / iš dalies / nėra: **50 / 1 / 0**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
-| partial | Žmogaus sąrašo tema | gap:zmogaus-saraso-tema | Kur dokumente iš tikrųjų yra | `pasaulio-pazinimas-1-klase.md:210` |
 | covered | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
 | covered | Garsas vs raidė | A:garsas-vs-raide | „Paaiškina, kuo raidė skiriasi nuo garso“ (D.1.1) | `1-klases-temų-žemėlapis.md:27` |
 | covered | Garsinė sandara | A:garsine-sandara | „Žino garsinę sandarą: balsius, priebalsius, dvibalsius“ (1 lentelė) | `1-klases-temų-žemėlapis.md:28` |
@@ -67,6 +66,7 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | naminiai ir laukiniai gyvūnai | 26.2.2 | padengta 10-gyvunu-grupes (perrašytas 2026-11-18, #348: kriterijus — kas duoda maistą, ne vieta) | `pasaulio-pazinimas-1-klase.md:202` |
 | covered | sveikos mitybos lėkštė (:1530–1532) | 26.1.2 | mitybos grupavimas atmestas kaip žymėjimas be pasekmės (klausimai.md:112); 30 ima tik laiko dalį | `pasaulio-pazinimas-1-klase.md:198` |
 | covered | traumų prevencija | 26.1.1 | padengta 25-traumu-prevencija („Trauma turi priežastį“), 38-traumu-prevencija („Apsauga dengia tik savo vietą“ | `pasaulio-pazinimas-1-klase.md:203` |
+| covered | Žmogaus sąrašo tema | gap:zmogaus-saraso-tema | Kur dokumente iš tikrųjų yra | `pasaulio-pazinimas-1-klase.md:210` |
 | covered | žmonių įvairovė | 26.2.1 | padengta 36-zmoniu-ivairove (sources cituoja 26.2.1). Pastaba: guidelines/klausimai.md:71 buvo atmesta dėl asm | `pasaulio-pazinimas-1-klase.md:200` |
 | covered | „daiktai juda tiesiai, lanku“ (:14982–14985) | 26.4.1 | sąmoningai ne modeliuojama: tai ta pati nuožulniosios plokštumos scena kaip 17-judejimas, kintamasis — daikto  | `pasaulio-pazinimas-1-klase.md:197` |
 

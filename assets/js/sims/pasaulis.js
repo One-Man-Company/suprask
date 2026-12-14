@@ -9110,7 +9110,239 @@ const vejoDarbai = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 30. Dubenėlio vanduo — augintinio poreikis kartojasi                */
+/* ------------------------------------------------------------------ */
+/* Vienas kintamasis — KADA vaikas pripila vandens. Per dieną trys
+   metas (rytas, pietūs, vakaras), kiekvieną metą katė išgeria vieną
+   gurkšnį, o dubenėlis telpa du. Todėl vienas pripylimas duoda du
+   gurkšnius, o trečiam vandens nebėra. Pasekmė matoma tame pačiame
+   dubenėlyje, o ne žodžiu „netinkamai“ (gairės P3). */
+const DV_MOMENTS = ["rytas", "pietus", "vakaras"];
+const DV_SUN = [
+  { x: 62, y: 92, r: 11 },
+  { x: 180, y: 42, r: 13 },
+  { x: 306, y: 96, r: 11 },
+];
+
+const dubenelioVanduo = {
+  mount({ stage, controls, api, config = {} }) {
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const moments = Array.isArray(config.moments) ? config.moments : [];
+    const labels = config.labels && typeof config.labels === "object" ? config.labels : {};
+    const capacity = Number(config.capacity);
+
+    const valid = capacity === 2 && moments.length === DV_MOMENTS.length
+      && DV_MOMENTS.every((id) => moments.some((m) => m
+        && m.id === id && typeof m.label === "string" && m.label.trim()));
+
+    /* Neteisinga konfigūracija nelūžta tyliai: be trijų metų modelis
+       neturi ko rodyti, o tuščia scena atrodytų kaip lūžęs paveikslas. */
+    if (!valid) {
+      console.error("dubenelio-vanduo: reikia capacity=2 ir trijų momentų (rytas|pietus|vakaras) su label.");
+      stage.innerHTML = '<p class="sim-note" style="text-align:center">Dubenėlio modelis nesuderintas su moduliu.</p>';
+      controls.innerHTML = "";
+      return null;
+    }
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const labelOf = (id) => (moments.find((m) => m.id === id) || {}).label || id;
+    const say = (key) => {
+      const t = S[key];
+      if (typeof t !== "string" || !t.trim()) {
+        console.error(`dubenelio-vanduo: trūksta sim.config.sentences.${key}`);
+        return "";
+      }
+      return t;
+    };
+
+    let level = 0;              // 0..2 — kiek gurkšnių dar telpa dubenėlyje
+    let step = 0;               // 0 rytas, 1 pietus, 2 vakaras, 3 diena baigta
+    const drank = [];           // po vieną įrašą kiekvienam metui
+    let reported = false;
+
+    /* Judesys turi būti matomas, bet ne privalomas (T5.5). */
+    const reduce = !!(window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const ease = reduce ? "none" : "transform .45s ease";
+
+    stage.innerHTML = `
+      <div style="width:100%;min-width:0;max-width:30rem;margin:0 auto">
+        <svg id="dv-scene" viewBox="0 0 360 300" width="100%"
+             style="display:block;max-width:360px;height:auto;margin:0 auto"
+             role="img" aria-label="Dubens su vandeniu modelis"></svg>
+        <p class="sim-note" id="dv-level" style="margin:.5rem 0 0;text-align:center"></p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.5rem;width:100%;max-width:32rem;min-width:0;margin:0 auto">
+        <button class="btn" type="button" data-act="fill" aria-label="Pripilti vandens į dubenėlį"
+                style="min-height:48px">${esc(labels.fill || "Pripilti vandens")}</button>
+        <button class="btn secondary" type="button" data-act="drink"
+                aria-label="Toliau: katė geria vieną gurkšnį"
+                style="min-height:48px">${esc(labels.drink || "Toliau")}</button>
+        <button class="btn secondary" type="button" data-act="again"
+                aria-label="Pradėti dieną iš naujo"
+                style="min-height:48px">${esc(labels.again || "Iš naujo")}</button>
+      </div>`;
+
+    const svg = stage.querySelector("#dv-scene");
+    const levelP = stage.querySelector("#dv-level");
+
+    function paintScene() {
+      const mi = Math.min(step, DV_MOMENTS.length - 1);
+      const momentId = DV_MOMENTS[mi];
+      const sun = DV_SUN[mi];
+      const k = level / capacity;
+
+      /* Vanduo — dubenėlio paviršius, o ne stulpelis: kuo daugiau
+         liko, tuo platesnis ir aukštesnis. Skaičius pasakomas ir
+         žodžiu po scena, todėl spalva ne vienintelis informacijos
+         nešėjas (KURINIO STANDARTAS §4.4). */
+      const water = level > 0
+        ? `<ellipse cx="250" cy="${(237.4 - k * 1.8).toFixed(1)}" rx="${(7 + k * 6).toFixed(1)}"
+                    ry="${(1.2 + k * 1.9).toFixed(1)}" fill="url(#dv-water)"/>
+           <ellipse cx="250" cy="${(238.5 - k * 1.8).toFixed(1)}" rx="${(5.5 + k * 5).toFixed(1)}"
+                    ry="1" fill="#ffffff" opacity=".5"/>`
+        : "";
+
+      /* Trys žymos po scena: kuriais metais katė gėrė (pilnas
+         apskritimas), o kuriais vandens nebuvo (tuščias). Skaičius
+         parašytas ir žodžiu, todėl paveikslėlių skaičiuoti nereikia
+         (LL-26). Trumpi vardai imami iš `short`, kad 360 px pločio
+         scenoje užrašai nesuliptų. */
+      const marks = DV_MOMENTS.map((mid, i) => {
+        const was = drank[i];
+        const cx = 84 + i * 96;
+        const text = (moments.find((m) => m.id === mid) || {}).short || labelOf(mid);
+        return `<g>
+          <circle cx="${cx}" cy="263" r="8"
+                  fill="${was === true ? "#5fb3e0" : was === false ? "#f2f7fb" : "#e6f0f6"}"
+                  stroke="${was === false ? "#93a6b5" : "#5fb3e0"}" stroke-width="2"/>
+          <text x="${cx}" y="290" text-anchor="middle" font-family="system-ui" font-size="18"
+                font-weight="700" fill="#3a342b">${esc(text)}</text>
+        </g>`;
+      }).join("");
+
+      svg.innerHTML = `
+        ${art.defs("dv")}
+        <rect x="0" y="0" width="360" height="300" rx="18" fill="url(#dv-sky)"/>
+        ${art.sun(sun.x, sun.y, sun.r, "dv", step === 1 ? 1 : 0.78)}
+        ${art.cloud(64, 46, 0.86)}${art.cloud(246, 30, 0.6, 0.85)}
+        ${art.hills(360, 198)}
+        ${art.soil(0, 214, 360, 86, "dv")}
+        ${art.grass(26, 230, 1)}${art.grass(326, 232, 1.1)}${art.grass(298, 222, 0.8)}
+        ${water}
+        ${art.bowl(250, 252, 1.6)}
+        <g transform="translate(${level > 0 ? 24 : 0} 0)" style="transition:${ease}">
+          ${art.cat(166, 254, 1.05)}
+        </g>
+        ${marks}
+        <text x="16" y="30" font-family="system-ui" font-size="20" font-weight="800"
+              fill="#3a342b">${esc(step >= DV_MOMENTS.length ? "Diena baigėsi" : labelOf(momentId))}</text>`;
+
+      /* Tekstinis to paties piešinio atitikmuo — scena turi būti
+         suprantama ir be vaizdo. */
+      const history = drank.length
+        ? drank.map((w, i) => `${labelOf(DV_MOMENTS[i])} ${w ? "gėrė" : "negėrė"}`).join(", ")
+        : "katė dar negėrė";
+      svg.setAttribute("aria-label",
+        `Dubens su vandeniu modelis: dubenėlyje vandens ${level}, ${history}.`);
+    }
+
+    function paint() {
+      paintScene();
+      const count = drank.filter(Boolean).length;
+      levelP.textContent = step >= DV_MOMENTS.length
+        ? `Vandens užteko ${count} iš ${DV_MOMENTS.length} kartų.`
+        : `Vandens dubenėlyje: ${level}.`;
+    }
+
+    /* Sėkmės sąlyga — DABARTINIS palyginimas: ką tik praėjusi diena
+       buvo pilna (trys gurkšniai iš trijų), o ne „kadaise pavyko“
+       (LL-17). Žymima pasibaigus visai dienai, o ne po pirmo gurkšnio
+       (LL-29). */
+    function finishDay() {
+      const count = drank.filter(Boolean).length;
+      const ok = count === DV_MOMENTS.length;
+      api.readout(`Vandens užteko ${count} iš ${DV_MOMENTS.length} kartų.`);
+      api.note(ok ? `${say("done")} ${say("doneNote")}` : `${say("short")} ${say("shortNote")}`);
+      api.speak(ok ? say("done") : say("short"), { rate: 0.9 });
+      if (ok && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function fillAction() {
+      if (step >= DV_MOMENTS.length) {
+        api.readout(say("ended"));
+        return;
+      }
+      /* Dubenėlis pilnas — mygtukas neblokuojamas (LL-32: naršyklė
+         numeta fokusą išjungusi valdiklį), o paaiškinama, kodėl
+         daugiau nepilama. */
+      if (level >= capacity) {
+        api.readout(say("fullNote"));
+        api.note(say("fullNote"));
+        return;
+      }
+      level = capacity;
+      paint();
+      api.readout(say("full"));
+      api.note(say("fullNote"));
+      api.speak(say("full"), { rate: 0.9 });
+    }
+
+    function advanceAction() {
+      if (step >= DV_MOMENTS.length) {
+        api.readout(say("ended"));
+        return;
+      }
+      const label = labelOf(DV_MOMENTS[step]);
+      const had = level >= 1;
+      if (had) level -= 1;
+      drank.push(had);
+      step += 1;
+      paint();
+      if (step >= DV_MOMENTS.length) {
+        finishDay();
+        return;
+      }
+      api.readout(`${label} — ${had ? "katė geria" : "dubenėlis tuščias"}.`);
+      api.note(`${say(had ? "drink" : "dry")} ${say(had ? "drinkNote" : "dryNote")}`);
+      api.speak(say(had ? "drink" : "dry"), { rate: 0.9 });
+    }
+
+    function reset() {
+      level = 0;
+      step = 0;
+      drank.length = 0;
+      paint();
+      api.readout(say("start"));
+      api.note(say("againNote"));
+      api.speak(say("start"), { rate: 0.9 });
+    }
+
+    controls.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b) return;
+      if (b.dataset.act === "fill") fillAction();
+      else if (b.dataset.act === "drink") advanceAction();
+      else if (b.dataset.act === "again") reset();
+    });
+
+    paint();
+    api.readout(say("start"));
+    api.note(say("startNote"));
+    api.speak(say("start"), { rate: 0.9 });
+    return null;
+  },
+};
+
 export const SIMS = {
+  "dubenelio-vanduo": dubenelioVanduo,
   "vejo-darbai": vejoDarbai,
   "gyvybes-zenklai": gyvybesZenklai,
   "letas-iskvepimas": letasIsKvepimas,

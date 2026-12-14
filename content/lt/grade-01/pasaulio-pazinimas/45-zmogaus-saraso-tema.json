@@ -1,0 +1,136 @@
+{
+  "id": "45-zmogaus-saraso-tema",
+  "grade": 1,
+  "strand": "pasaulio-pazinimas",
+  "title": "Vieno pripylimo neužtenka",
+  "subtitle": "Katė vandens nepaprašo, o dubenėlis per dieną tuščėja",
+  "minutes": 9,
+  "outcomes": [
+    "Skaičiuoju, kiek kartų katei užteko vandens per dieną.",
+    "Paaiškinu, kodėl vieno pripylimo ryte neužtenka visai dienai.",
+    "Pasakau, kas turi pripilti vandens, kai dubenėlis tuščias."
+  ],
+  "concept": {
+    "title": "Kas pripila vandenį?",
+    "big_idea": "Katė vandens nepaprašo. Dubenėlis telpa du gurkšnius. Per dieną katei reikia trijų gurkšnių. Vieno pripylimo neužtenka visai dienai. Reikia pažiūrėti ir pripilti dar kartą.",
+    "steps": [
+      "Ryte dubenėlis tuščias. Spausk „Pripilti vandens“.",
+      "Spausk „Toliau“ — kiekvieną metą katė išgeria vieną gurkšnį.",
+      "Suskaičiuok, kiek kartų jai užteko vandens.",
+      "Pabandyk iš naujo ir pripilk vandenį tik pirmą metą."
+    ],
+    "example": "Namuose katinui vanduo pilamas kelis kartus per dieną."
+  },
+  "sim": {
+    "component": "dubenelio-vanduo",
+    "config": {
+      "capacity": 2,
+      "moments": [
+        { "id": "rytas", "label": "Ryte", "short": "Rytas" },
+        { "id": "pietus", "label": "Per pietus", "short": "Pietūs" },
+        { "id": "vakaras", "label": "Vakare", "short": "Vakaras" }
+      ],
+      "labels": {
+        "fill": "Pripilti vandens",
+        "drink": "Toliau",
+        "again": "Iš naujo"
+      },
+      "sentences": {
+        "start": "Katė vandens nepaprašo. Pažiūrėk į dubenėlį.",
+        "startNote": "Ryte dubenėlis tuščias. Pripilk vandens ir spausk „Toliau“.",
+        "full": "Dubenėlis pilnas. Vandens pakaks dviem gurkšniams.",
+        "fullNote": "Pripylei vandens. Dabar spausk „Toliau“.",
+        "drink": "Katė geria.",
+        "drinkNote": "Vandens liko vienu gurkšniu mažiau.",
+        "dry": "Dubenėlis tuščias.",
+        "dryNote": "Katė gėrė tuščią dubenėlį. Vandens neužteko.",
+        "done": "Vandens užteko visiems trims kartams.",
+        "doneNote": "Katė gėrė ryte, per pietus ir vakare.",
+        "short": "Vandens užteko ne visą dieną.",
+        "shortNote": "Pabandyk iš naujo ir pripilk dažniau.",
+        "againNote": "Pradedam iš naujo.",
+        "ended": "Diena baigėsi. Spausk „Iš naujo“."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Ryte pripylei pilną dubenėlį. Katė gėrė ryte ir per pietus. Kas liko vakare?",
+      "options": [
+        "Vienas gurkštis dar liko",
+        "Dubenėlis tuščias",
+        "Du gurkšniai dar liko"
+      ],
+      "answer": 1,
+      "hint": "Suskaičiuok, kiek gurkšnių katė išgėrė po pripylimo.",
+      "why": "Du gurkšniai išgerti, todėl vakare dubenėlis tuščias."
+    },
+    {
+      "q": "Per pietus pripylei pilną dubenėlį. Kiek kartų katė gėrė visą dieną?",
+      "options": [
+        "Tris kartus",
+        "Nė karto",
+        "Du kartus"
+      ],
+      "answer": 2,
+      "hint": "Ryte dubenėlis buvo tuščias.",
+      "why": "Per pietus ir vakare — du kartus."
+    },
+    {
+      "q": "Vandenį pripylei ryte ir vakare. Kiek kartų katė gėrė?",
+      "options": [
+        "Tris kartus",
+        "Du kartus",
+        "Vieną kartą"
+      ],
+      "answer": 0,
+      "hint": "Skaičiuok, kiek gurkšnių telpa per vieną pripylimą.",
+      "why": "Du pripylimai duoda keturis gurkšnius, o reikia trijų."
+    },
+    {
+      "q": "Grįžęs namo matai tuščią dubenėlį. Ką tai reiškia?",
+      "options": [
+        "Katė vandens negeria",
+        "Vanduo dubenėlyje nedingsta",
+        "Vandens niekas nepylė"
+      ],
+      "answer": 2,
+      "hint": "Katė pati vandens į dubenėlį nepila.",
+      "why": "Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus."
+    },
+    {
+      "q": "Ką daryti, kad katei vandens užtektų visą dieną?",
+      "options": [
+        "Pripilti ryte ir dar kartą per pietus",
+        "Pripilti vieną kartą ryte",
+        "Palikti tuščią dubenėlį"
+      ],
+      "answer": 0,
+      "hint": "Prisimink, kiek gurkšnių telpa ir kiek jų reikia.",
+      "why": "Antras pripylimas duoda trečią gurkšnį.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kas nutinka katei, kai dubenėlis tuščias ir niekas nepila?",
+  "teacher": {
+    "goal": "Sąvoką „rūpinimasis augintiniu“ sieti su tuo, kad poreikis kartojasi, o augintinis jo pats nepapildo. Modelyje vienas kintamasis — kada vaikas pripila vandens. Dubenėlis telpa du gurkšnius, o per dieną katė geria tris: ryte, per pietus ir vakare. Pripylus vieną kartą ryte, vakare vandens nebelieka, o pripylus du kartus — užtenka visiems trims. Skaičiai imti maži sąmoningai, kad 1 kl. vaikas juos suskaičiuotų (programa — skaičiai iki dvidešimties). Tai ne tikros katės taisyklė: tikras katinas geria dažniau ir po mažai, o vandenį reikia ir pakeisti, ne vien pilti. Modulis papildo 10 „Kas gyvena tvarte?“ (ten grupę rodo maistas) ir 30 „Dienos režimas“ (ten — vaiko diena); čia kinta augintinio priežiūra. Programa: 26.2.2 „Gyvūnai“ — minčių lietus „Kaip rūpinuosi savo augintiniu“ ir diskusija „Kodėl augintiniai atsiranda gyvūnų prieglaudose?“; pastaroji pokalbyje lieka mokytojui, nes modelyje apie prieglaudą nekalbama.",
+    "prompt": "Kiek kartų per dieną katinui reikia vandens ir kas turi pripilti?",
+    "offline": "Ant stalo padėkite gilų dubenį ir tris korteles su užrašais „ryte“, „per pietus“, „vakare“. Vienas vaikas pila vandenį (arba deda du sagutes), kitas skaičiuoja gurkšnius ir žymi korteles. Paskui paklauskite: „Kuriuo metu dubenėlis liko tuščias?“ Tada pereikite prie tikro kiemo ar akvariumo gyvūno ir pažiūrėkite, ar jo vanduo švarus ir ar jis pilnas. Užduotis be ekrano atliekama per 5 minutes ir nereikia jokių priemonių, kurių nėra klasėje.",
+    "misconceptions": [
+      "„Vandenį pripyliau ryte, todėl visai dienai užteks.“ Dubenėlis telpa du gurkšnius, o per dieną reikia trijų: pripylus vieną kartą, vakare vandens nebelieka, o modelis tą parodo tuo pačiu dubenėliu.",
+      "„Katė, kai norės, pati pasiprašys.“ Katinas nepaprašo ir į dubenėlį nepila. Pažiūrėti ir pripilti turi žmogus, todėl tuščias dubenėlis yra žmogaus darbas, o ne katės bėda.",
+      "„Modelio skaičiai — tikros katės taisyklė.“ Sąmoningai imti maži skaičiai (du gurkšniai viename dubenėlyje, trys metas per dieną), kad 1 kl. vaikas suskaičiuotų; tikras katinas geria dažniau, o vandenį reikia keisti šviežiu, ne vien pilti."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Gamtos mokslai, 1 klasė — 26.2.2 „Gyvūnai“ (2 val.): projektas „Mano augintinis“, minčių lietus „Kaip rūpinuosi savo augintiniu“, diskusija „Kodėl augintiniai atsiranda gyvūnų prieglaudose?“ (sources/pradinio-bp-rekomendacijos-2024.txt:8419–8426; 1 klasės ilgalaikis planas :17636–17641).",
+    "Ten pat — pasiekimo formuluotė, į kurią remiasi šis modulis: vaikas „tyrinėja, įvardija savo ir bendruomenės poreikius ir veikia juos tenkinant“ (sources/pradinio-bp-rekomendacijos-2024.txt:8427–8429).",
+    "Ten pat, 1 klasės tarpdalykinės integracijos tema „Augintiniai“ — augintinio priežiūra jungiama su informatika (sources/pradinio-bp-rekomendacijos-2024.txt:12080–12086)."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (poreikis kartojasi, o augintinis jo nepapildo), vienas kintamasis — kada pripilti; gyvūnų grupės ir namų tvarto gyvūnai lieka 10 modulyje.",
+    "2 žingsnis — vienodas vertinimas: užduotys skaičiuoja gurkšnius kitoje situacijoje (pripylimas tik per pietus, pripylimas ryte ir vakare, tuščias dubenėlis grįžus), o ne kartoja modelio sakinį.",
+    "3 žingsnis — pagalba laiku: kiekvienas pripylimas ir gurkšnis iškart pasako, kas liko dubenėlyje, o nepavykus dienai užuomina siūlo pripilti dažniau; jokio laikmačio, bandymų galima kartoti tiek, kiek nori.",
+    "8 žingsnis — mokytojas lieka mokytoju: diskusija „Kodėl augintiniai atsiranda gyvūnų prieglaudose?“ paliekama pokalbiui, o veikla su dubeniu ir kortelėmis atliekama be ekrano."
+  ]
+}

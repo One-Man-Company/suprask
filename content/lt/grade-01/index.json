@@ -654,6 +654,14 @@
           "file": "grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json",
           "minutes": 9,
           "sim": "vejo-darbai"
+        },
+        {
+          "id": "45-zmogaus-saraso-tema",
+          "title": "Vieno pripylimo neužtenka",
+          "subtitle": "Katė vandens nepaprašo, o dubenėlis per dieną tuščėja",
+          "file": "grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json",
+          "minutes": 9,
+          "sim": "dubenelio-vanduo"
         }
       ]
     },

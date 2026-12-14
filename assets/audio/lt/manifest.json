@@ -2499,6 +2499,10 @@
   "n": "n/9857ee5f9d20326c-986364ea.mp3",
   "s": "s/9857ee5f9d20326c-11bba99c.mp3"
  },
+ "Diena baigėsi. Spausk „Iš naujo“.": {
+  "n": "n/c82d8562e8bcbac1-56d0e2c6.mp3",
+  "s": "s/c82d8562e8bcbac1-a471e2b4.mp3"
+ },
  "Dings ir šešėlis": {
   "n": "n/8348a15df05d1f71-add8594d.mp3",
   "s": "s/8348a15df05d1f71-861694ad.mp3"
@@ -2575,9 +2579,17 @@
   "n": "n/a42a1f559e966689-2e52ce20.mp3",
   "s": "s/a42a1f559e966689-e5225711.mp3"
  },
+ "Du gurkšniai dar liko": {
+  "n": "n/f77debff62796e64-9b29b278.mp3",
+  "s": "s/f77debff62796e64-2cd260ce.mp3"
+ },
  "Du jungikliai, viena lempa ir kortelė.": {
   "n": "n/0a4141edba1b52f0-a55a4ff3.mp3",
   "s": "s/0a4141edba1b52f0-00f2051c.mp3"
+ },
+ "Du kartus": {
+  "n": "n/4799d6016bc20926-05f5c9d4.mp3",
+  "s": "s/4799d6016bc20926-09bedd9a.mp3"
  },
  "Du lapai: piešinys ir brėžinys. Kuris perduos ilgį?": {
   "n": "n/dd2ade90298bce1a-f56eaf61.mp3",
@@ -2666,6 +2678,18 @@
  "Du: sau ir lė": {
   "n": "n/3b3a4eea76f2a9c8-201db1ee.mp3",
   "s": "s/3b3a4eea76f2a9c8-61b3a970.mp3"
+ },
+ "Dubenėlis pilnas. Vandens pakaks dviem gurkšniams.": {
+  "n": "n/3f22b135dfeee09e-78c28602.mp3",
+  "s": "s/3f22b135dfeee09e-2b8209f4.mp3"
+ },
+ "Dubenėlis tuščias": {
+  "n": "n/ea840d42b2e96985-a0c44a2a.mp3",
+  "s": "s/ea840d42b2e96985-eef78244.mp3"
+ },
+ "Dubenėlis tuščias.": {
+  "n": "n/52fd016a9524121e-38e04b39.mp3",
+  "s": "s/52fd016a9524121e-6663e969.mp3"
  },
  "Dulkės nuo sienos": {
   "n": "n/fcebc7e3f2d59ac8-0c2b5332.mp3",
@@ -3210,6 +3234,10 @@
  "Grįžti prie stiklo": {
   "n": "n/16ece7b1ba3ba63b-312fae63.mp3",
   "s": "s/16ece7b1ba3ba63b-0d5a2040.mp3"
+ },
+ "Grįžęs namo matai tuščią dubenėlį. Ką tai reiškia?": {
+  "n": "n/842fd3b8c175074a-576492f5.mp3",
+  "s": "s/842fd3b8c175074a-5fda78b4.mp3"
  },
  "Guli šiukšlių krūvoje": {
   "n": "n/d2cf3462a27c9b79-77451039.mp3",
@@ -4443,9 +4471,33 @@
   "n": "n/84b87a10530b2560-6bfb479a.mp3",
   "s": "s/84b87a10530b2560-f5445df1.mp3"
  },
+ "Katė geria.": {
+  "n": "n/fc911abfbe4c151e-8a9601c8.mp3",
+  "s": "s/fc911abfbe4c151e-455bd5b8.mp3"
+ },
+ "Katė gėrė ryte, per pietus ir vakare.": {
+  "n": "n/998e38130071e5d5-9711e951.mp3",
+  "s": "s/998e38130071e5d5-bf15547f.mp3"
+ },
+ "Katė gėrė tuščią dubenėlį. Vandens neužteko.": {
+  "n": "n/44b07bbb833f92d9-8891361d.mp3",
+  "s": "s/44b07bbb833f92d9-3cfde526.mp3"
+ },
  "Katė kvėpuoja nosimi. Jos šonai kilnojasi.": {
   "n": "n/ad9539701905406c-172505fb.mp3",
   "s": "s/ad9539701905406c-0b3ee197.mp3"
+ },
+ "Katė pati vandens į dubenėlį nepila.": {
+  "n": "n/c22a5beb4c1e18e3-a46a1b86.mp3",
+  "s": "s/c22a5beb4c1e18e3-ce15ccc5.mp3"
+ },
+ "Katė vandens negeria": {
+  "n": "n/fa9215d4cc50e856-8ea78b2d.mp3",
+  "s": "s/fa9215d4cc50e856-b1c2cafb.mp3"
+ },
+ "Katė vandens nepaprašo. Pažiūrėk į dubenėlį.": {
+  "n": "n/4a88db81fbc62622-d3555803.mp3",
+  "s": "s/4a88db81fbc62622-dce890a0.mp3"
  },
  "Katė ėda iš savo lėkštės.": {
   "n": "n/8b8b412d30eb00b7-20fc83c9.mp3",
@@ -5646,6 +5698,10 @@
  "Ką darysi su šiuo daiktu?": {
   "n": "n/73af747a8f52a274-4058a487.mp3",
   "s": "s/73af747a8f52a274-0b079706.mp3"
+ },
+ "Ką daryti, kad katei vandens užtektų visą dieną?": {
+  "n": "n/3ac3162c9d3b6a2e-da06571b.mp3",
+  "s": "s/3ac3162c9d3b6a2e-3529b301.mp3"
  },
  "Ką imsi iš ąžuolo? Pasirink vieną naudą.": {
   "n": "n/724f8155cea493aa-bb5d0efe.mp3",
@@ -7659,6 +7715,10 @@
   "n": "n/01db9aa954f09170-72491c9b.mp3",
   "s": "s/01db9aa954f09170-e083f055.mp3"
  },
+ "Nė karto": {
+  "n": "n/0198e7cbf10ff163-447587ea.mp3",
+  "s": "s/0198e7cbf10ff163-5904818d.mp3"
+ },
  "Nė viena": {
   "n": "n/e5b320c307a9786d-2070c61f.mp3",
   "s": "s/e5b320c307a9786d-736bd56e.mp3"
@@ -7806,6 +7866,10 @@
  "Pabandyk ir kitą vietą.": {
   "n": "n/755781779155b4c7-d78eab3a.mp3",
   "s": "s/755781779155b4c7-7cfbb64f.mp3"
+ },
+ "Pabandyk iš naujo ir pripilk dažniau.": {
+  "n": "n/656996210192450f-a8da7d15.mp3",
+  "s": "s/656996210192450f-d55f5feb.mp3"
  },
  "Pabandyk išimti vieną motyvą ir pažiūrėk į tarpus.": {
   "n": "n/03f9894f099d1310-0637345a.mp3",
@@ -8354,6 +8418,10 @@
  "Palikti ant žolės — jis greitai suirs": {
   "n": "n/9567e7f81b17ec44-419ba2cc.mp3",
   "s": "s/9567e7f81b17ec44-3b8c0d49.mp3"
+ },
+ "Palikti tuščią dubenėlį": {
+  "n": "n/147174d57903aeda-65fe568f.mp3",
+  "s": "s/147174d57903aeda-eb4b67e7.mp3"
  },
  "Palyginai tris orus: vėjas judina ne viską.": {
   "n": "n/f13ca13255710c80-1e192e7d.mp3",
@@ -9194,6 +9262,14 @@
  "Per ką pasakysi?": {
   "n": "n/7af2da16656022d6-87e5dfb3.mp3",
   "s": "s/7af2da16656022d6-807f607d.mp3"
+ },
+ "Per pietus": {
+  "n": "n/eeb4acf2fd7f482f-48367db0.mp3",
+  "s": "s/eeb4acf2fd7f482f-7f3507e1.mp3"
+ },
+ "Per pietus pripylei pilną dubenėlį. Kiek kartų katė gėrė visą dieną?": {
+  "n": "n/054ac8fbdc275696-c28a4a24.mp3",
+  "s": "s/054ac8fbdc275696-4f9fb4c5.mp3"
  },
  "Per upę": {
   "n": "n/e8b8a3e4cfd450eb-02291da8.mp3",
@@ -10203,6 +10279,18 @@
   "n": "n/9894aab12e465079-852c058b.mp3",
   "s": "s/9894aab12e465079-11b9b71d.mp3"
  },
+ "Pripilti ryte ir dar kartą per pietus": {
+  "n": "n/6c5c72d0cb2f39fa-cdda386d.mp3",
+  "s": "s/6c5c72d0cb2f39fa-55f540d1.mp3"
+ },
+ "Pripilti vieną kartą ryte": {
+  "n": "n/2f9f3630a536a065-652a0777.mp3",
+  "s": "s/2f9f3630a536a065-7e475bc2.mp3"
+ },
+ "Pripylei vandens. Dabar spausk „Toliau“.": {
+  "n": "n/7d58ee402b41b1ad-08375e0a.mp3",
+  "s": "s/7d58ee402b41b1ad-8f019b86.mp3"
+ },
  "Prisimink bandymą su stikline vandens.": {
   "n": "n/e0e7cc11f217c1ed-a7a66545.mp3",
   "s": "s/e0e7cc11f217c1ed-4ed7cad3.mp3"
@@ -10310,6 +10398,10 @@
  "Prisimink, kiek eilučių degė su šia kortele.": {
   "n": "n/4c8d8f294f20e4fd-d80e0bec.mp3",
   "s": "s/4c8d8f294f20e4fd-8ffd6d27.mp3"
+ },
+ "Prisimink, kiek gurkšnių telpa ir kiek jų reikia.": {
+  "n": "n/dfd5a1151b0ca43c-6ed13eb9.mp3",
+  "s": "s/dfd5a1151b0ca43c-91e80c04.mp3"
  },
  "Prisimink, kiek laidų ėjo nuo baterijos simuliacijoje.": {
   "n": "n/fa7f9130c1f1caef-a92849e7.mp3",
@@ -10847,6 +10939,18 @@
   "n": "n/9266ee7171c0cdb5-7aab674a.mp3",
   "s": "s/9266ee7171c0cdb5-a24d9c09.mp3"
  },
+ "Ryte dubenėlis buvo tuščias.": {
+  "n": "n/5bae18b82d7b1d6f-c161fbef.mp3",
+  "s": "s/5bae18b82d7b1d6f-3e516d00.mp3"
+ },
+ "Ryte dubenėlis tuščias. Pripilk vandens ir spausk „Toliau“.": {
+  "n": "n/1b23c7fa092dda8d-bb0b7aa4.mp3",
+  "s": "s/1b23c7fa092dda8d-1d8183be.mp3"
+ },
+ "Ryte pripylei pilną dubenėlį. Katė gėrė ryte ir per pietus. Kas liko vakare?": {
+  "n": "n/06057cad54a8ba67-b173becd.mp3",
+  "s": "s/06057cad54a8ba67-4a27a939.mp3"
+ },
  "Ryte saulė šviečia": {
   "n": "n/993ea2f2170bad01-ff6a0359.mp3",
   "s": "s/993ea2f2170bad01-f4e18d8d.mp3"
@@ -11234,6 +11338,10 @@
  "Skaičiuok visus tris žmones, ne tik pirmą.": {
   "n": "n/04a9be864f485f07-315409c0.mp3",
   "s": "s/04a9be864f485f07-afd1df98.mp3"
+ },
+ "Skaičiuok, kiek gurkšnių telpa per vieną pripylimą.": {
+  "n": "n/563d8caa934975d5-9685b4d2.mp3",
+  "s": "s/563d8caa934975d5-f11fa9d3.mp3"
  },
  "Skaičiuoti galima įvairiai. Kiekis priklauso nuo kamuoliukų.": {
   "n": "n/b5220a910210a679-6fe21870.mp3",
@@ -12102,6 +12210,10 @@
  "Suskaičiuok, kiek gauni kairėje ir kiek dešinėje.": {
   "n": "n/534f4ec79856b31d-e463fc3f.mp3",
   "s": "s/534f4ec79856b31d-13e5f009.mp3"
+ },
+ "Suskaičiuok, kiek gurkšnių katė išgėrė po pripylimo.": {
+  "n": "n/e1e3e9efdf62f8ee-8f5525a1.mp3",
+  "s": "s/e1e3e9efdf62f8ee-b579bca8.mp3"
  },
  "Suskaičiuok, kiek kamuolių trūksta iki vaikų skaičiaus.": {
   "n": "n/445f84c3b4473176-6bcf938e.mp3",
@@ -12975,6 +13087,10 @@
   "n": "n/f98b45d460339738-eea4dde6.mp3",
   "s": "s/f98b45d460339738-d49fff5f.mp3"
  },
+ "Teisingai! Antras pripylimas duoda trečią gurkšnį.": {
+  "n": "n/8702029110163613-ddf7bbcf.mp3",
+  "s": "s/8702029110163613-c581dc86.mp3"
+ },
  "Teisingai! Apie važiavimą dviračiu kalba tik tas užrašas.": {
   "n": "n/018a4cfbf8010154-ff67fd57.mp3",
   "s": "s/018a4cfbf8010154-75698603.mp3"
@@ -13171,9 +13287,17 @@
   "n": "n/cf7c08cc3a476ade-b48e4299.mp3",
   "s": "s/cf7c08cc3a476ade-326ea167.mp3"
  },
+ "Teisingai! Du gurkšniai išgerti, todėl vakare dubenėlis tuščias.": {
+  "n": "n/ccde6b7ff62508ec-077d84af.mp3",
+  "s": "s/ccde6b7ff62508ec-2f498d63.mp3"
+ },
  "Teisingai! Du pečiai dalijasi svorį, todėl vienai pusei tenka mažiau.": {
   "n": "n/684a3e72e7483fb7-f0f0f5c7.mp3",
   "s": "s/684a3e72e7483fb7-685aeb1b.mp3"
+ },
+ "Teisingai! Du pripylimai duoda keturis gurkšnius, o reikia trijų.": {
+  "n": "n/a1d69c54676a4e0d-2c278b3d.mp3",
+  "s": "s/a1d69c54676a4e0d-2d22389b.mp3"
  },
  "Teisingai! Du žodžiu, vienas linktelėjo, todėl išvadoje — „daugiausia“.": {
   "n": "n/6ac60dfdca867e54-2f83f939.mp3",
@@ -13975,6 +14099,10 @@
   "n": "n/a1772b2a49f04dfe-739f70bf.mp3",
   "s": "s/a1772b2a49f04dfe-845e8f85.mp3"
  },
+ "Teisingai! Per pietus ir vakare — du kartus.": {
+  "n": "n/491411b46dbde945-dc75f1b5.mp3",
+  "s": "s/491411b46dbde945-90b969e7.mp3"
+ },
  "Teisingai! Per tą patį laiką greitas kvėpavimas davė daugiausia tvinksnių.": {
   "n": "n/1164b93d13f63b99-41725067.mp3",
   "s": "s/1164b93d13f63b99-22b74db0.mp3"
@@ -14526,6 +14654,10 @@
  "Teisingai! Valčiai reikia vandens, o miesto gatvėse vandens nėra.": {
   "n": "n/347e54d42b54495f-dcdf8f72.mp3",
   "s": "s/347e54d42b54495f-33568a1d.mp3"
+ },
+ "Teisingai! Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus.": {
+  "n": "n/0e33949da3b8c4d0-f1afb474.mp3",
+  "s": "s/0e33949da3b8c4d0-fb9f0c6a.mp3"
  },
  "Teisingai! Vanduo laikraštyje pasklinda plačiau už dugną.": {
   "n": "n/ee0805e6f3a9d465-215080eb.mp3",
@@ -15142,6 +15274,10 @@
  "Tris formas pripylei tiek pat vandens. Kodėl ledo pavidalai skiriasi?": {
   "n": "n/12026359669bd454-2c38eaf1.mp3",
   "s": "s/12026359669bd454-8a69ec86.mp3"
+ },
+ "Tris kartus": {
+  "n": "n/eca8618067b5ebe2-7031072e.mp3",
+  "s": "s/eca8618067b5ebe2-aecfd8a2.mp3"
  },
  "Tris kartus skambėjo ta pati melodija.": {
   "n": "n/32633b855a5083ef-58f1835e.mp3",
@@ -15815,6 +15951,10 @@
   "n": "n/2ae41c5bbdcbed78-f869c536.mp3",
   "s": "s/2ae41c5bbdcbed78-bd55257a.mp3"
  },
+ "Vakare": {
+  "n": "n/bb5918d32612988c-809610d9.mp3",
+  "s": "s/bb5918d32612988c-3d59faed.mp3"
+ },
  "Vakare laikrodis su rodyklėmis rodo 7, o telefonas — 19:00. Ar tai tas pats laikas?": {
   "n": "n/71bad3ed786dc929-8a7f5cc2.mp3",
   "s": "s/71bad3ed786dc929-89cb4aca.mp3"
@@ -15847,9 +15987,29 @@
   "n": "n/84e72ad5766727db-0636f66f.mp3",
   "s": "s/84e72ad5766727db-9b7b44e1.mp3"
  },
+ "Vandens liko vienu gurkšniu mažiau.": {
+  "n": "n/3102bd19df932226-7ffc55be.mp3",
+  "s": "s/3102bd19df932226-a71a20c5.mp3"
+ },
  "Vandens lygis puodeliuose pažymėtas linija.": {
   "n": "n/150b5f2232d16597-50dc6e7f.mp3",
   "s": "s/150b5f2232d16597-7118522c.mp3"
+ },
+ "Vandens niekas nepylė": {
+  "n": "n/1c4838a08b78df8f-600910f3.mp3",
+  "s": "s/1c4838a08b78df8f-7c460501.mp3"
+ },
+ "Vandens užteko ne visą dieną.": {
+  "n": "n/85a2caa92826b70f-3a4932b2.mp3",
+  "s": "s/85a2caa92826b70f-c44e539e.mp3"
+ },
+ "Vandens užteko visiems trims kartams.": {
+  "n": "n/6b4513086c3334cd-d678d3e4.mp3",
+  "s": "s/6b4513086c3334cd-77937d8b.mp3"
+ },
+ "Vandenį pripylei ryte ir vakare. Kiek kartų katė gėrė?": {
+  "n": "n/9a505698dfd96acf-cda61fae.mp3",
+  "s": "s/9a505698dfd96acf-ba47e3f7.mp3"
  },
  "Vandenį sugėrė puodas": {
   "n": "n/653c752de9177f67-b2d702d9.mp3",
@@ -15858,6 +16018,10 @@
  "Vanduo": {
   "n": "n/74417ae0342a57f0-2b53b370.mp3",
   "s": "s/74417ae0342a57f0-7deb8dc3.mp3"
+ },
+ "Vanduo dubenėlyje nedingsta": {
+  "n": "n/0b2637c239c28948-749ab595.mp3",
+  "s": "s/0b2637c239c28948-8f733b2e.mp3"
  },
  "Vanduo formose. Puodeliai tušti, bet vanduo tas pats.": {
   "n": "n/e68c2ad4853f083c-798cedec.mp3",
@@ -16027,6 +16191,10 @@
   "n": "n/6c9af7476a67ef8e-d77aaffc.mp3",
   "s": "s/6c9af7476a67ef8e-9cef0004.mp3"
  },
+ "Vienas gurkštis dar liko": {
+  "n": "n/68e3488c1a2ba862-e3d78138.mp3",
+  "s": "s/68e3488c1a2ba862-8380797b.mp3"
+ },
  "Vienas išimtas": {
   "n": "n/dd8a280108a7c5ae-930907b3.mp3",
   "s": "s/dd8a280108a7c5ae-b7b196ae.mp3"
@@ -16158,6 +16326,10 @@
  "Vieną kamuoliuką nuėmei ir likusius suskaičiavai. Paskutinis skaičius — keturi. Kiek kamuoliukų liko?": {
   "n": "n/24ccca97987189a6-6e67eb2a.mp3",
   "s": "s/24ccca97987189a6-e4ccc64d.mp3"
+ },
+ "Vieną kartą": {
+  "n": "n/015b8f1e3e90f82c-3070740b.mp3",
+  "s": "s/015b8f1e3e90f82c-2f370f36.mp3"
  },
  "Vieną kartą pakartojai mokytojo frazę, kitą kartą pakeitei pabaigą. Kuris pokalbis juda toliau?": {
   "n": "n/39d16790429c9745-a5c9ca0b.mp3",

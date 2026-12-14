@@ -1,0 +1,20 @@
+{
+  "role": "metodininkas",
+  "run_id": 891,
+  "created": "2026-12-14T08:38:26+02:00",
+  "type": "metodas",
+  "title": "M-22 — Ąžuolas: trys naudos, vienas kamienas",
+  "body": "Metodas temai #102848: 26.2.3 sakinio antra dalis „Aptariama augalų nauda žmonėms“ (sources:39580–39581), kurios platforma iki šiol neima — 41-augalo-dalys „naudą“ redukuoja į maistą. Modelis laiko vieną ąžuolą ir vieną kintamąjį — kurią naudą vaikas ima (gilės, šešėlis, kamienas); laikas keičiamas mygtuku „Po metų“, ne laikmačiu. Trys naudos turi tris skirtingus likimus (grižta / lieka / nebūna), todėl lentelė po scena turi tris skirtingas eilutes, o ne tą pačią trįs kartus. Nupjovus kamieną dingo ir šešėlis, ir gilės — viena priežastis, trys pasekmės; tai bandymas, kurio paveikslas parodyti negali. Ideatoriaus siūlytos ketvirtos naudos („lapai → žemė“) atsisakyta: 35-gamtos-istekliai jau moko trūnijimo, o lapų nauda žmogui reikalautų antro žingsnio. Klaidinga nuostata „mediena yra medžio esmė“ remiama Rybska ir kt. (2017): 7-mečiai ąžuolo viduje piešia medieną ir sako, kad baldai daromi iš kamieno medienos. Visa specifikacija (seka, būsenų lentelė, `config`, geometrija, 4 užduotys su tipinėmis klaidomis, modelio ribos) — research/wiki/grades/01/metodai.md M-22.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:39580–39581 — „1 klasė. Mokomasi skirti medžius… Aptariama augalų nauda žmonėms.“; :12435–12436 — ta pati formuluotė 1–2 kl. integracijos lentelėje (patikrinta šiame paleidime)",
+    "content/lt/grade-01/pasaulio-pazinimas/41-augalo-dalys.json — outcomes[2] „Pasakau, kurią augalo dalį valgome“ ir teacher.goal „Antra numanoma dalis — augalų nauda žmonėms: kurią augalo dalį valgome“ — nauda redukuota į maistą",
+    "research/wiki/grades/01/metodai.md — M-22 (šis paleidimas): seka, simuliacijos būsenos, config, geometrija, užduotys, modelio ribos, patikra",
+    "research/wiki/foundations/nauda-ir-saltinis.md — naujas foundations įrašas (šis paleidimas)",
+    "Rybska, E., Tunnicliffe, S. D., & Sajkowska, Z. A. (2017). Children's ideas about the internal structure of trees: cross-age studies. Journal of Biological Education, 51(4), 375–390. https://doi.org/10.1080/00219266.2016.1257500",
+    "Anderson, J. L., Ellis, J. P., & Jones, A. M. (2014). CBE—Life Sciences Education, 13(3), 375–386. https://doi.org/10.1187/cbe.13-12-0230",
+    "validate_content.check_module (juodraštis) — 1 laukiama klaida („simuliacija „medzio-naudos“ neegzistuoja registre“), 0 įspėjimų; check_language.check_module — 0 radinių, ilgiausias vaikui rodomas sakinys 9 žodžiai"
+  ]
+}

@@ -1963,11 +1963,6 @@ Pirmoji juodraščio versija davė **du tikrus radinius** ir abu pataisyti, o ne
 
 **Įgyvendinta (#563, kūrėjas).** Modulis `content/lt/grade-01/daile/04-deme-ir-fonas.json`, komponentas `deme-ir-fonas` (`assets/js/sims/daile.js`), scena — naujas `art.sheetGrid()` (`assets/js/sims/art.js`). Nukrypimai nuo specifikacijos, visi rasti matuojant, ne spėjant: (1) **vienas spaudimas vietoj dviejų** — specifikacija skyrė spėjimą ir skaičių kaip du veiksmus tame pačiame lape, bet pirmas skaičius jau yra spėjimas, todėl antras to paties mygtuko spaudimas būtų ta pati užduotis du kartus; spėjimas palyginamas iškart („Taip. Šiame lape matomos keturios pusės.“), o žymoje lieka vaiko skaičius; (2) **`lopai` konfigūracija 11 langelių, ne 15** — su 15 langelių dešinė pusė buvo dengiama 2 iš 3, t. y. dalinai, ir vaikas būtų suskaičiavęs 2, o sakinys sakęs 1; dabar kiekviena pusė dengiama VISA, ir tai tikrina ir `scripts/probe_deme_ir_fonas.py` (config ↔ sakinys), ir `check_config`-o atitikmuo komponento `integrity()`; (3) **sakiniai išskaidyti į dvi šeimas** — `shown*` įvardija tik tai, kas pasikeitė (be pusių skaičiaus), `note*` paaiškina mechanizmą po vaiko skaičiaus, o `aria-label` skaičiaus nesako; pirma versija pusių skaičių skelbė prieš spėjimą, tad vaikas būtų perskaitęs atsakymą (LL-213); (4) **dėmės žymės** (`art.sheetGrid` potėpis dėmės viduje) — be jų taisyklingas stačiakampis atrodė kaip sąsajos dėžutė, ne kaip dažų dėmė (LL-13), o krašto jos neliečia, tad pusių skaičius nesikeičia. Pusių skaičius matuojamas IŠ PAVEIKSLO (`getBBox()` tos pačios spalvos plotai), ne iš `config.sides` — 4, 2, 1 patvirtinti realioje naršyklėje.
 
-## Atviros prielaidos
-
-
-- _(kas šioje klasėje dar nepatikrinta; žr. [[../../guidelines/klausimai|klausimus]])_
-
 ### M-19 — Grupavimas: ta pati krūva, trys klausimai
 
 **Data:** 2026-11-26 · **Tema:** `agents/proposals/2026-11-26-ideator-grupavimas-pagal-pozymi.json` (A2.1 slenkstinis 1–2 kl.) · **Tikslas:** `content/lt/grade-01/matematika/36-grupavimas-pagal-pozymi.json` · **Šaltinis:** `research/wiki/foundations/pozymis-ir-dydis.md`
@@ -2225,6 +2220,136 @@ Atsakymų indeksai 0 / 1 / 2 / 1 — trys skirtingi indeksai, pasiskirstymas pat
 **Patikra (tikra išvestis).** Modulio juodraštis (šio metodo tekstai, laikinai įrašytas ir po patikros ištrintas): `validate_content.check_module` → 1 klaida, kuri yra laukiama ir priklauso kūrėjui — „simuliacija „monotipija“ neegzistuoja registre“ (komponento dar nėra, todėl modulis negali būti commitinamas anksčiau už jį); `check_language.check_module` → 0 radinių. Tai reiškia, kad visi vaikui rodomi sakiniai jau telpa į 1 klasės ribas, o likęs darbas yra komponentas ir jo registracija.
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, dailė: 1–2 kl. reikšminiai žodžiai (`sources/pradinio-bp-rekomendacijos-2024.txt:13581`, `:13584`), pasiekimai A2 ir B1 (`:2701–2706`), 3–4 kl. „kartono atspaudai“ (`:13639`), pažinimo veikla „Palik ant sniego savo bato atspaudą“ (`:9196`). Uehara, I. (2013). Left-Right and Up-Down Mirror Image Confusion in 4-, 5- and 6-Year-Olds. *Psychology, 4*(10), 736–740. https://doi.org/10.4236/psych.2013.410104 · Clements, D. H., & Sarama, J. (2017/2019). *Learning and Teaching with Learning Trajectories* — Spatial Visualization: Beginning Slider, Flipper, Turner (vaikas žino, kad formą reikia apversti, bet apverčia ne ta kryptimi): https://www.learningtrajectories.org/math/spatial-visualization-and-imagery/slider-flipper-turner
+
+### M-22 — Ąžuolas: trys naudos, vienas kamienas
+
+**Data:** 2026-12-14 · **Tema:** `agents/proposals/2026-12-14-ideator-augalas-naudingas-ne-tik-maistu.json` (#102848) · **Tikslas:** `content/lt/grade-01/pasaulio-pazinimas/44-augalas-naudingas-ne-tik-maistu.json` · **Šaltinis:** `research/wiki/foundations/nauda-ir-saltinis.md`
+
+**Viena didelė idėja.** Trys ąžuolo naudos turi **vieną šaltinį** — stovintį medį. Bet jos baigiasi ne vienodai: gilių galima paimti ir po metų jų vėl bus, šešėlio paimti negalima (jis lieka, kol medis stovi), o kamienas lentas duoda vieną kartą — ir kartu su juo dingsta abi kitos naudos.
+
+**Ką programuojama.** Gamtos mokslų 26.2.3 sakinio antra dalis: „Aptariama augalų nauda žmonėms“ (`sources/pradinio-bp-rekomendacijos-2024.txt:39580–39581`; ta pati formuluotė 1–2 kl. integracijos lentelėje `:12435–12436`). Platforma šią dalį iki šiol ėmė **tik iš maisto pusės**: `41-augalo-dalys` trečias rezultatas — „Pasakau, kurią augalo dalį valgome“, ir jo `teacher.goal` tai įvardija kaip „antrą numanomą dalį“. `research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:169` rodo, kad 26.2.3 dengia `22`, `41`, `09`, `33` — nė vienas neima naudos už maisto ribų. Pasaulio pažinime yra 25 moduliai (08–43), numeris `44-` laisvas (`test -e …/44-*.json` → nėra). Sąmoningai nesakoma „ekosistema“, „ištekliai“, „atsinaujinantys“ — tai vyresnių klasių sąvokos (LL-23).
+
+**Kodėl modelis, o ne paveikslėlis.** Paveikslėlis su trimis naudomis greta padaro būtent tai, ko nereikia: tris daiktus, kuriuos vaikas ir taip laiko atskirais, jis parodo **dar kartą atskirai**. Kad naudos turi vieną šaltinį, matosi tik tada, kai šaltinis pašalinamas — o to paveikslas parodyti negali, nes pasekmė yra ne vaizdas, o **trijų vaizdų netekimas vienu metu**. Antra, paveikslas negali parodyti metų: ar nauda sugrįžta, ar ne, yra laiko klausimas, o modelis jį keičia vienu mygtuku ir grąžina tą pačią pradinę būseną (kontrolinis bandymas, kaip M-06, M-18, M-21).
+
+**Kodėl trys naudos, o ne keturios.** Ideatorius (#102848) siūlė keturias, ketvirtą — „lapai, iš kurių darosi žemė“. Jos atsisakyta dėl dviejų priežasčių. Pirma, `35-gamtos-istekliai-tarsa-tausojimas` (sim `kas-lieka-pievoje`, pirma užduotis „Kas lieka vietoj obuolio graužo po metų?“) jau moko trūnijimo — lapų virtimas žeme būtų tas pats mechanizmas antrą kartą. Antra, lapai naudingi ne žmogui tiesiogiai, o žemei, todėl 6–7 metų vaikui reikėtų antro žingsnio („žemėje auga daržovės“), o tai jau antra sąvoka tame pačiame modulyje (T1.2). Trys naudos, kurias vaikas mato pats, yra pakankamos ir kiekviena turi savo likimą.
+
+**Kodėl trys skirtingi likimai, o ne du.** Paprasčiausias modelis būtų „atsinaujina / neatsinaujina“ — bet tada šešėlį reikėtų vadinti atsinaujinančiu, o tai netiesa: šešėlis niekur nedingo, jo apskritai negalima paimti. Trys likimai (`grizta`, `lieka`, `nebuna`) yra trys **atskirai patikrinami teiginiai**, ir kiekvieną vaikas patikrina savo veiksmu: gilių prisirenka ir po metų randa vėl, šešėlyje atsisėdęs pamato, kad jo išsinešti negalima, o kamieną nupjovęs pamato, kad dingo ir vienas, ir kitas. Simbolinė lentelė po scena tada turi tris **skirtingas** eilutes, o ne tą pačią tris kartus.
+
+**Skirtumas nuo artimų modulių.** `41-augalo-dalys` klausia, **kurią dalį** valgome; `21-kas-sukure-dailka` veda **vieno daikto** kelią atgal į gamtą; `35` rodo, **kas lieka** pievoje; `22-medziai-krumai-zoles` skirsto augalus pagal stiebą; `20-kas-gyvas` — kad gyvybę rodo pokytis. Čia kintamasis yra **kurią naudą imi**, o pasekmė — kad viena iš jų yra kitų šaltinis. Nė vienas esamas modulis neteigia šito ryšio: `grep -rn -i „šešėl\|lentos\|gilės“ content/lt/grade-01/` randa tris failus, ir nė viename nėra medžio naudos — `02-emociju-zodynas` (klasės lenta kaip vieta prie jos stovėti), `16-brezinys-sako-ka-padaryti` (lenta kaip brėžinio objektas) ir `25-ilgis-ir-vienetas` (lenta kaip matuojamas daiktas).
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Medis naudingas tada, kai jį nupjovus gaunama mediena.“** Rybska, Tunnicliffe ir Sajkowska (2017) klausė 105 septynmečių nupiešti, kas yra ąžuolo viduje; mokiniai piešė medieną, o vienas pasakė: „Medžiai duoda baldus, o baldai daromi iš kamieno medienos.“ Paneigiama tiesiogiai: šešėlis ir gilės yra **čia pat**, kol medis stovi, ir nereikia nupjauti nė vieno kamieno.
+2. **„Šešėlis, gilės ir lentos yra trys atskiri dalykai.“** Tai pati tvirčiausia nuostata, nes paveiksluose jos ir atrodo trys. Paneigiama nupjovus: dingo ir šešėlis, ir gilės — viena priežastis, trys pasekmės. Šis bandymas privalomas, o ne papildomas (LL-28).
+3. **„Jei iš medžio ką nors paimi, jis nustoja naudingas.“** Priešingas apibendrinimas, kuris gimsta po pirmo kirtimo ir tampa klaida kitur. Paneigiama dviem būdais: modeliu (paėmus gilių ąžuolas auga toliau, po metų nauda vėl yra) ir perkėlimo užduotimi su obelimi.
+4. **„Nupjautas ąžuolas miršta visam laikui.“** Modelio riba, kuri pasakoma, o ne nutylima: iš kelmo gali ataugti ploni ūgliai (atžalynas), bet tokio kamieno nebebus. Todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“.
+
+**Seka (konkretumas → modelis → simbolis → perkėlimas).**
+
+1. **Be ekrano, prie medžio.** Vaikas išvardija, ką kiemo medis duoda, o mokytojas užrašo jo žodžius. Tikslas: iškviesti esamą sąrašą **prieš** modelį, kad modelis turėtų ką neigti, o ne patvirtintų tai, ką vaikas ir taip žino. Jei sąraše tik „lentos“ — tai ir yra nuostata, kurią tikrins modelis.
+2. **Ekranas, pirmoji nauda.** Vaikas spaudžia vieną iš trijų mygtukų (Gilės / Šešėlis / Kamienas) ir mato, kas atsitiko. Tikslas: atskirti tris naudas kaip tris **veiksmus**, o ne kaip tris paveikslo dalis.
+3. **Ekranas, „Po metų“.** Atsiranda antra būsena: gilės grįžo, šešėlis tebėra, o po kirtimo — lentos liko, medžio nebėra. Tikslas: pamatyti, kad tas pats veiksmas skirtingose eilutėse baigiasi skirtingai.
+4. **Simbolis.** Po scena pildosi trijų eilučių lentelė („Gilės: paėmei. Po metų: vėl yra.“). Vaikas perskaito, ką padarė, ir ką gavo. Tikslas: veiksmą ir pasekmę įvardyti atskirai, kaip M-21 atstumą ir atspaudą.
+5. **Perkėlimas.** Tos pačios taisyklės trys situacijos be modelio: obelis (obuoliai grįžta), parkas su suoliuku vietoj ąžuolo (negrįžta niekas), miško kirtimas (dingsta visos naudos iš karto). Tikslas: atskirti „vaisius“ nuo „kamieno“ ten, kur modelio nebėra.
+
+**Privalomas spėjimo žingsnis ir jo palyginimas.** Spėjimas pririštas prie vieno veiksmo, o ne prie viso modelio pradžios: **prieš pjaunant** `api.readout` klausia „Pirma spėk: ar liks šešėlis?“ ir rodo du lygiaverčius mygtukus („Liks šešėlis“ / „Dings ir šešėlis“). Kol spėjimas nepasirinktas, pjovimas neįvyksta **bet nėra tylus**: `api.note` pasako „Spėk, tada pjauk.“, o fokusas perkeliamas į spėjimo mygtukus (LL-04). Spėjimas palyginamas **vieną kartą**, iškart po kirtimo: pasirinkus spėjimą kamienas nupjaunamas **tuoj pat** (antro spaudimo nereikia), `api.readout` tada sako `kamienas` („Nupjovei kamieną. Liko kelmas ir lentos.“), o `api.note` — `guessRight` arba `guessWrong` („Taip ir yra: šešėlio neliko.“ / „Tu sakei, kad šešėlis liks. O jis dingo.“). Spėjimas niekada nevadinamas klaida ir neištrinamas (LL-15, T5.1). Be jo modelis virstų spaudymu bandymų būdu — tas pats pavojus kaip M-01–M-21 (`foundations/sujungti-dydziai.md`).
+
+**Simuliacijos specifikacija.** Komponentas `medzio-naudos`, failas `assets/js/sims/pasaulis.js` (ten jau importuojamas `art.js`; registracija `SIMS` bloke eilute `"medzio-naudos": medzioNaudos,`). Scena surenkama iš `art.js` dalių: `art.soil(0, 214, 328, 46)` žemei, `art.tree(112, 214, 1.5, "vasara")` ąžuolui, `art.seed(…, 0.55)` gilėms, `art.kid(150, 214, 0.75)` vaikui šešėlyje. Dvi vietos, kurias reikia apibrėžti iš anksto: **`art.plank(x, y, w, h)` — nauja `art.js` dalis** (`P.wood` užpildas, 2 px `P.woodDark` kraštas), nes `art.block` yra kvadratinis ir lentos iš jo neiseina; **šešėlio elipsė piešiama pačiame komponente** (ne `art.js`), nes tai ne augalo dalis, o standartas draudžia elipsę tik lapui. `config`:
+
+```json
+{ "benefits": [
+    { "id": "giles",    "label": "Gilės",    "fate": "grizta" },
+    { "id": "seselis",  "label": "Šešėlis",  "fate": "lieka" },
+    { "id": "kamienas", "label": "Kamienas", "fate": "nebuna" } ],
+  "sentences": {
+    "start": "Ką imsi iš ąžuolo? Pasirink vieną naudą.",
+    "first": "Pirma pasirink naudą.",
+    "firstNote": "Laikas eina tik po veiksmo.",
+    "giles": "Paėmei gilių. Ąžuolas stovi toliau.",
+    "gilesNote": "Gilės buvo vainike. Kamienas liko.",
+    "seselis": "Sėdi šešėlyje. Šešėlio išsinešti negalima.",
+    "seselisNote": "Šešėlis lieka, kol ąžuolas stovi.",
+    "kamienas": "Nupjovei kamieną. Liko kelmas ir lentos.",
+    "kamienasNote": "Iš kelmo gali ataugti ūgliai, bet kamieno nebebus.",
+    "guess": "Pirma spėk: ar liks šešėlis?",
+    "guessNote": "Spėk, tada pjauk.",
+    "guessKeep": "Liks šešėlis", "guessGone": "Dings ir šešėlis",
+    "guessRight": "Taip ir yra: šešėlio neliko.",
+    "guessWrong": "Tu sakei, kad šešėlis liks. O jis dingo.",
+    "locked": "Ąžuolo nebėra. Spausk „Iš naujo“.",
+    "yearGiles": "Po metų: vėl gilės.",
+    "yearGilesNote": "Ąžuolas augo, todėl gilės vėl sunoko.",
+    "yearSeselis": "Po metų: šešėlis tebėra.",
+    "yearSeselisNote": "Medis paaugo, o šešėlis liko.",
+    "yearKamienas": "Po metų: lentos liko, medžio nebėra.",
+    "yearKamienasNote": "Lentos liko, o medis nebeauga.",
+    "rowGiles": "Gilės: paėmei. Po metų: vėl yra.",
+    "rowSeselis": "Šešėlis: lieka vietoje. Po metų: tebėra.",
+    "rowKamienas": "Kamienas: nupjautas. Po metų: medžio nebėra.",
+    "done": "Trys naudos, vienas šaltinis: stovintis ąžuolas.",
+    "doneNote": "Kiekviena nauda baigėsi savaip.",
+    "again": "Pradedam iš naujo.",
+    "againNote": "Pažanga liko." } }
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia | ąžuolas vainike, trys gilės, žemė; trys naudų mygtukai; „Po metų“ neaktyvus | „Ką imsi iš ąžuolo? Pasirink vieną naudą.“ | — |
+| paspausta „Po metų“ be pasirinkimo | ta pati scena, niekas nepasikeitė | „Pirma pasirink naudą.“ | „Laikas eina tik po veiksmo.“ |
+| paimtos gilės | gilių vainike neliko; trys gilės guli šalia medžio dešinėje | „Paėmei gilių. Ąžuolas stovi toliau.“ | „Gilės buvo vainike. Kamienas liko.“ |
+| sėdimas šešėlyje | po vainiku tamsus šešėlis, jame stovi vaiko figūrėlė | „Sėdi šešėlyje. Šešėlio išsinešti negalima.“ | „Šešėlis lieka, kol ąžuolas stovi.“ |
+| pjovimas, spėjimo nėra | kamienas pažymėtas, pjūklo ikonos nėra; du spėjimo mygtukai | „Pirma spėk: ar liks šešėlis?“ | „Spėk, tada pjauk.“ |
+| nupjauta | vietoj medžio kelmas, šalia dvi lentos; vainiko, gilių ir šešėlio nėra | „Nupjovei kamieną. Liko kelmas ir lentos.“ | „Iš kelmo gali ataugti ūgliai, bet kamieno nebebus.“ |
+| „Po metų“ po gilių | gilės vėl vainike | „Po metų: vėl gilės.“ | „Ąžuolas augo, todėl gilės vėl sunoko.“ |
+| „Po metų“ po šešėlio | vaizdas nepakito | „Po metų: šešėlis tebėra.“ | „Medis paaugo, o šešėlis liko.“ |
+| „Po metų“ po kirtimo | kelmas ir lentos, daugiau nieko | „Po metų: lentos liko, medžio nebėra.“ | „Lentos liko, o medis nebeauga.“ |
+| visos trys eilutės | trys lentelės eilutės po scena | „Trys naudos, vienas šaltinis: stovintis ąžuolas.“ | „Kiekviena nauda baigėsi savaip.“ |
+| „Iš naujo“ | pradžia, lentelė tuščia, spėjimas išvalytas | pradžios klausimas | „Pažanga liko.“ |
+
+Aštuonios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** `taken` ∈ {`giles`, `seselis`, `kamienas`, `null`}. Medis, vieta, gilės skaičius ir lentų skaičius nekeičiami nė karto; „Po metų“ yra **to paties bandymo žingsnis**, o ne antras kintamasis.
+- **Likimai išvedami iš `config.benefits[].fate`, o ne įrašyti komponente.** `stateAfterYear(id)` grąžina `{canopy, acorns, shade, planks}`, o komponentas patikrina: `grizta` → `acorns`, `lieka` → `shade`, `nebuna` → `!canopy`. Nesutapus — `console.error`, o ne klaidinga būsena (LL-33, LL-21; ta pati taisyklė kaip M-07 `kiekis = board.px / unit.px` ir M-19 `pairTogether(id)`).
+- **Po kirtimo kitos naudos neaktyvios, bet ne tylios.** Spaudžiant bet kurią sakoma `locked` ir pažymima, kad reikia „Iš naujo“ — ne paslėpta, ne be paaiškinimo (LL-04).
+- **Pažanga — tik su trimis eilutėmis.** `api.progress()` kviečiamas, kai lentelėje yra visos trys eilutės, o ne po pirmo „Po metų“ (LL-17, LL-29; standartas §4). Tarpiniai žingsniai turi `api.note`, bet ne pažangos įrašo. Sąlyga tikrinama pagal **dabartinę** lentelės būseną, o ne pagal tai, ką vaikas kada nors spaudė (LL-17).
+- **Be laikmačių.** Nė vieno `setInterval`/`setTimeout`; laikas keičiamas tik mygtuku. `mount()` grąžina valymo funkciją, kuri nuima klausytuvus.
+- **Klausimas „Po metų“ gali būti paspaustas tik po veiksmo** ir tik vieną kartą vienam bandymui: antras spaudimas nieko nekeičia ir nesako naujo sakinio (LL-14 — gyvas tekstas neperrašomas kiekvieną kadrą).
+- **Spalva nėra vienintelis informacijos nešėjas:** kiekviena nauda turi pavadinimą mygtuke ir žodį lentelėje, o gamtos maršrute gilės, šešėlis ir lentos skiriasi forma.
+- **Visi įvardijantys tekstai — iš `config.sentences`, o ne iš kodo** (LL-42): tada `scripts/generate_audio.py` juos mato ir balsas sutampa su tuo, ką vaikas skaito. Mygtukų užrašai („Po metų“, „Iš naujo“) yra sąsajos dalis, kaip kituose modeliuose, ir garsiai netariami; `api.note` taip pat garsiai nesakomas (mažas manifestas), todėl tas pats turinys netariamas du kartus.
+
+**Ką inžinierius turi patikrinti skaičiuotuvu, o ne akimis.** (1) Medis `art.tree(112, 214, 1.5, "vasara")`: kamieno x ruožas 100,0–122,5 px, kamieno viršus y = 142; vainiko rutuliai (88;127) r 22,5, (136;124) r 24, (112;100) r 27, (76;148) r 15, (148;145) r 15, (103;109) r 10,5 — vainikas telpa x 61–163, y 73–163. (2) Gilės `art.seed(…, 0.55)` — rx 6,05, ry 4,4; trys vietos (90;146), (136;146), (148;156) yra vainiko rutuliuose ir neliečia kamieno (x 100–122,5). (3) Šešėlio elipsė `cx 112, cy 216, rx 62, ry 11` telpa x 50–174, t. y. po vainiku, ir neliečia dešiniojo trečdalio, kuriame rodomos lentos. (4) Po kirtimo: kelmas `art.plank(100, 192, 22, 22)`, lentos `art.plank(196, 204, 110, 9)` ir `art.plank(200, 191, 96, 9)` → dešinysis lentos galas 306 px, telpa į 328. (5) Mygtukai: trys naudos 3 × 96 + 2 × 8 = 304 px iš 328; spėjimo pora 2 × 156 + 8 = 320 px; visi ≥ 48 px aukščio. (6) `config.sentences` — 29 raktai, kiekvienas sakinys ≤ 10 žodžių; garso įrašai generuojami abiem variantais (`n`, `s`), t. y. 58 mp3.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Paėmei giles. Kas bus su ąžuolu?“ — Ąžuolas nustos augti / Ąžuolas augs toliau / Ąžuolas virs lenta | antras (1) | pirmas — ėmimas laikomas žala medžiui; trečias — visa nauda sutapatinama su lenta | „Pažiūrėk, ar kamienas liko stovėti.“ |
+| 2 | taikymas | „Nupjovei kamieną. Kurios naudos liko?“ — Šešėlis / Gilės / Nė viena | trečias (2) | pirmas — šešėlis atrodo ateinantis „iš oro“, ne nuo vainiko | „Šešėlis krinta nuo to, kas stovi virš tavęs.“ |
+| 3 | perkėlimas | „Sode obelis. Nusiskinai obuolius. Kas bus su obelimi?“ — Obelis augs toliau ir obuolių bus vėl / Obelis nebeaugs, nes obuoliai paimti / Obelis virs lenta | pirmas (0) | antras — po kirtimo bandymo apibendrinama „ėmimas žudo“ | „Ar obuolys yra tas pats, kas kamienas?“ |
+| 4 | praplėtimas (`optional: true`) | „Parke vietoj ąžuolo pastatė suoliuką. Kas parke pasikeitė?“ — Niekas, nes suoliukas medinis / Neliko šešėlio ir gilių / Šešėlio atsirado daugiau | antras (1) | pirmas — mediena laikoma tuo pačiu dalyku kaip medis (LL-18 atvirkštinė pusė: variantas gyvenime skamba teisingai) | „Iš kur atsirasdavo gilės?“ |
+
+Atsakymų indeksai 1 / 2 / 0 / 1 — trys skirtingi indeksai, pasiskirstymas tenkina `validate_content.py`. Nė viena užuomina nekartoja teisingo varianto žodžių. `why` sakiniai (visi ≤ 10 žodžių): 1 — „Gilės nukrenta, o medis auga toliau.“; 2 — „Nupjovus kamieną nelieka vainiko, todėl nelieka ir šešėlio.“; 3 — „Obuoliai nukrenta, o obelis auga toliau.“; 4 — „Suoliukas neauga, todėl gilių ir šešėlio nebebus.“
+
+**Refleksija.** „Kodėl šešėlio negalima išsinešti, o gilių galima?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — gilės nukrenta ir vėl sunoksta, o šešėlis yra vieta po medžiu, jo nepaimsi, kol medis stovi.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Gilės sunoksta ne kasmet.** Ąžuolas gilių derlių duoda kas kelerius metus, o modelis rodo vieną „po metų“ žingsnį ir nesako „kasmet“. Tai supaprastinimas, ir jis įvardijamas mokytojui.
+2. **Gilės modelyje neturi valgytojo.** Tikrovėje jas lesa paukščiai, graužia voverės ir šernai, o seniau žmonės iš jų malė miltus. Modelis to nevaizduoja, kad neįvestų naujos sąvokos; mokytojas pasako, kas jas valgo.
+3. **Kelmas gali atželti.** Iš nupjauto ąžuolo kelmo atauga ploni ūgliai (atžalynas), todėl scena sako „medžio nebėra“, o ne „kelmas negyvas“. Tai pasakoma vaikui iškart po kirtimo (`kamienasNote`), o ne slepiama.
+4. **Šešėlis modelio yra elipsė ant žemės**, o tikrame kieme jis kinta su saule ir dienos metu. Matuojamas dalykas yra „ar šešėlis yra“, o ne jo forma ar dydis.
+5. **Lentos atsiranda iškart nupjovus.** Tikrovėje mediena džiūsta ir pjaunama; modelis tą laiką praleidžia, nes jis nieko nepaaiškina.
+6. **Modelis nieko neskaičiuoja.** Nėra „kiek gilių“ ar „kiek lentų“: 1 klasėje nauda yra kokybinė, o kiekybė ateitų su antra sąvoka tame pačiame modulyje (T1.2).
+
+**Ką tai reiškia modulio autoriui.** `id` — `44-augalas-naudingas-ne-tik-maistu`; `strand` — `pasaulio-pazinimas`; `title` — „Trys ąžuolo naudos, vienas kamienas“ (35 simboliai); `subtitle` — „Nupjovus kamieną dingsta ir gilės, ir šešėlis“ (45); `minutes` — 9; trys `outcomes`; `concept.title` — „Nauda turi vieną šaltinį“ (24); `concept.big_idea` — „Visos trys naudos turi vieną šaltinį — stovintį ąžuolą. Gilės sugrįžta, šešėlis lieka. Kamienas duoda lentas tik vieną kartą.“ (125); `concept.steps` — keturi žingsniai; `concept.example` — „Senelis nupjovė ąžuolą lentoms. Šešėlio kieme nebeliko.“; `teacher.goal` — 26.2.3 antra dalis, modelio kintamasis ir sąmoningai nevartojamos sąvokos; `teacher.offline` — prie tikro medžio, be sąrašo; `teacher.misconceptions` — keturios nuostatos iš šio skyriaus; `sim` — `{ "component": "medzio-naudos", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (pasaulio pažinimas, **po `41-augalo-dalys`** — ten ta pati 26.2.3 sakinio dalis, tik iš maisto pusės) ir į `path.json` taip pat po `41-augalo-dalys`.
+
+**Patikra (tikra išvestis).** Modulio juodraštis (šio metodo tekstai, laikinai įrašytas ir po patikros ištrintas): `validate_content.check_module` → 1 klaida, kuri yra laukiama ir priklauso kūrėjui — „simuliacija „medzio-naudos“ neegzistuoja registre“ (komponento dar nėra); 0 įspėjimų. `check_language.check_module` → 0 radinių; papildomas perskaičiavimas — 66 vaikui rodomi tekstai (86 sakiniai) nuo `title` iki `config.sentences`, ilgiausias sakinys 9 žodžiai (riba 10). Po juodraščio ištrynimo `git status` rodo tik šį wiki failą ir foundations įrašą.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, gamtos mokslai, 1 klasė (`sources/pradinio-bp-rekomendacijos-2024.txt:39580–39581`), 1–2 kl. integracijos lentelė (`:12435–12436`). Rybska, E., Tunnicliffe, S. D., & Sajkowska, Z. A. (2017). Children's ideas about the internal structure of trees: cross-age studies. *Journal of Biological Education, 51*(4), 375–390. https://doi.org/10.1080/00219266.2016.1257500 · Anderson, J. L., Ellis, J. P., & Jones, A. M. (2014). Understanding early elementary children's conceptual knowledge of plant structure and function through drawings. *CBE—Life Sciences Education, 13*(3), 375–386. https://doi.org/10.1187/cbe.13-12-0230
+
+## Atviros prielaidos
+
+- _(kas šioje klasėje dar nepatikrinta; žr. [[../../guidelines/klausimai|klausimus]])_
 
 ## Šaltiniai
 

@@ -23,6 +23,7 @@
 | [[modulio-ritmas-ir-demesys]] | dėmesio kritimas kaip užduoties savybė, segmentavimo metaanalizė | 8–12 min. — biudžetas su kaitos taškais, ne „dėmesio talpa“ |
 | [[garsas-ir-rasytas-tekstas]] | du pertekliaus tipai, pradinio skaitymo duomenys | balsas lieka, bet prie paveikslo netariamas rodomas sakinys |
 | [[kilme-ir-grandine]] | kilmė kaip grandinė atgal nuo daikto; savybė kaip paaiškinimas | grandinė trumpa, baigiama konkrečia vieta, spėjimas prieš pirmą žingsnį |
+| [[nauda-ir-saltinis]] | nauda ir produktas; mediena kaip medžio „esmė“; trys naudų likimai | produktas ir šaltinis rodomi tame pačiame kadre; likimas išvedamas iš `config`, o ne įrašomas komponente |
 | [[sujungti-dydziai]] | sujungti rodikliai modelyje; teisingas rezultatas be supratimo | modelis su jungtimi reikalauja spėjimo ir perkėlimo užduoties |
 | [[taisykle-ir-daiktas]] | taisyklė kaip sąryšis, o ne daikto savybė; „arba“ reikšmė priklauso nuo užduoties | daiktas fiksuojamas, keičiama tik kortelė; kortelė pati pasako savo reikšmę; kiekviena taisyklė atskiriama bent vienu atveju |
 | [[iliuzija-ir-faktas]] | iliuzijos branduolys netinka, kai jos stiprumas su amžiumi didėja | modelio matas — suskaičiuojamas kraštas, o ne juntamas atspalvis; dėmė ir fonas yra tas pats dažų sluoksnis |

@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-12-14T20:52:28",
+  "type": "tema",
+  "title": "gap:oru-reiskiniai — Orų reiškiniai",
+  "body": "1 klasės programos pozicija gap:oru-reiskiniai — Orų reiškiniai. Modulio šiai programos pozicijai NĖRA. Programos reikalavimas: 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mokyklos kieme“ :12196–12199, augalų judėjimas esant skirtingoms oro sąlygoms :4751–4752) Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:212 — programos pozicija gap:oru-reiskiniai",
+    "research/wiki/curriculum/backlog.json — būsena „missing“, padengta 46/51"
+  ]
+}

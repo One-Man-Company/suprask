@@ -10,15 +10,19 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 **Sugeneruota automatiškai — nekeisk ranka.** Šaltinis: `research/wiki/curriculum/*.md`.
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
-- Programos pozicijų: **47**
+- Programos pozicijų: **51**
 - Modulių dabar: **111**
-- Padengta / iš dalies / nėra: **46 / 1 / 0**
+- Padengta / iš dalies / nėra: **46 / 2 / 3**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
+| missing | Asmens higiena | gap:asmens-higiena | tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :881 | `pasaulio-pazinimas-1-klase.md:213` |
+| missing | Nusiraminimo būdai | gap:nusiraminimo-budai | programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) | `pasaulio-pazinimas-1-klase.md:214` |
+| missing | Orų reiškiniai | gap:oru-reiskiniai | 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens p | `pasaulio-pazinimas-1-klase.md:212` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
+| partial | Žmogaus sąrašo tema | gap:zmogaus-saraso-tema | Kur dokumente iš tikrųjų yra | `pasaulio-pazinimas-1-klase.md:210` |
 | covered | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
 | covered | Garsas vs raidė | A:garsas-vs-raide | „Paaiškina, kuo raidė skiriasi nuo garso“ (D.1.1) | `1-klases-temų-žemėlapis.md:27` |
 | covered | Garsinė sandara | A:garsine-sandara | „Žino garsinę sandarą: balsius, priebalsius, dvibalsius“ (1 lentelė) | `1-klases-temų-žemėlapis.md:28` |
@@ -43,11 +47,10 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Augalo dalys | C:augalo-dalys | „Atpažinti augalo dalis (šaknys, stiebas/kamienas, lapai, žiedas, vaisius, sėkla)“ | `1-klases-temų-žemėlapis.md:57` |
 | covered | Augalo gyvenimo ciklas | C:augalo-gyvenimo-ciklas | „Nagrinėjamas augalo gyvenimo ciklas (dygimas, augimas, vaisių brandinimas)“ | `1-klases-temų-žemėlapis.md:58` |
 | covered | Aš ir mano šeima | C:as-ir-mano-seima | Prisistatymas, šeimos istorijos pasakojimas (projektas „Mano šeimos istorija“) | `1-klases-temų-žemėlapis.md:65` |
-| covered | Bendri gyvų organizmų požymiai | 26.2.4 | demonstracinis bandymas „Ar vazoninė gėlė kvėpuoja?“; žaidimas „Gyvas–negyvas“ (:8445–8448) | `pasaulio-pazinimas-1-klase.md:90` |
+| covered | Bendri gyvų organizmų požymiai | 26.2.4 | demonstracinis bandymas „Ar vazoninė gėlė kvėpuoja?“; žaidimas „Gyvas–negyvas“ (:8445–8448) | `pasaulio-pazinimas-1-klase.md:94` |
 | covered | Bendruomenės | C:bendruomenes | „Mokosi atpažinti skirtingas bendruomenes, religijas, aplinkas… tolerancijos kitybei“ | `1-klases-temų-žemėlapis.md:64` |
-| covered | Judėjimas | 26.4.1 | tyrimas „Daiktų judėjimo greičio tyrimas“; nuožulnioji plokštuma (:1557–1565, :8483–8484) | `pasaulio-pazinimas-1-klase.md:93` |
 | covered | Stebėjimas | C:stebejimas | „Savais žodžiais papasakoti apie… užfiksuotus gamtos objektus“ („Rudens požymiai mokyklos kieme“) | `1-klases-temų-žemėlapis.md:63` |
-| covered | Vandens būsenos | 26.3.2 | „Ledo papuošalo gamyba“; kietosios būsenos formos (:1547–1552, :8472–8474) | `pasaulio-pazinimas-1-klase.md:92` |
+| covered | Vandens būsenos | 26.3.2 | „Ledo papuošalo gamyba“; kietosios būsenos formos (:1547–1552, :8472–8474) | `pasaulio-pazinimas-1-klase.md:96` |
 | covered | Drabužių priežiūra | D:drabuziu-prieziura | „1 klasė. Drabužių, avalynės priežiūra“ | `1-klases-temų-žemėlapis.md:76` |
 | covered | Elektronika | D:elektronika | 23.4.1: elektros srovė, šaltiniai, jungiklis, saugus elgesys | `1-klases-temų-žemėlapis.md:74` |
 | covered | Emocijų žodynas | D:emociju-zodynas | „Atpažįsta, įvardija ir valdo emocijas, elgesį“ | `1-klases-temų-žemėlapis.md:78` |
@@ -58,13 +61,24 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 | covered | Medžiagų savybės | D:medziagu-savybes | 23.3.1: „kieti, minkšti, plastiški, blizgūs“; tinkamumas darbui | `1-klases-temų-žemėlapis.md:75` |
 | covered | Virtualumas | D:virtualumas | „Draugiško elgesio internete taisyklės“ („Aš ir virtualumas“) | `1-klases-temų-žemėlapis.md:80` |
 | covered | Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme) | gap:teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p | 05-plakatas-ir-informacija randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, a | `lietuviu-kalba-1-klase.md:145` |
-| covered | dienos režimas, mityba | 26.1.2 | padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 2 | `pasaulio-pazinimas-1-klase.md:175` |
-| covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:172` |
-| covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:170` |
-| covered | medžiai, krūmai, žolės | 26.2.3 | padengta 22-medziai-krumai-zoles; augalo dalys — 41-augalo-dalys, ciklas — 09-augalo-gyvenimas, stebėjimas — 3 | `pasaulio-pazinimas-1-klase.md:169` |
-| covered | naminiai ir laukiniai gyvūnai | 26.2.2 | padengta 10-gyvunu-grupes (perrašytas 2026-11-18, #348: kriterijus — kas duoda maistą, ne vieta) | `pasaulio-pazinimas-1-klase.md:173` |
-| covered | traumų prevencija | 26.1.1 | padengta 25-traumu-prevencija („Trauma turi priežastį“) ir 38-traumu-prevencija („Apsauga dengia tik savo viet | `pasaulio-pazinimas-1-klase.md:174` |
-| covered | žmonių įvairovė | 26.2.1 | padengta 36-zmoniu-ivairove (sources cituoja 26.2.1). Pastaba: guidelines/klausimai.md:71 buvo atmesta dėl asm | `pasaulio-pazinimas-1-klase.md:171` |
+| covered | energijos reikia visiems | 26.5.1 | padengta 37-energijos-reikia-visiems (sources cituoja 26.5.1; 2026-11-25, #542) | `pasaulio-pazinimas-1-klase.md:201` |
+| covered | gamtos ištekliai, tarša, tausojimas | 26.3.1 | padengta 35-gamtos-istekliai-tarsa-tausojimas, „kas sukūrė daiktą“ — 21-kas-sukure-dailka, „išmestas daiktas n | `pasaulio-pazinimas-1-klase.md:199` |
+| covered | medžiai, krūmai, žolės | 26.2.3 | padengta 22-medziai-krumai-zoles; augalo dalys — 41-augalo-dalys, ciklas — 09-augalo-gyvenimas, stebėjimas — 3 | `pasaulio-pazinimas-1-klase.md:195` |
+| covered | naminiai ir laukiniai gyvūnai | 26.2.2 | padengta 10-gyvunu-grupes (perrašytas 2026-11-18, #348: kriterijus — kas duoda maistą, ne vieta) | `pasaulio-pazinimas-1-klase.md:202` |
+| covered | sveikos mitybos lėkštė (:1530–1532) | 26.1.2 | mitybos grupavimas atmestas kaip žymėjimas be pasekmės (klausimai.md:112); 30 ima tik laiko dalį | `pasaulio-pazinimas-1-klase.md:198` |
+| covered | traumų prevencija | 26.1.1 | padengta 25-traumu-prevencija („Trauma turi priežastį“), 38-traumu-prevencija („Apsauga dengia tik savo vietą“ | `pasaulio-pazinimas-1-klase.md:203` |
+| covered | žmonių įvairovė | 26.2.1 | padengta 36-zmoniu-ivairove (sources cituoja 26.2.1). Pastaba: guidelines/klausimai.md:71 buvo atmesta dėl asm | `pasaulio-pazinimas-1-klase.md:200` |
+| covered | „daiktai juda tiesiai, lanku“ (:14982–14985) | 26.4.1 | sąmoningai ne modeliuojama: tai ta pati nuožulniosios plokštumos scena kaip 17-judejimas, kintamasis — daikto  | `pasaulio-pazinimas-1-klase.md:197` |
+
+## Pasenę wiki teiginiai (taisyti šaltinyje, ne kurti modulį)
+
+Padengtis imama iš modulių, o ne iš wiki sakinio: jei modulis poziciją
+moko, o `curriculum/*.md` vis dar rašo „nėra“, teisingas sprendimas yra
+pataisyti tą eilutę, o ne statyti antrą modulį tai pačiai temai.
+
+- **26.1.2 sveikos mitybos lėkštė (:1530–1532)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198: „sveikos mitybos lėkštė (:1530–1532)“ šią poziciją rodo kaip `partial`, o moduliai 30-dienos-rezimas-mityba ją moko (šaltinis rašo: „padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 26.1.2) ir 18-kuprine-ir-kuno-dalys (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567)“)
+- **26.2.3 medžiai, krūmai, žolės** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)
+- **26.4.1 „daiktai juda tiesiai, lanku“ (:14982–14985)** — research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197: „„daiktai juda tiesiai, lanku“ (:14982–14985)“ šią poziciją rodo kaip `partial`, o moduliai 20-kas-gyvas, 17-judejimas ją moko
 
 ## Kaip tai naudoti
 

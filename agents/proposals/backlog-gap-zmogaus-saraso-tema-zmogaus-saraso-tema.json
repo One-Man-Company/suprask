@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-12-14T20:52:28",
+  "type": "tema",
+  "title": "gap:zmogaus-saraso-tema — Žmogaus sąrašo tema",
+  "body": "1 klasės programos pozicija gap:zmogaus-saraso-tema — Žmogaus sąrašo tema. Modulis temą liečia, bet temos branduolio dar nėra. Programos reikalavimas: Kur dokumente iš tikrųjų yra Esami moduliai, kuriuos perskaityti prieš kuriant (nekartoti jų modelio): 02-emociju-zodynas, 02-virtualumas, 10-gyvunu-grupes. Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:210 — programos pozicija gap:zmogaus-saraso-tema",
+    "research/wiki/curriculum/backlog.json — būsena „partial“, padengta 46/51"
+  ]
+}

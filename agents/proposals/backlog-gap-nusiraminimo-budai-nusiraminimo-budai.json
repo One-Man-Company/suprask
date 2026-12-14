@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-12-14T20:52:28",
+  "type": "tema",
+  "title": "gap:nusiraminimo-budai — Nusiraminimo būdai",
+  "body": "1 klasės programos pozicija gap:nusiraminimo-budai — Nusiraminimo būdai. Modulio šiai programos pozicijai NĖRA. Programos reikalavimas: programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620) Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:214 — programos pozicija gap:nusiraminimo-budai",
+    "research/wiki/curriculum/backlog.json — būsena „missing“, padengta 46/51"
+  ]
+}

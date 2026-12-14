@@ -1,20 +1,20 @@
 {
  "grade": 1,
- "generated": "2026-12-14T11:01:31",
- "source_hash": "d47255889f499bb2",
+ "generated": "2026-12-14T20:52:28",
+ "source_hash": "306dcf1c15e0b989",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
   "README.md": "f3dce4d7012404f0",
   "kti-dalykai-1-klase.md": "25b1831c4d8d4d77",
   "lietuviu-kalba-1-klase.md": "20327bb5eafddabb",
   "matematika-1-klase.md": "e51d1bf352397494",
-  "pasaulio-pazinimas-1-klase.md": "f394365b5ed4ab8b"
+  "pasaulio-pazinimas-1-klase.md": "7f9f593ae1bfcb86"
  },
- "curriculum_positions": 47,
+ "curriculum_positions": 51,
  "counts": {
   "covered": 46,
-  "partial": 1,
-  "missing": 0
+  "partial": 2,
+  "missing": 3
  },
  "modules_now": 111,
  "rows": [
@@ -28,7 +28,7 @@
    "level": "",
    "interactivity": "",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:169",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:195",
    "modules": [
     "22-medziai-krumai-zoles",
     "02-medziagu-bandymas",
@@ -37,7 +37,47 @@
    ],
    "status": "covered",
    "target": "",
+   "stale_claim": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:196: „medžių rūšių atpažinimas (klevas, ąžuolas, beržas, eglė, pušis)“ šią poziciją rodo kaip `partial`, o moduliai 22-medziai-krumai-zoles, 02-medziagu-bandymas, 08-metu-laikai, 12-kieta-dar-nereiskia-tvirta ją moko (šaltinis rašo: „sąmoningai ne ekrane: programos sakinys (:39580–39581) reikalauja rūšies, o piešta iliustracija rodo tik požymį; palikta ekskursijai su tikrais lapais (klausimai.md:26–27, ideator #312)“)",
    "hours": "4"
+  },
+  {
+   "key": "26.4.1",
+   "section": "Ko platformoje nėra",
+   "sritis": "Gamtos mokslai / Visuomeninis ugdymas",
+   "topic": "„daiktai juda tiesiai, lanku“ (:14982–14985)",
+   "outcome": "sąmoningai ne modeliuojama: tai ta pati nuožulniosios plokštumos scena kaip 17-judejimas, kintamasis — daikto forma; atsakyta klausimai.md:534 ir ideator #671",
+   "strand": "pasaulio-pazinimas",
+   "level": "Analizuoti",
+   "interactivity": "Nuožulniosios plokštumos bandymas: ritinys/rutulys/kiaušinis",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197",
+   "modules": [
+    "20-kas-gyvas",
+    "17-judejimas"
+   ],
+   "status": "covered",
+   "target": "",
+   "stale_claim": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:197: „„daiktai juda tiesiai, lanku“ (:14982–14985)“ šią poziciją rodo kaip `partial`, o moduliai 20-kas-gyvas, 17-judejimas ją moko",
+   "hours": "3"
+  },
+  {
+   "key": "26.1.2",
+   "section": "Ko platformoje nėra",
+   "sritis": "Gamtos mokslai / Visuomeninis ugdymas",
+   "topic": "sveikos mitybos lėkštė (:1530–1532)",
+   "outcome": "mitybos grupavimas atmestas kaip žymėjimas be pasekmės (klausimai.md:112); 30 ima tik laiko dalį",
+   "strand": "pasaulio-pazinimas",
+   "level": "Suprasti",
+   "interactivity": "„Kiek sveria tavo kuprinė?“ + kūno dalių žemėlapis",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198",
+   "modules": [
+    "30-dienos-rezimas-mityba"
+   ],
+   "status": "covered",
+   "target": "",
+   "stale_claim": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:198: „sveikos mitybos lėkštė (:1530–1532)“ šią poziciją rodo kaip `partial`, o moduliai 30-dienos-rezimas-mityba ją moko (šaltinis rašo: „padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 26.1.2) ir 18-kuprine-ir-kuno-dalys (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567)“)",
+   "hours": "3"
   },
   {
    "key": "26.3.1",
@@ -49,7 +89,7 @@
    "level": "",
    "interactivity": "",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:170",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:199",
    "modules": [
     "35-gamtos-istekliai-tarsa-tausojimas",
     "21-kas-sukure-dailka"
@@ -68,7 +108,7 @@
    "level": "",
    "interactivity": "",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:171",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:200",
    "modules": [
     "36-zmoniu-ivairove",
     "08-metu-laikai",
@@ -88,7 +128,7 @@
    "level": "",
    "interactivity": "",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:172",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:201",
    "modules": [
     "37-energijos-reikia-visiems",
     "01-susitarimas-ir-zaidimas",
@@ -109,7 +149,7 @@
    "level": "",
    "interactivity": "",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:173",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:202",
    "modules": [
     "10-gyvunu-grupes",
     "08-metu-laikai"
@@ -123,33 +163,15 @@
    "section": "Ko platformoje nėra",
    "sritis": "Gamtos mokslai / Visuomeninis ugdymas",
    "topic": "traumų prevencija",
-   "outcome": "padengta 25-traumu-prevencija („Trauma turi priežastį“) ir 38-traumu-prevencija („Apsauga dengia tik savo vietą“), abiejų sources cituoja 26.1.1; gaisro dalis — 19-dumai-ir-isejimas (2026-11-25, #542)",
+   "outcome": "padengta 25-traumu-prevencija („Trauma turi priežastį“), 38-traumu-prevencija („Apsauga dengia tik savo vietą“) ir 43-pagalba-prasideda-nuo-saugios-vietos; gaisro dalis — 19-dumai-ir-isejimas (2026-11-25, #542; 43 pridėtas vėliau)",
    "strand": "pasaulio-pazinimas",
    "level": "Taikyti",
    "interactivity": "Situacijos sprendimas (atvejo analizė)",
    "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:174",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:203",
    "modules": [
     "25-traumu-prevencija",
     "38-traumu-prevencija"
-   ],
-   "status": "covered",
-   "target": "",
-   "hours": "3"
-  },
-  {
-   "key": "26.1.2",
-   "section": "Ko platformoje nėra",
-   "sritis": "Gamtos mokslai / Visuomeninis ugdymas",
-   "topic": "dienos režimas, mityba",
-   "outcome": "padengta 30-dienos-rezimas-mityba („Vėliau keltis — trumpesni pusryčiai“, sim dienos-juosta, sources cituoja 26.1.2) ir 18-kuprine-ir-kuno-dalys (kuprinės svoris); trečias kėlimosi laikas 7:20 (pusryčiams 0 min.), o neigiamas likutis simuliacijoje atmetamas garsiai (LL-196 išspręsta 2026-11-27, #567)",
-   "strand": "pasaulio-pazinimas",
-   "level": "Suprasti",
-   "interactivity": "„Kiek sveria tavo kuprinė?“ + kūno dalių žemėlapis",
-   "svietimas": "",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:175",
-   "modules": [
-    "30-dienos-rezimas-mityba"
    ],
    "status": "covered",
    "target": "",
@@ -165,7 +187,7 @@
    "interactivity": "",
    "svietimas": "",
    "hours": "1",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:90",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:94",
    "strand": "pasaulio-pazinimas",
    "modules": [
     "39-bendri-gyvu-organizmu-pozymiai",
@@ -186,32 +208,13 @@
    "interactivity": "Ledo/snaigės/garų kaitos modelis su temperatūra",
    "svietimas": "",
    "hours": "2",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:92",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:96",
    "strand": "pasaulio-pazinimas",
    "modules": [
     "16-vandens-busenos",
     "02-medziagu-bandymas",
     "09-augalo-gyvenimas",
     "20-kas-gyvas"
-   ],
-   "status": "covered",
-   "target": ""
-  },
-  {
-   "key": "26.4.1",
-   "section": "C. Pasaulio pažinimas",
-   "sritis": "Gamtos mokslai / Visuomeninis ugdymas",
-   "topic": "Judėjimas",
-   "outcome": "tyrimas „Daiktų judėjimo greičio tyrimas“; nuožulnioji plokštuma (:1557–1565, :8483–8484)",
-   "level": "Analizuoti",
-   "interactivity": "Nuožulniosios plokštumos bandymas: ritinys/rutulys/kiaušinis",
-   "svietimas": "",
-   "hours": "3",
-   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:93",
-   "strand": "pasaulio-pazinimas",
-   "modules": [
-    "20-kas-gyvas",
-    "17-judejimas"
    ],
    "status": "covered",
    "target": ""
@@ -235,6 +238,71 @@
    ],
    "status": "covered",
    "target": ""
+  },
+  {
+   "key": "gap:zmogaus-saraso-tema",
+   "section": "Ko platformoje nėra",
+   "sritis": "",
+   "topic": "Žmogaus sąrašo tema",
+   "outcome": "Kur dokumente iš tikrųjų yra",
+   "strand": "pasaulio-pazinimas",
+   "level": "",
+   "interactivity": "",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:210",
+   "modules": [
+    "02-emociju-zodynas",
+    "02-virtualumas",
+    "10-gyvunu-grupes",
+    "17-kryptys-ir-vieta"
+   ],
+   "status": "partial",
+   "target": "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json"
+  },
+  {
+   "key": "gap:oru-reiskiniai",
+   "section": "Ko platformoje nėra",
+   "sritis": "",
+   "topic": "Orų reiškiniai",
+   "outcome": "1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra; oras minimas tik kaip stebėjimo sąlyga („Rudens požymiai mokyklos kieme“ :12196–12199, augalų judėjimas esant skirtingoms oro sąlygoms :4751–4752)",
+   "strand": "pasaulio-pazinimas",
+   "level": "",
+   "interactivity": "",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:212",
+   "modules": [],
+   "status": "missing",
+   "target": "content/lt/grade-01/pasaulio-pazinimas/46-oru-reiskiniai.json"
+  },
+  {
+   "key": "gap:asmens-higiena",
+   "section": "Ko platformoje nėra",
+   "sritis": "",
+   "topic": "Asmens higiena",
+   "outcome": "tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :8815)",
+   "strand": "pasaulio-pazinimas",
+   "level": "",
+   "interactivity": "",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:213",
+   "modules": [],
+   "status": "missing",
+   "target": "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json"
+  },
+  {
+   "key": "gap:nusiraminimo-budai",
+   "section": "Ko platformoje nėra",
+   "sritis": "",
+   "topic": "Nusiraminimo būdai",
+   "outcome": "programoje 1 kl. nėra; emocijų valdymo pratimai — teatro pamokoms (:11618–11620)",
+   "strand": "pasaulio-pazinimas",
+   "level": "",
+   "interactivity": "",
+   "svietimas": "",
+   "source": "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:214",
+   "modules": [],
+   "status": "missing",
+   "target": "content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json"
   },
   {
    "key": "A:garsas-kalbos-sraute",

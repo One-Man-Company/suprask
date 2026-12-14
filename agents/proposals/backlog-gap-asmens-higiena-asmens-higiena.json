@@ -1,0 +1,15 @@
+{
+  "role": "sistemos-architektas",
+  "run_id": 0,
+  "created": "2026-12-14T20:52:28",
+  "type": "tema",
+  "title": "gap:asmens-higiena — Asmens higiena",
+  "body": "1 klasės programos pozicija gap:asmens-higiena — Asmens higiena. Modulio šiai programos pozicijai NĖRA. Programos reikalavimas: tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :8815) Kūrėjas: sukurk VIENĄ modulį šiam tikslui pagal docs/KURINIO-STANDARTAS.md; viena didelė idėja, 3–5 užduotys su „why“, viena klaidinga nuostata, kurią modelis parodo.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:213 — programos pozicija gap:asmens-higiena",
+    "research/wiki/curriculum/backlog.json — būsena „missing“, padengta 46/51"
+  ]
+}

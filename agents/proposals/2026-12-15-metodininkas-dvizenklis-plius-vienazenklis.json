@@ -1,0 +1,24 @@
+{
+  "role": "metodininkas",
+  "run_id": 918,
+  "created": "2026-12-15T08:52:00+02:00",
+  "type": "metodas",
+  "title": "M-23 — Dviženklis ir vienaženklis: 16 + 7 per antrą dešimtuką",
+  "body": "1 klasės matematikos A1.1 įvardija tris privalomus sudėties ir atimties atvejus (sources:33520–33521); antrasis — dviženklis ir vienaženklis peržengiant dešimtį — platformoje neturi nė vieno modelio: 22-sudetis-per-desimti sim.config telpa iki 15 (first [7,8,9], second [4,5,6]), o 16 + 7 yra tik jo penkta papildoma užduotis su užuomina apie dvidešimtuką, kurio modelis nerodo. Kadangi 23 netelpa į vieną dešimtuką, reikia antro dešimtuko: vaikas spėja, kiek dėmių trūksta (2/3/4/6), spaudžia „Papildyk antrą dešimtuką“, mato, kaip 4 geltonos dėmės persikelia, antras dešimtukas pilnas (20), o ant stalo lieka 3 — ir tik tada pasirodo 16 + 4 = 20, paskui 20 + 3 = 23. Klaidinga nuostata „6 + 7 = 13, todėl 16 + 7 = 13“ paneigiama pačiu kadru (pirmas dešimtukas visą laiką pilnas, todėl negali būti mažiau už 20); antra klaida „paimu 4, paskui pridedu visus 7“ paneigiama likučiu ant stalo. Trys poros (16 + 7, 14 + 8, 18 + 6) yra ta pati taisyklė su skirtingais skaičiais, o pažanga žymima tik papildžius visas tris (LL-29). Visa specifikacija (seka, būsenų lentelė, config, išdėstymo px, 5 užduotys su tipinėmis klaidomis, modelio ribos, patikra) — research/wiki/grades/01/metodai.md M-23; pagrindas — research/wiki/foundations/desimtukas-kaip-stotele.md.",
+  "target": "content/lt/grade-01/matematika/43-dvizenklis-plius-vienazenklis.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521 ir :692–699 — 1 klasė: „Atliekami sudėties ir atimties veiksmai šimto ribose: vienaženklių skaičių peržengiant dešimtį, dviženklio ir vienaženklio skaičių peržengiant dešimtį, dviženklių skaičių neperžengiant dešimties“",
+    "content/lt/grade-01/matematika/22-sudetis-per-desimti.json — sim.config.first [7, 8, 9], second [4, 5, 6] (didžiausia suma 15), vienas dešimtukas; 16 + 7 tik 5-oje (papildomoje) užduotyje :90 su užuomina „Kiek trūksta nuo 16 iki 20?“",
+    "content/lt/grade-01/matematika/29-atimtis-per-desimti.json — sim.config {whole: 13, ten: 10, take: 9}; 16 − 9 tik 4-oje užduotyje :64",
+    "content/lt/grade-01/matematika/04-skaiciu-tiese.json:79 — 4 užduotis „Nuo 16 eini septynis žingsnius į dešinę“ (why „16 + 7 = 23“) — šuolis skaičių tiese, ne dešimtuko modelis",
+    "content/lt/grade-01/matematika/34-dvizenklis-plius-dvizenklis.json — pairs [[16, 12], [23, 14], [41, 27]] (be peržengimo); 32 matematikos moduliai, numeris 43 laisvas (40, 41, 42)",
+    "research/wiki/grades/01/metodai.md — M-23 (šis paleidimas): seka, simuliacijos būsenos, config, geometrija, užduotys, modelio ribos, patikra",
+    "research/wiki/foundations/desimtukas-kaip-stotele.md — naujas foundations įrašas (šis paleidimas)",
+    "Fuson, K. C., & Kwon, Y. (1992). JRME 23(2), 148–165. https://doi.org/10.2307/749498",
+    "Klein, A. S., Beishuizen, M., & Treffers, A. (1998). JRME 29(4), 443–464. https://doi.org/10.5951/jresematheduc.29.4.0443",
+    "Murphy, C. (2004). Educational Studies in Mathematics 56(1), 3–18. https://doi.org/10.1023/B:EDUC.0000028403.25781.79",
+    "validate_content.check_module (juodraštis) — 1 laukiama klaida („simuliacija „antras-desimtukas“ neegzistuoja registre“), 0 įspėjimų; check_language.check_module — 0 radinių, ilgiausias vaikui rodomas sakinys 9 žodžiai; 39 garso tekstai → 78 mp3"
+  ]
+}

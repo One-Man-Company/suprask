@@ -770,3 +770,14 @@ Paleidimo promptas kasdien išvardija minimalias temas su žyma „iš dalies“
 Atmesti kandidatai šiandien (kad nesikartotų): „paltas šildo“ / drabužių sezonas (temperatūra 1 kl. nepriskirta, `:112`); elektros saugumo modulis (rozetė jau `01-elektros-grandine` `teacher.misconceptions` ir `07-elektronika` `teacher.offline`); abėcėlės tvarka (1 kl. pasiekimo kodo nėra, rašyba — 3 kl.); ritmo/tempo žanrai (dubliuoja `05-lopsine-marsas-sokis`).
 
 Todėl šiandien naujos temos nereikia ir pasiūlymo failas nerašytas. Sprendimas, kurio trūksta, nesikeičia: arba fizinio ugdymo kryptis, arba 2 klasės įjungimas, arba 1 kl. užšaldymas (`:597`).
+
+## Metodininkas, 2026-12-15 (#918): 22 ir 29 `teacher.goal` žada daugiau, negu jų `sim.config` rodo
+
+Tikrindamas 22 ir 29 modelius pastebėjau du neatitikimus, kurie liečia ne vieną modulį ir kurių akimis nepamatai. Abu yra to paties tipo: mokytojo blokas ir `svietimas1` nurodo skaičius, kurių vaikas simuliacijoje pamatyti negali.
+
+| Modulis | Ką sako `teacher.goal` / `svietimas1` | Ką rodo `sim.config` | Matuota |
+|---|---|---|---|
+| `22-sudetis-per-desimti` | „taikyti tai vienaženkliams (8 + 5) ir dviženkliui su vienaženkliu (16 + 7)“; `svietimas1` — „užduotys tikrina strategijos pritaikymą (9 + 6, 16 + 7)“ | `first [7, 8, 9]`, `second [4, 5, 6]`, vienas dešimtukas → didžiausia suma **15**; 16 + 7 egzistuoja tik **penktoje (papildomoje) užduotyje** (`22-sudetis-per-desimti.json:90`), o jos užuomina „Kiek trūksta nuo 16 iki 20?“ remiasi dvidešimtuku, kurio modelis nerodo | `json.load`: max(first) + max(second) = 9 + 6 = 15; `grep` „16 + 7“ → viena eilutė (`:90`) |
+| `29-atimtis-per-desimti` | „atlikti 13 − 9, 12 − 8, 14 − 8 ir 16 − 9“ | `whole: 13, ten: 10, take: 9` — vienas fiksuotas atvejis; 12 − 8, 14 − 8 ir 16 − 9 yra **užduotyse** (`:43`, `:50`, `:64`), bet modelis jų neparodo | `json.load` → `{'whole': 13, 'ten': 10, 'take': 9}` |
+
+**Ką tai reiškia.** Antrasis programos atvejis (dviženklis + vienaženklis per dešimtį) platformoje neturėjo modelio, tik dvi užduotis — tai išspręsta metodu M-23 (`research/wiki/grades/01/metodai.md`, `agents/proposals/2026-12-15-metodininkas-dvizenklis-plius-vienazenklis.json`, modulis 43). Bet **22 ir 29 tekstus reikia suderinti su modeliu**: arba `teacher.goal` ir `svietimas1` nebesižada 16 + 7 (tada 22 modelis lieka toks, koks yra, o 16 + 7 siunčiama į 43), arba 22 modelis gauna porą su 16 + 7 — bet tai jau antras dešimtukas, kuris prieštarautų 22 vieno dešimtuko sandarai. Siūliau pirmąjį kelią: **tekstus taisyti, modelio neplėsti**. Pasirinkimas lieka kūrėjui / programos derintojui, todėl čia užrašyta, o ne padaryta.

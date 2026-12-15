@@ -2359,6 +2359,118 @@ Atsakymų indeksai 1 / 2 / 0 / 1 — trys skirtingi indeksai, pasiskirstymas ten
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, gamtos mokslai, 1 klasė (`sources/pradinio-bp-rekomendacijos-2024.txt:39580–39581`), 1–2 kl. integracijos lentelė (`:12435–12436`). Rybska, E., Tunnicliffe, S. D., & Sajkowska, Z. A. (2017). Children's ideas about the internal structure of trees: cross-age studies. *Journal of Biological Education, 51*(4), 375–390. https://doi.org/10.1080/00219266.2016.1257500 · Anderson, J. L., Ellis, J. P., & Jones, A. M. (2014). Understanding early elementary children's conceptual knowledge of plant structure and function through drawings. *CBE—Life Sciences Education, 13*(3), 375–386. https://doi.org/10.1187/cbe.13-12-0230
 
+### M-23 — Dviženklis ir vienaženklis: 16 + 7 per antrą dešimtuką
+
+**Data:** 2026-12-15 · **Tema:** 1 kl. matematikos A1.1 antrasis programos atvejis (NŠA 2024) · **Tikslas:** `content/lt/grade-01/matematika/43-dvizenklis-plius-vienazenklis.json` · **Šaltinis:** `research/wiki/foundations/desimtukas-kaip-stotele.md`
+
+**Viena didelė idėja.** 16 jau turi **pilną** dešimtuką ir šešis vienetus. Kelias eina per **antrą** dešimtuką: trūksta keturių, `16 + 4 = 20`, paskui `20 + 3 = 23`. Taisyklė ta pati kaip 22 modulio (papildyk dešimtuką, paskui pridėk likutį), tik dėžutė dabar yra antra, o skaičius — dviženklis.
+
+**Ką programuojama.** 1 klasės matematikos programos turinio aprašas įvardija tris privalomus atvejus: „vienaženklių skaičių peržengiant dešimtį, dviženklio ir vienaženklio skaičių peržengiant dešimtį, dviženklių skaičių neperžengiant dešimties“ (`sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521`; tas pats A1.1 pasiekime `:692–699`; wiki `matematika-1-klase.md §2.2`). Platformoje pirmąjį atvejį moko `22-sudetis-per-desimti` (jo `sim.config.first [7, 8, 9]`, `second [4, 5, 6]`, vienas dešimtukas — didžiausia suma 15), trečiąjį — `34-dvizenklis-plius-dvizenklis` (`pairs [[16, 12], [23, 14], [41, 27]]`), atimtį per dešimtį — `29-atimtis-per-desimti` (`whole 13, ten 10, take 9`). **Antrojo atvejo modelio nėra nė viename modulyje**: šį atvejį mini trys užduotys, ir nė viena neturi modelio — `04` ketvirta užduotis „Nuo 16 eini septynis žingsnius į dešinę.“ (`04-skaiciu-tiese.json:79`, `why` „16 + 7 = 23“) rodo tik šuolį tiese, 22 penkta (papildoma) užduotis „16 + 7“ su užuomina „Kiek trūksta nuo 16 iki 20?“ (`22-sudetis-per-desimti.json:90`) ir 29 ketvirta užduotis „16 − 9“ (`29-atimtis-per-desimti.json:64`). Pastarosios dvi remiasi modeliu, kurio vaikas niekada nematė: 22 modelis rodo **dešimtuką** (`10`), o 16 + 7 užuomina prašo **dvidešimtuko** (`20`), kurio nė vienas simuliacijos langelis nerodo. `grep` per visų 32 matematikos modulių konfigūracijas rodo, kad jokia `sim.config` pora nėra dviženklis dėmuo su vienaženkliu, kurios suma didesnė už 20.
+
+**Kodėl modelis, o ne paveikslėlis.** Paveikslėlis gali parodyti 16 ir 7, bet ne **veiksmą**: kiek dėmių perkeliama į antrą dešimtuką ir kas lieka ant stalo. Būtent tas likutis (3) yra antras žingsnis (`20 + 3 = 23`), o jo paveiksle nematyti, kol nepamatysi, kaip 4 dėmės **išeina** iš septynių. Antra, paveikslas neparodo spėjimo pasekmės: vaikas įvardija trūkstamą kiekį, tada spaudžia, tada palygina. Trečia, vienas dešimtukas netelpa: 23 reikia 20 langelių, tad **antras dešimtukas yra privalomas aritmetikoje**, o ne dizaino pasirinkimas.
+
+**Kodėl atskiras modulis, o ne 22 papildymas.** 22 modelio viena didelė idėja yra „papildyk vienintelį dešimtuką“; jo scena turi vieną 5×2 langelių dėžutę ir telpa tik iki 19. Į ją įdėjus 16 + 7 reikėtų antros dėžutės, o tada 22 kintamasis (pirmasis ir antrasis dėmuo, 3 × 3 poros) ir jo vieno dešimtuko sandara keičiasi iš esmės — tai jau kitas modelis, ne pataisa. Programa atvejus skiria, tad skirti juos ir platformoje yra sąžininga: 22 lieka nepaliestas, o 43 gauna savo komponentą `antras-desimtukas`.
+
+**Skirtumas nuo artimų modulių.** `22-sudetis-per-desimti` — vienaženkliai, vienas dešimtukas, trūksta 1–3 dėmių; `34-dvizenklis-plius-dvizenklis` — du dviženkliai *be* peržengimo (16 + 12 = 28), dešimtys prie dešimčių; `27-skaicius-ir-skaitmuo` — skaitmens vieta (13 ir 31); `29-atimtis-per-desimti` — atimtis iš dešimtuko; `04-skaiciu-tiese` — judėjimas tiese (7 žingsniai po vieną). Nė vienas modelis nerodo **kiek dėmių trūksta iki antro dešimtuko ir kas lieka po jo**.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„6 + 7 = 13, todėl 16 + 7 = 13.“** Vaikas prideda tik vienetus ir pamiršta pilną dešimtuką. Paneigiama tiesiogiai: pirmas dešimtukas visą laiką stovi pilnas (10 mėlynų dėmių) ir antrame jau yra 6, tad 16 matoma dar prieš pridedant — 13 negali būti suma. Tai ta pati klaida, kurią jau fiksuoja 27 `teacher.misconceptions` („13 yra 1 ir 3“), bet ten jos koreliatas kitas — skaitmens vieta, ne trūkstamas kiekis.
+2. **„Paimu 4 iki 20, paskui pridedu visus 7.“** Tas pats dėmuo skaičiuojamas du kartus (`27` vietoj `23`). Paneigiama likučiu: ant stalo po perkėlimo lieka **3** geltonos dėmės, o ne 7 — 4 jau įdėtos į antrą dešimtuką. Būtent todėl likutis neturi dingti iš ekrano.
+3. **„Prie 16 reikia pridėti 10, nes dešimtukas pilnas.“** Vaikas sumaišo pilną dešimtuką su dešimčia, kurią reikia pridėti. Paneigiama tuo, kad pilnėja **tik tušti antro dešimtuko langeliai** (keturi), o skaičius ant scenos nesikeičia, kol niekas neperkelta.
+4. **Skaičiavimas po vieną (16, 17, … 23) nėra klaida.** Tai antras teisingas kelias; modelis jo nedraudžia ir nelygina baudžiant — jis tik parodo, kad per dešimtuką judesių mažiau (gali tai pasakyti `teacher.prompt`, ne ekranas).
+
+**Seka (konkretumas → modelis → simbolis → perkėlimas).**
+
+1. **Be ekrano, su dėtuvėmis.** Dvi kiaušinių dėtuvės po dešimt vietų ir pupelės: viena pilna, antroje šešios, septynios šalia. Vaikas pats pasako, kiek trūksta, kad prisipildytų antra dėtuvė. Tikslas: trūkstamas kiekis išmatuojamas daiktu, o ne žodžiu.
+2. **Ekranas, pirmoji pora 16 + 7.** Vaikas mato du dešimtukus (pirmas pilnas, antrame 6 mėlynos ir 4 tušti) ir 7 geltonas ant stalo, tada spaudžia vieną iš skaičių 2 / 3 / 4 / 6. Tikslas: „kiek trūksta“ tampa vaiko teiginiu, o ne pagalbos tekstu.
+3. **Ekranas, „Papildyk antrą dešimtuką“.** 4 geltonos dėmės persikelia į tuščius langelius, antras dešimtukas pilnas, ant stalo lieka 3; `readout` sako „Dvidešimt ir dar 3. Viso 23.“ Tikslas: pamatyti pasekmę ir likutį tame pačiame kadre.
+4. **Simbolis.** Pasirodo `16 + 7 = 23` ir po lygybe `16 + 4 = 20, paskui 20 + 3 = 23.` Tikslas: įvardyti abu žingsnius ta pačia tvarka, kuria jie įvyko ekrane.
+5. **Perkėlimas.** „Kiti skaičiai“ — 14 + 8 ir 18 + 6 ta pačia taisykle, paskui užduotys su obuoliais, stiklinėmis ir klaidos „16 + 7 = 13“ diagnozavimu. Tikslas: atpažinti taisyklę ten, kur modelio nebėra.
+
+**Spėjimas privalomas, bet ne užraktas.** Kol vaikas nepaspaudė skaičiaus, „Papildyk“ neveikia **bet ne tyli**: `api.note` sako `pirmaSpek` („Pirma spėk, kiek dėmių trūksta.“), o fokusas perkeliamas į pirmą spėjimo mygtuką (LL-04, LL-32). Skaičiui pasirinkus, jis pažymimas `aria-pressed="true"` ir tariamas `spejimas` („Spėjimas įrašytas. Dabar papildyk antrą dešimtuką.“). Spėjimas palyginamas **vieną kartą**, iškart po papildymo, ir tik pastaboje: sutapus — „Tavo spėjimas sutapo: 4.“, nesutapus — „Tavo spėjimas: 3. Šįkart reikėjo 4.“ Spėjimas niekada nevadinamas klaida ir netrinamas (LL-15, T5.1). Spėjimo mygtukus `disabled` daryti draudžiama — po papildymo jie lieka su `aria-disabled="true"` (punktyras rėmelis), o paspaudus sakoma `jau` (LL-04, LL-32).
+
+**Simuliacijos specifikacija.** Komponentas `antras-desimtukas`, failas `assets/js/sims/matematika.js`, registracija `SIMS` bloke eilute `"antras-desimtukas": antrasDesimtukas,`. Scena — **HTML/CSS tinklelis, ne SVG** (kaip 22 ir 27): jokių `art.js` dalių, todėl `check_art.py` ir `svgClip` neturi ką tikrinti, o langelių dydis kinta su konteineriu. `config`:
+
+```json
+{ "pairs": [[16, 7], [14, 8], [18, 6]],
+  "guesses": [2, 3, 4, 6],
+  "sentences": {
+    "pradzia": "Pirmas skaičius jau dešimtukuose, o antras laukia ant stalo.",
+    "klausk": "Kiek dėmių trūksta iki antro dešimtuko?",
+    "pirmaSpek": "Pirma spėk, kiek dėmių trūksta.",
+    "spejimas": "Spėjimas įrašytas. Dabar papildyk antrą dešimtuką.",
+    "jau": "Antras dešimtukas jau pilnas.",
+    "kiti": "Kiti skaičiai. Vėl spėk, kiek trūksta.",
+    "isnaujo": "Pradedam iš naujo. Vėl spėk, kiek trūksta.",
+    "baigta": "Visos trys poros papildytos.",
+    "suma_16_7": "Šešiolika ir septyni yra dvidešimt trys.",
+    "suma_14_8": "Keturiolika ir aštuoni yra dvidešimt du.",
+    "suma_18_6": "Aštuoniolika ir šeši yra dvidešimt keturi." } }
+```
+
+Visi trys viršutiniai raktai (`pairs`, `guesses`, `sentences`) turi būti minimi komponento kūne — `validate_content.check_sim_config` reikalauja, kad `config` raktas nebūtų negyvas. Kiekviena pora `[a, b]` išvedama, o ne saugoma: `ones = a % 10`, `need = 10 − ones`, `left = b − need`, `sum = a + b`. Pora galioja, jei `11 ≤ a ≤ 19`, `1 ≤ b ≤ 9`, `ones + b > 10` ir `need ∈ guesses`; kitu atveju — `console.error` ir pora praleidžiama, ne klaidinga būsena (LL-33, LL-21). Šioms poroms: 16 + 7 → `ones 6, need 4, left 3, sum 23`; 14 + 8 → `4, 6, 2, 22`; 18 + 6 → `8, 2, 4, 24`. Visi trys `need` (4, 6, 2) yra `guesses` aibėje (3 yra klaidingas variantas: likutis pirmoje poroje).
+
+Išdėstymas (HTML, 22 modelio gramatika):
+
+- Apvažiavimas: `width:100%; max-width:min(100%,30rem); margin:0 auto; min-width:0`.
+- Dvi dėžutės: `display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px`. Kiekviename stulpelyje viršus — etiketė `.sim-note` (`.85rem`, `font-weight:800`, centruota, „Pirmas dešimtukas“ / „Antras dešimtukas“), po ja — `display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px` ir 10 langelių.
+- Langelis: `aspect-ratio:1; min-width:0; border:2px solid var(--line); border-radius:8px; background:var(--paper-2); box-sizing:border-box`. Dėmė: `width:62%; aspect-ratio:1; border-radius:50%; border:2px solid` — jau esančios mėlynos (`#5aa9e6`, kraštas `#1f5f85`), perkeltos geltonos (`#ffc94d`, kraštas `#8a5b12`), tos pačios kaip 22, kad vaikas tą patį vaizdą atpažintų.
+- Po dėžutėmis: eilutė „Ant stalo: N“ ir geltonų dėmių juosta (`1.4rem` dėmės, `gap:.3rem`, `flex-wrap:wrap`, centruota). Antras dešimtukas ir pirmas dešimtukas **visada** matomi; pirmas — visada pilnas (10 mėlynų), jis nekeičiamas nė karto.
+- Virš dėžučių: lygybė (`font-family:var(--font-head); font-weight:900; font-size:1.75rem; line-height:1.15; text-align:center`): prieš papildymą `${a} + ${b} = ?`, po — `${a} + ${b} = ${sum}`.
+- Po dėžutėmis ir dėmių juosta: skaidinys (`.sim-note`, `min-height:1.4rem`): po papildymo `${a} + ${need} = 20, paskui 20 + ${left} = ${sum}.`; prieš — tuščias.
+- Mygtukai (`.sim-controls`, visi ≥ 48 px aukščio, `min-width:3rem`): spėjimų juosta `role="group" aria-label="Kiek dėmių trūksta?"` su `guesses` mygtukais (`aria-label="Spėju, kad trūksta 4"`); veiksmų eilutė — „Papildyk antrą dešimtuką“, „Kiti skaičiai“, „Iš naujo“.
+- `aria-label` dėžutėms (atnaujinamas tik keičiant būseną, ne kiekvieną kadrą): prieš — „Antras dešimtukas: 6 langeliai pilni, 4 tušti“; po — „Antras dešimtukas pilnas: 6 mėlynos ir 4 geltonos dėmės“. Dėmių juosta: „Ant stalo 7 dėmės“ / „Ant stalo 3 dėmės“.
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` | `api.speak` |
+|---|---|---|---|---|
+| pradžia (16 + 7) | du dešimtukai: pirmas pilnas, antrame 6 mėlynos ir 4 tušti; ant stalo 7 geltonos; `16 + 7 = ?`; spėjimai 2/3/4/6; „Papildyk“ punktyrinis | `Skaičiai 16 ir 7. Pirmas dešimtukas pilnas, antrame 6. Ant stalo 7.` | `klausk` | `klausk` |
+| paspaustas spėjimas 4 | tas mygtukas `aria-pressed="true"`, kiti atleisti; scena nepakito; „Papildyk“ tapo tvirtas | tas pats | `spejimas` | `spejimas` |
+| „Papildyk“ be spėjimo | niekas nesislenka; fokusas perkeliamas į pirmą spėjimo mygtuką | tas pats | `pirmaSpek` | `pirmaSpek` |
+| „Papildyk“ su spėjimu (bet kuriuo) | 4 geltonos į antrą dešimtuką; antras pilnas; ant stalo 3; `16 + 7 = 23`; po ja `16 + 4 = 20, paskui 20 + 3 = 23.` | `Dvidešimt ir dar 3. Viso 23.` | `Į antrą dešimtuką nuėjo 4 dėmės. Ant stalo liko 3.` + palyginimas (žr. aukščiau) | `suma_16_7` |
+| „Papildyk“ pakartotinai | niekas nesikeičia (LL-14) | tas pats | `jau` | `jau` |
+| „Kiti skaičiai“ | 14 + 8: antras dešimtukas 4 mėlynos ir 6 tušti, ant stalo 8; `14 + 8 = ?`; spėjimas išvalytas | `Skaičiai 14 ir 8. Pirmas dešimtukas pilnas, antrame 4. Ant stalo 8.` | `kiti` | `kiti` |
+| trečia pora 18 + 6 papildyta | 18 + 6 = 24: antras pilnas, ant stalo 4; `18 + 6 = 24`; `18 + 2 = 20, paskui 20 + 4 = 24.` | `Dvidešimt ir dar 4. Viso 24.` | palyginimas + `baigta` | `suma_18_6` |
+| „Iš naujo“ | pirma pora (16 + 7), spėjimas išvalytas; jau papildytų porų aibė lieka | pradžios `readout` | `isnaujo` | `isnaujo` |
+
+Šešios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** pora (`pairs[idx]`) ir veiksmas „Papildyk“. Skaičius `need`, `left`, `sum` niekur nesaugomi — jie išvedami iš `pairs` kiekvieną kartą (LL-21, LL-33). Skaičių rinktis (`a`, `b`) vaikas negali — tai sąmoningai, kad valdiklių viename kadre liktų mažai (22 turi du rinkiklius, čia jų nebereikia).
+- **Pažanga — tik papildžius visas tris poras.** `api.progress({ correct: true })` kviečiamas, kai šiame apsilankyme `filled` aibėje yra visi trys poros indeksai, ir tik vieną kartą (`reported`). Tai atitinka standarto §4 sąrašą „keli skaičių tiesės taškai“ ir LL-29: po pirmos poros pažymėta pažanga būtų per ankstyva. Sąlyga tikrinama pagal **dabartinę** būseną, o ne pagal paspaudimų skaičių (LL-17); „Iš naujo“ aibės neišvalo.
+- **Be laikmačių.** Nė vieno `setInterval`/`setTimeout`; perėjimas įvyksta tą pačią akimirką, `mount()` grąžina valymo funkciją, kuri nuima klausytuvus.
+- **Tekstas keičiamas tik įvykus veiksmui.** `readout`, `note`, `aria-label` perrašomi tik `render()` metu po paspaudimo, ne kas kadrą (LL-14). Pakartotinas „Papildyk“ nekeičia scenos ir nesako naujo sakinio.
+- **Spalva nėra vienintelis informacijos nešėjas:** mėlyna/geltona atskiriama ir žodžiais (`aria-label`, `readout`), ir skaičiumi lygybėje, ir dėmių skaičiumi.
+- **Visi įvardijantys tekstai — iš `config.sentences`** (LL-42); kintami sakiniai (lygybė, skaidinys, `readout`, palyginimas) yra kodo šablonai ir **garsiai netariami** — taip `generate_audio.py` juos mato tik tada, kai jie yra `sentences` (11 eilučių), o ekrane rodomi kintami sakiniai lieka neskaitomi, kaip 22 modulyje.
+
+**Ką inžinierius turi patikrinti skaičiuotuvu, o ne akimis.** (1) Pločiai: turinio plotis `.sim-shell` viduje prie 360 px ekrano = 360 − 2×14,4 (pagrindinė paraštė) − 2×13 (`.sim-shell` paminkštinimas) − 4 (rėmas) = **301,2 px**; prie 390 px — **328,8 px**; prie 320 px (diagnostinis `tiny`) — **264 px**. (2) Dvi dėžutės: `(301,2 − 12)/2 = 144,6 px` prie 360; `(328,8 − 12)/2 = 158,4` prie 390; `(480 − 12)/2 = 234` desktop (apvažiavimo `max-width 30rem` = 480). (3) Langelis: `(144,6 − 4×4)/5 = 25,72 px` prie 360; `28,48` prie 390; `43,6` desktop; `22,0` prie 320 — visi ≥ 22 px, o dėmė `62 %` = 15,95 / 17,66 / 27,03 / 13,64 px. (4) Dėžutės aukštis `2×25,72 + 4 = 55,4 px` prie 360 (desktop 91,2). (5) Dėmių juosta: daugiausia 8 dėmės (antra pora prieš papildymą) = `8×22,4 + 7×4,8 = 212,8 px` — telpa į 264 px (`tiny`). (6) Spėjimų juosta: `4×48 + 3×5,6 = 208,8 px` — telpa. (7) Veiksmų eilutė: trys mygtukai persikelia į dvi eilutes prie 360 (`flex-wrap`), jokių fiksuotų pločių. (8) Garso tekstai: 11 `sentences` eilučių + 5 užduočių `q` (5), `options` (15, iš kurių „20“ ir „24“ kartojasi 2 kartus) + `hint` (5) + „Teisingai! “ `why` (5) = **39 tekstai → 78 mp3** (du tempai).
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Simuliacijoje 16 + 7. Kiek dėmių trūksta iki antro dešimtuko?“ — 3 / 4 / 7 | antras (1) | 3 — likutis supainiotas su trūkstamu kiekiu; 7 — imamas visas antras dėmuo | „Suskaičiuok tuščius langelius antrame dešimtuke.“ |
+| 2 | taikymas | „Kaip 16 + 7 skaičiuoti per antrą dešimtuką?“ — 6 + 7 = 13, todėl atsakymas 13 / 16 + 7 = 20, paskui 20 + 3 / 16 + 4 = 20, paskui 20 + 3 | trečias (2) | pirmas — vienetų sudėjimas pamiršus dešimtuką; antras — 16 + 7 tapatinamas su 20 | „Kiek dėmių telpa antrame dešimtuke?“ |
+| 3 | perkėlimas | „Krepšyje 14 obuolių. Įdėjo dar 8. Kiek obuolių dabar?“ — 22 / 20 / 24 | pirmas (0) | 20 — sustojama ties dešimtuku ir pamirštamas likutis 2; 24 — sumaišoma su kita pora | „Kiek obuolių trūksta iki pilno antro dešimtuko?“ |
+| 4 | perkėlimas | „Lentynoje 18 stiklinių. Pridėjo dar 6. Prie kurio skaičiaus patogu sustoti?“ — 24 / 20 / 18 | antras (1) | 24 — galutinis atsakymas painiojamas su tarpine stotele; 18 — pradinis skaičius | „Suskaičiuok, kiek dėmių trūksta iki pilno antro dešimtuko.“ |
+| 5 | praplėtimas (`optional: true`) | „Vaikas sako: 16 + 7 = 13, nes 6 + 7 = 13. Kur klaida?“ — Klaida: 6 + 7 = 12 / Klaida: reikia atimti / Pamiršo dešimtį, kurią turi 16 | trečias (2) | pirmas — ieškoma aritmetinės klaidos ten, kur klaida yra ne pilna suma; antras — veiksmas painiojamas su atimtimi | „Pažiūrėk, kas liko su pirmu skaičiumi.“ |
+
+Atsakymų indeksai **1 / 2 / 0 / 1 / 2** — trys skirtingos vietos, pasiskirstymas tenkina `validate_content.py`. Nė viena užuomina nekartoja teisingo varianto žodžių. `why` sakiniai: 1 — „16 + 4 = 20, todėl trūksta keturių.“; 2 — „Paimk 4 iki 20, likusius 3 pridėk.“; 3 — „14 + 6 = 20, liko 2. Viso 22.“; 4 — „18 + 2 = 20, paskui 20 + 4 = 24.“; 5 — „16 jau turi vieną dešimtį ir 6 vienetus.“ (visi ≤ 10 žodžių; patikrinta `check_language.py` — 0 pastabų).
+
+**Refleksija.** „Kodėl prie 16 + 7 pirmiausia skaičiuoji iki 20?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — 16 turi pilną dešimtuką, o 7 trūksta keturių iki antro dešimtuko, todėl lengviau pridėti 4 ir paskui 3.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Po 20 likutis lieka ant stalo, trečio dešimtuko modelis nepiešia.** 18 + 6 = 24 rodo antrą dešimtuką pilną ir 4 geltonas ant stalo; tai nėra trečia dėžutė, ir mokytojas tą pasako.
+2. **Dėmes perkelia mygtukas, ne vaikas.** Vaikas pasirenka trūkstamą kiekį spėdamas ir spaudžia „Papildyk“; modelis perkelia būtent tiek, kiek trūksta. Tai supaprastinimas (tikroje dėtuvėje pupelę perkelia ranka) ir jį verta pasakyti: spėjimas yra vaiko sprendimas, o perkėlimas — modelio atsakymas į jį.
+3. **Trys poros yra ta pati taisyklė su skirtingais skaičiais**, o ne trys skirtingos užduotys; modelis nerodo skaičiavimo po vieną (`04-skaiciu-tiese` kelio) — jį pamini mokytojas.
+4. **Užduočių obuoliai ir stiklinės nėra scenoje** — tai perkėlimas į kitą situaciją, o ne trečias modelio atvejis.
+
+**Ką tai reiškia modulio autoriui.** `id` — `43-dvizenklis-plius-vienazenklis`; `strand` — `matematika`; `title` — „Dviženklis plius vienaženklis“ (29 simboliai); `subtitle` — „Pirmas dešimtukas pilnas — kelias eina per antrą“ (48); `minutes` — 9; `outcomes` — „Sudedu dviženklį ir vienaženklį skaičių per antrą dešimtuką.“ ir „Paaiškinu, kodėl 16 + 7 = 16 + 4 + 3.“ (60 ir 37 simb.); `concept.title` — „Antras dešimtukas pilnas“ (24); `concept.big_idea` — „16 jau turi pilną dešimtuką ir šešis vienetus. Iki antro dešimtuko trūksta keturių. Pirmiausia 16 + 4 = 20, paskui 20 + 3 = 23.“ (127); `concept.steps` — keturi žingsniai (74, 45, 57, 53 simb.); `concept.example` — „Krepšyje 14 obuolių. Draugas atneša dar 8. Paimk 6, kad būtų dvidešimt. Liko 2, viso 22.“; `teacher.goal`, `teacher.prompt`, `teacher.offline`, `teacher.misconceptions` — trys nuostatos iš šio skyriaus; `sim` — `{ "component": "antras-desimtukas", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (matematika, **po `22-sudetis-per-desimti`**) ir į `path.json` taip pat po `22-sudetis-per-desimti` (prieš `29-atimtis-per-desimti`). Numeris `43` kryptyje laisvas (`ls content/lt/grade-01/matematika/ | grep '^4'` → 40, 41, 42); matematikoje dabar 32 moduliai. Numerio pasirinkimas yra pasiūlymas, ne sutartis (LL-324): jei kūrėjas renkasi kitą laisvą numerį, `id`, failo vardas ir `index.json` turi sutapti, o šio metodo `target` tada atnaujinamas.
+
+**Patikra (tikra išvestis).** Modulio juodraštis (šio metodo tekstai, laikinai įrašytas ir po patikros ištrintas): `validate_content.check_module` → **1 klaida, kuri laukiama ir priklauso kūrėjui** — „simuliacija „antras-desimtukas“ neegzistuoja registre“; **0 įspėjimų**. `check_language.check_module` → **0 radinių**. Vaikui rodomi tekstai (51 tekstas: `title`, `subtitle`, `outcomes`, `concept.*`, `sim.config.sentences`, `tasks`, `reflect`) → **67 sakiniai, 324 žodžiai, ilgiausias sakinys 9 žodžiai** (`step3`: „Spausk „Papildyk“ ir pažiūrėk, kiek dėmių liko ant stalo.“; riba 10). Atsakymų indeksai `[1, 2, 0, 1, 2]`. Garso tekstai — **39 → 78 mp3**. Porų aritmetika perskaičiuota skriptu: 16 + 7 = 4+3→23, 14 + 8 = 6+2→22, 18 + 6 = 2+4→24; visi `need` yra `guesses` aibėje. Po juodraščio ištrynimo `git status` rodo tik wiki failus ir pasiūlymą.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, matematika, 1 kl. (`sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521`, A1.1 `:692–699`). Fuson, K. C., & Kwon, Y. (1992). Korean children's single-digit addition and subtraction: Numbers structured by ten. *Journal for Research in Mathematics Education, 23*(2), 148–165. https://doi.org/10.2307/749498 · Klein, A. S., Beishuizen, M., & Treffers, A. (1998). The empty number line in Dutch second grades: Realistic versus gradual program design. *JRME, 29*(4), 443–464. https://doi.org/10.5951/jresematheduc.29.4.0443 · Murphy, C. (2004). How do children come to use a taught mental calculation strategy? *Educational Studies in Mathematics, 56*(1), 3–18. https://doi.org/10.1023/B:EDUC.0000028403.25781.79
+
 ## Atviros prielaidos
 
 - _(kas šioje klasėje dar nepatikrinta; žr. [[../../guidelines/klausimai|klausimus]])_

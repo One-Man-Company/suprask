@@ -254,9 +254,21 @@ async function viewGrade(grade) {
   const g = await loadGradeIndex(grade);
   const { all, byId, seq } = pathSequence(g, await loadPath(grade));
 
+  /* Vienas perskaitymas visam puslapiui. Anksčiau `progress.isDone()` buvo
+   * kviečiama `all.filter` ir dar po kartą kiekvienai eilutei — 116 modulių
+   * reikšdavo 232 `JSON.parse` to paties `localStorage` įrašo. Taisyklė ta
+   * pati kaip `progress.js:isDone()` ir `resumeTarget()`: jei `total > 0` —
+   * `solved.length >= total`, kitaip `solved.length > 0`.
+   */
+  const savedMods = (progress.read() || {}).modules || {};
+  const doneOf = (m) => {
+    const r = savedMods[m.id];
+    return !!r && (r.total > 0 ? r.solved.length >= r.total : r.solved.length > 0);
+  };
+
   const nextId = resumeTarget(seq);
   const next = nextId ? byId.get(nextId) : null;
-  const doneCount = all.filter((m) => progress.isDone(m.id)).length;
+  const doneCount = all.filter(doneOf).length;
   const continueCard = resumeCard(grade, next, { done: doneCount, total: all.length });
 
   /* Vienas sąrašas — gryna kelio eilė.
@@ -266,19 +278,45 @@ async function viewGrade(grade) {
    * trys skirtingos vietos viename sąraše. Dabar seka viena, o kryptis
    * pažymima tik ten, kur ji pasikeičia, kad vaikas neprarastų konteksto.
    */
-  let lastStrand = null;
-  const steps = seq.map((id, i) => {
-    const m = byId.get(id);
-    const s = m.strand;
-    const label = s.id === lastStrand
-      ? ""
-      : `<p class="path-strand"><span aria-hidden="true">${esc(s.emoji || "")}</span> ${esc(s.title)}</p>`;
-    lastStrand = s.id;
-    return label + moduleRow(s, m, i + 1, seq.length, {
-      current: id === nextId,
-      started: doneCount > 0,
-    });
-  }).join("");
+  const renderRows = (ids) => {
+    let last = null;
+    return ids.map((id) => {
+      const m = byId.get(id);
+      const s = m.strand;
+      const label = s.id === last
+        ? ""
+        : `<p class="path-strand"><span aria-hidden="true">${esc(s.emoji || "")}</span> ${esc(s.title)}</p>`;
+      last = s.id;
+      return label + moduleRow(s, m, seq.indexOf(id) + 1, seq.length, {
+        current: id === nextId,
+        started: doneCount > 0,
+        done: doneOf(m),
+      });
+    }).join("");
+  };
+
+  /* Jau atlikta — sulankstyta, o ne 116 eilučių sąrašas.
+   * Kai platformoje buvo 19 modulių, visas kelias tilpo į 2 ekranus. Su 116
+   * modulių (matuota 2026-12-15) klasės puslapis išaugo iki 13 058 px
+   * @1440 ir 18 575 px @360 — 14,5 ir 23,8 ekrano. Vaikas, atlikęs 6
+   * modulius, dabartinę eilutę rasdavo tik ties 1 257 px @1440 ir 1 731 px
+   * @360 — už pirmo ekrano. Todėl atlikti moduliai sudedami po vienu
+   * `<summary>` viršuje (jie lieka pasiekiami vienu paspaudimu ir jų numeriai
+   * nekinta — tai tie patys „Žingsnis N iš 116“), o kelias prasideda nuo to,
+   * kuris dar neatliktas. Tai P-011 tęsinys: sąrašo eilė ta pati, tik
+   * užbaigta dalis neatstumia to, kas dar priešais.
+   */
+  const doneIds = seq.filter((id) => doneOf(byId.get(id)));
+  const aheadIds = seq.filter((id) => !doneOf(byId.get(id)));
+  const doneBlock = doneIds.length
+    ? `<details class="path-done">
+         <summary><span aria-hidden="true">✓</span> Jau atlikta: ${doneIds.length} iš ${seq.length}</summary>
+         <div class="path-list path-done-list">${renderRows(doneIds)}</div>
+       </details>`
+    : "";
+  const aheadBlock = aheadIds.length
+    ? `<div class="path-list">${renderRows(aheadIds)}</div>`
+    : `<p class="strand-meta">Visi moduliai jau atlikti. Atidaryk „Jau atlikta“ sąrašą ir gali kartoti bet kurį.</p>`;
 
   /* Kryptys lieka kaip atskiras įėjimas (pvz., mokytojui reikia tik
    * matematikos), bet jos nebekartoja modulių eilių — tik pažangą.
@@ -317,7 +355,8 @@ async function viewGrade(grade) {
     <section aria-labelledby="kelias-h" style="margin-top:1.5rem">
       <h2 id="kelias-h" style="font-size:1.3rem">Mokymosi kelias</h2>
       <p class="strand-meta" style="margin:.2rem 0 .6rem">Eik iš viršaus į apačią. Skaičius rodo tą pačią vietą kaip „Kitas žingsnis“ modulio apačioje.</p>
-      <div class="path-list">${steps}</div>
+      ${doneBlock}
+      ${aheadBlock}
     </section>
   `;
 }
@@ -338,7 +377,7 @@ async function viewGrade(grade) {
  *               neatliktas.
  */
 function moduleRow(strand, m, step = 0, stepTotal = 0, state = {}) {
-  const done = progress.isDone(m.id);
+  const done = state.done !== undefined ? state.done === true : progress.isDone(m.id);
   const current = !done && state.current === true;
   const chip = done
     ? `<span class="chip mint">atlikta</span>`

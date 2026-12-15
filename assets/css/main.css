@@ -114,7 +114,17 @@ a:hover { text-decoration-color: var(--accent); }
      22 px šrifto, 45 px prie 24 px, 75 px prie 26 px (klasės sąrašas, #34).
      Numatytojo 16 px šrifto atveju antra eilutė nesusidaro. */
   flex-wrap: wrap; row-gap: .35rem;
-  gap: 1rem; padding: .7rem clamp(1rem, 4vw, 2rem);
+  gap: 1rem;
+  /* Turinio kraštas = `main` kraštas (P-036). Anksčiau antraštė turėjo savą
+     `clamp(1rem, 4vw, 2rem)` paminkštinimą, todėl @1440 px ženklas stovėjo
+     ties x=32, o turinys prasidėjo ties x=208 — 176 px į dešinę. Antraštės
+     vidų rikiuojame į tą pačią turinio juostą kaip `main`: paminkštinimas
+     imamas tas pats px `clamp(13px, 4vw, 32px)`, o kai ekranas platesnis už
+     `--maxw`, prisideda centravimo paraštė. `--maxw` yra rem, tad prie
+     padidinto teksto (200 %) jis auga kartu su `main` pločiu ir `max()`
+     vėl parenka 32 px — kraštai sutampa ir tada. Fonas ir apatinė linija
+     lieka per visą plotį, nes paminkštinimas yra elemento viduje. */
+  padding: .7rem max(clamp(13px, 4vw, 32px), calc((100% - var(--maxw)) / 2 + clamp(13px, 4vw, 32px)));
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -150,7 +160,10 @@ a:hover { text-decoration-color: var(--accent); }
 main { display: block; max-width: var(--maxw); margin: 0 auto; padding: clamp(1rem, 3vw, 2rem) clamp(13px, 4vw, 32px) 4rem; }
 
 .site-foot {
-  border-top: 1px solid var(--line); padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
+  /* Tas pats turinio kraštas kaip `main` ir `.site-head` (P-036): @1440 px
+     poraštės eilutė buvo 1 376 px pločio, o turinys — 1 024 px. */
+  border-top: 1px solid var(--line);
+  padding: 2rem max(clamp(13px, 4vw, 32px), calc((100% - var(--maxw)) / 2 + clamp(13px, 4vw, 32px))) 3rem;
   color: var(--ink-soft); font-size: var(--fs-s); text-align: center;
 }
 .site-foot p { margin: 0 0 .5rem; }
@@ -262,6 +275,12 @@ main { display: block; max-width: var(--maxw); margin: 0 auto; padding: clamp(1r
   font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em;
 }
 .path-strand:first-child { margin-top: 0; }
+/* Jau atlikta — sulankstytas klasės puslapio kelio pradmuo (P-035).
+   `details > summary` jau turi 48 px taikinį ir rodyklę iš naršyklės; čia tik
+   tarpas tarp atidaryto sąrašo ir eilutės viršuje. */
+.path-done { margin: 0 0 .6rem; }
+.path-done > summary { color: var(--ink-soft); font-weight: 800; }
+.path-done-list { margin-top: .6rem; }
 
 .eyebrow {
   text-transform: uppercase; letter-spacing: .12em; font-size: var(--fs-xs);

@@ -1,14 +1,14 @@
 {
  "grade": 1,
- "generated": "2026-12-15T00:54:48",
- "source_hash": "c30f880ce1719983",
+ "generated": "2026-12-15T09:01:28",
+ "source_hash": "592635348c75071c",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
   "README.md": "f3dce4d7012404f0",
   "kti-dalykai-1-klase.md": "25b1831c4d8d4d77",
   "lietuviu-kalba-1-klase.md": "20327bb5eafddabb",
   "matematika-1-klase.md": "e51d1bf352397494",
-  "pasaulio-pazinimas-1-klase.md": "92fafbce9893bc18"
+  "pasaulio-pazinimas-1-klase.md": "f51c26435b6257ee"
  },
  "curriculum_positions": 51,
  "counts": {
@@ -280,7 +280,7 @@
    "section": "Ko platformoje nėra",
    "sritis": "",
    "topic": "Asmens higiena",
-   "outcome": "tik 3 kl. sveikatos temoje 28.1.2 „Užkrečiamosios ligos“ (plakatas „Asmens higienos taisyklių sudarymas“, :8815)",
+   "outcome": "",
    "strand": "pasaulio-pazinimas",
    "level": "",
    "interactivity": "",
@@ -290,7 +290,8 @@
     "47-asmens-higiena"
    ],
    "status": "covered",
-   "target": ""
+   "target": "",
+   "stale_claim": "„Asmens higiena“: šaltinis teigia „savarankiškos temos 1 kl. temų sąraše (:8384–8497) ir plane (:17616–17670) nėra, bet higienos įprotis patenka į 26.1.2 „“"
   },
   {
    "key": "gap:nusiraminimo-budai",

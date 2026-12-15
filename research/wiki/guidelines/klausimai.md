@@ -741,3 +741,32 @@ Ką šiandien tikrinau iš naujo (kad nesikartotų tai, kas jau atsakyta):
 | 26.4.1 „daiktai juda tiesiai, lanku“ / „Kas juos priverčia judėti?“ (`sources:1557–1565`) | `:310`, `:534`, `:554` | oficiali 1 kl. tyrimo eiga (ritinys, rutulys, kiaušinio formos daiktas) išties neturi modelio, bet scena lieka ta pati nuožulnioji plokštuma kaip `17-judejimas`; sprendimas užrašytas kaip metodo autoriaus |
 
 **Ką tai reiškia.** 1 kl. programa šiandien išsemta: likęs darbas yra ne naujų temų paieška, o sprendimai, kuriuos turi priimti žmogus ar kiti vaidmenys — (a) fizinio ugdymo kryptis, kad `D:funkciniai-judesiai` įgytų `strand`, (b) 2 klasės įjungimas, (c) 1 kl. užšaldymas `research/wiki/curriculum/backlog.md` su žyma, kad kasdienis ideatoriaus paleidimas nebeieškotų to, ko nėra (`:597`). Pakartoju nekurdamas naujo klausimo punkto — klausimas `:597` jau atviras ir laukia žmogaus atsakymo.
+
+## Ideator, 2026-12-15 (#917): „iš dalies“ sąrašas patikrintas po vieną — naujos temos nereikia
+
+Paleidimo promptas kasdien išvardija minimalias temas su žyma „iš dalies“ (žmogaus sąrašas), nors `backlog.json` rodo 50 covered / 1 partial / 0 missing. Kad kitas paleidimas to paties bloko nepraleistų dar kartą, šiandien patikrinau **kiekvieną** minimalaus sąrašo temą (`content/lt/grade-01/index.json`, 115 įrašų): ar yra modulis, kurio **branduolys** yra ta tema, o ne šalutinė citata. Visos jos turi branduolio modulį arba programos eilutės 1 klasei nėra.
+
+| Žmogaus sąrašo tema („iš dalies“) | Branduolio modulis (`content/lt/grade-01/…`) | Verdiktas |
+|---|---|---|
+| Garsai ir raidės | `lietuviu-kalba/01-garsas-ir-raide`, `10-garsine-sandara` | branduolys yra; sąrašo žymė pasenusi |
+| žodžių skiemenavimas | `lietuviu-kalba/02-skiemenu-jungimas` (rezultatai: „Skaitau žodį skiemenimis…“, „Pastebiu, kad žodis gali turėti vieną, du ar tris skiemenis“) | branduolys yra |
+| Sakinio struktūra | `lietuviu-kalba/03-sakinio-zodziai` (D.3.3.1 „kas? ką veikia?“) | branduolys yra |
+| Skaičiai iki dvidešimties | `matematika/04-skaiciu-tiese`, `05-desimtukas`, `19-simto-skaiciu-lentele` | branduolys yra; programa 1 kl. — iki 100 (`matematika-1-klase.md:17`) |
+| Sudėtis ir atimtis | `matematika/22-sudetis-per-desimti`, `29-atimtis-per-desimti`, `33-trukstamas-demuo`, `34-dvizenklis-plius-dvizenklis` | branduolys yra |
+| Plokštumos figūros | `matematika/06-figuros`, `18-taskas-tiese-spindulys-atkarpa`, `21-erdvines-figuros` | branduolys yra |
+| Pinigai ir monetos | `matematika/14-pinigai` | branduolys yra |
+| Laikas ir laikrodis | `matematika/15-laikas`, `20-laikas-12-ir-24-val` | branduolys yra |
+| Ilgio matavimas | `matematika/25-ilgis-ir-vienetas` | branduolys yra |
+| Gyvoji gamta | `pasaulio-pazinimas/20-kas-gyvas`, `39-bendri-gyvu-organizmu-pozymiai`, `09-augalo-gyvenimas`, `22-medziai-krumai-zoles`, `41-augalo-dalys` | branduolys yra |
+| Saugaus eismo taisyklės | — | 1 kl. programoje nėra (`:77`); eilutė iš vyresnių klasių integracijos lentelės |
+| Veiksmų algoritmas | `matematika/24-komandu-seka` („Kiekviena komanda pradeda ten, kur baigėsi ankstesnė“) | branduolys yra |
+| Klasės ir šeimos taisyklės | `dorinis-ugdymas/01-susitarimas-ir-zaidimas`, `pasaulio-pazinimas/40-as-ir-mano-seima` | branduolys yra |
+| Pirminės spalvos | `daile/01-spalva-ir-nuotaika`, `04-deme-ir-fonas` | branduolys yra; spalvų maišymas — 2 kl. (`:110`) |
+| Popieriaus lankstymas | `technologijos/03-lankstymas-ir-karpiniai`, `15-popieriaus-forma-duoda-tvirtuma` | branduolys yra (sluoksniai ir forma, ne ašis) |
+| Medžiagų savybės | `technologijos/02-medziagu-bandymas`, `12-kieta-dar-nereiskia-tvirta`, `13-minksta-dar-nereiskia-plastiska` | branduolys yra |
+| Garso savybės | `muzika/01-garso-aukstis`, `lietuviu-kalba/06-garso-trukme`, `muzika/06-garso-isgavimas` | branduolys yra |
+| Ritmas ir perkusija | `muzika/02-ritmas-ir-perkusija` | branduolys yra |
+
+Atmesti kandidatai šiandien (kad nesikartotų): „paltas šildo“ / drabužių sezonas (temperatūra 1 kl. nepriskirta, `:112`); elektros saugumo modulis (rozetė jau `01-elektros-grandine` `teacher.misconceptions` ir `07-elektronika` `teacher.offline`); abėcėlės tvarka (1 kl. pasiekimo kodo nėra, rašyba — 3 kl.); ritmo/tempo žanrai (dubliuoja `05-lopsine-marsas-sokis`).
+
+Todėl šiandien naujos temos nereikia ir pasiūlymo failas nerašytas. Sprendimas, kurio trūksta, nesikeičia: arba fizinio ugdymo kryptis, arba 2 klasės įjungimas, arba 1 kl. užšaldymas (`:597`).

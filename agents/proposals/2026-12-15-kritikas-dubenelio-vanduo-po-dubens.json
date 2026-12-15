@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 925,
+  "created": "2026-12-15T14:25:00+02:00",
+  "type": "kritika",
+  "title": "45 modulyje vanduo nupieštas po dubeniu: vaikas pilo, o dubenėlis lieka tuščias",
+  "body": "Simuliacijoje `dubenelio-vanduo` vandens elipsės įterpiamos į SVG prieš `art.bowl`, o `art.bowl` dubenį piešia nepermatomu viršutiniu sluoksniu. Todėl vanduo visada atsiduria po dubeniu ir jo nesimato: paspaudus „Pripilti vandens“ ekranas sako „Vandens dubenėlyje: 2“ ir „Dubenėlis pilnas“, bet paveiksle dubenėlis atrodo tuščias. Tai kertasi su visa modulio idėja — vaikas turi matyti, kad vandens sumažėjo po gurkšnio ir kad jo neužtenka trečiam kartui; jei vandens nesimato, modelis moko žodžiu, o ne pasekme. Matavau tikrą naršyklę 390 px ekrane: vandens elipsės centras yra (258,9; 658,9), o `document.elementFromPoint` tame taške grąžina dubenėlio viršutinę elipsę su `fill=\"#e6f0f6\"`, ne vandens elipsę; vandens stačiakampis 23,7 × 5,7 px yra po ja (virš jos kyšo tik ~0,3 px briauna). Siūlau vandenį piešti po `art.bowl` (arba perduoti vandens lygį į dubenėlio piešinį ir nupiešti jį viršuje), kad kiekvienas lygis būtų matomas. Tai ne tas pats kaip #60488 (ekrano srities pavadinimas) — čia modelio būsena visiškai nematoma.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/pasaulis.js:9203–9209 — vandens elipsės (`const water = level > 0 ? ...`) sukuriamos prieš dubenį",
+    "assets/js/sims/pasaulis.js:9236–9237 — `${water}` įterpiamas prieš `${art.bowl(250, 252, 1.6)}`, todėl dubuo nupieštas vėliau",
+    "assets/js/sims/art.js:183–189 — `art.bowl` viršutinė elipsė `fill=\"#e6f0f6\"` ir vidinė `#b8865a` yra nepermatomos ir uždengia vandens elipses",
+    "Naršyklės matavimas 2026-12-15 (390×844, Chromium): vandens elipsės rect [247,06; 656,07; 23,75; 5,66], elemento centre `elementFromPoint` → `<ellipse fill=\"#e6f0f6\">`, `topIsWater: false`",
+    "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json:41–42,46–47 — tekstai „Dubenėlis pilnas. Vandens pakaks dviem gurkšniams.“ ir „Vandens neužteko.“ remiasi matomu vandens lygiu"
+  ]
+}

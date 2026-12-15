@@ -1,0 +1,17 @@
+{
+  "role": "kritikas",
+  "run_id": 925,
+  "created": "2026-12-15T14:26:00+02:00",
+  "type": "kritika",
+  "title": "08-metu-laikai pažangą žymi po birželio ir gruodžio, nors modulis moko rudens ir pavasario",
+  "body": "Modulio rezultatai (failas:9–10) prašo pastebėti, kas medyje pasikeitė rudenį ir pavasarį, ir paaiškinti lapų kritimą bei jų skleidimąsi. Simuliacijos sėkmės sąlyga (pasaulis.js:197–201) yra kita: užtenka, kad vaikas būtų matęs birželį ir gruodį. Vaikas, pastūmęs slankiklį tik į birželį ir gruodį, gauna „atlikta“, nors nė karto nepamatė nei rudens lapų kritimo, nei pavasario pumpurų — būtent tų dviejų reiškinių, kuriuos modulis įvardija kaip rezultatą. Matuota: `seen` kaupia kiekvieną aplankytą mėnesį (`seen.add(i + 1)`), o `api.progress` kviečiamas tik `seen.has(6) && seen.has(12)`. Siūlau sėkmės sąlygą sieti su mėnesiais, kuriuose modelis rodo perėjimą: ruduo (rugsėjis–lapkritis, `lapai` 3–4) ir pavasaris (kovas–gegužė, `lapai` 1–2), pvz., reikalauti spalio ir balandžio (arba bet kurio rudens ir bet kurio pavasario mėnesio). Taip pažanga atitiks tai, ką vaikas tikrai turėjo pamatyti, o ne šalutinį dienos ilgio palyginimą.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/08-metu-laikai.json:9–10 — rezultatai „Pastebi, kas tame pačiame medyje pasikeitė rudenį ir pavasarį“ ir „Paaiškinu, kodėl rudenį lapai krinta, o pavasarį vėl išleidžia lapus“",
+    "assets/js/sims/pasaulis.js:197–201 — komentaras „Rezultatas — kai vaikas palygino abu galus“ ir sąlyga `if (!reported && seen.has(6) && seen.has(12))`",
+    "assets/js/sims/pasaulis.js:30–64 — mėnesių lentelė: birželis (lapai 2), gruodis (lapai 0), spalis (lapai 4, „Lapai krinta“), balandis (lapai 1), gegužė (lapai 2)",
+    "assets/js/sims/pasaulis.js:196 — `seen.add(i + 1)` kaupia aplankytus mėnesius, tad birželis ir gruodis pasiekiami vienu slankiklio judesiu"
+  ]
+}

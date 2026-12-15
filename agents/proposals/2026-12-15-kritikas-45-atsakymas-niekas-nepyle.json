@@ -1,0 +1,17 @@
+{
+  "role": "kritikas",
+  "run_id": 925,
+  "created": "2026-12-15T14:27:00+02:00",
+  "type": "kritika",
+  "title": "45 modulio 4 užduoties teisingas variantas „Vandens niekas nepylė“ prieštarauja modelio įvykiams",
+  "body": "Ketvirta užduotis klausia: „Grįžęs namo matai tuščią dubenėlį. Ką tai reiškia?“ ir teisingu variantu laiko „Vandens niekas nepylė“. Bet tame pačiame modelyje vaikas ryte pripila dubenėlį (žingsnis „Ryte dubenėlis tuščias. Spausk „Pripilti vandens““), katė geria, o tuščias dubenėlis atsiranda todėl, kad vanduo baigėsi. Paties atsakymo paaiškinimas (failas:99) sako ką kita: „Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus.“ Taigi teisingas variantas neigia pripylimą, o ne tai, kad niekas nepapildė; 6–7 metų vaikas, prisiminęs, kad pats pylė, neturi nė vieno varianto, kuris atitiktų jo patirtį. Siūlau variantą formuluoti „Vanduo baigėsi — reikia pripilti“ (arba „Niekas nepapildė“), o `why` palikti tą patį: vanduo baigiasi, o katė jo nepapila. Tai LL-18 šeima: gyvenime teisingas veiksmas (pyliau ryte) tampa „neteisingu“ atsakymu.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json:90–99 — klausimas „Grįžęs namo matai tuščią dubenėlį. Ką tai reiškia?“ / variantai „Katė vandens negeria“, „Vanduo dubenėlyje nedingsta“, „Vandens niekas nepylė“ / answer 2",
+    "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json:99 — `why`: „Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus.“ — tai nepapildymas, ne „niekas nepylė“",
+    "content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-tema.json:16–20,38–48 — modelio seka: ryte dubenėlis tuščias, vaikas pripila, katė geria, vanduo baigiasi",
+    "assets/js/sims/pasaulis.js:9278–9315 — `fillAction()`, `advanceAction()` ir `finishDay()`: pripylimas ir gurkšniai yra modelio įvykiai, po kurių atsiranda tuščias dubenėlis"
+  ]
+}

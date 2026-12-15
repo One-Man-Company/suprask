@@ -342,6 +342,8 @@ const susitarimoBokstas = {
       skipped = null;
       guess = null;
       runGuess = null;
+      seen.clear();
+      reported = false;
       clearScene();
       updateWho();
       updateGuess();

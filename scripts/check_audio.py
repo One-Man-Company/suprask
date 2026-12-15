@@ -27,6 +27,12 @@ Naudojimas:
     python3 scripts/check_audio.py --list      # išvardija trūkstamus, be failo ir našlaičius
     python3 scripts/check_audio.py --json      # dashboard'ui / būsenos generatoriui
     python3 scripts/check_audio.py --prune     # šalina manifeste neminimus mp3
+    python3 scripts/check_audio.py --no-engine # sąmoningai praleidžia 22 050 Hz patikrą
+                                               # (išvestis sako „NEIŠMATUOTA“, ne „Piper“)
+
+Pastaba (2026-12-15, LL-175 šeima): jei `ffprobe` nėra arba jis grąžina rc≠0,
+vartas nebepraneša „visi iš Piper balso“ — jis sako „22 050 Hz patikra
+neatlikta“ ir grąžina 1. Anksčiau tokia būsena buvo tyli žalia.
 """
 
 from __future__ import annotations
@@ -294,24 +300,59 @@ def check(probe_engine: bool = True) -> dict:
     # Vienas variklis visame korpuse. Skirtingų variklių mišinys atsiranda
     # tyliai (pvz. senas įrašas nepakeičiamas, nes failas jau yra), o vaikas
     # tada girdi du skirtingus balsus. Piper balsas — 22 050 Hz.
+    #
+    # 2026-12-15 (LL-175 ta pati šeima): iki šiol be `ffprobe` (ar kai
+    # `ffprobe` grąžindavo rc≠0) ciklas liko tuščias, `wrong_engine` — tuščias,
+    # o žinutė vis tiek sakė „visi iš Piper balso“. Kitaip tariant, vartas
+    # skelbė išmatavimą, kurio neatliko. Dabar trys būsenos: išmatuota
+    # (`engine_checked`), nepavyko (`engine_failed`) arba nebuvo įrankio /
+    # sąmoningai praleista (`engine_unmeasured` su priežastimi); nė viena iš
+    # pastarųjų nebėra tyli žalia.
     wrong_engine: list[str] = []
-    if probe_engine and shutil.which("ffprobe"):
-        for text in texts:
-            entry = manifest.get(text) or {}
-            for variant in ("n", "s"):
-                rel = entry.get(variant)
-                if not rel:
-                    continue
-                path = AUDIO / rel
-                if not path.exists():
-                    continue
-                out = subprocess.run(
-                    ["ffprobe", "-v", "error", "-select_streams", "a:0",
-                     "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
-                    capture_output=True, text=True,
-                ).stdout.strip()
-                if out and out != "22050":
-                    wrong_engine.append(f"{text} [{variant}] → {out} Hz")
+    engine_checked = 0
+    engine_failed: list[str] = []
+    engine_skip = ""
+    if probe_engine:
+        if not shutil.which("ffprobe"):
+            engine_skip = "nėra ffprobe"
+        else:
+            for text in texts:
+                entry = manifest.get(text) or {}
+                for variant in ("n", "s"):
+                    rel = entry.get(variant)
+                    if not rel:
+                        continue
+                    path = AUDIO / rel
+                    if not path.exists():
+                        continue
+                    proc = subprocess.run(
+                        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+                         "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
+                        capture_output=True, text=True,
+                    )
+                    out = proc.stdout.strip()
+                    if proc.returncode != 0:
+                        engine_failed.append(
+                            f"{text} [{variant}] → ffprobe rc {proc.returncode}")
+                        continue
+                    if not out:
+                        engine_failed.append(f"{text} [{variant}] → tuščia ffprobe išvestis")
+                        continue
+                    engine_checked += 1
+                    if out != "22050":
+                        wrong_engine.append(f"{text} [{variant}] → {out} Hz")
+    else:
+        engine_skip = "praleista su --no-engine"
+
+    engine_unmeasured = ""
+    if probe_engine:
+        if engine_skip:
+            engine_unmeasured = engine_skip
+        elif engine_failed:
+            engine_unmeasured = f"ffprobe nepavyko perskaityti {len(engine_failed)} įrašų"
+        elif engine_checked == 0:
+            engine_unmeasured = "nė vienas failas neišmatuotas"
+    engine_probed = engine_checked > 0 and not engine_failed and not engine_unmeasured
 
     orphans = sorted(disk - refs)
     # Penkta kryptis: RODOMA, bet netariama. `missing` eina per rinktuvą, tad
@@ -333,7 +374,8 @@ def check(probe_engine: bool = True) -> dict:
     used = len(refs & disk)
 
     return {
-        "ok": not missing and not wrong_engine and not dangling and not mix_problems and not task_gap,
+        "ok": (not missing and not wrong_engine and not dangling and not mix_problems
+               and not task_gap and not engine_failed and not engine_unmeasured),
         "texts": len(texts),
         "literals": len(literals),
         "referenced": len(refs),
@@ -343,6 +385,11 @@ def check(probe_engine: bool = True) -> dict:
         "dangling": dangling,
         "missing": missing,
         "wrong_engine": wrong_engine,
+        "engine_checked": engine_checked,
+        "engine_failed": engine_failed,
+        "engine_skip": engine_skip,
+        "engine_unmeasured": engine_unmeasured,
+        "engine_probed": engine_probed,
         "mix_problems": mix_problems,
         "displayed_tasks": len(displayed),
         "task_gap": task_gap,
@@ -376,7 +423,16 @@ def main() -> int:
         print(json.dumps(data, ensure_ascii=False))
         return 0 if data["ok"] else 1
 
-    if data["missing"] or data["wrong_engine"] or data["dangling"] or data["mix_problems"] or data.get("task_gap"):
+    if (data["missing"] or data["wrong_engine"] or data["dangling"] or data["mix_problems"]
+            or data.get("task_gap") or data.get("engine_failed") or data.get("engine_unmeasured")):
+        if data.get("engine_unmeasured"):
+            print(f"KLAIDA: 22 050 Hz (Piper balso) patikra neatlikta — {data['engine_unmeasured']}.")
+            print("  Įdiek ffmpeg/ffprobe arba, jei Hz tikrinti sąmoningai nereikia, "
+                  "paleisk su --no-engine (tada išvestis sakys „neišmatuota“).")
+        if data.get("engine_failed"):
+            print(f"KLAIDA: {len(data['engine_failed'])} įrašų ffprobe nepavyko perskaityti:")
+            for m in data["engine_failed"][:20]:
+                print("  -", m)
         if data.get("task_gap"):
             print(f"KLAIDA: {len(data['task_gap'])} rodomų užduočių tekstų neturi garso įrašo "
                   f"(rodoma, bet netariama; LL-292):")
@@ -419,8 +475,14 @@ def main() -> int:
 
     used = data["used"]
     total = data["on_disk"]
+    if data["engine_probed"]:
+        engine = f"visi iš Piper balso (22 050 Hz, ffprobe patikrinti {data['engine_checked']} įrašai)"
+    else:
+        # Sąmoningai praleista (`--no-engine`) nėra išmatavimas: sakinys
+        # nesako „visi iš Piper balso“, o įvardija, kas nepatikrinta (LL-37).
+        engine = f"22 050 Hz NEIŠMATUOTA ({data['engine_skip'] or 'nepatikrinta'})"
     print(f"✔ Garsas pilnas: {data['texts']} tekstų (iš jų {data['literals']} — tiesioginės "
-          f"api.speak eilutės simuliacijų kode), {used} įrašų, visi iš Piper balso, "
+          f"api.speak eilutės simuliacijų kode), {used} įrašų, {engine}, "
           f"naudojama {used} iš {total} mp3.")
     gap = data.get("displayed_tasks", 0)
     print(f"✔ Užduočių blokas: {gap} rodomų tekstų (klausimai, variantai, užuominos, "

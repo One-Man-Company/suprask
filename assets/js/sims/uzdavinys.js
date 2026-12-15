@@ -230,6 +230,7 @@ const klausimasRenkaVeiksma = {
       q = null;
       a = null;
       solved.clear();
+      reported = false;   /* antras ciklas vėl sulauks baigties sakinio (LL-32) */
       paint();
       if (S.reset) {
         api.note(S.reset);
@@ -536,6 +537,7 @@ const porosIrSkirtumas = {
       state.guess = null;
       state.pairs = 0;
       state.reversed = false;
+      state.reported = false;   /* antras ciklas vėl sulauks baigties sakinio */
       paint();
       note(line("reset"));
     });

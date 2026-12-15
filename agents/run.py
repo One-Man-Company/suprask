@@ -2775,8 +2775,15 @@ def main() -> int:
     if cleaned:
         print(f"{args.role}: {cleaned}")
 
+    backlog_note = ""
     if args.role == "publikavimo-agentas" and not args.dry_run:
-        print(f"publikavimo-agentas: {push_backlog()}")
+        # #112684: rezultatas rašomas ir į runs.db, ir su `flush=True` į journal,
+        # ir į ataskaitos antraštę, o ne lieka Python stdout buferyje iki
+        # paleidimo pabaigos — kitaip po paleidimo neįmanoma pasakyti, ar
+        # backlog'as išstumtas, ar atsisakė vartai, ar krito push.
+        backlog_note = push_backlog()
+        print(f"publikavimo-agentas: {backlog_note}", flush=True)
+        db.append_run_note(run_id, f"backlog: {backlog_note}")
 
     prompt = build_prompt(args.role, cfg, run_id, proposal, args.note)
 
@@ -2938,8 +2945,9 @@ def main() -> int:
             f"- trukmė: {elapsed}s\n"
             f"- modelio išėjimas: {code} (pirminis statusas: {status})\n"
             f"- galutinis sprendimas: `agents/runs.db` laukas `status` ir `detail`\n"
-            f"- modelis: hermes:{used_profile}\n\n"
-            f"## Ataskaita\n\n{report or '(tuščia)'}\n\n"
+            f"- modelis: hermes:{used_profile}\n"
+            + (f"- backlog: {backlog_note}\n" if backlog_note else "")
+            + f"\n## Ataskaita\n\n{report or '(tuščia)'}\n\n"
             + (f"## klaidos\n\n```\n{err[-2000:]}\n```\n" if err else ""),
             encoding="utf-8",
         )

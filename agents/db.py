@@ -133,6 +133,20 @@ def finish_run(
         )
 
 
+def append_run_note(run_id: int, text: str) -> None:
+    """Papildo `runs.note` eilutę (jo `finish_run` neperrašo).
+
+    #112684: publikavimo agento `push_backlog()` rezultatas anksčiau likdavo
+    tik Python stdout buferyje, tad iki paleidimo pabaigos nebuvo matoma, ar
+    backlog'as išstumtas, ar atsisakė vartai, ar krito push.
+    """
+    with connect() as conn:
+        row = conn.execute("SELECT note FROM runs WHERE id=?", (run_id,)).fetchone()
+        old = (row[0] or "") if row else ""
+        merged = f"{old}; {text}" if old else text
+        conn.execute("UPDATE runs SET note=? WHERE id=?", (merged[:1000], run_id))
+
+
 def recent_runs(limit: int = 50, role: str | None = None) -> list[dict]:
     q = "SELECT * FROM runs"
     args: list = []

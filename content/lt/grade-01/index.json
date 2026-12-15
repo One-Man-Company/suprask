@@ -263,6 +263,14 @@
           "sim": "sudetis-per-desimti"
         },
         {
+          "id": "43-dvizenklis-plius-vienazenklis",
+          "title": "Dviženklis plius vienaženklis",
+          "subtitle": "Pirmas dešimtukas pilnas — kelias eina per antrą",
+          "file": "grade-01/matematika/43-dvizenklis-plius-vienazenklis.json",
+          "minutes": 9,
+          "sim": "antras-desimtukas"
+        },
+        {
           "id": "23-piktograma-ir-stulpelis",
           "title": "Piktograma ir stulpelis",
           "subtitle": "Aukštas stulpelis rodo daug daiktų, o ne didelius daiktus",

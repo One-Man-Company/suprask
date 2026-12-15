@@ -6321,6 +6321,246 @@ const taisykleIrLempa = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 23. Dviženklis plius vienaženklis per antrą dešimtuką (16 + 7)      */
+/*                                                                    */
+/* Modelis: pirmas dešimtukas visą laiką pilnas (10 mėlynų dėmių),     */
+/* antrame yra a = 10 + ones (6 mėlynos), ant stalo — b geltonų.       */
+/* Vaikas spėja, kiek trūksta iki antro dešimtuko (guesses), spaudžia  */
+/* „Papildyk antrą dešimtuką“: need = 10 − ones geltonų persikelia,    */
+/* antras dešimtukas pilnas (20), ant stalo lieka left = b − need.     */
+/* Skaidymas: a + need = 20, paskui 20 + left = sum. M-23.             */
+/* ------------------------------------------------------------------ */
+const antrasDesimtukas = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const GUESSES = Array.isArray(config.guesses) && config.guesses.length
+      ? config.guesses.map(Number)
+      : [2, 3, 4, 6];
+    const RAW = Array.isArray(config.pairs) ? config.pairs : [];
+    const PAIRS = [];
+    RAW.forEach((p, i) => {
+      if (!Array.isArray(p) || p.length !== 2) {
+        console.error(`antras-desimtukas: pora #${i + 1} turi būti [a, b]`);
+        return;
+      }
+      const a = Number(p[0]);
+      const b = Number(p[1]);
+      const ones = a % 10;
+      const need = 10 - ones;
+      const ok = Number.isInteger(a) && Number.isInteger(b)
+        && a >= 11 && a <= 19 && b >= 1 && b <= 9
+        && ones + b > 10 && GUESSES.includes(need);
+      if (!ok) {
+        console.error(`antras-desimtukas: pora ${a} + ${b} netinka `
+          + "(reikia 11–19 + 1–9 su perėjimu per 20 ir trūkstamu kiekiu spėjimuose)");
+        return;
+      }
+      PAIRS.push({ a, b, ones, need, left: b - need, sum: a + b });
+    });
+    if (!PAIRS.length) {
+      console.error("antras-desimtukas: nėra nė vienos tinkamos poros");
+      stage.innerHTML = "";
+      controls.innerHTML = "";
+      return null;
+    }
+
+    let idx = 0;
+    let filledStep = false;
+    let guess = 0;
+    let reported = false;
+    const filled = new Set();
+    const listeners = [];
+    const on = (el, ev, fn) => { el.addEventListener(ev, fn); listeners.push([el, ev, fn]); };
+
+    const BLUE = "#5aa9e6";
+    const BLUE_EDGE = "#1f5f85";
+    const YELLOW = "#ffc94d";
+    const YELLOW_EDGE = "#8a5b12";
+    const CELL = "aspect-ratio:1;min-width:0;border:2px solid var(--line);border-radius:8px;"
+      + "background:var(--paper-2);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
+    const dot = (fill, edge) =>
+      `<span aria-hidden="true" style="display:block;width:62%;aspect-ratio:1;border-radius:50%;`
+      + `background:${fill};border:2px solid ${edge};box-sizing:border-box"></span>`;
+    const pill = (fill, edge) =>
+      `<span aria-hidden="true" style="display:block;width:1.4rem;height:1.4rem;border-radius:50%;`
+      + `background:${fill};border:2px solid ${edge};box-sizing:border-box"></span>`;
+
+    const cur = () => PAIRS[idx];
+
+    stage.innerHTML = `
+      <div id="ad-wrap" style="width:100%;max-width:min(100%,30rem);margin:0 auto;min-width:0">
+        <p class="sim-note" id="ad-lead" style="margin:0 0 .25rem;text-align:center"></p>
+        <div id="ad-eq" style="font-family:var(--font-head);font-weight:900;font-size:1.75rem;line-height:1.15;text-align:center"></div>
+        <div id="ad-boxes" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:.45rem">
+          <div>
+            <p class="sim-note" style="margin:0 0 .2rem;text-align:center;font-weight:800">Pirmas dešimtukas</p>
+            <div id="ad-first" role="img" aria-label="Pirmas dešimtukas pilnas: 10 mėlynų dėmių"
+                 style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px"></div>
+          </div>
+          <div>
+            <p class="sim-note" style="margin:0 0 .2rem;text-align:center;font-weight:800">Antras dešimtukas</p>
+            <div id="ad-second" role="img" aria-label="Antras dešimtukas"
+                 style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px"></div>
+          </div>
+        </div>
+        <p class="sim-note" id="ad-tray-label" style="margin:.55rem 0 .2rem;text-align:center"></p>
+        <div id="ad-tray" role="img" aria-label="Ant stalo dėmės"
+             style="display:flex;gap:.3rem;justify-content:center;align-items:center;flex-wrap:wrap;min-height:1.6rem"></div>
+        <p class="sim-note" id="ad-split" style="margin:.35rem 0 0;text-align:center;min-height:1.4rem"></p>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" aria-label="Kiek dėmių trūksta?"
+           style="display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center">
+        <span style="width:100%;text-align:center;font-weight:800;font-size:.95rem">Kiek dėmių trūksta?</span>
+        ${GUESSES.map((n) => `<button type="button" class="btn secondary ad-g" data-g="${n}"
+            aria-pressed="false" aria-label="Spėju, kad trūksta ${n}"
+            style="min-height:48px;min-width:3rem;padding:.4rem .6rem">${n}</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">
+        <button type="button" class="btn" id="ad-fill" style="min-height:48px">Papildyk antrą dešimtuką</button>
+        <button type="button" class="btn ghost" id="ad-next" style="min-height:48px">Kiti skaičiai</button>
+        <button type="button" class="btn ghost" id="ad-reset" style="min-height:48px">Iš naujo</button>
+      </div>`;
+
+    const leadEl = stage.querySelector("#ad-lead");
+    const eqEl = stage.querySelector("#ad-eq");
+    const firstEl = stage.querySelector("#ad-first");
+    const secondEl = stage.querySelector("#ad-second");
+    const trayLabel = stage.querySelector("#ad-tray-label");
+    const trayEl = stage.querySelector("#ad-tray");
+    const splitEl = stage.querySelector("#ad-split");
+    const fillBtn = controls.querySelector("#ad-fill");
+
+    function paint() {
+      const p = cur();
+      const moved = filledStep ? p.need : 0;
+      const left = filledStep ? p.left : p.b;
+
+      eqEl.textContent = filledStep ? `${p.a} + ${p.b} = ${p.sum}` : `${p.a} + ${p.b} = ?`;
+
+      firstEl.innerHTML = Array.from({ length: 10 }, () => `<div style="${CELL}">${dot(BLUE, BLUE_EDGE)}</div>`).join("");
+      firstEl.setAttribute("aria-label", "Pirmas dešimtukas pilnas: 10 mėlynų dėmių");
+
+      secondEl.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        let inner = "";
+        if (i < p.ones) inner = dot(BLUE, BLUE_EDGE);
+        else if (i < p.ones + moved) inner = dot(YELLOW, YELLOW_EDGE);
+        return `<div style="${CELL}">${inner}</div>`;
+      }).join("");
+      secondEl.setAttribute("aria-label", filledStep
+        ? `Antras dešimtukas pilnas: ${p.ones} mėlynos ir ${p.need} geltonos dėmės`
+        : `Antras dešimtukas: ${p.ones} langeliai pilni, ${p.need} tušti`);
+
+      trayLabel.textContent = `Ant stalo: ${left}`;
+      trayEl.innerHTML = Array.from({ length: left }, () => pill(YELLOW, YELLOW_EDGE)).join("");
+      trayEl.setAttribute("aria-label", `Ant stalo ${left} dėmės`);
+
+      splitEl.textContent = filledStep
+        ? `${p.a} + ${p.need} = 20, paskui 20 + ${p.left} = ${p.sum}.`
+        : "";
+
+      api.readout(filledStep
+        ? `Dvidešimt ir dar ${p.left}. Viso ${p.sum}.`
+        : `Skaičiai ${p.a} ir ${p.b}. Pirmas dešimtukas pilnas, antrame ${p.ones}. Ant stalo ${p.b}.`);
+    }
+
+    function markControls() {
+      controls.querySelectorAll(".ad-g").forEach((btn) => {
+        const pressed = Number(btn.dataset.g) === guess;
+        btn.setAttribute("aria-pressed", String(pressed));
+        btn.setAttribute("aria-disabled", String(filledStep));
+        btn.className = pressed ? "btn ad-g" : "btn secondary ad-g";
+        btn.style.minHeight = "48px";
+        btn.style.minWidth = "3rem";
+        btn.style.padding = ".4rem .6rem";
+        btn.style.borderStyle = filledStep ? "dashed" : "solid";
+      });
+      fillBtn.style.borderStyle = (filledStep || guess) ? "solid" : "dashed";
+    }
+
+    function fill() {
+      const p = cur();
+      if (filledStep) {
+        api.note(S.jau || "");
+        api.speak(S.jau || "");
+        return;
+      }
+      if (!guess) {
+        const firstGuess = controls.querySelector(".ad-g");
+        if (firstGuess) firstGuess.focus();
+        api.note(S.pirmaSpek || "");
+        api.speak(S.pirmaSpek || "");
+        return;
+      }
+      filledStep = true;
+      filled.add(idx);
+      paint();
+      markControls();
+      let note = `Į antrą dešimtuką nuėjo ${p.need} dėmės. Ant stalo liko ${p.left}.`;
+      note += guess === p.need
+        ? ` Tavo spėjimas sutapo: ${guess}.`
+        : ` Tavo spėjimas: ${guess}. Šįkart reikėjo ${p.need}.`;
+      api.note(note);
+      api.speak(S[`suma_${p.a}_${p.b}`] || "");
+      if (filled.size >= PAIRS.length && !reported) {
+        reported = true;
+        api.progress({ correct: true });
+        if (S.baigta) api.note(`${note} ${S.baigta}`);
+      }
+    }
+
+    controls.querySelectorAll(".ad-g").forEach((btn) => {
+      on(btn, "click", () => {
+        if (filledStep) {
+          api.note(S.jau || "");
+          api.speak(S.jau || "");
+          return;
+        }
+        guess = Number(btn.dataset.g);
+        markControls();
+        api.note(S.spejimas || "");
+        api.speak(S.spejimas || "");
+      });
+    });
+
+    on(fillBtn, "click", fill);
+
+    on(controls.querySelector("#ad-next"), "click", () => {
+      idx = (idx + 1) % PAIRS.length;
+      filledStep = false;
+      guess = 0;
+      paint();
+      markControls();
+      api.note(S.kiti || "");
+      api.speak(S.kiti || "");
+    });
+
+    on(controls.querySelector("#ad-reset"), "click", () => {
+      idx = 0;
+      filledStep = false;
+      guess = 0;
+      paint();
+      markControls();
+      api.note(S.isnaujo || "");
+      api.speak(S.isnaujo || "");
+    });
+
+    const leadText = String(S.pradzia || "").trim();
+    leadEl.textContent = leadText;
+    leadEl.hidden = !leadText;
+    paint();
+    markControls();
+    api.note(S.klausk || "");
+    api.speak(S.klausk || "");
+
+    return () => {
+      listeners.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn));
+    };
+  },
+};
+
 export const SIMS = {
   "dvi-juostos": dviJuostos,
   "du-remeliai-demuo": duRemeliaiDemuo,
@@ -6344,4 +6584,5 @@ export const SIMS = {
   "komandu-seka": komanduSeka,
   "skaicius-ir-skaitmuo": skaiciusIrSkaitmuo,
   "taisykle-ir-lempa": taisykleIrLempa,
+  "antras-desimtukas": antrasDesimtukas,
 };

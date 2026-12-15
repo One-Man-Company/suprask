@@ -1,0 +1,112 @@
+{
+  "id": "43-dvizenklis-plius-vienazenklis",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Dviženklis plius vienaženklis",
+  "subtitle": "Pirmas dešimtukas pilnas — kelias eina per antrą",
+  "minutes": 9,
+  "outcomes": [
+    "Sudedu dviženklį ir vienaženklį skaičių per antrą dešimtuką.",
+    "Paaiškinu, kodėl 16 + 7 = 16 + 4 + 3."
+  ],
+  "concept": {
+    "title": "Antras dešimtukas pilnas",
+    "big_idea": "16 jau turi pilną dešimtuką ir šešis vienetus. Iki antro dešimtuko trūksta keturių. Pirmiausia 16 + 4 = 20, paskui 20 + 3 = 23.",
+    "steps": [
+      "Pirmas dešimtukas jau pilnas. Antrame yra šeši vienetai.",
+      "Iki antro dešimtuko trūksta keturių dėmių.",
+      "Spausk „Papildyk“ ir pažiūrėk, kiek dėmių liko ant stalo.",
+      "Paskui pridėk likutį: 20 + 3 = 23."
+    ],
+    "example": "Krepšyje 14 obuolių. Draugas atneša dar 8. Paimk 6, kad būtų dvidešimt. Liko 2, viso 22."
+  },
+  "sim": {
+    "component": "antras-desimtukas",
+    "config": {
+      "pairs": [[16, 7], [14, 8], [18, 6]],
+      "guesses": [2, 3, 4, 6],
+      "sentences": {
+        "pradzia": "Pirmas skaičius jau dešimtukuose, o antras laukia ant stalo.",
+        "klausk": "Kiek dėmių trūksta iki antro dešimtuko?",
+        "pirmaSpek": "Pirma spėk, kiek dėmių trūksta.",
+        "spejimas": "Spėjimas įrašytas. Dabar papildyk antrą dešimtuką.",
+        "jau": "Antras dešimtukas jau pilnas.",
+        "kiti": "Kiti skaičiai. Vėl spėk, kiek trūksta.",
+        "isnaujo": "Pradedam iš naujo. Vėl spėk, kiek trūksta.",
+        "baigta": "Visos trys poros papildytos.",
+        "suma_16_7": "Šešiolika ir septyni yra dvidešimt trys.",
+        "suma_14_8": "Keturiolika ir aštuoni yra dvidešimt du.",
+        "suma_18_6": "Aštuoniolika ir šeši yra dvidešimt keturi."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Simuliacijoje 16 + 7. Kiek dėmių trūksta iki antro dešimtuko?",
+      "options": ["3", "4", "7"],
+      "answer": 1,
+      "hint": "Suskaičiuok tuščius langelius antrame dešimtuke.",
+      "why": "16 + 4 = 20, todėl trūksta keturių."
+    },
+    {
+      "q": "Kaip 16 + 7 skaičiuoti per antrą dešimtuką?",
+      "options": [
+        "6 + 7 = 13, todėl atsakymas 13",
+        "16 + 7 = 20, paskui 20 + 3",
+        "16 + 4 = 20, paskui 20 + 3"
+      ],
+      "answer": 2,
+      "hint": "Kiek dėmių telpa antrame dešimtuke?",
+      "why": "Paimk 4 iki 20, likusius 3 pridėk."
+    },
+    {
+      "q": "Krepšyje 14 obuolių. Įdėjo dar 8. Kiek obuolių dabar?",
+      "options": ["22", "20", "24"],
+      "answer": 0,
+      "hint": "Kiek obuolių trūksta iki pilno antro dešimtuko?",
+      "why": "14 + 6 = 20, liko 2. Viso 22."
+    },
+    {
+      "q": "Lentynoje 18 stiklinių. Pridėjo dar 6. Prie kurio skaičiaus patogu sustoti?",
+      "options": ["24", "20", "18"],
+      "answer": 1,
+      "hint": "Suskaičiuok, kiek dėmių trūksta iki pilno antro dešimtuko.",
+      "why": "18 + 2 = 20, paskui 20 + 4 = 24."
+    },
+    {
+      "q": "Vaikas sako: 16 + 7 = 13, nes 6 + 7 = 13. Kur klaida?",
+      "options": [
+        "Klaida: 6 + 7 = 12",
+        "Klaida: reikia atimti",
+        "Pamiršo dešimtį, kurią turi 16"
+      ],
+      "answer": 2,
+      "hint": "Pažiūrėk, kas liko su pirmu skaičiumi.",
+      "why": "16 jau turi vieną dešimtį ir 6 vienetus.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kodėl prie 16 + 7 pirmiausia skaičiuoji iki 20?",
+  "teacher": {
+    "goal": "Suprasti, kad dviženklį ir vienaženklį skaičių, kurio suma peržengia dvidešimt, patogu sudėti per antrą dešimtuką: pirmiausia papildyti iki 20, paskui pridėti likutį (16 + 4 = 20, 20 + 3 = 23).",
+    "prompt": "Kodėl 16 + 7 patogiau skaičiuoti kaip 16 + 4 ir 20 + 3?",
+    "offline": "Turėkite dvi kiaušinių dėtuves po dešimt vietų ir pupeles. Vieną dėtuvę pripilkite, antroje padėkite šešias pupeles, o septynias — šalia. Tegul vaikas pasako, kiek trūksta, kad antra dėtuvė prisipildytų. Tada perkelkite tiek pupelių ir kartu pasakykite: 16 + 4 = 20, 20 + 3 = 23. Pakartokite su 14 + 8 ir 18 + 6.",
+    "misconceptions": [
+      "„6 + 7 = 13, todėl 16 + 7 = 13“: vaikas prideda tik vienetus ir pamiršta pilną dešimtuką. Modelyje pirmas dešimtukas visą laiką stovi pilnas ir antrame jau yra šešios dėmės, tad 13 negali būti suma.",
+      "„Paimu 4 iki 20, paskui pridedu visus 7“: tas pats dėmuo skaičiuojamas du kartus. Modelyje ant stalo po perkėlimo lieka trys geltonos dėmės, o ne septynios — keturios jau įdėtos į antrą dešimtuką.",
+      "„Prie 16 reikia pridėti 10, nes dešimtukas pilnas“: vaikas sumaišo pilną dešimtuką su dešimčia, kurią reikia pridėti. Modelyje pilnėja tik keturi tušti antro dešimtuko langeliai."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Matematika“, 1 klasė: „Atliekami sudėties ir atimties veiksmai šimto ribose: vienaženklių skaičių peržengiant dešimtį, dviženklio ir vienaženklio skaičių peržengiant dešimtį, dviženklių skaičių neperžengiant dešimties“ (sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521, A1.1 :692–699).",
+    "Matematikos bendroji programa (2022), „Skaičiai ir skaičiavimai“: 1 klasėje — mintinis sudėjimas ir atėmimas 100 ribose, remiantis skaičiaus sandara ir dešimties papildymu.",
+    "research/wiki/curriculum/matematika-1-klase.md §2.2 — trys privalomi 1 klasės sudėties ir atimties atvejai; antrasis (dviženklis + vienaženklis peržengiant dešimtį) iki šiol neturėjo modelio.",
+    "research/wiki/foundations/desimtukas-kaip-stotele.md — kodėl 16 + 7 reikalauja antro dešimtuko, o likutis turi likti matomas.",
+    "Fuson, K. C., & Kwon, Y. (1992). Korean children's single-digit addition and subtraction: Numbers structured by ten. Journal for Research in Mathematics Education, 23(2), 148–165. https://doi.org/10.2307/749498"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena idėja (papildyk antrą dešimtuką ir pridėk likutį), o ne visa sudėties lentelė; pirmas atvejis lieka 22-sudetis-per-desimti",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina tą pačią taisyklę naujuose skaičiuose (14 + 8, 18 + 6) ir klaidingos nuostatos diagnozavimą, o ne atkartoja 16 + 7 pavyzdį",
+    "3 žingsnis — pagalba laiku: vaikas pirmiausia spėja, kiek dėmių trūksta, spėjimas palyginamas su pasekme; užuominos nukreipia į tuščius langelius ar likutį, yra praplėtimo užduotis, jokių laikmačių"
+  ]
+}

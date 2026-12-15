@@ -111,6 +111,14 @@
   "n": "n/b17ef6d19c7a5b1e-da50e38e.mp3",
   "s": "s/b17ef6d19c7a5b1e-1ab86779.mp3"
  },
+ "16 + 4 = 20, paskui 20 + 3": {
+  "n": "n/eb64d0a0dfbe8575-723fb44f.mp3",
+  "s": "s/eb64d0a0dfbe8575-0b4def59.mp3"
+ },
+ "16 + 7 = 20, paskui 20 + 3": {
+  "n": "n/c26e4a3921eaab71-53e4c8c6.mp3",
+  "s": "s/c26e4a3921eaab71-fcf62347.mp3"
+ },
  "16 blokus": {
   "n": "n/0f9865f7cd953f1a-f9046909.mp3",
   "s": "s/0f9865f7cd953f1a-cace6bd9.mp3"
@@ -454,6 +462,10 @@
  "6 + 6": {
   "n": "n/6c543f08615846ea-c3042fdf.mp3",
   "s": "s/6c543f08615846ea-01822ba8.mp3"
+ },
+ "6 + 7 = 13, todėl atsakymas 13": {
+  "n": "n/8806f46a0bad7e10-3468a07b.mp3",
+  "s": "s/8806f46a0bad7e10-fd7601cb.mp3"
  },
  "6 + ▢ = 10": {
   "n": "n/063c728606060f63-a4a51c4c.mp3",
@@ -1207,6 +1219,10 @@
   "n": "n/b2575d7b48080661-de63821e.mp3",
   "s": "s/b2575d7b48080661-4d00a20e.mp3"
  },
+ "Antras dešimtukas jau pilnas.": {
+  "n": "n/9fdcb90656382ff6-42b878e3.mp3",
+  "s": "s/9fdcb90656382ff6-8d189b58.mp3"
+ },
  "Antras sakinys": {
   "n": "n/b23e9f50fee01b9e-5ac0faf2.mp3",
   "s": "s/b23e9f50fee01b9e-843e6120.mp3"
@@ -1666,6 +1682,10 @@
  "Aštuoni vaikai ploja ratu. Kirtis ant pirmo dūžio, grupė po du. Kurie dūžiai stiprūs?": {
   "n": "n/118066bb4979f81c-a4cef8c7.mp3",
   "s": "s/118066bb4979f81c-051d933c.mp3"
+ },
+ "Aštuoniolika ir šeši yra dvidešimt keturi.": {
+  "n": "n/f352fcf7608c4321-499ddd0e.mp3",
+  "s": "s/f352fcf7608c4321-56c7db6c.mp3"
  },
  "B": {
   "n": "n/df7e70e5021544f4-66c4ce24.mp3",
@@ -4127,6 +4147,10 @@
   "n": "n/f797e53614efbd4b-4e0d065b.mp3",
   "s": "s/f797e53614efbd4b-b98fcc87.mp3"
  },
+ "Kaip 16 + 7 skaičiuoti per antrą dešimtuką?": {
+  "n": "n/62d18a4ebac21602-19fc7d46.mp3",
+  "s": "s/62d18a4ebac21602-38284492.mp3"
+ },
  "Kaip 8 + 5 skaičiuoti per dešimtį?": {
   "n": "n/705bd1b510263dd0-c4f9fa19.mp3",
   "s": "s/705bd1b510263dd0-71fa5ad2.mp3"
@@ -4587,6 +4611,10 @@
   "n": "n/bba72b099258a327-9fab537a.mp3",
   "s": "s/bba72b099258a327-7dc5d08c.mp3"
  },
+ "Keturiolika ir aštuoni yra dvidešimt du.": {
+  "n": "n/895361caa74ef907-88af112a.mp3",
+  "s": "s/895361caa74ef907-58febf5f.mp3"
+ },
  "Keturios": {
   "n": "n/e8197f7d26814a90-301c68a2.mp3",
   "s": "s/e8197f7d26814a90-aee48965.mp3"
@@ -4643,6 +4671,14 @@
   "n": "n/dd40852d9f8f48a4-a65d7e68.mp3",
   "s": "s/dd40852d9f8f48a4-224e8454.mp3"
  },
+ "Kiek dėmių telpa antrame dešimtuke?": {
+  "n": "n/8a065f15a8425e83-fe580e7c.mp3",
+  "s": "s/8a065f15a8425e83-ab18c0d0.mp3"
+ },
+ "Kiek dėmių trūksta iki antro dešimtuko?": {
+  "n": "n/8040c6691f3cc05f-cfd6e813.mp3",
+  "s": "s/8040c6691f3cc05f-e2729c1b.mp3"
+ },
  "Kiek dėmių trūksta iki dešimties?": {
   "n": "n/bf34b68515d8a369-20bfcf55.mp3",
   "s": "s/bf34b68515d8a369-f0ddec9a.mp3"
@@ -4682,6 +4718,10 @@
  "Kiek mėlynų reikia pridėti prie devynių, kad būtų dešimt?": {
   "n": "n/303872167a298fb3-c22d3453.mp3",
   "s": "s/303872167a298fb3-08e9aee7.mp3"
+ },
+ "Kiek obuolių trūksta iki pilno antro dešimtuko?": {
+  "n": "n/5b92d851e4244ea7-c70418ff.mp3",
+  "s": "s/5b92d851e4244ea7-dedefd68.mp3"
  },
  "Kiek paukščių iš viso yra paveikslėlyje?": {
   "n": "n/6b6f92334c68c116-1545c51b.mp3",
@@ -4839,6 +4879,10 @@
   "n": "n/4eb5bfa8082555cd-94579184.mp3",
   "s": "s/4eb5bfa8082555cd-3950656f.mp3"
  },
+ "Kiti skaičiai. Vėl spėk, kiek trūksta.": {
+  "n": "n/4ee8d2490d015d99-f9d341a5.mp3",
+  "s": "s/4ee8d2490d015d99-f031c33d.mp3"
+ },
  "Kitiems lieka mažiau kortelių": {
   "n": "n/27ed34038853a6fd-7887ed1c.mp3",
   "s": "s/27ed34038853a6fd-4472e7be.mp3"
@@ -4862,6 +4906,14 @@
  "Kiškis": {
   "n": "n/4e806f63471ec890-48d3820a.mp3",
   "s": "s/4e806f63471ec890-d90fe6f9.mp3"
+ },
+ "Klaida: 6 + 7 = 12": {
+  "n": "n/e13b0e49cfc6d9cb-5961b837.mp3",
+  "s": "s/e13b0e49cfc6d9cb-544274f1.mp3"
+ },
+ "Klaida: reikia atimti": {
+  "n": "n/a72f258db9bcc146-ce98ab57.mp3",
+  "s": "s/a72f258db9bcc146-254cc064.mp3"
  },
  "Klasei, nes ten ji moko kartu su vaikais": {
   "n": "n/37126cb86af2054d-cba95ca8.mp3",
@@ -5266,6 +5318,10 @@
  "Kreidelės piešinyje": {
   "n": "n/342e9379f7355745-17d5a232.mp3",
   "s": "s/342e9379f7355745-af2a9d32.mp3"
+ },
+ "Krepšyje 14 obuolių. Įdėjo dar 8. Kiek obuolių dabar?": {
+  "n": "n/06ea5805898efad2-88714b03.mp3",
+  "s": "s/06ea5805898efad2-c4f6a74f.mp3"
  },
  "Krepšyje penki obuoliai, lėkštėje du. Kiek obuolių daugiau krepšyje?": {
   "n": "n/ca602b596839d6e6-c7be55b1.mp3",
@@ -6118,6 +6174,10 @@
  "Lentyna nesuderinta su skaičiais.": {
   "n": "n/a0b3be016417c035-63d126ec.mp3",
   "s": "s/a0b3be016417c035-b123a78b.mp3"
+ },
+ "Lentynoje 18 stiklinių. Pridėjo dar 6. Prie kurio skaičiaus patogu sustoti?": {
+  "n": "n/7ea7c1e6f5583211-712a715e.mp3",
+  "s": "s/7ea7c1e6f5583211-9e4442dd.mp3"
  },
  "Lentynoje dvi raudonos kepurės ir viena žalia. Pagal spalvą — du būriai. Kiek kepurių didesniame būryje?": {
   "n": "n/0fd3b8f1833d389e-e67d12c5.mp3",
@@ -8611,6 +8671,10 @@
   "n": "n/cc36834367c9aef6-9d957dbe.mp3",
   "s": "s/cc36834367c9aef6-7f494181.mp3"
  },
+ "Pamiršo dešimtį, kurią turi 16": {
+  "n": "n/02e3391402c55f75-dd8573c4.mp3",
+  "s": "s/02e3391402c55f75-a3a25cce.mp3"
+ },
  "Papildyti iki dešimties ir paskui pridėti visus penkis": {
   "n": "n/9631681a635f17be-66a16ba4.mp3",
   "s": "s/9631681a635f17be-1791ac85.mp3"
@@ -9126,6 +9190,10 @@
  "Pažiūrėk, kas jau nukėlė tas lėkštes.": {
   "n": "n/4f226fa9092fd558-9a4986c1.mp3",
   "s": "s/4f226fa9092fd558-2227dfd4.mp3"
+ },
+ "Pažiūrėk, kas liko su pirmu skaičiumi.": {
+  "n": "n/166203a08477b1d7-202050c1.mp3",
+  "s": "s/166203a08477b1d7-f494d894.mp3"
  },
  "Pažiūrėk, kas pasikeitė, o kas tik pajudėjo.": {
   "n": "n/15870a59c9481c5e-11be5296.mp3",
@@ -9651,6 +9719,10 @@
   "n": "n/f02359da9ba5cad9-161a5665.mp3",
   "s": "s/f02359da9ba5cad9-df4fba9e.mp3"
  },
+ "Pirma spėk, kiek dėmių trūksta.": {
+  "n": "n/24c9f6cf3346a7ac-176dbab5.mp3",
+  "s": "s/24c9f6cf3346a7ac-70f1864a.mp3"
+ },
  "Pirma spėk, kiek jų daugiau.": {
   "n": "n/0668a58f6c61f2b4-c409d771.mp3",
   "s": "s/0668a58f6c61f2b4-9ef86eea.mp3"
@@ -9782,6 +9854,10 @@
  "Pirmas skaičius jau dešimtuke, o antras laukia ant stalo.": {
   "n": "n/be1b948182521b61-abb7ba9c.mp3",
   "s": "s/be1b948182521b61-4c74d3a7.mp3"
+ },
+ "Pirmas skaičius jau dešimtukuose, o antras laukia ant stalo.": {
+  "n": "n/2206bdd9a14c3917-ce153c5b.mp3",
+  "s": "s/2206bdd9a14c3917-643aaa6c.mp3"
  },
  "Pirmas žodis": {
   "n": "n/f892c6dc4ca2cd60-3c743214.mp3",
@@ -10166,6 +10242,10 @@
  "Pradedam iš naujo. Vėl spėk, kas bus atgal.": {
   "n": "n/b875e35c2d3350b1-0a1e5a42.mp3",
   "s": "s/b875e35c2d3350b1-e7374b1a.mp3"
+ },
+ "Pradedam iš naujo. Vėl spėk, kiek trūksta.": {
+  "n": "n/9d331a242301419a-95e27b4b.mp3",
+  "s": "s/9d331a242301419a-67ece6ef.mp3"
  },
  "Pradedam iš naujo. Vėl spėk.": {
   "n": "n/c011b7d02e3b1b0b-7f0ea4be.mp3",
@@ -11207,6 +11287,10 @@
   "n": "n/3642d695a12a2c40-a300b274.mp3",
   "s": "s/3642d695a12a2c40-4a6f4fac.mp3"
  },
+ "Simuliacijoje 16 + 7. Kiek dėmių trūksta iki antro dešimtuko?": {
+  "n": "n/df1d5792224b3d44-875dc831.mp3",
+  "s": "s/df1d5792224b3d44-9cb51613.mp3"
+ },
  "Simuliacijoje buvo 3 trikampiai ir 7 apskritimai. Kuris stulpelis aukštesnis?": {
   "n": "n/e6fd66dce373bc05-2aa00afb.mp3",
   "s": "s/e6fd66dce373bc05-643e390a.mp3"
@@ -11783,6 +11867,10 @@
   "n": "n/73d5bbf7ace698dd-b5798fd8.mp3",
   "s": "s/73d5bbf7ace698dd-cc4de04a.mp3"
  },
+ "Spėjimas įrašytas. Dabar papildyk antrą dešimtuką.": {
+  "n": "n/1a1b566d8868ee4a-d9d0a044.mp3",
+  "s": "s/1a1b566d8868ee4a-3a6b70d9.mp3"
+ },
  "Spėjimas įrašytas. Dabar pasirink požymį.": {
   "n": "n/80f3b2be96191564-7d483be6.mp3",
   "s": "s/80f3b2be96191564-33026981.mp3"
@@ -12199,6 +12287,10 @@
   "n": "n/63239ea827f16175-2e7445c2.mp3",
   "s": "s/63239ea827f16175-c8f38436.mp3"
  },
+ "Suskaičiuok tuščius langelius antrame dešimtuke.": {
+  "n": "n/bdbc5d2691091ded-d301a3e3.mp3",
+  "s": "s/bdbc5d2691091ded-7633128e.mp3"
+ },
  "Suskaičiuok tuščius langelius dešimtuke.": {
   "n": "n/662a3cbd279998f1-33e36ef4.mp3",
   "s": "s/662a3cbd279998f1-4babf3b4.mp3"
@@ -12218,6 +12310,10 @@
  "Suskaičiuok, kiek blokų ant tilto jau bus su draugo blokais. Kiek vietų liks tuščių?": {
   "n": "n/66bc9927b153715c-b86d61a3.mp3",
   "s": "s/66bc9927b153715c-02786b75.mp3"
+ },
+ "Suskaičiuok, kiek dėmių trūksta iki pilno antro dešimtuko.": {
+  "n": "n/6fc915259bbba377-e7ef90f8.mp3",
+  "s": "s/6fc915259bbba377-352c2221.mp3"
  },
  "Suskaičiuok, kiek gauni kairėje ir kiek dešinėje.": {
   "n": "n/534f4ec79856b31d-e463fc3f.mp3",
@@ -12895,6 +12991,10 @@
   "n": "n/824b3347000c7065-0192c463.mp3",
   "s": "s/824b3347000c7065-d349f22c.mp3"
  },
+ "Teisingai! 14 + 6 = 20, liko 2. Viso 22.": {
+  "n": "n/28e95ff6aa7027ce-772c6ead.mp3",
+  "s": "s/28e95ff6aa7027ce-623c2476.mp3"
+ },
  "Teisingai! 14:00 yra antra valanda po vidurdienio, todėl rodyklės rodo 2.": {
   "n": "n/d05540dce8de79d3-e2ef08d1.mp3",
   "s": "s/d05540dce8de79d3-46d5d4c3.mp3"
@@ -12903,13 +13003,25 @@
   "n": "n/e788a4d71a5a0c6e-da4b3bbf.mp3",
   "s": "s/e788a4d71a5a0c6e-37cbebd4.mp3"
  },
+ "Teisingai! 16 + 4 = 20, todėl trūksta keturių.": {
+  "n": "n/67c393dc35e4241a-d83bbee3.mp3",
+  "s": "s/67c393dc35e4241a-e9555b9c.mp3"
+ },
  "Teisingai! 16 + 7 = 23. Tiesėje 23 yra tarp 20 ir 30.": {
   "n": "n/f37c9ffcce5da980-51ea9c07.mp3",
   "s": "s/f37c9ffcce5da980-e7edf88f.mp3"
  },
+ "Teisingai! 16 jau turi vieną dešimtį ir 6 vienetus.": {
+  "n": "n/ea0170f706ea2911-278dfffb.mp3",
+  "s": "s/ea0170f706ea2911-0887723f.mp3"
+ },
  "Teisingai! 16 turi vieną dešimtį, 12 taip pat vieną. Viso dvi dešimtys.": {
   "n": "n/14bc1042c7d0dac9-2e5f43a6.mp3",
   "s": "s/14bc1042c7d0dac9-c093b567.mp3"
+ },
+ "Teisingai! 18 + 2 = 20, paskui 20 + 4 = 24.": {
+  "n": "n/e1f282a14ade7cc7-f37bfb56.mp3",
+  "s": "s/e1f282a14ade7cc7-781d06ac.mp3"
  },
  "Teisingai! 18 turi dar kitų užrašų. Pavyzdžiui, 9 + 9.": {
   "n": "n/8624c1ec51e0e7f7-ef722b1b.mp3",
@@ -14050,6 +14162,10 @@
  "Teisingai! Pagalvė elgiasi kaip kempinė: minkšta, bet formą atgauna.": {
   "n": "n/70135af80a8c22e5-73699e7a.mp3",
   "s": "s/70135af80a8c22e5-dd030d80.mp3"
+ },
+ "Teisingai! Paimk 4 iki 20, likusius 3 pridėk.": {
+  "n": "n/cde97c5121605247-c9a8333a.mp3",
+  "s": "s/cde97c5121605247-40742bc1.mp3"
  },
  "Teisingai! Pakaitomis grojant kiekviena frazė atskiriama, o drauge garsai sulimpa.": {
   "n": "n/a0c7279d7d9290ba-ed5444d3.mp3",
@@ -15919,6 +16035,10 @@
   "n": "n/1fcbe14518484427-a59c08fb.mp3",
   "s": "s/1fcbe14518484427-16e66542.mp3"
  },
+ "Vaikas sako: 16 + 7 = 13, nes 6 + 7 = 13. Kur klaida?": {
+  "n": "n/5d024003e9af96be-a5b578b6.mp3",
+  "s": "s/5d024003e9af96be-0e3f3890.mp3"
+ },
  "Vaikas sako: „mmm“ galiu tempti, vadinasi, kelyje nieko nėra. Ar jis teisus?": {
   "n": "n/7db5d49dcf26444b-27538566.mp3",
   "s": "s/7db5d49dcf26444b-73adf920.mp3"
@@ -16538,6 +16658,10 @@
  "Visos trys naudos turėjo vieną šaltinį: stovintį ąžuolą.": {
   "n": "n/97c38cacb12e0d95-a9b1a6f5.mp3",
   "s": "s/97c38cacb12e0d95-d2a33818.mp3"
+ },
+ "Visos trys poros papildytos.": {
+  "n": "n/a701d09bc5bd382e-192f551b.mp3",
+  "s": "s/a701d09bc5bd382e-cb6ddedc.mp3"
  },
  "Visos trys vandenyje. Medis plaukia, akmuo ir metalas dugne.": {
   "n": "n/f42e2afc12600ac5-8c9803ce.mp3",
@@ -17462,6 +17586,10 @@
  "Šešiolika dėmių: dešimtukas ir šešios šalia. Atimk devynias. Kiek liks?": {
   "n": "n/888e02edf8daca0d-6664eb78.mp3",
   "s": "s/888e02edf8daca0d-07605ebd.mp3"
+ },
+ "Šešiolika ir septyni yra dvidešimt trys.": {
+  "n": "n/2078daec1703bbe3-717b4f60.mp3",
+  "s": "s/2078daec1703bbe3-f7b77d9a.mp3"
  },
  "Šešios dešimtys ir aštuoni vienetai. Nauja dešimtis nesusidaro. Viso šešiasdešimt aštuoni.": {
   "n": "n/20fa489f02e5ac55-d686047b.mp3",

@@ -74,7 +74,9 @@ const metuLaikai = {
     const M = MENUO;
     let i = 0;                    // 0..11 — vienintelis modelio kintamasis
     let lastSeason = "";
-    const seen = new Set();
+    /* Stebėtos lapų stadijos, o ne mėnesiai: rezultatas turi liudyti, kad
+       vaikas pamatė rudeninį lapų kritimą ir pavasarinį pumpurų sprogimą. */
+    const seenLapai = new Set();
     let reported = false;
 
     stage.innerHTML = `
@@ -194,9 +196,14 @@ const metuLaikai = {
         api.speak(d.s, { rate: .9 });
       }
 
-      /* Rezultatas — kai vaikas palygino abu galus, o ne kai „surinko“ mėnesius. */
-      seen.add(i + 1);
-      if (!reported && seen.has(6) && seen.has(12)) {
+      /* Rezultatas — kai vaikas pamatė ir lapų kritimą rudenį (stadija 4:
+         „krinta paskutiniai lapai“), ir pumpurus pavasarį (stadija 1).
+         Anksčiau užteko birželio ir gruodžio (6 ir 12), todėl vaikas,
+         palietęs slankiklį tik birželį ir gruodį, gaudavo „atlikta“, nors
+         ne kartą nebuvo matęs nei lapų kritimo, nei pumpurų — būtent tų
+         dviejų reiškinių, kuriuos modulis įvardija rezultatuose (LL-17). */
+      seenLapai.add(d.lapai);
+      if (!reported && seenLapai.has(4) && seenLapai.has(1)) {
         reported = true;
         api.progress({ correct: true });
       }

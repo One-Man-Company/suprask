@@ -14783,9 +14783,9 @@
   "n": "n/347e54d42b54495f-dcdf8f72.mp3",
   "s": "s/347e54d42b54495f-33568a1d.mp3"
  },
- "Teisingai! Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus.": {
-  "n": "n/0e33949da3b8c4d0-f1afb474.mp3",
-  "s": "s/0e33949da3b8c4d0-fb9f0c6a.mp3"
+ "Teisingai! Vanduo baigėsi, o katė jo pati nepapila. Pripilti turi žmogus.": {
+  "n": "n/adcaf63fac119911-c05a6fd2.mp3",
+  "s": "s/adcaf63fac119911-c5afb775.mp3"
  },
  "Teisingai! Vanduo laikraštyje pasklinda plačiau už dugną.": {
   "n": "n/ee0805e6f3a9d465-215080eb.mp3",
@@ -16127,10 +16127,6 @@
   "n": "n/150b5f2232d16597-50dc6e7f.mp3",
   "s": "s/150b5f2232d16597-7118522c.mp3"
  },
- "Vandens niekas nepylė": {
-  "n": "n/1c4838a08b78df8f-600910f3.mp3",
-  "s": "s/1c4838a08b78df8f-7c460501.mp3"
- },
  "Vandens užteko ne visą dieną.": {
   "n": "n/85a2caa92826b70f-3a4932b2.mp3",
   "s": "s/85a2caa92826b70f-c44e539e.mp3"
@@ -16150,6 +16146,10 @@
  "Vanduo": {
   "n": "n/74417ae0342a57f0-2b53b370.mp3",
   "s": "s/74417ae0342a57f0-7deb8dc3.mp3"
+ },
+ "Vanduo baigėsi, jį reikia pripilti": {
+  "n": "n/5635e363b88ae4c6-6d161f09.mp3",
+  "s": "s/5635e363b88ae4c6-1d304386.mp3"
  },
  "Vanduo dubenėlyje nedingsta": {
   "n": "n/0b2637c239c28948-749ab595.mp3",

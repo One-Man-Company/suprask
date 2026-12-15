@@ -92,11 +92,11 @@
       "options": [
         "Katė vandens negeria",
         "Vanduo dubenėlyje nedingsta",
-        "Vandens niekas nepylė"
+        "Vanduo baigėsi, jį reikia pripilti"
       ],
       "answer": 2,
       "hint": "Katė pati vandens į dubenėlį nepila.",
-      "why": "Vanduo baigiasi, o katė jo nepapila. Pripilti turi žmogus."
+      "why": "Vanduo baigėsi, o katė jo pati nepapila. Pripilti turi žmogus."
     },
     {
       "q": "Ką daryti, kad katei vandens užtektų visą dieną?",

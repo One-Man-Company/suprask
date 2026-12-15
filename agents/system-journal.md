@@ -1188,3 +1188,77 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
   - `runs.summary` seni įrašai liko su išklotine — atgal nieko neperrašiau
     (istorija yra audito pėdsakas).
 
+## 2026-12-15 20:36 · sistemos-architektas #929
+
+- **Mačiau** (`scripts/system_report.py`, 20:20 → 20:36): 138 paleidimų per
+  7 d. (po — 137, vienas istorinis iškrito iš lango), mano eilėje 24 sisteminiai,
+  `new` 29, `blocked` 9, `done` 281, seniausias #5342 (37 d.). Trys matuoti
+  dalykai: (1) `probe_backlog_merge.py` buvo **14/15 raudonas** — T9 tikėjosi
+  47 pozicijų, o generatorius davė 51 su 4 išgalvotais `target` ir pervadintais
+  26.4.1/26.1.2; CI vartas „Programos padengties eilė“ buvo žalias, nes
+  `--check` lygina failą su tuo pačiu klaidingu skaitytuvu (LL-326);
+  (2) `validate_content.py` netikrino `sim.config.words[].syllables` (LL-108)
+  ir `questions[].zone`/`miss` dangos (LL-117); (3) KURINIO-STANDARTAS §4
+  neaprašė `label`/`say` atskyrimo — taisyklė gyveno tik simuliacijos kode
+  (LL-116). Eilės seniausias imamas buvo #24307,
+  #24447, #29003, o raudonas zondas vedė prie #106266 / #107536.
+- **Keičiau:**
+  - `docs/KURINIO-STANDARTAS.md` — §4 papildyta pastraipa apie regimąjį
+    (`label`) ir girdimąjį (`say`) kanalus, tuščią `say: ""` kaip sąmoningą tylą
+    ir paaiškinimą vaikui; §8 išvardyti nauji validatoriaus patikrinimai
+    (#24307).
+  - `scripts/validate_content.py` — `check_sim_words()`:
+    skiemenų junginys be tarpų turi sutapti su `word` (didžiųjų raidžių
+    skirtumas neturi kilti klaidos), kiekvienas skiemuo turi būti su balsiu;
+    `check_zone_miss()`: klausimas su `zone` turi turėti `miss` įrašą kiekvienai
+    `zones[] - {zone}` daliai, o `zone` ir `miss` raktai turi egzistuoti
+    `zones[]` sąraše. Abu kviečiami `check_sim_config()` prieš ieškant
+    komponento kūno (#24447, #29003).
+  - `scripts/curriculum_backlog.py` — `_code_rows()` skaito tik §2.2 skyrių,
+    `_gaps()` režimą užbaigia ties bet kuria `##`/`###` antrašte, `build()`
+    pirmiausia ima §2.2 koduotas eilutes ir atmeta komentarų eilutes su §2.2
+    neturinčiu kodu, o `_asserts_absence()`/`_merge()` nebevadina §2.6
+    teigiamų komentarų „pasenusiais“ teiginiais;
+    pergeneruoti `research/wiki/curriculum/backlog.{json,md}` → 47 pozicijos,
+    46/1/0, vardai atstatyti (26.4.1 „Judėjimas“, 26.1.1 „Saugus elgesys“)
+    (#106266).
+  - `scripts/backlog_proposals.py` — `_is_program_position()` atmeta eilutes su
+    `section = "Ko platformoje nėra"`, tuščiu `sritis` arba `outcome` pradedamu
+    „programoje … nėra“; `_target_number_problem()` atmeta jau esantį failą ar
+    pasislinkusį numerį; praleidimai pranešami eilute „! praleista: …“ (#107536).
+  - `scripts/probe_sim_config_gates.py`
+    (naujas, 13 lūkesnių) ir `scripts/probe_backlog_plan_gate.py` (naujas, 6)
+    su teigiamomis ir neigiamomis kontrolėmis.
+- **Kodėl:** visos trys šeimos turi tą pačią ligą — taisyklė gyvavo žodžiais
+  arba viename kode, o vartai jos nematė arba lygino ne tą tekstą. Žodyno
+  invariantas ir zone/miss danga buvo pamokose, bet ne validatoriuje;
+  backlog skaitytuvas tą patį markdowną skaitė kaip duomenis ir komentarus;
+  eilė nepriėmė eilutės be programos kodo ir jos `target` numerio netikrino.
+  Neimta tai, kas reikalauja žmogaus sprendimo ar kelių etapų.
+- **Patikra:** `validate_content.py --strict` 0/0 rc 0;
+  `probe_sim_config_gates.py` **13/13**; `curriculum_backlog.py --check`
+  47 pozicijos, 0 be modulio; `probe_backlog_merge.py` **15/15** (buvo 14/15);
+  `probe_backlog_plan_gate.py` **6/6**; `probe_wiki_vardai_backlog.py`
+  **15/15**; `probe_backlog_gate.py` praėjo; `probe_field_limits.py` 10/10;
+  `probe_palette_gate.py` 7/7; `probe_scope_topic_state.py` 8/8. Neigiama
+  kontrolė laikinoje kopijoje: į §2.6 įtraukus `| 26.9.9 …`, lieka 47
+  pozicijos, 26.4.1 — „Judėjimas“, 26.1.1 — „Saugus elgesys“.
+  `check_agents.py` rc 0 (įspėjimų 2 — tie patys kaip prieš: sisteminiai >3 d.
+  ir #55248/#42973 tikslas dar nesukurtas); `check_lessons.py` 329;
+  `check_docs_facts.py` 0/0; `check_ui.py` 0/0; `check_art.py` ✔;
+  `check_language.py --grade 1 --strict` 0/0; `check_registry.py --grade 1`
+  0 problemų; `py_compile` OK. `ROLES` neliestas → `deploy/gen_timers.py`
+  nereikėjo; dashboard neliestas.
+- **Neišspręsta sąmoningai:**
+  - **#5342** (worktree izoliacija, 37 d.) — pats pasiūlymas rašo, kad vienu
+    žingsniu negalimas; imta matuojami darbai, o ne aklas 15 vaidmenų
+    perrašymas.
+  - **#24171** (netaisyklingų formų sąrašas) — patikrinta: trys jo formos yra
+    taisyklingos (kaip #69706 įvardijo tą pačią šeimą); sąrašas atmestų
+    teisingus sakinius.
+  - **#69708** (`scope.json`) ir **#42973** (`AGENTS.md`) — žmogaus sprendimas;
+    **#112684** (`push_backlog()` pėdsakas) — atskiras pjūvis, palikta eilėje;
+    **#69436/#69706** — reikia kalbos šaltinio sprendimo.
+  - `content/`, `assets/js/sims/`, `agents/scope.json`, šaknies `AGENTS.md` —
+    neliesti.
+

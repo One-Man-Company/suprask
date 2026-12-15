@@ -169,6 +169,119 @@ def sim_component_bodies() -> dict[str, tuple[str, str]]:
     return bodies
 
 
+# --- sim.config žodžių skiemenys (LL-108, LL-123, #29003) -----------------
+# `sim.config.words[].syllables` reikšmė gali būti bet kokia: gyvumo patikra
+# tikrina tik rakto panaudojimą, garso vartai — ar įrašas yra, o ar „mo“ +
+# „kyk“ + „la“ duoda žodį „mokykla“, netikrino niekas. Todėl du priešingi to
+# paties žodžio skaidymai gyveno tame pačiame faile, o visi vartai buvo žali
+# (LL-123). Ši patikra nesprendžia kalbos taisyklės (ar mo-kyk-la, ar
+# mo-ky-kla — tai sprendžia šaltinis), tik sustabdo atvejį, kai plytelės rodo
+# kitą žodį, negu vaikas turi perskaityti.
+_VOWELS = set("aąeęėiįiouųūyAĄEĘĖIĮIOUŲŪY")
+
+
+def check_sim_words(rel: str, cfg: dict, rep: Report) -> None:
+    words = cfg.get("words")
+    if not isinstance(words, list):
+        return
+    for i, item in enumerate(words, 1):
+        if not isinstance(item, dict) or "syllables" not in item:
+            continue
+        word = item.get("word")
+        syllables = item.get("syllables")
+        if not isinstance(word, str) or not word.strip():
+            rep.err(
+                f"{rel}: „sim.config.words[{i}]“ neturi „word“ — skiemenų "
+                "neįmanoma palyginti su žodžiu (#29003, LL-108)"
+            )
+            continue
+        if not isinstance(syllables, list) or not syllables:
+            rep.err(
+                f"{rel}: „sim.config.words[{i}].syllables“ turi būti ne tuščias "
+                f"sąrašas žodžiui „{word}“ (#29003, LL-108)"
+            )
+            continue
+        if any(not isinstance(s, str) or not s.strip() for s in syllables):
+            rep.err(
+                f"{rel}: „sim.config.words[{i}].syllables“ žodyje „{word}“ turi "
+                "tuščią ar ne tekstinį skiemenį (#29003, LL-108)"
+            )
+            continue
+        joined = "".join(syllables)
+        if joined.casefold() != word.strip().casefold():
+            rep.err(
+                f"{rel}: „sim.config.words[{i}]“ skiemenys {syllables} sudaro "
+                f"„{joined}“, o žodis yra „{word}“ — plytelės rodo ne tą žodį, "
+                "kurį vaikas turi perskaityti (#29003, LL-108)"
+            )
+        for j, syl in enumerate(syllables, 1):
+            if not any(ch in _VOWELS for ch in syl):
+                rep.err(
+                    f"{rel}: „sim.config.words[{i}].syllables[{j}]“ = „{syl}“ "
+                    f"neturi nė vieno balsio — tai ne skiemuo žodyje „{word}“ "
+                    "(#29003, LL-123)"
+                )
+
+
+# --- sim.config zone/miss danga (LL-117, #24447) --------------------------
+# Grįžtamasis ryšys, priklausantis nuo pasirinkto elemento, turi būti visas:
+# jei `questions[]` klausimas turi `zone`, tai kiekvienai `zones[]` daliai,
+# išskyrus tą zoną, `miss` žemėlapyje turi būti įrašas. Trūkstamas įrašas
+# anksčiau atrodė kaip veikiantis atsarginis sakinys kode (LL-117), todėl
+# vaikas, paspaudęs kitą dalį, girdėdavo bendrą frazę, kuri nepaaiškino jo
+# klaidos. Patikra neturi reikalauti konkrečių žodžių, tik dangos — todėl ji
+# neprieštarauja mokytojo laisvei formuluoti.
+def check_zone_miss(rel: str, cfg: dict, rep: Report) -> None:
+    blocks: list[tuple[str, dict]] = []
+    if isinstance(cfg.get("zones"), list) and isinstance(cfg.get("questions"), list):
+        blocks.append(("sim.config", cfg))
+    for key, val in cfg.items():
+        if (isinstance(val, dict) and isinstance(val.get("zones"), list)
+                and isinstance(val.get("questions"), list)):
+            blocks.append((f"sim.config.{key}", val))
+    for where, block in blocks:
+        zone_ids = []
+        for z in block.get("zones") or []:
+            if isinstance(z, dict) and isinstance(z.get("id"), str) and z["id"].strip():
+                zone_ids.append(z["id"])
+        for qi, q in enumerate(block.get("questions") or [], 1):
+            if not isinstance(q, dict) or "zone" not in q:
+                continue
+            zone = q.get("zone")
+            if zone not in zone_ids:
+                rep.err(
+                    f"{rel}: „{where}.questions[{qi}].zone“ = „{zone}“ nėra "
+                    f"„{where}.zones[]“ sąraše ({', '.join(zone_ids) or 'tuščias'}) "
+                    "(#24447, LL-117)"
+                )
+                continue
+            miss = q.get("miss")
+            if not isinstance(miss, dict):
+                rep.err(
+                    f"{rel}: „{where}.questions[{qi}]“ turi „zone“, bet neturi "
+                    f"„miss“ žemėlapio — neteisingos dalys lieka be paaiškinimo "
+                    "(#24447, LL-117)"
+                )
+                continue
+            expected = set(zone_ids) - {zone}
+            missing = sorted(expected - set(miss))
+            extra = sorted(set(miss) - expected)
+            if missing:
+                rep.err(
+                    f"{rel}: „{where}.questions[{qi}].miss“ neaprašo "
+                    f"{len(missing)} dalies (-ų) ({', '.join(missing)}) — vaikas "
+                    "paspaudęs jas girdi bendrą frazę, o ne savo klaidos "
+                    "paaiškinimą (#24447, LL-117)"
+                )
+            if extra:
+                rep.err(
+                    f"{rel}: „{where}.questions[{qi}].miss“ turi raktų ne iš "
+                    f"„zones[] - {{zone}}“ ({', '.join(extra)}) — žemėlapis "
+                    "neturėtų nei neteisingos zonos, nei nežinomos dalies "
+                    "(#24447, LL-117)"
+                )
+
+
 def check_sim_config(rel, comp: str, cfg, rep: Report) -> None:
     """Tikrina, ar modulio `sim.config` tikrai pasiekia simuliaciją.
 
@@ -187,6 +300,10 @@ def check_sim_config(rel, comp: str, cfg, rep: Report) -> None:
         return
     if not cfg:
         return
+    # Konfigūracijos prasminės patikros nepriklauso nuo to, ar komponento
+    # kūną pavyko perskaityti: jos skaito tik `sim.config` duomenis.
+    check_sim_words(rel, cfg, rep)
+    check_zone_miss(rel, cfg, rep)
     entry = sim_component_bodies().get(comp)
     if entry is None:
         # Jei kūno rasti nepavyko, tyliai nepraeikime (LL-37): pasakome, kad

@@ -98,6 +98,8 @@ Reikalavimai simuliacijai:
 6. **Mobilus pirmiausia.** Veikia 360 px pločio ekrane; lietimo taikiniai ≥ 48 px.
 7. **Tvarkingas išėjimas.** Jei naudojami `setInterval`/`setTimeout`, grąžinama valymo funkcija.
 
+**Regimasis ir girdimasis kanalas — atskiri laukai.** Jei simuliacija turi ir regimą (kortelė, užrašas, lentelė), ir girdimą (balsas) kanalą, jie aprašomi atskirais `sim.config` laukais: regimasis lieka `label` (arba `title`, `text`), girdimasis — `say`. Tęsti abu iš vieno lauko draudžiama: kai modelis parodo ne žodinį įvykį (linktelėjimą, mostą), vaikas kortelėje mato veiksmo pavadinimą, o balsas taria tą patį pavadinimą vietoj to, ką žmogus iš tikrųjų pasakė (LL-116). Sąmoninga tyla žymima **tuščia eilute** (`"say": ""`), ne lauko nebuvimu, ir niekada nepaliekama be paaiškinimo vaikui: šalia pasakoma, kad žmogus nieko nesakė. Jei `say` lauko nėra, tariamas `label` — ši sutartis leidžiama tik tada, kai abu kanalai neša tą patį tekstą (pvz. žodinis sveikinimas „Labas!“).
+
 ## 5. Vertinimo lygiai
 
 Tie patys visose klasėse:
@@ -235,7 +237,7 @@ spausdina konkretų išlindusį elementą ir jo perteklių pikseliais, o `--json
 laukas `scaled_unapplied` pasako, jei šaknies šriftas nepakilo (tada matavimas
 būtų apie nieką, o ne apie „telpa“).
 
-Validatorius tikrina: JSON validumą, privalomus laukus, ID unikalumą, nuorodų į failus egzistavimą, simuliacijos registravimą, užduočių skaičių, `hint`/`why` buvimą, atsakymų pasiskirstymą, teksto ilgį, diakritiką, draudžiamus žodžius, `renamed_from` vienareikšmiškumą (§7.1) ir jo sutapimą su `scripts/known_renames.json`.
+Validatorius tikrina: JSON validumą, privalomus laukus, ID unikalumą, nuorodų į failus egzistavimą, simuliacijos registravimą, užduočių skaičių, `hint`/`why` buvimą, atsakymų pasiskirstymą, teksto ilgį, diakritiką, draudžiamus žodžius, `renamed_from` vienareikšmiškumą (§7.1) ir jo sutapimą su `scripts/known_renames.json`. Jis taip pat tikrina `sim.config.words[].syllables` invariantą — skiemenys be tarpų turi sudaryti patį žodį, o kiekvienas skiemuo turi būti su balsiu (LL-108) — ir `sim.config` žemėlapį „zone/miss“: jei klausimas turi `zone`, tai `miss` turi aprašyti kiekvieną kitą zoną, o raktai turi egzistuoti `zones[]` sąraše (LL-117).
 
 Simbolių ribos iš §2 lentelės (`title` 42, `subtitle` 80, `concept.title` 40,
 `concept.big_idea` 240, kiekvienas `concept.steps` elementas 200, `title` be

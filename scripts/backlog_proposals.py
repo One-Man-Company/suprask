@@ -86,7 +86,58 @@ def _body(row: dict, grade: int) -> str:
     return " ".join(parts)
 
 
-def plan(grade: int, limit: int) -> list[dict]:
+def _is_program_position(row: dict) -> bool:
+    """Ar eilutė yra TIKRA programos pozicija, o ne komentarų lentelės eilutė?
+
+    LL-324/#107536: eilutė, kuri pati skelbia „Ko platformoje nėra“ arba
+    „programoje … nėra“, negali tapti darbo užsakymu net tada, kai
+    generatorius apsiriktų. Programos pozicija visada turi `sritis`; komentaro
+    lentelė jos neturi. Atmetimo taisyklė gyvena producente, ne skalėje, kuri
+    lygina su tuo pačiu skaitytuvu (LL-326).
+    """
+    if (row.get("section") or "").strip() == "Ko platformoje nėra":
+        return False
+    if re.match(r"^programoje\b.*\bn[ėe]ra\b", (row.get("outcome") or "").strip(), re.I):
+        return False
+    if not (row.get("sritis") or "").strip():
+        return False
+    return True
+
+
+def _target_number_problem(target: str, grade: int, next_number: dict[str, int]) -> str:
+    """Patikrina, ar `target` numeris dar laisvas ir nepaslinkęs.
+
+    Generatorius numerį skiria nuo didžiausio esamo failo numerio + 1, tad
+    atsilikusi `backlog.json` eilutė su jau egzistuojančiu failu arba pasislinkusiu
+    numeriu neturi virsti antru darbu tam pačiam tikslui (LL-324).
+    """
+    rel = pathlib.Path(target)
+    parts = rel.parts
+    try:
+        g_idx = next(i for i, p in enumerate(parts) if p.startswith("grade-"))
+    except StopIteration:
+        return "target nėra grade-XX kataloge"
+    strand = parts[g_idx + 1] if len(parts) > g_idx + 1 else ""
+    m = re.match(r"^(\d{2})-", rel.name)
+    if not m:
+        return "target failo vardas neturi NN- numerio"
+    if (ROOT / rel).exists():
+        return "toks failas jau yra — eilutė pasenusi"
+    used_dir = ROOT / "content" / "lt" / f"grade-{grade:02d}" / strand
+    nums = []
+    if used_dir.exists():
+        for f in used_dir.glob("*.json"):
+            fm = re.match(r"^(\d+)-", f.name)
+            if fm:
+                nums.append(int(fm.group(1)))
+    expected = (max(nums) if nums else 0) + next_number.get(strand, 0) + 1
+    if int(m.group(1)) != expected:
+        return f"numeris {int(m.group(1)):02d} nesutampa su kitu laisvu numeriu {expected:02d}"
+    next_number[strand] = next_number.get(strand, 0) + 1
+    return ""
+
+
+def plan(grade: int, limit: int, rejected: list[str] | None = None) -> list[dict]:
     try:
         data = json.loads(BACKLOG.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -99,10 +150,24 @@ def plan(grade: int, limit: int) -> list[dict]:
     # `missing` pirmiau už `partial`; tada daugiausia programos valandų.
     rows.sort(key=lambda r: ({"missing": 0, "partial": 1}.get(r.get("status"), 2),
                               -int(r.get("hours") or 0), r.get("key", "")))
+    next_number: dict[str, int] = {}
     for row in rows:
         target = (row.get("target") or "").strip()
         if not target:
             continue  # struktūrinė spraga: neturi kelio, kur modulis gyventų
+        if not _is_program_position(row):
+            if rejected is not None:
+                rejected.append(
+                    f"{row.get('key', '—')} {row.get('topic', '')[:60]} — ne programos "
+                    f"pozicija (section={row.get('section', '')!r}, "
+                    f"sritis={(row.get('sritis') or '')!r})"
+                )
+            continue
+        problem = _target_number_problem(target, grade, next_number)
+        if problem:
+            if rejected is not None:
+                rejected.append(f"{row.get('key', '—')} {target} — {problem}")
+            continue
         key = row.get("key", "")
         slug = _slug(f"{key}-{row.get('topic', '')}" if not re.match(r"^\d+\.\d+\.\d+$", key)
                      else f"{key}-{row.get('topic', '')}")
@@ -140,7 +205,10 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    items = plan(args.grade, args.max)
+    rejected: list[str] = []
+    items = plan(args.grade, args.max, rejected)
+    for note in rejected:
+        print(f"  ! praleista: {note}")
     if not items:
         print("Nėra nepadengtų programos pozicijų su tikslu — eilė neturėtų ko duoti.")
         return 0

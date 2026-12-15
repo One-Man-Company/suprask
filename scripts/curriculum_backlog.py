@@ -148,11 +148,24 @@ def _map_rows() -> list[dict]:
 
 
 def _code_rows() -> list[dict]:
-    """`pasaulio-pazinimas-1-klase.md` §2.2 — 10 pozicijų su kodais 26.x.x."""
+    """`pasaulio-pazinimas-1-klase.md` §2.2 — 10 pozicijų su kodais 26.x.x.
+
+    Skaitoma TIK §2.2 skyriaus lentelė: anksčiau eita per visas failo lenteles,
+    kurių pirma celė atitiko `26.x.y`, todėl §2.6 komentarų lentelės eilutės
+    virto programos pozicijomis ir pervadino teisingas (26.4.1 „Judėjimas“ →
+    „daiktai juda tiesiai, lanku“; 26.1.2 „dienos režimas, mityba“ → „sveikos
+    mitybos lėkštė“) — #106266, LL-324.
+    """
     path = CURRICULUM / "pasaulio-pazinimas-1-klase.md"
     out: list[dict] = []
+    in_section = False
     for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.startswith("|"):
+        if re.match(r"^#{2,3}\s+2\.2\b", line):
+            in_section = True
+            continue
+        if in_section and re.match(r"^#{2,3}\s", line):
+            break
+        if not in_section or not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip("|").split("|")]
         if len(cells) < 4 or not re.match(r"^\d+\.\d+\.\d+$", cells[0]):
@@ -199,11 +212,14 @@ def _gaps() -> list[dict]:
         text = path.read_text(encoding="utf-8").splitlines()
         in_gap = False
         for lineno, line in enumerate(text, 1):
-            if line.startswith("###") and re.search(r"ko (platformoje )?n[ėe]ra", line, re.I):
-                in_gap = True
-                continue
-            if in_gap and line.startswith("## "):
-                in_gap = False
+            # Bet kuris `##`/`###` skyrius užbaigia ankstesnį režimą, o naujas
+            # „Ko platformoje nėra“ jį pradeda. Anksčiau režimas buvo jungiamas
+            # TIK ties `###`, o išjungiamas TIK ties `## `, todėl `### 2.7
+            # Žmogaus sąrašo temos, kurių 1 kl. programoje nėra` paveldėjo
+            # režimą iš §2.6 ir jos lentelė tapo trimis `missing` pozicijomis
+            # su neišgalvotais `target` (#106266, LL-324).
+            if re.match(r"^#{2,3}\s", line):
+                in_gap = bool(re.search(r"ko (platformoje )?n[ėe]ra", line, re.I))
                 continue
             if not in_gap:
                 continue
@@ -327,9 +343,17 @@ def _merge(dst: dict, src: dict) -> None:
         kažkas pasenę — todėl tokios eilutės negalima vadinti „pasenusiu
         teiginiu“ ir siųsti žmogaus taisyti (kitaip vartai siūlytų taisyti
         teisingą eilutę, t. y. LL-21 atvirkščia kryptimi).
+
+        §2.6 komentarų lentelės eilutės („padengta …“, „sąmoningai ne
+        ekrane …“) nėra nebuvimo teiginiai, nors skyriaus antraštė skamba
+        „Ko platformoje nėra“; jas laikyti pasenusiu teiginiu būtų
+        triukšmas `stale_claim` lauke (šis pataisymas nepervadina, tik
+        sugrąžina oficialius vardus — #106266).
         """
-        return (r.get("section") == "Ko platformoje nėra"
-                or bool(r.get("gap")))
+        if r.get("section") != "Ko platformoje nėra" and not r.get("gap"):
+            return False
+        claim = " ".join(str(r.get(k) or "") for k in ("outcome", "gap", "topic"))
+        return bool(_ABSENCE_RE.search(claim))
 
     # Prieštaravimas registruojamas NEPRIKLAUSOMAI nuo to, kuri eilutė eina
     # pirma: sujungimas turi duoti tą patį rezultatą abiem kryptimis (LL-19
@@ -347,18 +371,23 @@ def _merge(dst: dict, src: dict) -> None:
             dst["stale_claim"] = _claim(src, list(dst.get("modules") or []))
     if src.get("section") == "Ko platformoje nėra" and src.get("outcome"):
         extra = src["outcome"]
-        if extra and extra not in (dst.get("gap") or ""):
+        # Tik nebuvimo teiginys yra „kodėl neužtenka“ pastaba; §2.6 komentarai
+        # („padengta …“, „sąmoningai ne ekrane …“) nėra nei `gap`, nei
+        # pasenęs teiginys (#106266).
+        if _ABSENCE_RE.search(extra) and extra not in (dst.get("gap") or ""):
             dst["gap"] = ((dst.get("gap", "") + " " + extra).strip()
                           if dst.get("gap") else extra)
     # Užpildyta pozicija negali nešti „ko trūksta“ pastabos: jei moduliai
     # ją moko, ta pastaba yra pasenęs wiki teiginys, o ne darbo užsakymas.
     # Ji prijungiama prie `stale_claim` (o ne užrašoma vietoj jo), kad liktų
     # matoma ir būtų taisoma šaltinyje, o ne skaitoma kaip dar neatliktas
-    # darbas (LL-37).
+    # darbas (LL-37). Komentaro eilutė, kuri `nėra` nerašo, tiesiog
+    # atmetama, o ne tampa melagingu pasenusiu teiginiu.
     if dst["status"] == "covered" and dst.get("gap"):
         gap = dst.pop("gap")
-        have = dst.get("stale_claim") or ""
-        dst["stale_claim"] = f"{have} (šaltinis rašo: „{gap}“)".strip() if have else gap
+        if _ABSENCE_RE.search(gap):
+            have = dst.get("stale_claim") or ""
+            dst["stale_claim"] = f"{have} (šaltinis rašo: „{gap}“)".strip() if have else gap
     for field in ("strand", "sritis", "outcome", "source", "level",
                   "interactivity", "hours"):
         if not dst.get(field) and src.get(field):
@@ -404,7 +433,23 @@ def clear_stale_absence(rows: list[dict]) -> int:
 
 
 def build(grade: int = GRADE) -> dict:
-    rows = _gaps() + _code_rows() + _map_rows()  # eilės tvarka = vyresnumas
+    # Eilės tvarka = vyresnumas. §2.2 programos pozicijos (su kodais) eina
+    # PIRMOS, kad oficialus temos vardas ("Judėjimas", "Saugus elgesys") liktų
+    # tas, kurį skelbia programa: anksčiau pirmos ėjo §2.6 komentarų eilutės,
+    # turinčios tą patį kodą, bet kitą vardą, tad jos per `_merge()` pervadino
+    # teisingas pozicijas (#106266, LL-324). Spragų eilutės tada lieka kaip
+    # įrodymas ir pastaba, o žemėlapio eilutės — likusios temos šaltinis.
+    code_rows = _code_rows()
+    official_codes = {r["key"] for r in code_rows}
+    # §2.6 komentarų eilutės su oficialiu kodu lieka įrodymu ir pastaba
+    # (su `_merge()` jos papildo būseną), bet eilutė su kodu, kurio §2.2
+    # neturi (pvz. 26.9.9), NĖRA programos pozicija ir nekuriama (#106266).
+    gap_rows = []
+    for r in _gaps():
+        if _CODE_RE.match(r["key"]) and r["key"] not in official_codes:
+            continue
+        gap_rows.append(r)
+    rows = code_rows + gap_rows + _map_rows()
     for r in rows:
         if not r.get("strand"):  # spragų įrašas jau žino savo failą
             r["strand"] = _strand_for(r)

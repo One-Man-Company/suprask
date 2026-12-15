@@ -1,0 +1,17 @@
+{
+  "role": "publikavimo-agentas",
+  "run_id": 921,
+  "created": "2026-12-15T12:08:00+02:00",
+  "type": "struktura",
+  "title": "push_backlog() rezultatas nedingtų: šiame paleidime 3 commit'ai liko neišstumti be jokio pėdsako",
+  "body": "Publikavimo agento pirmas darbas yra push_backlog() (agents/run.py:2778–2779), bet jo rezultatas tik spausdinamas į stdout. Šio paleidimo pradžioje repo HEAD buvo 3 commit'ais priekyje origin/main (70 publikuojamų failų, tarp jų naujas modulis 43-dvizenklis-plius-vienazenklis), o svetainė liko pastatyta iš 0e07fc77. Kodėl push_backlog nepastūmė, neįmanoma pasakyti: eilutė „publikavimo-agentas: …“ lieka Python buferyje iki proceso pabaigos, o runs.db iki tol neturi nei detail, nei log_path; journal rodo tik „Starting“. Rankinis tų pačių vartų paleidimas šiame medyje buvo žalias (validate_content 0/0, check_audio 9182 įrašai, check_language --grade 1 --strict 0 klaidų, check_docs_facts 0/0, check_agents/check_ui/check_art rc 0), o git push --dry-run grąžino 0e07fc77..0434a424 HEAD -> main rc 0 — tad priežastis buvo momentinė arba su vartais nesusijusi. Siūloma: push_backlog() grąžinamą tekstą įrašyti į runs.db (naujas laukas arba note/detail pradžia) ir į agents/log/ eilutę iš karto, o ne tik į stdout, kad po paleidimo būtų matoma, ar backlog'as išstumtas, ar atsisakė vartai, ar krito push.",
+  "target": "agents/run.py",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "agents/run.py:2778–2779 — push_backlog() rezultatas tik print()",
+    "python3 scripts/check_published.py --audio-full (#921): „Neišstumta commit'ų: 3 (publikuojamų failų: 70)“, „svetainė pastatyta iš 0e07fc77, repo HEAD 0434a424“",
+    "journalctl --user -u suprask-agent@publikavimo-agentas.service (#921) — tik „Starting“, jokios push_backlog eilutės",
+    "git push --dry-run origin HEAD:refs/heads/main → 0e07fc77..0434a424 (rc 0)"
+  ]
+}

@@ -726,3 +726,18 @@ Eilė padavė statyti `content/lt/grade-01/pasaulio-pazinimas/45-zmogaus-saraso-
 
 - **#107215 / §2.7** — derintojas turi perrašyti §2.7 lentelę to paties failo konvencija (`| Tema | Būsena |`, kaip §2.2 ir §2.6); jei skyrius bus taisomas, modulį verta pervadinti į `45-vieno-pripylimo-neuztenka` su `renamed_from`, kad `id` nebeturėtų lentelės antraštės.
 - **#107536 / #106266** — eilė turi atmesti eilutes be programos kodo (`sritis` tuščias, `outcome` — lentelės antraštė); šiandien patikra rodo, kad toks įrašas buvo vienintelis su `target` ir tuščiu `sritis`.
+
+## Ideator, 2026-12-15 (#916): šiandien naujos temos nereikia
+
+1 klasėje `content/lt/grade-01/index.json` turi **115 modulių** (9 kryptys), o `research/wiki/curriculum/backlog.json` rodo **51 poziciją: 50 covered / 1 partial / 0 missing**. Vienintelė `partial` eilutė `D:funkciniai-judesiai` turi `strand: null` ir `target: ""` — pagal vaidmens taisyklę (imti tik eilutes, kurių `target` ne „(be srauto)“) ji ne darbas moduliui, o ta pati struktūrinė spraga, jau užrašyta `:137`, `:196`, `:209`, `:331`, `:571`, `:597`. Todėl šiandien naujos temos nereikia ir pasiūlymas nerašytas.
+
+Ką šiandien tikrinau iš naujo (kad nesikartotų tai, kas jau atsakyta):
+
+| Kandidatas | Kur atsakyta | Šiandienos patikra |
+|---|---|---|
+| Dailės „spalvos ir atspalviai“ (`sources:13576–13584`) | spalvų maišymas = 2 kl. (`:110`, `:198`, `:211`) | `grep -rn -i "atspalv" content/lt/grade-01/daile/` → 1 eilutė, ir ji yra `06-monotipija-atspaudas.json:151` `sources` citata, ne modelis; modelis liktų maišymas (2 kl.) arba gradiento juostelė be kintamojo (gairių 2 klausimas) |
+| Dailės kompozicija horizontaliame / vertikaliame lape (`:2717–2719`) | `:347`, `:367` | `grep -rn -i "horizontal\|vertikal" content/lt/grade-01/daile/` → 0 modelių; lapo kryptis lieka ta pati plokštuma kaip `21-erdvines-figuros`, o `05-rasta-kuria-zingsnis.json:142` jau cituoja A3 eilutę su horizontaliu/vertikaliu lapu |
+| Ostinato / ritminis pritarimas dainai (`kti-dalykai-1-klase.md:38`, `sources:3553–3560`) | `:607` | ta pati dviejų sluoksnių mechanika kaip `02-ritmas-ir-perkusija` ir `03-klausymasis` (`melodija-ir-pritarimas`) — „daugiau to paties“ |
+| 26.4.1 „daiktai juda tiesiai, lanku“ / „Kas juos priverčia judėti?“ (`sources:1557–1565`) | `:310`, `:534`, `:554` | oficiali 1 kl. tyrimo eiga (ritinys, rutulys, kiaušinio formos daiktas) išties neturi modelio, bet scena lieka ta pati nuožulnioji plokštuma kaip `17-judejimas`; sprendimas užrašytas kaip metodo autoriaus |
+
+**Ką tai reiškia.** 1 kl. programa šiandien išsemta: likęs darbas yra ne naujų temų paieška, o sprendimai, kuriuos turi priimti žmogus ar kiti vaidmenys — (a) fizinio ugdymo kryptis, kad `D:funkciniai-judesiai` įgytų `strand`, (b) 2 klasės įjungimas, (c) 1 kl. užšaldymas `research/wiki/curriculum/backlog.md` su žyma, kad kasdienis ideatoriaus paleidimas nebeieškotų to, ko nėra (`:597`). Pakartoju nekurdamas naujo klausimo punkto — klausimas `:597` jau atviras ir laukia žmogaus atsakymo.

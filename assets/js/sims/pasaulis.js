@@ -9201,10 +9201,10 @@ const dubenelioVanduo = {
          žodžiu po scena, todėl spalva ne vienintelis informacijos
          nešėjas (KURINIO STANDARTAS §4.4). */
       const water = level > 0
-        ? `<ellipse cx="250" cy="${(237.4 - k * 1.8).toFixed(1)}" rx="${(7 + k * 6).toFixed(1)}"
-                    ry="${(1.2 + k * 1.9).toFixed(1)}" fill="url(#dv-water)"/>
-           <ellipse cx="250" cy="${(238.5 - k * 1.8).toFixed(1)}" rx="${(5.5 + k * 5).toFixed(1)}"
-                    ry="1" fill="#ffffff" opacity=".5"/>`
+        ? `<ellipse cx="250" cy="${(240.2 - k * 0.7).toFixed(1)}" rx="${(6 + k * 8.5).toFixed(1)}"
+                    ry="${(1.3 + k * 2.1).toFixed(1)}" fill="url(#dv-water)"/>
+           <ellipse cx="250" cy="${(240.9 - k * 0.7).toFixed(1)}" rx="${(4.5 + k * 6).toFixed(1)}"
+                    ry="0.9" fill="#ffffff" opacity=".45" pointer-events="none"/>`
         : "";
 
       /* Trys žymos po scena: kuriais metais katė gėrė (pilnas
@@ -9233,8 +9233,8 @@ const dubenelioVanduo = {
         ${art.hills(360, 198)}
         ${art.soil(0, 214, 360, 86, "dv")}
         ${art.grass(26, 230, 1)}${art.grass(326, 232, 1.1)}${art.grass(298, 222, 0.8)}
-        ${water}
         ${art.bowl(250, 252, 1.6)}
+        ${water}
         <g transform="translate(${level > 0 ? 24 : 0} 0)" style="transition:${ease}">
           ${art.cat(166, 254, 1.05)}
         </g>

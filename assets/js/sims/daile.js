@@ -814,6 +814,16 @@ const raideIsDaliu = {
       if (config.start) on.add(config.start);
       deco = NO_DECO;
       partToggles = 0;
+      /* „Iš naujo“ atstato VISĄ ciklą, ne tik mygtukus: kitaip antras
+         ciklas nebesulauktų nei palyginimo užuominos (`compareAsked`),
+         nei išvados sakinio (`reported`), nors vaikas matytų tą patį
+         (LL-17, LL-280). Rinkiniai grįžta į pradinę būseną kaip `mount`. */
+      seen.clear();
+      withDeco.clear();
+      withoutDeco.clear();
+      compareAsked = false;
+      reported = false;
+      noteSeen();
       render();
       api.readout(SENT.start || "Sudėk raidę iš dalių.");
       api.note(NOTES.tuscia || "");

@@ -4966,6 +4966,11 @@ const kasParasytaTekste = {
       usedCards.clear();
       placed = null;
       compared = false;
+      /* `reported` valdo ne tik api.progress, bet ir baigties sakinį
+         `announceDone()`. Neišvalius jo, antras pilnas ciklas grįžta
+         tyliai ir vaikas nebesulaukia „Peržiūrėjai visus klausimus ir
+         visas korteles.“, nors peržiūrėjo viską (LL-17, LL-29). */
+      reported = false;
       paint();
       const g = stage.querySelector("#kpt-guess [data-guess]");
       if (g && typeof g.focus === "function") g.focus({ preventScroll: true });

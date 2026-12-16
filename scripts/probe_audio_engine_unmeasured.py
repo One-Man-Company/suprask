@@ -58,16 +58,18 @@ def fake_subprocess(rc: int, out: str) -> object:
     """Pakeičia tik `ffprobe` kvietimus; `ffmpeg` (dvibalsių signalas) lieka tikras."""
     def run(*a, **k):
         argv = a[0] if a else k.get("args")
-        if isinstance(argv, (list, tuple)) and argv and argv[0] == "ffprobe":
+        if isinstance(argv, (list, tuple)) and argv and os.path.basename(str(argv[0])) == "ffprobe":
             return fake_proc(rc, out)
         return orig_run(*a, **k)
     return types.SimpleNamespace(run=run)
 
 
-# P1: ffprobe nėra.
+# P1: ffprobe nėra (PATH ir žinomi įrankių katalogai tušti).
 orig_shutil, orig_subprocess = ca.shutil, ca.subprocess
+orig_dirs = ca.TOOL_DIRS
 try:
     ca.shutil = types.SimpleNamespace(which=lambda _name: None)
+    ca.TOOL_DIRS = ()
     d = ca.check(probe_engine=True)
     check("P1 be ffprobe: ok False",
           d["ok"] is False, f"ok={d['ok']}")
@@ -78,6 +80,7 @@ try:
           d["engine_probed"] is False, f"engine_probed={d['engine_probed']}")
 finally:
     ca.shutil, ca.subprocess = orig_shutil, orig_subprocess
+    ca.TOOL_DIRS = orig_dirs
 
 # P2: ffprobe yra, visi 22 050 Hz (subprocess.run – vietinis stub, ne tikras ffprobe).
 try:
@@ -121,9 +124,11 @@ try:
 finally:
     ca.shutil, ca.subprocess, ca.generate_audio = orig_shutil, orig_subprocess, orig_ga
 
-# P5: CLI be ffprobe (realus paleidimas, PATH be ffmpeg).
+# P5: CLI be ffprobe (realus paleidimas, PATH be ffmpeg ir tuščias HOME,
+# kad nei PATH, nei ~/.hermes/tools neturėtų įrankio).
 env = dict(os.environ)
 env["PATH"] = "/nonexistent"
+env["HOME"] = "/nonexistent"
 p = subprocess.run([sys.executable, str(HERE / "check_audio.py")],
                    capture_output=True, text=True, env=env)
 out = (p.stdout or "") + (p.stderr or "")

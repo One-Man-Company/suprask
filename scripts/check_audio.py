@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import array
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -51,6 +52,33 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_audio  # noqa: E402
 
 AUDIO = ROOT / "assets" / "audio" / "lt"
+
+# Įrankių paieška. Bėgiklio `suprask-agent@.service` PATH'as siauras
+# (`~/.local/bin` ir sisteminiai katalogai), o `ffmpeg`/`ffprobe` gyvena
+# Hermes įrankių kataloge `~/.hermes/tools/ffmpeg-*/bin`. Todėl 2026-12-16
+# (#946) publikavimo vartai (`push_backlog` → `run_checks` → šis failas)
+# krito kiekvieną kartą: „22 050 Hz patikra neatlikta — nėra ffprobe“,
+# nors įrašai sveiki. Paieška nepraleidžia patikros: nerastas įrankis
+# vis tiek yra KLAIDA (LL-175, #914).
+TOOL_DIRS: tuple[pathlib.Path, ...] = (
+    pathlib.Path.home() / ".hermes" / "tools",
+    pathlib.Path.home() / ".local" / "bin",
+)
+
+
+def tool_path(name: str) -> str:
+    """Įrankio kelias: pirmiausia PATH, paskui žinomi įrankių katalogai."""
+    found = shutil.which(name)
+    if found:
+        return found
+    for base in TOOL_DIRS:
+        direct = base / name
+        if direct.is_file() and os.access(direct, os.X_OK):
+            return str(direct)
+        for cand in sorted(base.glob(f"*/bin/{name}")):
+            if cand.is_file() and os.access(cand, os.X_OK):
+                return str(cand)
+    return ""
 
 
 def referenced(manifest: dict) -> set[str]:
@@ -73,7 +101,7 @@ def on_disk() -> set[str]:
 def _pcm(path: pathlib.Path, rate: int = 8000) -> array.array:
     """Įrašo signalas kaip 16 bitų PCM (8 kHz — pakanka balsui atpažinti)."""
     out = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
+        [tool_path("ffmpeg") or "ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
          "-ar", str(rate), "-"], capture_output=True,
     ).stdout
     samples = array.array("h")
@@ -176,7 +204,7 @@ def check_mixes(manifest: dict) -> list[str]:
                     problems.append(f"{item['where']}: mišinio dalis „{part}“ "
                                     "nėra modulio pokalbio replika")
 
-    if not decls or not shutil.which("ffmpeg"):
+    if not decls or not tool_path("ffmpeg"):
         return problems
     for item in decls:
         entry = manifest.get(item["key"])
@@ -220,7 +248,8 @@ def check_mixes(manifest: dict) -> list[str]:
             # (c) Nukirpimas: mišinys neturi būti trumpesnis už ilgiausią repliką.
             def dur(p: pathlib.Path) -> float:
                 out = subprocess.run(
-                    ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                    [tool_path("ffprobe") or "ffprobe", "-v", "error",
+                     "-show_entries", "format=duration",
                      "-of", "csv=p=0", str(p)], capture_output=True, text=True,
                 ).stdout.strip()
                 try:
@@ -313,7 +342,8 @@ def check(probe_engine: bool = True) -> dict:
     engine_failed: list[str] = []
     engine_skip = ""
     if probe_engine:
-        if not shutil.which("ffprobe"):
+        ffprobe_bin = tool_path("ffprobe")
+        if not ffprobe_bin:
             engine_skip = "nėra ffprobe"
         else:
             for text in texts:
@@ -326,7 +356,7 @@ def check(probe_engine: bool = True) -> dict:
                     if not path.exists():
                         continue
                     proc = subprocess.run(
-                        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+                        [ffprobe_bin, "-v", "error", "-select_streams", "a:0",
                          "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
                         capture_output=True, text=True,
                     )

@@ -1,0 +1,18 @@
+{
+  "role": "ideator",
+  "run_id": 939,
+  "created": "2026-12-16T07:50:43+02:00",
+  "type": "tema",
+  "title": "Skulptūrą apžiūri iš visų pusių",
+  "body": "Dailės 1–2 kl. reikšminių žodžių blokas įvardija dailės rūšį „skulptūra“ ir apibūdina ją kaip „erdvinius kūrinius: paminklą, statulą“ (sources:13565, :13585), o 1 kl. pavyzdinis ciklas „Dekoruotos ir erdvinės raidės“ numato „lipdo iš molio ir plastilino“ (sources:2638). Platformoje iš šios programos dalies liko tik raidžių konstravimas iš dalių (02-erdvines-raides), kurio modelis aiškinasi, kas keičia raidę — dalis ar puošyba; nė vienas dailės modulis neatsako į klausimą, kuo lipdytas daiktas skiriasi nuo nupiešto. Siūloma viena didelė idėja: lipdytą daiktą reikia apžiūrėti iš kelių pusių, o paveikslą — ne, nes skulptūra turi daug pusių, o paveikslas vieną. Modelis: molio figūrėlė (pabučiuota, pvz., katė ar žmogeliukas) stovi ant sukamo padėklo; vaikas baksteli „Pasukti“ ir mato tą patį daiktą iš priekio, šono ir nugaros — iš priekio matyti veidas, iš nugaros uodega, o trečioje pusėje figūra atrodo visai kitaip. Tada tas pats vaikas pasirenka paveikslą ant sienos ir „pasuka kambarį“: paveikslas nekinta, nes jis turi vieną pusę. Klaidinga nuostata, kurią modelis griauti: „skulptūra yra paveikslas su iškiliomis vietomis, todėl užtenka pažiūrėti iš priekio“ — modelis rodo, kad pasukus atsiranda nauja informacija, kurios paveiksle niekada neatsiras. Teksto ar paveikslėlio nepakanka, nes statiška iliustracija parodo tik vieną pusę: kad suprastum, jog pusių yra daugiau, reikia patiems sukti daiktą ir stebėti, kas pasikeičia. Nuo 02-erdvines-raides modulis skiriasi klausimu (ten — raidės dalys ir puošyba, čia — žiūrėjimo kampas), o nuo 21-erdvines-figuros (matematika) — tuo, kad figūra lipdoma, o ne atpažįstama.",
+  "target": "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Dailė, reikšminiai žodžiai 1–2 klasei: „Dailės rūšys: tapyba, skulptūra, grafika, keramika“ (sources/pradinio-bp-rekomendacijos-2024.txt:13565) ir „Skulptūra — dailės rūšis: erdviniai kūriniai: paminklas, statula“ (:13585).",
+    "Ten pat, 1 pavyzdys 1 klasei „Dekoruotos ir erdvinės raidės“, mokymosi turinys: „Dailės technikos: erdvinė raiška… Lipdo iš molio ir plastilino“ (:2638) ir veiklos eilutė „iš plastilino lipdo erdvines raides, jas palygina, kuo skiriasi“ (:2679–:2680).",
+    "Ten pat, „Erdvinė raiška: popieriaus plastika, paprastos origamio formos, konstravimas iš gamtos medžiagų ir antrinių žaliavų, lipdyba iš molio ar plastilino“ (:13579).",
+    "Nėra turinio: `grep -rn -i „skulptūr“ content/lt/grade-01/` → 0 eilučių; `content/lt/grade-01/daile/` yra 01–06, `07` laisvas; `agents/proposals/` šio tikslo neturi (patikrinta 2026-12-16, paleidimas #939).",
+    "Skirtumas nuo esamų modulių: `02-erdvines-raides` big_idea — „Raidę sudaro dalys. Pridėjus dalį raidė pasikeičia, o papuošus — ne“ (dalys vs puošyba); `21-erdvines-figuros` (matematika) — geometrinių kūnų atpažinimas, ne žiūrėjimo kampas."
+  ]
+}

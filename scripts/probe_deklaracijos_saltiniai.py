@@ -79,6 +79,26 @@ def main() -> int:
     found = run.declared_proposals(MODEL_ANSWER)
     rows.append(("D3 žymeklis išvedime", found == [95555], f"gauta {found}"))
 
+    # D11 — deklaracijos sąrašas neturi būti nukerpamas tyliai (LL-37):
+    # paleidimas #929 deklaravo penkis numerius, o uždaryti tegalėjo tris
+    # (#106266 ir #107536 liko `new`).
+    five = "ĮGYVENDINTA: #24307, #24447, #29003, #106266, #107536\n"
+    found = run.declared_proposals(five)
+    rows.append(("D11 penki numeriai iš eilės", found == [24307, 24447, 29003, 106266, 107536],
+                 f"gauta {found}"))
+
+    # D12 — numeriai iš kelių eilučių sumuojasi, nesąrašo nė vienas neprarandamas.
+    multi = "ĮGYVENDINTA: #106266, #107536\nPapildomai.\nĮGYVENDINTA: #55248, #44331\n"
+    found = run.declared_proposals(multi)
+    rows.append(("D12 keliomis eilėmis — visi numeriai",
+                 found == [106266, 107536, 55248, 44331], f"gauta {found}"))
+
+    # D13 — neigiama kontrolė: numeris, esantis NE deklaracijos eilutėje,
+    # neimamas, kad platus skaitymas nepagrąžintų klaidingų teigiamų.
+    prose = "Pasiūlymai #106266 ir #107536 dar eilėje, bet jų nedeclaruoju.\n"
+    found = run.declared_proposals(prose)
+    rows.append(("D13 ne deklaracijos eilutėje — nieko", found == [], f"gauta {found}"))
+
     # D4 — visa ataskaita `agents/work/` kataloge.
     with tempfile.TemporaryDirectory() as tmp:
         work = pathlib.Path(tmp) / "dizaineris" / "00123"

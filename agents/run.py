@@ -1750,7 +1750,13 @@ def declared_proposals(text: str | list[str] | None) -> list[int]:
                 pid = int(sharp or bare)
                 if pid not in found:
                     found.append(pid)
-    return found[:3]
+    # Sąmoninga riba `[:3]` buvo tyli: paleidimas #929 deklaravo penkis
+    # įgyvendintus pasiūlymus (ĮGYVENDINTA: #24307, #24447, #29003, #106266,
+    # #107536), o uždaryti tegalėjo tris — #106266 ir #107536 liko `new`
+    # eilėje ir kitas paleidimas būtų gavęs jau padarytą darbą (LL-37).
+    # Sąrašo neribojame: kiekvieną numerį dar patvirtina `mark_implemented()`,
+    # kuris reikalauja pakeisto to paties tikslo failo tame pačiame commite.
+    return found
 
 
 def declaration_texts(role: str, run_id: int, out: str, files: list[str]) -> list[str]:

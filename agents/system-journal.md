@@ -1262,3 +1262,14 @@ kodėl ir kaip patikrino. Seni įrašai netrinami — jie yra sistemos atmintis.
   - `content/`, `assets/js/sims/`, `agents/scope.json`, šaknies `AGENTS.md` —
     neliesti.
 
+
+## 2026-12-16 20:34
+
+- **Mačiau:** `system_report.py` (prieš): 146 paleidimai / 7 d., kurejas 34 (7 rejected, 24 %), kalbu-redaktorius 13 (10 failed, 92 %), simuliaciju-inzinierius 6 (2 rejected, 67 %); pasiūlymai 340 — new 27, blocked 15, done 288; sisteminių pasiūlymų eilė 20, seniausias #106266 (2 d.) ir #107536 (1 d.), nors abu jau įgyvendinti commite 82631e7e (paleidimas #929). `runs.db`: 941–945 atmesti dėl garso vartų — priežastis žinoma ir jau sutvarkyta #946 (ffprobe ne ieškomas PATH, LL-175).
+- **Keičiau:**
+  - `agents/run.py` — `declared_proposals()` nebesąmoninga riba `[:3]`; grąžina visus eilutėse `ĮGYVENDINTA:` rastus numerius. Priežastis: #929 log'e buvo `ĮGYVENDINTA: #24307, #24447, #29003, #106266, #107536`, bet funkcija nukirto sąrašą iki trijų, todėl #106266 ir #107536 liko `new`, nors jų tikslų failai tame pačiame commite pakeisti. Patvirtintas realus kvietimas (`declaration_texts` + `declared_proposals` grąžino tik 3 iš 5).
+  - `scripts/probe_deklaracijos_saltiniai.py` — trys nauji lūkesniai: D11 penki numeriai iš eilės, D12 keliomis eilėmis, D13 neigiama kontrolė (numeris ne deklaracijos eilutėje neimamas).
+  - `agents/runs.db` (per `scripts/queue_repair.py --apply --prove ...`) — #106266 ir #107536 uždaryti kaip `done` su įrodymais (`_code_rows` / `_is_program_position`), nes jau buvo įgyvendinti kitame commite.
+- **Kodėl:** tai LL-37 šeima (tyli riba) priešingame gale: riba numeta įgyvendintų pasiūlymų numerius, o eilė jų neatlaisvina; tikėtinas rezultatas — tas pats darbas duotas dar kartą ir `check_agents.py` įspėjimas apie sisteminius pasiūlymus nedingsta.
+- **Patikra:** `probe_deklaracijos_saltiniai.py` **14/14** rc 0; neigiama kontrolė — sena funkcija tam pačiam log'ui grąžino `[24307, 24447, 29003]`; `queue_repair.py --prove ... --apply` → 2/2 įrodyta, DB `#106266/#107536` `done`; `py_compile` OK; `check_agents.py` rc 0 (įspėjimų 2: sisteminiai >3 d. 18 ir #118881/#55248/#42973 tikslas); `system_report.py` po: proposai 340 — done 290, new 25, sisteminių eilė **20 → 18**. `validate_content.py`, `check_audio.py`, `check_art.py`, `check_lessons.py` (331), `check_ui.py`, `check_agents.py` — visi ✔. `ROLES` neliestas, `gen_timers.py` nereikėjo.
+- **Neišspręsta sąmoningai:** likusi sisteminių pasiūlymų eilė (18): #5342 (worktree izoliacija — daugiapakopis), #24171 / #69706 (kalbos formų šaltinis), #42973 / #69708 (žmogaus sprendimas), #55247/#60488/#44331 (standarto teksto pataisos), #55248/#43545/#45721/#47553/#69436/#60487/#49670/#38781/#41652/#47138 — atskiri pjūviai. `content/`, `assets/`, `agents/scope.json`, šaknies `AGENTS.md` neliesti; `check_agents` įspėjimas dėl #118881/#55248/#42973 (tikslas dar nesukurtas) paliktas.

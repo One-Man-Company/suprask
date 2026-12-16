@@ -2370,6 +2370,9 @@ const dumaiIrIsejimas = {
     resetBtn.addEventListener("click", () => {
       level = 1;
       route = null;
+      routesSeen.clear();
+      levelsSeen.clear();
+      reported = false;
       render();
       api.readout(SENT.ask || "Kambaryje dūmai. Ką darysi?");
       api.note("Naujas bandymas. Pasirink kelią.");

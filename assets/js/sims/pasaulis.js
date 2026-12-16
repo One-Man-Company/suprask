@@ -8880,7 +8880,11 @@ const letasIsKvepimas = {
 
     function chooseGuess(key) {
       if (!GUESS.some((g) => g.key === key)) return;
-      if (measured.size > 0) {
+      /* Spėjimas užrakinamas nuo bandymo paleidimo, ne tik nuo pirmo įrašo
+         `measured`: per pirmąjį bandymą measured dar tuščias, nes įrašas
+         atsiranda tik po dešimties sekundžių, todėl spėjimą buvo galima
+         pataisyti jau prasidėjus matavimui (P2, T3.2). */
+      if (measured.size > 0 || running) {
         api.readout(S.guessLocked);
         api.speak(S.guessLocked);
         return;

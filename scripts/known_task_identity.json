@@ -2,8 +2,8 @@
   "note": "Užfiksuota užduočių tapatybė. Įrašas čia reiškia: kiekvieno modulio `tasks[]` klausimai šia tvarka yra sutartis su vaiko `localStorage` (`solved` saugo INDEKSUS, ne klausimus). Naršyklė šio failo neskaito — jis yra vartų etalonas. Įterpus užduotį į vidurį ar pakeitus klausimą toje pačioje vietoje, vaiko žyma ima rodyti kitą klausimą, todėl tokį pakeitimą reikia priimti sąmoningai: `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`. Naujos užduotys gale yra saugios ir priimamos be klausimų.",
   "grades": {
     "grade-01": {
-      "accepted_at": "2026-12-16T12:12:18+02:00",
-      "run": 946,
+      "accepted_at": "2026-12-16T23:09:42+02:00",
+      "run": 959,
       "modules": {
         "01-dovana-ir-noras": [
           "b580e97365",
@@ -79,6 +79,12 @@
           "95555dda4e",
           "37f620cb15",
           "802300bc9f"
+        ],
+        "03-asmens-duomenys": [
+          "11aac22b3a",
+          "0fe45b49cb",
+          "3c54e8227d",
+          "1d3babd97d"
         ],
         "03-klausymasis": [
           "c5d4a9cacf",

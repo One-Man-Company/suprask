@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 938,
+  "created": "2026-12-16T07:33:11+02:00",
+  "type": "tema",
+  "title": "Saugu ar nesaugu: tas pats miškas, kita kompanija",
+  "body": "Etikos programos 1 klasei skirta oficiali užduotis „A3 Rūpestis dėl savęs ir kitų. Klasė: 1. Tema: Saugu-nesaugu“ (sources:30147–30149) prašo iš 10 kasdienių situacijų atrinkti pavojingas ir moko, kad vaikas „moka pasakyti „ne“, „stop“, „man nepatinka“ situacijose, kurios kelia pavojų“ (A3.4, sources:30222). Platforma šios etikos pozicijos neturi: `dorinis-ugdymas` turi tik susitarimo ir virtualumo modulius, o pasaulio pažinimo 25/38/43 sprendžia traumos priežastį, apsaugą ir pagalbos eigą, ne situacijos atpažinimą pagal šalia esantį žmogų. Siūlau modelį, kuriame sprendžia ne įvykis vienas, o sąlyga. Ta pati scena „miškas“: vaikas keičia „kas su tavimi“ (su mama / su draugu / vienas) ir ta pati „miško“ situacija tampa nesaugia, nors vieta nepakito — būtent oficialių situacijų 2, 3 ir 10 linija (sources:30166–30168, 30174); tas pats „siūlo ledus“: mama draugėje ar nepažįstamas vyras parduotuvėje — skirtinga pasekmė. Klaidinga nuostata: „Pavojinga tik tada, kai aplinka atrodo baisi, o draugo siūlymas visada saugus“ — modelis rodo, kad draugo siūlymas eiti vieniems į mišką pavojingas todėl, kad jame nėra suaugusiojo. Antras veiksmas — pasirinkti atsakymą „ne, stop, man nepatinka“ ir matyti, kad vaikas lieka su suaugusiuoju; tai oficialus A3.4 gebėjimas, o ne taisyklių sąrašas.",
+  "target": "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json",
+  "priority": "normal",
+  "status": "new",
+  "misconception": "„Pavojinga tik tada, kai aplinka atrodo baisi arba siūlo nepažįstamas žmogus, o draugo siūlymas visada saugus“ — modelis keičia tik tai, kas šalia, ir parodo, kad tas pats miškas su mama yra saugus, o vieniems su draugu — ne, nors aplinka nepasikeitė.",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:29888 — skyriaus antraštė „Etika“; :30147–30149 — oficiali 1 kl. užduotis „A3 Rūpestis dėl savęs ir kitų“, „Klasė: 1“, „Tema: Saugu-nesaugu“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:30153–30175 — 10 situacijų lentelė: „1. … kamuolys netyčia išrieda į gatvę“; „2. Mama siūlo eiti į mišką pasivaikščioti“; „3. Draugas siūlo eiti vieniems į mišką, tik trumpam, pasivaikščioti“; „10. … nepažįstamas vyras siūlo nupirkti ledų“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:30196–30222 — pasiekimų lygiai A3.1–A3.4; A3.4: „Moka pasakyti \\\"ne\\\", \\\"stop\\\", \\\"man nepatinka\\\" situacijose, kurios kelia pavojų“.",
+    "Patikra: content/lt/grade-01/index.json — dorinis-ugdymas turi tik 01-susitarimas-ir-zaidimas ir 02-virtualumas; numeris 04 laisvas (test -e content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json → nėra). grep -rn „saugu\\|nesaug“ content/lt/grade-01/dorinis-ugdymas/ → 1 eilutė, ir ji yra 02-virtualumas.json:139 sources citata (Suler 2004), ne modelis.",
+    "Nedubliuoja: pasaulio pažinimo 25-traumu-prevencija (26.1.1) keičia vietoje esančią kliūtį, 38 — apsaugos vietą, 43 — veiksmų tvarką įvykus nelaimingam atsitikimui; nė vienas neturi „kas šalia“ kintamojo ir nė vienas nemoko „ne, stop“ atsakymo; grep -rn '\"stop\"' content/lt/grade-01/ → tik simuliacijų kalbos laukai, ne atsakymo modelis."
+  ]
+}

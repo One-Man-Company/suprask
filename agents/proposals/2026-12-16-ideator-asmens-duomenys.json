@@ -1,0 +1,20 @@
+{
+  "role": "ideator",
+  "run_id": 938,
+  "created": "2026-12-16T07:33:11+02:00",
+  "type": "tema",
+  "title": "Asmens duomenys: adresas ne ant viešos lentos",
+  "body": "Etikos 1–2 kl. vertybinės nuostatos įvardija „savo ir kito asmens duomenų saugojimą“ (kti-dalykai-1-klase.md:133; sources:105–106), o 1–2 kl. skaitmeninės kompetencijos F3.3 reikalauja, kad mokinys „saugo asmens duomenis ir skaitmeninę tapatybę, pateikia pavyzdžių ir juos aptaria“ (sources:12923–12924). Platforma šios dalies neima: 02-virtualumas moko, kad ekranas žmogaus nepaslepia ir žodis jį pasiekia taip pat kaip gyvai, o `metodai.md:1385` tiesiai pasako, kad „savo ir kito asmens duomenų saugojimas“ jame neparodomas ir „lieka mokytojo veiklai ir atskiram moduliui“. Siūlau tą atskirą modulį. Modelis: išgalvoto vaiko (Rūtos) kortelėje penki įrašai — vardas, mėgstama spalva, mokykla, namų adresas, slaptažodis; vaikas pasirenka, kam įrašą parodyti (draugui / visai klasei / visiems). Vienas kintamasis — auditorija; pasekmė matoma: mėgstamą spalvą pamato ir klasė, ir visi be bėdos, o adresą ar slaptažodį parodžius visiems mato kiekvienas ir kortelė lieka vieša. Klaidinga nuostata: „kas draugui tinka pasakyti, tą galima skelbti visiems“ (ir „asmens duomenys — tik vardas ir slaptažodis, adresas ne“) — programa pati įvardija adresą kaip tą, kurio negalima skelbti viešai (sources:40883). Niekur nerenkamas tikras vaiko vardas ar adresas: modelis dirba tik su išgalvotu veikėju ir įrašų kortelėmis.",
+  "target": "content/lt/grade-01/dorinis-ugdymas/03-asmens-duomenys.json",
+  "priority": "high",
+  "status": "new",
+  "misconception": "„Kas draugui tinka pasakyti, tą galima skelbti visiems“ (ir „asmens duomenys — tik vardas ir slaptažodis, adresas ne“) — modelis keičia tik auditoriją ir parodo, kad ta pati kortelė draugui tinka, o visiems — ne, o adresas yra tas duomuo, kurio negalima skelbti viešai.",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12922–12924 — 1–2 kl. skaitmeninės kompetencijos F3.3: „Saugo asmens duomenis ir skaitmeninę tapatybę, pateikia pavyzdžių ir juos aptaria (F3.3).“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:40862–40883 — 1–2 kl. užduotis: „Pažymėk bent vieną eilutę, kurioje yra asmens duomenys - vardas ir pavardė“; „bent vieną asmens duomenį, kurio negalima skelbti viešai ..(adresas)..“",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:133 — Etika: vertybinės nuostatos „saugų elgesį virtualioje erdvėje, savo ir kito asmens duomenų saugojimą, laiko planavimą dirbant ar žaidžiant virtualioje erdvėje“.",
+    "research/wiki/grades/01/metodai.md:1385 — 02-virtualumas apribojimas: „„Savo ir kito asmens duomenų saugojimas“ neparodomas. Programa jį įvardija (:105–106), bet tai antra sąvoka… Ji lieka mokytojo veiklai ir atskiram moduliui.“",
+    "Patikra: content/lt/grade-01/index.json — dorinis-ugdymas turi tik 01-susitarimas-ir-zaidimas ir 02-virtualumas; numeris 03 laisvas (test -e content/lt/grade-01/dorinis-ugdymas/03-asmens-duomenys.json → nėra). grep -rn „asmens duomen“ content/lt/grade-01/ → 2 eilutės, abi kitų modulių sources/offline pastabose (36, 40), ne modelis.",
+    "Patikra: agents/proposals/ — nė vieno pasiūlymo su tikslu dorinis-ugdymas/03 ar tema „asmens duomenys“ (grep -rli „asmens duomen“ agents/proposals/*.json → tik kitų temų projektai, kurie asmens duomenis mini kaip draudimą)."
+  ]
+}

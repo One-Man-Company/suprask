@@ -1,0 +1,20 @@
+{
+  "role": "ideator",
+  "run_id": 938,
+  "created": "2026-12-16T07:33:11+02:00",
+  "type": "tema",
+  "title": "Tuščias krepšys turi skaičių: nulis",
+  "body": "1 klasės matematikos turinys prasideda ne nuo 1, o nuo 0: „Skaičiai nuo 0 iki 100. Mokomasi skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus, susieti objektų skaičių su skaičiumi“ (sources:33739–33740; matematika-1-klase.md:17). Platformoje nulis lig šiol teužsukamas kaip šalutinis atvejis: `33-trukstamas-demuo` `teacher.misconceptions` fiksuoja realią nuostatą „„Nulis netinka“ — 0 + 18 vaikui atrodo kaip klaida“ (`:94`), o `27-skaicius-ir-skaitmuo` sako, kad „nulio priekyje rašymas yra atskira tema, ne šio modulio branduolys“ (`:123`). Siūlau modulį būtent tam, ką programa įvardija: nulis yra skaičius ir turi savo vietą skaičių tiesėje. Modelis: krepšyje 5 obuoliai, vaikas vieną po vieno paima; skaičių tiesėje žymeklis juda 5 → 4 → 3 → 2 → 1 → 0, o kortelė kiekvieną kartą rodo likusį skaičių. Nuėmus paskutinį obuolį krepšys tuščias, bet žymeklis stovi ties 0, o kortelė rodo „0“, ne tuščią vietą; tada ta pati kortelė įstatoma į lygybę 5 − 5 = 0, o atėmus 0 ratas vėl grįžta į 5. Klaidinga nuostata: „kai nieko nebelieka, skaičiaus nėra / nulis nėra skaičius, o tik tuštuma“ — modelis rodo, kad tuščias krepšys turi skaičių 0, ir šis skaičius turi vietą tiesėje prieš 1. Nuo `41-kiekis-ir-skaitavimo-tvarka` skiriasi tuo, kad ten skaičiuojami esami daiktai ir paskutinis skaičius yra kiekis; čia kintamasis — kiek daiktų imama (iki 0), o pasekmė — kad ir tuščiam krepšiui yra skaičius. Ankstesnis atmetimas (klausimai.md:535) rėmėsi tuo, kad nuostata nebuvo rasta; dabar ji užfiksuota `33` modulyje (:94), todėl siūloma kitu modeliu — tuščiu krepšiu ir vieta tiesėje ties 0, o ne kartojama ankstesnė formuluotė.",
+  "target": "content/lt/grade-01/matematika/44-nulis-yra-skaicius.json",
+  "priority": "normal",
+  "status": "new",
+  "misconception": "„Kai nieko nebelieka, skaičiaus nėra; nulis nėra skaičius, o tik tuštuma“ (33-trukstamas-demuo:94 fiksuoja atmainą „nulis netinka — 0 + 18 atrodo kaip klaida“) — modelis ištuština krepšį ir parodo, kad jame lieka skaičius 0, o skaičių tiesėje jis turi vietą prieš 1.",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33739–33740 — „1 klasė. Skaičiai nuo 0 iki 100. Mokomasi skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus, susieti objektų skaičių su skaičiumi. Aptariamos skaičiaus ir skaitmens sąvokos.“",
+    "research/wiki/curriculum/matematika-1-klase.md:17 — 1 klasės turinys formuluojamas „Skaičiai nuo 0 iki 100“, ne nuo 1.",
+    "content/lt/grade-01/matematika/33-trukstamas-demuo.json:94 — fiksuota klaidinga nuostata: „„Nulis netinka“ — 0 + 18 vaikui atrodo kaip klaida. Padeda tuščias rėmelis simuliacijoje ir praplėtimo užduotis apie nulį.“",
+    "content/lt/grade-01/matematika/27-skaicius-ir-skaitmuo.json:123 — „Nulio priekyje rašymas yra atskira tema, ne šio modulio branduolys.“",
+    "Patikra: content/lt/grade-01/index.json — matematika turi 33 modulius (didžiausias 43-dvizenklis-plius-vienazenklis); numeris 44 laisvas (test -e content/lt/grade-01/matematika/44-nulis-yra-skaicius.json → nėra). grep -rn -i „nulis\\|nulio“ content/lt/grade-01/matematika/ → 4 failai (04, 27, 30, 33); visur nulis minėtas tik kaip ribinis atvejis ar pastaba, branduolio modulio nėra.",
+    "Patikra: agents/proposals/ — nėra pasiūlymo su tikslu matematika/44 ar tema „nulis“; ankstesnis atmetimas klausimai.md:535 įvardijo nuostatos stoką, kuri dabar fiksuota 33 modulyje (:94)."
+  ]
+}

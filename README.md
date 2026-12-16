@@ -9,7 +9,7 @@ Ne įsiminti — suprasti. Simuliacijos, modeliai ir žaidimai, kurie paaiškina
 
 ## Kas yra viduje (šiandien)
 
-**1 klasė — 9 kryptys, 117 modulių, 117 interaktyvių simuliacijų:**
+**1 klasė — 9 kryptys, 118 modulių, 118 interaktyvių simuliacijų:**
 
 | Kryptis | Moduliai |
 |---|---|
@@ -20,7 +20,7 @@ Ne įsiminti — suprasti. Simuliacijos, modeliai ir žaidimai, kurie paaiškina
 | 🤝 Sąžiningumas ir žaidimai | Sąžiningas dalijimasis · Tiltas: kai dirbame kartu · Akmenėlis, žirklės, popierius |
 | 🔌 Technologijos | Elektra: kelias turi būti vientisas · Medžiagos: tinkamumą parodo bandymas · Vienas kirpimas — kelios skylės · Balti skalbsis atskirai nuo spalvotų · Batas išdžius toks, koks džiūsta · Mygtukas grįžta, jungiklis lieka · Kodėl kojinė pabyra, o džinsai ne · Maistas: vieta sprendžia, ne tik laikas · Baterija: įkraunama ar vienkartinė · Kieta dar nereiškia tvirta · Minkšta dar nereiškia plastiška · Blizgi dar nereiškia šviesi · Ta pati juostelė: forma duoda tvirtumą · Brėžinys sako, ką padaryti · Dėmė plinta toliau, nei palietei |
 | 💛 Gyvenimo įgūdžiai | Dovana: kodėl vienas džiaugiasi, kitas ne · Jausmas turi savo vardą |
-| 🕊️ Dorinis ugdymas | Kai vienas nustoja, nukenčia visi · Ekranas žmogaus nepaslepia |
+| 🕊️ Dorinis ugdymas | Kai vienas nustoja, nukenčia visi · Ekranas žmogaus nepaslepia · Asmens duomenys: adresas ne viešai |
 | 🎨 Dailė | Dailė: ta pati forma, kita spalva · Dailė: raidė iš dalių · Dailė: ta pati linija, trys priemonės · Dailė: ta pati dėmė, trys lapai · Dailė: raštas iš žingsnio · Atspaudas: dažai persikelia į kitą pusę |
 
 Kiekvienas modulis: viena didelė idėja → simuliacija → paaiškinimas → 4–5 užduotys → refleksija → blokas mokytojui ir tėvams (su veikla be ekrano ir dažnomis klaidomis).
@@ -109,7 +109,7 @@ HTTP prieiga ribojama Tailscale tinklu — jokio prisijungimo ekrano. Žr. [`das
 
 ## Garsas
 
-Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė: 4628 tekstų, ir kiekvienas įrašytas du kartus — tempu 0,72× ir lėčiau, 0,58×. Tai ne du skirtingi tekstai (pavyzdžiui, sakinys ir jo skaidymas skiemenimis), o tas pats tekstas dviem tempais: lėtesnis įrašas grojamas tada, kai simuliacija prašo skaityti lėčiau. Iš viso 9256 įrašai, ~404 MB. Numatytasis variklis yra Piper (`lt_LT-reginute1`), nes jis kirtį ima iš 189 262 formų kirčio žodyno, o ne spėlioja; lietuvių kalboje kirtis keičia reikšmę. Azure/Edge balsas (`--engine edge`) paliktas atsarginiam perklausos variantui, o naršyklės balsas naudojamas tik tada, kai teksto nėra manifests ir yra lietuviškas balsas. Generavimas — `scripts/generate_audio.py`, pilnumas tikrinamas `scripts/check_audio.py`.
+Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė: 4670 tekstų, ir kiekvienas įrašytas du kartus — tempu 0,72× ir lėčiau, 0,58×. Tai ne du skirtingi tekstai (pavyzdžiui, sakinys ir jo skaidymas skiemenimis), o tas pats tekstas dviem tempais: lėtesnis įrašas grojamas tada, kai simuliacija prašo skaityti lėčiau. Iš viso 9340 įrašai, ~408 MB. Numatytasis variklis yra Piper (`lt_LT-reginute1`), nes jis kirtį ima iš 189 262 formų kirčio žodyno, o ne spėlioja; lietuvių kalboje kirtis keičia reikšmę. Azure/Edge balsas (`--engine edge`) paliktas atsarginiam perklausos variantui, o naršyklės balsas naudojamas tik tada, kai teksto nėra manifests ir yra lietuviškas balsas. Generavimas — `scripts/generate_audio.py`, pilnumas tikrinamas `scripts/check_audio.py`.
 
 ## Licencijos
 
@@ -122,6 +122,6 @@ Lietuviškas garsas — iš anksto sugeneruoti įrašai, ne naršyklės sintezė
 | | |
 |---|---|
 | Versija | 0.1 (2026-11) |
-| Parengta | 1 klasė — 9 kryptys, 117 modulių, 117 simuliacijų, 523 užduočių |
+| Parengta | 1 klasė — 9 kryptys, 118 modulių, 118 simuliacijų, 527 užduočių |
 | Toliau | 2 klasė, tada 3–4 |
 | Kalbos | lietuvių (struktūra paruošta kitoms) |

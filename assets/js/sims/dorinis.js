@@ -746,7 +746,281 @@ const zodisPerEkrana = {
   },
 };
 
+
+const korteleIrAuditorija = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const CHILD = typeof config.child === "string" && config.child.trim() ? config.child.trim() : "Rūta";
+    const OWNER = CHILD.endsWith("a") ? CHILD.slice(0, -1) + "os" : CHILD;
+    const CARD = (Array.isArray(config.card) ? config.card : [])
+      .filter((r) => r && r.label && r.value).slice(0, 4);
+    const AUD = (Array.isArray(config.audiences) ? config.audiences : [])
+      .filter((a) => a && a.id && a.label && a.who);
+    const PRED = (Array.isArray(config.predictions) ? config.predictions : []).slice(0, 3);
+    const START = AUD.some((a) => a.id === config.start) ? config.start : (AUD[0] ? AUD[0].id : "draugas");
+    if (CARD.length < 4 || AUD.length < 3 || PRED.length !== 3) {
+      stage.innerHTML = `<p style="margin:0;font-weight:800">Modelis nesuderintas.</p>`;
+      api.readout(S.ask || "Kas pasikeis?");
+      return () => {};
+    }
+    let prediction = null;
+    let audience = START;
+    let bracketShown = false;
+    let publicShown = false;
+    let comparedFor = null;
+    const seen = new Set([START]);
+    let stayedSeen = false;
+    let reported = false;
+
+    const esc = (v) => String(v).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+    const currentAud = () => AUD.find((a) => a.id === audience) || AUD[0];
+    const COLORS = ["#7cc0ea", "#7cc47a", "#f0b45a", "#e97fa6"];
+
+    function audienceFigures(a) {
+      const kid = (x, baseY, s, i) => art.kid(x, baseY, s, COLORS[i % COLORS.length]);
+      if (a.id === "draugas") return kid(164, 251, 0.5, 0);
+      const out = [];
+      if (a.id === "klase") {
+        for (let r = 0; r < 2; r += 1) {
+          for (let c = 0; c < 12; c += 1) out.push(kid(92.5 + c * 13, 234 + r * 14, 0.32, r * 12 + c));
+        }
+        return `<g data-audience-figures="${a.id}">${out.join("")}</g>`;
+      }
+      for (let r = 0; r < 3; r += 1) {
+        for (let c = 0; c < 16; c += 1) out.push(kid(85.25 + c * 10.5, 232 + r * 9, 0.28, r * 16 + c));
+      }
+      return `<g data-audience-figures="${a.id}">${out.join("")}</g>`;
+    }
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.5rem;justify-items:center;width:100%;min-width:0">
+        <div id="ka-scene-wrap" style="width:100%;min-width:0;text-align:center"></div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.7rem;width:100%;max-width:30rem;min-width:0;margin:0 auto">
+        <div id="ka-pred" role="group" aria-label="Kas pasikeis?" style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;min-width:0;width:100%">
+          ${PRED.map((p, i) => `<button class="btn secondary" type="button" data-pred="${i}" aria-pressed="false" style="min-height:3rem;flex:1 1 9rem;min-width:0;max-width:100%;padding:.4rem .7rem;font-size:1rem;line-height:1.25;white-space:normal;overflow-wrap:anywhere">${esc(p)}</button>`).join("")}
+        </div>
+        <div id="ka-aud" role="group" aria-label="Kas mato kortelę?" style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;min-width:0;width:100%">
+          ${AUD.map((a) => `<button class="btn secondary" type="button" data-aud="${a.id}" aria-pressed="false" aria-disabled="true" aria-label="${esc(a.label)}: kortelę mato ${esc(a.who)}" style="min-height:3rem;flex:1 1 8rem;min-width:0;max-width:100%;padding-left:.7rem;padding-right:.7rem">${esc(a.label)}</button>`).join("")}
+        </div>
+        <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;min-width:0;width:100%">
+          <button class="btn ghost" type="button" id="ka-reset" style="min-width:0;flex:0 1 auto;max-width:100%;padding-left:1rem;padding-right:1rem">Iš naujo</button>
+        </div>
+      </div>`;
+
+    const sceneWrap = stage.querySelector("#ka-scene-wrap");
+    const predBtns = Array.from(controls.querySelectorAll("[data-pred]"));
+    const audBtns = Array.from(controls.querySelectorAll("[data-aud]"));
+    const resetBtn = controls.querySelector("#ka-reset");
+
+    function updateUI() {
+      predBtns.forEach((b) => {
+        const on = Number(b.dataset.pred) === prediction;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.style.borderColor = on ? "var(--ink)" : "var(--line)";
+        b.style.background = on ? "var(--sun-soft, #fff3cf)" : "";
+      });
+      audBtns.forEach((b) => {
+        const on = b.dataset.aud === audience;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-disabled", prediction === null ? "true" : "false");
+        b.style.borderColor = on ? "var(--ink)" : "var(--line)";
+        b.style.background = on ? "var(--sun-soft, #fff3cf)" : "";
+        b.style.opacity = prediction === null ? ".55" : "1";
+      });
+    }
+
+    function sceneLabel() {
+      const rows = CARD.map((r) => r.label.toLowerCase() + ": " + r.value).join(", ");
+      let out = OWNER + " kortelė. " + rows + ".";
+      if (bracketShown) out += " Vardas, mokykla ir adresas yra asmens duomenys. Spalva lieka už skliausto.";
+      out += " Žiūrovai: " + currentAud().who.toLowerCase() + ".";
+      if (publicShown) out += " Vieša kopija kabo lentoje.";
+      if (stayedSeen) out += " Vieša kopija liko.";
+      return out;
+    }
+
+    function cardSVG() {
+      const out = [];
+      out.push(`<rect x="14" y="39" width="232" height="150" rx="12" fill="#3a342b" opacity=".08"/>`);
+      out.push(`<rect x="12" y="36" width="232" height="150" rx="12" fill="#fdfbf3" stroke="#8a8378" stroke-width="2.4"/>`);
+      out.push(`<path d="M12 66 H244" stroke="#e3ded0" stroke-width="1.6"/>`);
+      out.push(`<text x="22" y="55.5" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#5f574d">${esc(OWNER)} kortelė</text>`);
+      CARD.forEach((r, i) => {
+        const top = 66 + i * 29;
+        const bottom = top + 27;
+        if (i > 0) out.push(`<line x1="20" y1="${top}" x2="236" y2="${top}" stroke="#ece7dc" stroke-width="1.2"/>`);
+        if (bracketShown && r.personal) {
+          const mid = (top + bottom) / 2;
+          out.push(`<path d="M27 ${top + 4} Q21 ${top + 4} 21 ${top + 10} Q21 ${mid - 2} 17 ${mid} Q21 ${mid + 2} 21 ${bottom - 8} Q21 ${bottom - 4} 27 ${bottom - 4}" fill="none" stroke="#a85f16" stroke-width="2.2" stroke-linecap="round"/>`);
+        }
+        const weight = r.personal ? 700 : 600;
+        const fill = r.personal ? "#3a342b" : "#6f6a5f";
+        out.push(`<text x="33" y="${top + 19}" font-family="system-ui, sans-serif" font-size="15.5" font-weight="${weight}" fill="${fill}">${esc(r.label)}: ${esc(r.value)}</text>`);
+      });
+      if (publicShown && currentAud().public) {
+        out.push(`<rect x="168" y="40" width="72" height="22" rx="4" fill="#fff5f5" stroke="#c8503f" stroke-width="2"/>`);
+        out.push(`<text x="204" y="56.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#c8503f">VIEŠA</text>`);
+      }
+      return out.join("");
+    }
+    function tagSVG() {
+      return `<g data-tag="asmens-duomenys">`
+        + `<rect x="84" y="10" width="160" height="20" rx="10" fill="#fff3cf" stroke="#a85f16" stroke-width="1.8"/>`
+        + `<text x="164" y="24.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#7a430f">ASMENS DUOMENYS</text>`
+        + `</g>`;
+    }
+    function boardSVG() {
+      return `<g data-board="viesa" aria-hidden="true">`
+        + `<rect x="252" y="36" width="64" height="54" rx="8" fill="#9b6a3e" stroke="#6f4a28" stroke-width="2"/>`
+        + `<rect x="258" y="42" width="52" height="42" rx="3" fill="#fdfbf3" stroke="#b9b2a1" stroke-width="1.4"/>`
+        + `<line x1="263" y1="50" x2="305" y2="50" stroke="#b9b2a1" stroke-width="2" stroke-linecap="round"/>`
+        + `<line x1="263" y1="56" x2="296" y2="56" stroke="#b9b2a1" stroke-width="2" stroke-linecap="round"/>`
+        + `<rect x="262" y="64" width="44" height="16" rx="3" fill="#fff5f5" stroke="#c8503f" stroke-width="1.4"/>`
+        + `<text x="284" y="76.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#c8503f">VIEŠA</text>`
+        + `</g>`;
+    }
+    function sceneSVG() {
+      const aud = currentAud();
+      const parts = [];
+      parts.push(art.defs("ka"));
+      parts.push(art.hills(328, 186, "#cfe4b8", "#b9d6a4"));
+      parts.push(cardSVG());
+      if (bracketShown) parts.push(tagSVG());
+      if (publicShown) parts.push(boardSVG());
+      parts.push(`<rect x="4" y="198" width="320" height="58" rx="14" fill="#fdfbf3" fill-opacity=".94" stroke="#d8d2c4" stroke-width="1.5"/>`);
+      parts.push(`<text x="164" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#5f574d">${esc(aud.who)}</text>`);
+      parts.push(audienceFigures(aud));
+      return `<svg id='ka-scene' viewBox='0 0 328 260' width='100%' style='display:block;max-width:328px;height:auto;margin:0 auto' role='img' aria-label='${esc(sceneLabel())}'>${parts.join("")}</svg>`;
+    }
+    function render() {
+      sceneWrap.innerHTML = sceneSVG();
+    }
+
+    function say(text) {
+      if (!text) return;
+      api.readout(text);
+      if (typeof api.speak === "function") api.speak(text, { rate: 0.95 });
+    }
+
+    function checkProgress() {
+      if (reported || !stayedSeen) return;
+      if (AUD.every((a) => seen.has(a.id))) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function selectPrediction(i) {
+      prediction = i;
+      comparedFor = null;
+      updateUI();
+      render();
+      say(S.choose || "Dabar rinkis, kas mato kortelę.");
+      api.note(PRED[i] || "");
+    }
+
+    function selectAudience(id) {
+      if (prediction === null) {
+        api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+        if (predBtns[0]) predBtns[0].focus();
+        return;
+      }
+      const a = AUD.find((x) => x.id === id);
+      if (!a) return;
+      audience = a.id;
+      bracketShown = true;
+      seen.add(a.id);
+      let readout = "";
+      let note = S.sameCard || "";
+      if (a.public) {
+        publicShown = true;
+        note = S.publicNote || "";
+        if (comparedFor !== prediction) {
+          comparedFor = prediction;
+          if (prediction === 0) readout = S.comparePrivate || "";
+          else if (prediction === 1) readout = S.comparePublic || "";
+          else readout = S.compareCard || "";
+        } else {
+          readout = S.visi || "";
+        }
+      } else if (publicShown) {
+        stayedSeen = true;
+        note = S.stayedNote || "";
+        readout = a.id === "klase" ? (S.stayedKlase || "") : (S.stayedDraugas || "");
+      } else {
+        readout = a.id === "klase" ? (S.klase || "") : (S.draugas || "");
+      }
+      updateUI();
+      render();
+      say(readout);
+      api.note(note);
+      checkProgress();
+    }
+
+    function resetAll() {
+      prediction = null;
+      audience = START;
+      bracketShown = false;
+      publicShown = false;
+      comparedFor = null;
+      seen.clear();
+      seen.add(START);
+      stayedSeen = false;
+      updateUI();
+      render();
+      say(S.ask || "Kas pasikeis?");
+      api.note(S.reset || "Pradėk iš naujo.");
+    }
+
+    predBtns.forEach((b, i) => {
+      b.addEventListener("click", () => selectPrediction(i));
+    });
+    audBtns.forEach((b) => {
+      b.addEventListener("click", () => selectAudience(b.dataset.aud));
+    });
+    resetBtn.addEventListener("click", resetAll);
+
+    function onKeydown(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        resetAll();
+        return;
+      }
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const target = e.target && e.target.closest ? e.target.closest("[data-pred],[data-aud]") : null;
+      if (!target || !controls.contains(target)) return;
+      const attr = target.hasAttribute("data-pred") ? "data-pred" : "data-aud";
+      const list = Array.from(controls.querySelectorAll("[" + attr + "]"));
+      const idx = list.indexOf(target);
+      if (idx < 0 || list.length < 2) return;
+      e.preventDefault();
+      const step = e.key === "ArrowRight" ? 1 : list.length - 1;
+      const next = list[(idx + step) % list.length];
+      if (next.getAttribute("aria-disabled") === "true") {
+        api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+        if (predBtns[0]) predBtns[0].focus();
+        return;
+      }
+      next.focus();
+      next.click();
+    }
+
+    controls.addEventListener("keydown", onKeydown);
+    updateUI();
+    render();
+    api.readout(S.ask || "Kas pasikeis?");
+    api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+
+    return () => controls.removeEventListener("keydown", onKeydown);
+  },
+};
+
 export const SIMS = {
   "susitarimo-bokstas": susitarimoBokstas,
   "zodis-per-ekrana": zodisPerEkrana,
+  "kortele-ir-auditorija": korteleIrAuditorija,
 };

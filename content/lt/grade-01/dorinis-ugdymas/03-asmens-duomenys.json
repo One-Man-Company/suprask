@@ -1,0 +1,134 @@
+{
+  "id": "03-asmens-duomenys",
+  "grade": 1,
+  "strand": "dorinis-ugdymas",
+  "title": "Asmens duomenys: adresas ne viešai",
+  "subtitle": "Kortelė draugui tinka, o viešai ją pamato visi",
+  "minutes": 9,
+  "outcomes": [
+    "Atpažįstu asmens duomenis: vardą, mokyklą ir adresą.",
+    "Paaiškinu, kas pasikeičia kortelę pamačius visiems.",
+    "Pasakau, kodėl adreso negalima skelbti viešai."
+  ],
+  "concept": {
+    "title": "Asmens duomenys ir vieša lenta",
+    "big_idea": "Asmens duomenys pasako, kas tu esi ir kur tave rasti. Viešai parodytą kortelę pamato visi ir ji ten lieka.",
+    "steps": [
+      "Rūtos kortelėje yra vardas, spalva, mokykla ir adresas.",
+      "Pirma pasakyk, kas pasikeis, kai kortelė bus vieša.",
+      "Pasirink, kas mato: draugas, klasė ar visi žmonės.",
+      "Vieša kortelė lieka lentoje, nors renkiesi kitą žiūrovą."
+    ],
+    "example": "Rūta draugui parodė kortelę su adresu. Tą pačią kortelę ji pakabino viešoje lentoje. Nuo tada adresą mato visi žmonės."
+  },
+  "sim": {
+    "component": "kortele-ir-auditorija",
+    "config": {
+      "child": "Rūta",
+      "card": [
+        { "id": "vardas", "label": "Vardas", "value": "Rūta", "personal": true },
+        { "id": "spalva", "label": "Spalva", "value": "žalia", "personal": false },
+        { "id": "mokykla", "label": "Mokykla", "value": "Beržų mokykla", "personal": true },
+        { "id": "adresas", "label": "Adresas", "value": "Kaštonų g. 7", "personal": true }
+      ],
+      "audiences": [
+        { "id": "draugas", "label": "Vienas draugas", "who": "1 draugas", "public": false },
+        { "id": "klase", "label": "Visa klasė", "who": "24 vaikai", "public": false },
+        { "id": "visi", "label": "Visi žmonės", "who": "Visi žmonės", "public": true }
+      ],
+      "start": "draugas",
+      "predictions": [
+        "Niekas, juk draugui tiko",
+        "Pamatys ir nepažįstami žmonės",
+        "Kortelė pasikeis"
+      ],
+      "sentences": {
+        "ask": "Rūta parodė kortelę draugui. Dabar ji nori pakabinti ją viešai. Kas pasikeis?",
+        "predictPrompt": "Pirma pasirink spėjimą.",
+        "choose": "Dabar rinkis, kas mato kortelę.",
+        "draugas": "Kortelę mato vienas draugas.",
+        "klase": "Kortelę mato visa klasė.",
+        "visi": "Kortelę mato visi žmonės.",
+        "comparePrivate": "Tu sakei, kad niekas. O viešą kortelę pamato visi.",
+        "comparePublic": "Tu sakei, kad pamatys visi. Taip ir yra.",
+        "compareCard": "Tu sakei, kad kortelė pasikeis. Ji nepakito.",
+        "stayedDraugas": "Draugas mato kortelę. Vieša kopija liko.",
+        "stayedKlase": "Klasė mato kortelę. Vieša kopija liko.",
+        "sameCard": "Kortelė ta pati. Pasikeitė tik žiūrovai.",
+        "publicNote": "Bet kas gali sužinoti, kur Rūta gyvena.",
+        "stayedNote": "Vieša kopija liko lentoje.",
+        "reset": "Pradėk iš naujo."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Rūtos kortelėje yra mėgstama spalva ir namų adresas. Kuris įrašas yra asmens duomuo?",
+      "options": [
+        "Mėgstama spalva",
+        "Namų adresas",
+        "Abu įrašai"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ką apie Rūtą sužinotum iš kiekvieno įrašo.",
+      "why": "Namų adresas pasako, kur Rūta gyvena, todėl yra asmens duomuo."
+    },
+    {
+      "q": "Rūta kortelę parodė tik draugui. Kas pamatys namų adresą?",
+      "options": [
+        "Tik draugas",
+        "Visi žmonės",
+        "Visa mokykla"
+      ],
+      "answer": 0,
+      "hint": "Kortelė parodyta vienam žmogui.",
+      "why": "Kortelę mato tik tas vienas draugas, kuriam ji parodyta."
+    },
+    {
+      "q": "Ko Tomas neturi rašyti nepažįstamam žmogui internete?",
+      "options": [
+        "Mėgstamą spalvą",
+        "Mėgstamą žaidimą",
+        "Namų adresą"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok, ką nepažįstamas žmogus galėtų rasti sužinojęs šį įrašą.",
+      "why": "Adresas pasako, kur Tomas gyvena, todėl jo rašyti negalima."
+    },
+    {
+      "q": "Draugas gavo Rūtos adresą ir įrašė jį į viešą svetainę. Kas dabar gali jį pamatyti?",
+      "options": [
+        "Tik to draugo šeima",
+        "Bet kuris žmogus",
+        "Niekas, adresas dingsta"
+      ],
+      "answer": 1,
+      "hint": "Viešą svetainę gali atidaryti kiekvienas.",
+      "why": "Viešą įrašą mato bet kuris žmogus, adresas niekur nedingsta.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kuo skiriasi parodyti kortelę draugui ir pakabinti ją viešai?",
+  "teacher": {
+    "goal": "Suprasti, kad vardas, mokykla ir adresas yra asmens duomenys, kurių negalima skelbti viešai, nes juos pamato visi.",
+    "prompt": "Kas pamatys adresą, jei kortelė bus vieša? Kuo tai skiriasi nuo draugo?",
+    "offline": "Mokytojas paruošia dvi vienodas išgalvoto vaiko korteles. Vieną vaikai perskaito draugui, kitą pakabina prie durų. Palygina žodžius ir žiūrovus. Niekas nerašo savo adreso.",
+    "misconceptions": [
+      "„Kas draugui tinka pasakyti, tą galima skelbti visiems.“ Modelis keičia tik žiūrovus: ta pati kortelė draugui tinka, o visiems — ne.",
+      "„Asmens duomenys — tik vardas, o adresas nėra asmens duomuo.“ Skliaustas „ASMENS DUOMENYS“ apima vardą, mokyklą ir adresą; spalva lieka už jo.",
+      "„Viešai parodyta kortelė dingsta, kai pasirenku draugą.“ Pasirinkimas keičiasi, o vieša kopija lentoje lieka."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), skaitmeninė kompetencija F3.3: „Saugo asmens duomenis ir skaitmeninę tapatybę, pateikia pavyzdžių ir juos aptaria“.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), 1 kl. užduotis: „Pažymėk bent vieną eilutę, kurioje yra asmens duomenys – vardas ir pavardė“; „bent vieną asmens duomenį, kurio negalima skelbti viešai (adresas)“.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), etika: „saugų elgesį virtualioje erdvėje, savo ir kito asmens duomenų saugojimą“.",
+    "Tan, S. K., Ding, X. P., & Evans, A. D. (2025). Young children's moral judgments of lying in the digital era: Evaluating privacy lies in online and offline interactions. Early Childhood Research Quarterly. https://doi.org/10.1016/j.ecresq.2025.10.003",
+    "Kumar, P., Naik, S. M., Devkar, U. R., Chetty, M., Clegg, T. L., & Vitak, J. (2017). ‘No telling passcodes out because they're private’: Understanding children's mental models of privacy and security online. PACM HCI, 1(CSCW), 64. https://doi.org/10.1145/3134699"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (asmens duomuo priklauso nuo žiūrovų rato), o modelis keičia vieną kintamąjį — kas mato.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo perkelti taisyklę į draugo, nepažįstamo žmogaus ir viešos svetainės situacijas, ne atkartoti sakinį.",
+    "3 žingsnis — pagalba laiku: vaikas pirma spėja, kiekviena klaida turi užuominą, o modelis leidžia rinktis iš naujo be baudimo."
+  ]
+}

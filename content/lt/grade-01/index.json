@@ -963,6 +963,14 @@
           "file": "grade-01/dorinis-ugdymas/02-virtualumas.json",
           "minutes": 9,
           "sim": "zodis-per-ekrana"
+        },
+        {
+          "id": "03-asmens-duomenys",
+          "title": "Asmens duomenys: adresas ne viešai",
+          "subtitle": "Kortelė draugui tinka, o viešai ją pamato visi",
+          "file": "grade-01/dorinis-ugdymas/03-asmens-duomenys.json",
+          "minutes": 9,
+          "sim": "kortele-ir-auditorija"
         }
       ]
     },

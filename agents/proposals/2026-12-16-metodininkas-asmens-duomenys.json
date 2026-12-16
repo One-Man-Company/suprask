@@ -1,0 +1,25 @@
+{
+  "role": "metodininkas",
+  "run_id": 940,
+  "created": "2026-12-16T08:32:35+02:00",
+  "type": "metodas",
+  "title": "M-24 — Asmens duomenys: ta pati kortelė, kitas ratas žmonių",
+  "body": "1 klasės etikos nuostata „savo ir kito asmens duomenų saugojimas“ (`sources:105–106`), 1–2 kl. skaitmeninės kompetencijos F3.3 (`:12922–12924`) ir oficiali 1 kl. užduotis dėl adreso, kurio „negalima skelbti viešai“ (`:40862–40883`) nurodo temą, kurią `02-virtualumas` metodas sąmoningai paliko „atskiram moduliui“ (`metodai.md:1385`). Siūlau M-24: išgalvotos Rūtos kortelė su keturiomis eilutėmis (vardas, spalva, mokykla, adresas) lieka nepakitusi, o vaikas keičia vieną kintamąjį — kas ją mato (vienas draugas / visa klasė / visi žmonės). Vaikas pirma spėja, kas pasikeis pakabinus kortelę viešai, tada pasirenka žiūrovų ratą; vieša kopija lieka lentoje persijungus atgal, o skliaustas „ASMENS DUOMENYS“ apima vardą, mokyklą ir adresą, bet ne spalvą. Taip paneigiama nuostata „kas draugui tinka, tą galima skelbti visiems“ ir „adresas nėra asmens duomuo“; 4 užduotys (viena papildoma) perkelia taisyklę į draugo ir nepažįstamo situacijas. Visa specifikacija — `research/wiki/grades/01/metodai.md` M-24 ir `research/wiki/foundations/auditorija-ir-asmens-duomuo.md`: config, 9 būsenos, 360 px geometrija, užduotys su tipinėmis klaidomis, modelio ribos. Modelis naudoja tik išgalvotus duomenis ir neklausia vaiko vardo, mokyklos ar adreso.",
+  "target": "content/lt/grade-01/dorinis-ugdymas/03-asmens-duomenys.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12922–12924 — 1–2 kl. skaitmeninės kompetencijos F3.3: „Saugo asmens duomenis ir skaitmeninę tapatybę, pateikia pavyzdžių ir juos aptaria“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:40862–40883 — 1 kl. užduotis: „Pažymėk bent vieną eilutę, kurioje yra asmens duomenys - vardas ir pavardė“; „bent vieną asmens duomenį, kurio negalima skelbti viešai ..(adresas)..“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:105–106 — etikos 1–2 kl. vertybinė nuostata „saugų elgesį virtualioje erdvėje, savo ir kito asmens duomenų saugojimą“; research/wiki/curriculum/kti-dalykai-1-klase.md:133 ta pati formuluotė.",
+    "research/wiki/grades/01/metodai.md:1385 — 02-virtualumas apribojimas: „„Savo ir kito asmens duomenų saugojimas“ neparodomas. Programa jį įvardija (:105–106), bet tai antra sąvoka… Ji lieka mokytojo veiklai ir atskiram moduliui.“",
+    "content/lt/grade-01/index.json — dorinis-ugdymas turi tik 01-susitarimas-ir-zaidimas ir 02-virtualumas; 03-asmens-duomenys failo nėra (test -e → nėra), numeris 03 laisvas; content/lt/grade-01/path.json turi 116 sekos įrašų, 02-virtualumas yra paskutinis dorinio ugdymo modulis.",
+    "research/wiki/grades/01/metodai.md — M-24 (šis paleidimas): seka, simuliacijos būsenos, config, 360 px geometrija, užduotys, modelio ribos, patikra.",
+    "research/wiki/foundations/auditorija-ir-asmens-duomuo.md — naujas foundations įrašas (šis paleidimas).",
+    "Tan, S. K., Ding, X. P., & Evans, A. D. (2025). Young children's moral judgments of lying in the digital era: Evaluating privacy lies in online and offline interactions. Early Childhood Research Quarterly. https://doi.org/10.1016/j.ecresq.2025.10.003",
+    "Zhao, J., Wang, G., Dally, C., Slovak, P., Edbrooke-Childs, J., Van Kleek, M., & Shadbolt, N. (2019). ‘I make up a silly name’: Understanding children's perception of privacy risks online. CHI 2019. https://doi.org/10.1145/3290605.3300336",
+    "Kumar, P., Naik, S. M., Devkar, U. R., Chetty, M., Clegg, T. L., & Vitak, J. (2017). ‘No telling passcodes out because they're private’: Understanding children's mental models of privacy and security online. PACM HCI, 1(CSCW), 64. https://doi.org/10.1145/3134699",
+    "Livingstone, S., Stoilova, M., & Nandagiri, R. (2021). Children's understanding of personal data and privacy online – a systematic evidence mapping. Information, Communication & Society, 24(4). https://doi.org/10.1080/1369118X.2019.1657164",
+    "validate_content.check_module (modulio juodraštis, vėliau ištrintas) — 1 laukiama klaida („simuliacija „kortele-ir-auditorija“ neegzistuoja registre“), 0 įspėjimų; check_language.check_module — 0 radinių; ilgiausias vaikui rodomas sakinys 10 žodžių; atsakymų indeksai [1, 0, 2, 1]; hint_leaks_option — 0 radinių visose 4 užduotyse."
+  ]
+}

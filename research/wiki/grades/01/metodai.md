@@ -3,7 +3,7 @@ title: "1 klasės metodai"
 tipas: metodai
 klase: 1
 amzius: "6–7"
-atnaujinta: 2026-12-13
+atnaujinta: 2026-12-16
 ---
 
 # 1 klasės metodai
@@ -2470,6 +2470,120 @@ Atsakymų indeksai **1 / 2 / 0 / 1 / 2** — trys skirtingos vietos, pasiskirsty
 **Patikra (tikra išvestis).** Modulio juodraštis (šio metodo tekstai, laikinai įrašytas ir po patikros ištrintas): `validate_content.check_module` → **1 klaida, kuri laukiama ir priklauso kūrėjui** — „simuliacija „antras-desimtukas“ neegzistuoja registre“; **0 įspėjimų**. `check_language.check_module` → **0 radinių**. Vaikui rodomi tekstai (51 tekstas: `title`, `subtitle`, `outcomes`, `concept.*`, `sim.config.sentences`, `tasks`, `reflect`) → **67 sakiniai, 324 žodžiai, ilgiausias sakinys 9 žodžiai** (`step3`: „Spausk „Papildyk“ ir pažiūrėk, kiek dėmių liko ant stalo.“; riba 10). Atsakymų indeksai `[1, 2, 0, 1, 2]`. Garso tekstai — **39 → 78 mp3**. Porų aritmetika perskaičiuota skriptu: 16 + 7 = 4+3→23, 14 + 8 = 6+2→22, 18 + 6 = 2+4→24; visi `need` yra `guesses` aibėje. Po juodraščio ištrynimo `git status` rodo tik wiki failus ir pasiūlymą.
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, matematika, 1 kl. (`sources/pradinio-bp-rekomendacijos-2024.txt:33520–33521`, A1.1 `:692–699`). Fuson, K. C., & Kwon, Y. (1992). Korean children's single-digit addition and subtraction: Numbers structured by ten. *Journal for Research in Mathematics Education, 23*(2), 148–165. https://doi.org/10.2307/749498 · Klein, A. S., Beishuizen, M., & Treffers, A. (1998). The empty number line in Dutch second grades: Realistic versus gradual program design. *JRME, 29*(4), 443–464. https://doi.org/10.5951/jresematheduc.29.4.0443 · Murphy, C. (2004). How do children come to use a taught mental calculation strategy? *Educational Studies in Mathematics, 56*(1), 3–18. https://doi.org/10.1023/B:EDUC.0000028403.25781.79
+### M-24 — Asmens duomenys: ta pati kortelė, kitas ratas žmonių
+
+**Data:** 2026-12-16 · **Tema:** `agents/proposals/2026-12-16-ideator-asmens-duomenys.json` (#118218) · **Tikslas:** `content/lt/grade-01/dorinis-ugdymas/03-asmens-duomenys.json` · **Šaltinis:** `research/wiki/foundations/auditorija-ir-asmens-duomuo.md`
+
+**Viena didelė idėja.** Asmens duomenys yra tai, kas pasako, kas žmogus ir kur jį rasti. Tas pats įrašas gali būti tinkamas draugui ir netinkamas visiems: skirtumą lemia ne įrašas, o ratas žmonių, kurie jį mato. Viešai parodyta kortelė lieka vieša, net kai pasirenki kitą žiūrovą.
+
+**Ką sako programa.** 1–2 kl. skaitmeninės kompetencijos F3.3 reikalauja, kad mokinys „saugo asmens duomenis ir skaitmeninę tapatybę, pateikia pavyzdžių ir juos aptaria“ (`sources/pradinio-bp-rekomendacijos-2024.txt:12922–12924`). Oficialioje 1 kl. užduotyje mokinio prašoma pažymėti asmens duomenis („vardas ir pavardė“) ir „bent vieną asmens duomenį, kurio negalima skelbti viešai ..(adresas)..“ (`:40862–40883`). Etikos vertybinės nuostatos 1–2 kl. įvardija „saugų elgesį virtualioje erdvėje, savo ir kito asmens duomenų saugojimą“ (`:105–106`; `research/wiki/curriculum/kti-dalykai-1-klase.md:133`). Platformos `02-virtualumas` metodas šią poziciją sąmoningai paliko „mokytojo veiklai ir atskiram moduliui“ (`research/wiki/grades/01/metodai.md:1385`). Todėl šis modulis yra tas atskiras modulis, o ne virtualumo kartojimas: ten kintamasis buvo **kelias** (gyvai / ekranas), čia — **žiūrovų ratas** (draugas / klasė / visi).
+
+**Kodėl modelis, o ne paveikslėlis ar taisyklės sąrašas.** Taisyklė „nepasakok adreso nepažįstamam“ 6–7 metų vaikui jau pažįstama — Kumar ir kt. (2017) rado, kad dauguma 5–11 metų vaikų skiria slaptažodį ir adresą nuo nepažįstamo. Problema yra kita: vaikas nemoka tos pačios taisyklės perskaityti kitam ratui, kai adresatas yra draugas ar klasė (Tan ir kt., 2025). Paveikslėlis su kortele parodo turinį, bet ne tai, **kas pasikeičia**, kai kortelė pereina iš draugo rankų į viešą lentą. Tai parodo tik modelis, kuriame ta pati kortelė nestumdoma, o keičiamas vienas kintamasis — kas ją mato. Grįžimas nuo „visi“ prie „draugas“ yra kontrolinis bandymas: kortelė ta pati, o vieša kopija lentoje liko. Be spėjimo prieš pirmą judesį vaikas tik spaustų mygtukus tol, kol atsiranda viešas antspaudas, ir auditorijos ryšio nesudarytų (tas pats pavojus kaip M-01–M-07, `research/wiki/foundations/sujungti-dydziai.md`).
+
+**Ką rodo tyrimai.**
+Tan, Ding ir Evans (2025) dviem tyrimais klausė 6–8 metų vaikų, kaip jie vertina privatumą saugančius veiksmus, kai vaikų veikėjų prašoma adreso. Kai prašė nepažįstamas žmogus, vaikai nutylėjimą ir melą vertino palankiau už tiesų atsakymą — ir gyvai, ir internete. Kai prašė draugas, 6 ir 7 metų vaikai neskyrė interneto, gyvo pokalbio ir kito konteksto, o 8 metų vaikai jau skyrė. Taigi 6–7 metų vaikui trūksta būtent **auditorijos** skirtumo, ne „nepažįstamo“ taisyklės. Todėl modelyje draugo būsena yra gera ir rami, o skirtumas atsiranda tik išsiplėtus ratui.
+Kumar ir kt. (2017), tyrę 5–11 metų vaikų mentalinius modelius, rado, kad jaunesnieji (5–7 m.) buvo mažiau atsargūs ir mažiau suprato, kaip pats perdavimo būdas keičia informacijos prieinamumą; vaikai iki 10 metų dar ribotai suprato terpės poveikį privatumui. Todėl reikia modelio, kuriame terpė / vieta (lenta) pati rodo, kad tą patį įrašą pamato daugiau žmonių.
+Zhao ir kt. (2019) su 29 vaikais nuo 6 iki 10 metų rado, kad vaikai jau įvardija perteklinį asmeninės informacijos dalijimąsi ir tikros tapatybės atskleidimą kaip riziką, bet silpniau supranta sekimą ir kitus duomenų kelius. Tai patvirtina, kad kortelė su aiškiai įvardytu asmens duomeniu yra suprantama 6–7 m. vaikui, bet modelis neturi imti antros temos (sekimo) — viena tema, vienas kintamasis (T1.2).
+Livingstone, Stoilova ir Nandagiri (2021) sisteminėje apžvalgoje pabrėžia, kad tyrimų su pačiais jauniausiais vaikais yra mažai, o „privatumas“ kaip abstrakcija 6–7 m. vaikui sunkiai suprantamas. Todėl sąvoka kabinama prie konkretaus daikto — kortelės — ir prie matomo skaičiaus žiūrovų, o ne prie žodžio „privatumas“.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Kas draugui tinka pasakyti, tą galima skelbti visiems.“** Paneigiama spėjimu prieš pirmąjį pasirinkimą: klausiama, kas pasikeis, kai kortelė bus pakabinta viešai. Tada vaikas pasirenka „Visi žmonės“, pamato viešą kopiją ir palygina su savo spėjimu („Tu sakei, kad niekas. O viešą kortelę pamato visi.“). Kortelė nepakito, tik žiūrovai. Užduotis 2 ir 4 tikrina šią nuostatą be modelio.
+2. **„Asmens duomenys — tik vardas, o adresas nėra asmens duomuo.“** Paneigiama skliaustu „ASMENS DUOMENYS“, kuris apima vardą, mokyklą ir adresą, o mėgstamą spalvą palieka už jo; adresas taip pat matomas viešoje kopijoje. Užduotis 1 klausia būtent apie adresą.
+3. **„Viešai parodyta kortelė dingsta, kai pasirenku draugą.“** Paneigiama būsena „Draugas mato kortelę. Vieša kopija liko.“: pasirinkimas keičiasi, o vieša miniatiūra lentoje ne. Užduotis 4 su vieša svetaine yra to paties ryšio perkėlimas.
+
+**Seka (konkretumas → pusiau abstraktus modelis → simbolis → perkėlimas).**
+
+1. **Popierinė kortelė be ekrano.** Mokytojas paruošia dvi vienodas išgalvoto vaiko korteles su keturiomis eilutėmis (vardas, spalva, mokykla, adresas). Vieną vaikai perskaito draugui; kitą pakabina prie klasės durų, kur ją mato visi praeinantys. Vaikai palygina: žodžiai tie patys, žiūrovai kiti. Tikslas: pajusti, kad pasikeitė ne kortelė. Niekas nerašo savo adreso — naudojama tik mokytojo kortelė.
+2. **Ekranas: ta pati kortelė, trys žiūrovų ratai.** Vaikas pirma pasirenka spėjimą (trys variantai), tada mato tris žiūrovų ratų mygtukus: „Vienas draugas“ (1 žiūrovas), „Visa klasė“ (24 vaikai), „Visi žmonės“ (minia ir vieša lenta). Kortelės eilutės nesikeičia. Tikslas: pamatyti, kad pasekmę keičia vienintelis kintamasis — kas mato.
+3. **Simbolis: skliaustas ir antspaudas.** Pasirinkus pirmą žiūrovų ratą, kortelės kairiajame šone atsiranda skliaustas su užrašu „ASMENS DUOMENYS“ prie vardo, mokyklos ir adreso; spalva lieka už skliausto. Pasirinkus „Visi žmonės“, kortelė gauna antspaudą „VIEŠA“ ir atsiranda ant viešos lentos. Tikslas: įvardyti turinio rūšį ir būseną žodžiu, o ne vien spalva.
+4. **Kontrolinis grįžimas.** Vaikas pasirenka „Draugas“ arba „Visa klasė“ po to, kai pamatė „Visi žmonės“. Pagrindinė kortelė vėl rodo tą ratą, o vieša miniatiūra su antspaudu „VIEŠA“ lieka lentoje. Tikslas: patikrinti, kad pakeitus žiūrovą vieša kopija lieka.
+5. **Perkėlimas.** To paties ryšio užduotys be modelio: kuris įrašas yra asmens duomuo; kas mato adresą, kai kortelė parodyta draugui; ko Tomas neturi rašyti nepažįstamam žmogui internete; kas pamato adresą, kai jį įrašo į viešą svetainę. Tikslas: taikyti auditorijos taisyklę ne ekrano kortelei, o gyvenimo situacijai.
+
+**Privalomas spėjimo žingsnis (LL-15).** `api.readout`: „Rūta parodė kortelę draugui. Dabar ji nori pakabinti ją viešai. Kas pasikeis?“ Trys `config.predictions` variantai: „Niekas, juk draugui tiko“ / „Pamatys ir nepažįstami žmonės“ / „Kortelė pasikeis“. Kol spėjimas nepasirinktas, žiūrovų mygtukai ne `disabled`, o `aria-disabled="true"`; paspaudus kurį nors, `api.note` sako „Pirma pasirink spėjimą.“ ir fokusas perkeliamas į pirmą spėjimo mygtuką (LL-04, LL-32). Pasirinkus spėjimą, žiūrovų ratai tampa aktyvūs, o spėjimas lieka užfiksuotas (`aria-pressed="true"`). Pirmą kartą pasirinkus „Visi žmonės“, `api.readout` palygina: „Niekas…“ → „Tu sakei, kad niekas. O viešą kortelę pamato visi.“; „Pamatys ir nepažįstami…“ → „Tu sakei, kad pamatys visi. Taip ir yra.“; „Kortelė pasikeis“ → „Tu sakei, kad kortelė pasikeis. Ji nepakito.“ Nė vienas spėjimas nevadinamas klaida ir netrinamas; pakeitus spėjimą, palyginimas grįžta į laukimą, o išmatuotų žiūrovų aibė ir pažanga lieka (LL-16).
+
+**Simuliacijos specifikacija.** Komponentas `kortele-ir-auditorija`, failas `assets/js/sims/dorinis.js` (tas pats failas kaip M-14; registracija `SIMS` bloke eilute `"kortele-ir-auditorija": korteleIrAuditorija,`). `config`:
+
+```json
+{ "child": "Rūta",
+  "card": [
+    { "id": "vardas", "label": "Vardas", "value": "Rūta", "personal": true },
+    { "id": "spalva", "label": "Spalva", "value": "žalia", "personal": false },
+    { "id": "mokykla", "label": "Mokykla", "value": "Beržų mokykla", "personal": true },
+    { "id": "adresas", "label": "Adresas", "value": "Kaštonų g. 7", "personal": true } ],
+  "audiences": [
+    { "id": "draugas", "label": "Vienas draugas", "who": "1 draugas", "public": false },
+    { "id": "klase", "label": "Visa klasė", "who": "24 vaikai", "public": false },
+    { "id": "visi", "label": "Visi žmonės", "who": "Visi žmonės", "public": true } ],
+  "start": "draugas",
+  "predictions": [ "Niekas, juk draugui tiko", "Pamatys ir nepažįstami žmonės", "Kortelė pasikeis" ],
+  "sentences": {
+    "ask": "Rūta parodė kortelę draugui. Dabar ji nori pakabinti ją viešai. Kas pasikeis?",
+    "predictPrompt": "Pirma pasirink spėjimą.",
+    "choose": "Dabar rinkis, kas mato kortelę.",
+    "draugas": "Kortelę mato vienas draugas.",
+    "klase": "Kortelę mato visa klasė.",
+    "visi": "Kortelę mato visi žmonės.",
+    "comparePrivate": "Tu sakei, kad niekas. O viešą kortelę pamato visi.",
+    "comparePublic": "Tu sakei, kad pamatys visi. Taip ir yra.",
+    "compareCard": "Tu sakei, kad kortelė pasikeis. Ji nepakito.",
+    "stayedDraugas": "Draugas mato kortelę. Vieša kopija liko.",
+    "stayedKlase": "Klasė mato kortelę. Vieša kopija liko.",
+    "sameCard": "Kortelė ta pati. Pasikeitė tik žiūrovai.",
+    "publicNote": "Bet kas gali sužinoti, kur Rūta gyvena.",
+    "stayedNote": "Vieša kopija liko lentoje.",
+    "reset": "Pradėk iš naujo." } }
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia (draugas, iki spėjimo) | kortelė draugo rankose, 1 žiūrovo figūra; spėjimo juosta; žiūrovų mygtukai `aria-disabled` | `ask` | `predictPrompt` |
+| spėjimas pasirinktas | tas pats kadras, vienas spėjimas pažymėtas; žiūrovų mygtukai aktyvūs | `choose` | spėjimo tekstas nekeičiamas |
+| draugas (po pirmo pasirinkimo) | kortelė + skliaustas „ASMENS DUOMENYS“ prie 3 eilučių; 1 figūra | `draugas` | `sameCard` |
+| klasė | ta pati kortelė, 24 vaikų figūros | `klase` | `sameCard` |
+| visi (pirmą kartą) | kortelė su antspaudu „VIEŠA“, minia ir vieša lenta; viešos kopijos miniatiūra | palyginimas pagal spėjimą (`comparePrivate` / `comparePublic` / `compareCard`) | `publicNote` |
+| visi (toliau) | ta pati vieša būsena | `visi` | `publicNote` |
+| atgal į draugą po viešo | draugo kortelė + vieša miniatiūra lentoje | `stayedDraugas` | `stayedNote` |
+| atgal į klasę po viešo | klasės kortelė + vieša miniatiūra lentoje | `stayedKlase` | `stayedNote` |
+| „Iš naujo“ | pradžia, spėjimas išvalytas; pažanga netrinama | `ask` | `reset` |
+
+Septynios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** `audience` ∈ {`draugas`, `klase`, `visi`}. Kortelės eilutės, jų reikšmės ir `personal` žymės nekinta nė karto. Spėjimas yra vaiko prognozė, o ne antras kintamasis, ir neturi įtakos kortelei. `public: true` auditorija išveda viešą kopiją; ji nėra atskira vaiko keičiama reikšmė.
+- **Geometrija 360 px:** turinio plotis 301,2 px. Scena `viewBox="0 0 328 260"`, `width:100%`, `max-width:328px` (360 px ekrane mastelis ~0,918). Kortelė `x=12 y=36 w=232 h=150`: antraštė 30 vnt., keturios eilutės po 30 vnt. (4 × 28 + 4 tarpai), šriftas 15 vnt. → 13,8 px prie 360 (LL-06); ilgiausia eilutė „Mokykla: Beržų mokykla“ ~ 23 simboliai telpa į 210 vnt. Dešinėje: viešos lentos miniatiūra `x=252 y=36 w=64 h=54` (pasirodo tik po `visi`). Žiūrovų juosta `y=200 h=56` su figūromis ir žodine `who` etikete. Trys žiūrovų mygtukai (`min-height:3rem`, `flex-wrap`) telpa į 301,2 px arba persikelia į antrą eilutę; spėjimų juosta irgi `flex-wrap`, jokių fiksuotų pločių. Virš `viewBox` niekas neišeina, miniatiūra neužkloja kortelės eilučių (LL-24).
+- **Įėjimai ir klaviatūra:** trys spėjimų `<button>` (su tekstais iš `config.predictions`), trys žiūrovų `<button>` su pavadinimais ir `aria-label` („Vienas draugas: kortelę mato vienas žmogus“ ir pan.), „Iš naujo“ ≥ 48 px. `Tab` per valdiklius, `Enter`/`Space` aktyvuoja, `←`/`→` perjungia spėjimą / žiūrovų ratą, `R` atstato pradžią. `aria-pressed` žymi spėjimą; `readout` turi `aria-live="polite"`.
+- **Fokusas (LL-32):** prieš spėjimą žiūrovų mygtukai neturi `disabled` — kitaip naršyklė numestų fokusą. Jie `aria-disabled="true"`, o paspaudimas paaiškina (`predictPrompt`) ir perkelia fokusą į pirmą spėjimo mygtuką. Spėjimo keitimas po palyginimo neištrina pažangos ir neužrakinėja jau matytų žiūrovų aibių.
+- **Grįžtamasis ryšys:** `readout` įvardija būseną arba palyginimą su spėjimu; `api.note` sako, **kodėl** („Kortelė ta pati. Pasikeitė tik žiūrovai.“ / „Bet kas gali sužinoti, kur Rūta gyvena.“). `api.progress({ correct: true })` — vieną kartą, kai šiame apsilankyme `audiencesSeen` turi visus tris ratus **ir** `stayedSeen` yra `true` (po `visi` persijungta į kitą ratą ir pamatyta, kad vieša kopija liko). Tai dabartinė būsena, o ne paspaudimų skaičius (LL-17); po pirmo pasirinkimo pažanga nežymima (LL-29); „Iš naujo“ jos neišvalo (LL-16). Tekstai keičiami tik įvykus veiksmui, ne kas kadrą (LL-14).
+- **Garsas:** visi rodomi ir tariami pranešimai yra `config.sentences` (15 raktų). Vienam būsenos pokyčiui — vienas `api.speak` kvietimas su visu sakiniu iš `sentences`; jokių sulipdytų sakinių (LL-145). `api.note` naudoja tuos pačius raktus, bet `api.speak` garsiai perskaito tik `readout` sakinį; garso manifestą `scripts/generate_audio.py` vis tiek surinktų iš `config.sentences`.
+- **Be laikmačių, be ėjimų limito, be „game over“.** Viešumo būsena nėra bausmė: vaikas gali grįžti, rinktis iš naujo ir kartoti tiek kartų, kiek nori. Spalva niekada nėra vienintelis informacijos nešėjas: asmens duomenų skliaustas turi žodį „ASMENS DUOMENYS“, viešumas — antspaudą „VIEŠA“ ir liekančią kopiją, žiūrovų skaičius — tekstą.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Rūtos kortelėje yra mėgstama spalva ir namų adresas. Kuris įrašas yra asmens duomuo?“ — Mėgstama spalva / Namų adresas / Abu įrašai | Namų adresas (1) | „Abu įrašai“ — visa kortelė laikoma asmens duomenimis; arba „Mėgstama spalva“ — spalva painiojama su tuo, kas pasako, kur gyvenama | „Pagalvok, ką apie Rūtą sužinotum iš kiekvieno įrašo.“ |
+| 2 | taikymas | „Rūta kortelę parodė tik draugui. Kas pamatys namų adresą?“ — Tik draugas / Visi žmonės / Visa mokykla | Tik draugas (0) | „Visi žmonės“ — draugo ratas suplakamas su viešu | „Kortelė parodyta vienam žmogui.“ |
+| 3 | perkėlimas | „Ko Tomas neturi rašyti nepažįstamam žmogui internete?“ — Mėgstamą spalvą / Mėgstamą žaidimą / Namų adresą | Namų adresą (2) | „Mėgstamą spalvą“ ir „Mėgstamą žaidimą“ — manyta, kad bet koks asmeninis pokalbis nepažįstamam draudžiamas; adresas išskiriamas kaip tas, kuris pasako, kur gyvenama | „Pagalvok, ką nepažįstamas žmogus galėtų rasti sužinojęs šį įrašą.“ |
+| 4 | perkėlimas (`optional: true`) | „Draugas gavo Rūtos adresą ir įrašė jį į viešą svetainę. Kas dabar gali jį pamatyti?“ — Tik to draugo šeima / Bet kuris žmogus / Niekas, adresas dingsta | Bet kuris žmogus (1) | „Niekas, adresas dingsta“ — manyta, kad pakanka kito asmens parodyto pasirinkimo; „Tik to draugo šeima“ — viešas įrašas priskiriamas autoriui | „Viešą svetainę gali atidaryti kiekvienas.“ |
+
+Atsakymų indeksai **1 / 0 / 2 / 1** — ne visi tame pačiame indekse (`validate_content.py` tikrina pasiskirstymą). Nė viena užuomina nekartoja teisingo varianto žodžių ir nepasako atsakymo (patikrinta `hint_leaks_option`).
+
+**Refleksija.** „Kuo skiriasi parodyti kortelę draugui ir pakabinti ją viešai?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — pasikeičia žmonės, kurie pamato, ir vieša kopija lieka. Tai patikrinimas be ekrano ir be balo.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Visi kortelės duomenys išgalvoti.** Rūta, „Beržų mokykla“ ir „Kaštonų g. 7“ yra sukurti modeliui. Modelis neklausia vaiko vardo, mokyklos ar adreso ir nenaudoja jų net pavyzdyje — tai AGENTS.md 4 taisyklė, ne supaprastinimas.
+2. **Modelis nerodo, ką nepažįstamas žmogus darytų su adresu.** Parodoma tik, kad jis gali adresą pamatyti („Bet kas gali sužinoti, kur Rūta gyvena.“). Bauginimas būtų priešingas T5.4; tikras pokalbis apie pavojų lieka mokytojui.
+3. **Slaptažodis sąmoningai neįtrauktas.** Slaptažodį nepatarti net draugui, o šio modelio klausimas kitas: tas pats įrašas skirtingam žiūrovų ratui. Jei slaptažodis būtų įtrauktas, draugo būsena taptų klaidinga, o tame pačiame kadre atsirastų antra taisyklė (T1.2). Mokytojas gali apie jį pakalbėti atskirai.
+4. **Vieša kopija lieka — tai modelio taisyklė, ne teiginys apie visas platformas.** Modelis rodo, kad paties vaiko pasirinkimas kito žiūrovo neatšauka jau parodytos kopijos. Tikrovėje platformos turi trynimo valdiklių, bet kiti gali jau būti kopijavę; tai lieka pokalbiui, o modelis nevaizduoja trynimo.
+5. **Auditorija supaprastinta iki trijų ratų.** Tikrovėje yra grupės, svetainės, paieškos sistemos, sekimas ir algoritmai; Zhao ir kt. (2019) rodo, kad pastarieji 6–10 m. vaikams dar nesuprantami. Jie sąmoningai neimami — tai vėlesnė tema, o čia viena sąvoka (T1.2).
+6. **Teisingas atsakymas nėra „įgūdžio įrodymas“.** Tan ir kt. (2025) rodo, kad 6–7 m. vaikai draugo atveju kontekstų dar neskiria, o 8 m. — skiria. Modulis duoda vieną patirtį, kurioje auditorijos skirtumas matomas; pritaikymą gyvenime reikia tikrinti pokalbiu ir pilotu (`research/wiki/guidelines/pilotai.md`).
+
+**Ką tai reiškia modulio autoriui.** `id` — `03-asmens-duomenys`; `strand` — `dorinis-ugdymas`; `title` — „Asmens duomenys: adresas ne viešai“ (34 simboliai); `subtitle` — „Kortelė draugui tinka, o viešai ją pamato visi“ (46); `minutes` — 9. `outcomes` — trys: „Atpažįstu asmens duomenis: vardą, mokyklą ir adresą.“, „Paaiškinu, kas pasikeičia kortelę pamačius visiems.“, „Pasakau, kodėl adreso negalima skelbti viešai.“. `concept.title` — „Asmens duomenys ir vieša lenta“ (30); `concept.big_idea` — „Asmens duomenys pasako, kas tu esi ir kur tave rasti. Viešai parodytą kortelę pamato visi ir ji ten lieka.“ (106); `concept.steps` — keturi žingsniai (55, 51, 50, 56 simboliai): „Rūtos kortelėje yra vardas, spalva, mokykla ir adresas.“, „Pirma pasakyk, kas pasikeis, kai kortelė bus vieša.“, „Pasirink, kas mato: draugas, klasė ar visi žmonės.“, „Vieša kortelė lieka lentoje, nors renkiesi kitą žiūrovą.“; `concept.example` — „Rūta draugui parodė kortelę su adresu. Tą pačią kortelę ji pakabino viešoje lentoje. Nuo tada adresą mato visi žmonės.“; `teacher.goal` — „Suprasti, kad vardas, mokykla ir adresas yra asmens duomenys, kurių negalima skelbti viešai, nes juos pamato visi.“; `teacher.prompt` — „Kas pamatys adresą, jei kortelė bus vieša? Kuo tai skiriasi nuo draugo?“; `teacher.offline` — „Mokytojas paruošia dvi vienodas išgalvoto vaiko korteles. Vieną vaikai perskaito draugui, kitą pakabina prie durų. Palygina žodžius ir žiūrovus. Niekas nerašo savo adreso.“; `teacher.misconceptions` — trys nuostatos iš šio skyriaus; `sim` — `{ "component": "kortele-ir-auditorija", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (dorinis ugdymas, po `02-virtualumas`) ir į `content/lt/grade-01/path.json` iškart po `02-virtualumas`. Numeris `03` kryptyje laisvas (dabar 01 ir 02); dorinis ugdymas turi 2 modulius. Numerio pasirinkimas yra pasiūlymas, ne sutartis (LL-324): jei kūrėjas renkasi kitą laisvą numerį, `id`, failo vardas ir `index.json` turi sutapti.
+
+**Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po to ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „kortele-ir-auditorija“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų (be papildomų `sameCard` / `publicNote` / `stayedNote` eilučių, kurios irgi ≤ 7 žodžių) ilgiausias sakinys — **10 žodžių**; atsakymų indeksai `[1, 0, 2, 1]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; 4 užduotys (viena `optional: true`). Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_docs_facts.py` → 0 klaidų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai); `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 329 įrašai.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, skaitmeninė kompetencija F3.3 (`sources/pradinio-bp-rekomendacijos-2024.txt:12922–12924`), lietuvių kalba, 1 kl. užduotis (`:40862–40883`), etika (`:105–106`). Tan, S. K., Ding, X. P., & Evans, A. D. (2025). Young children's moral judgments of lying in the digital era: Evaluating privacy lies in online and offline interactions. *Early Childhood Research Quarterly*. https://doi.org/10.1016/j.ecresq.2025.10.003 · Zhao, J., Wang, G., Dally, C., Slovak, P., Edbrooke-Childs, J., Van Kleek, M., & Shadbolt, N. (2019). ‘I make up a silly name’: Understanding children's perception of privacy risks online. *CHI 2019*. https://doi.org/10.1145/3290605.3300336 · Kumar, P., Naik, S. M., Devkar, U. R., Chetty, M., Clegg, T. L., & Vitak, J. (2017). ‘No telling passcodes out because they're private’: Understanding children's mental models of privacy and security online. *PACM HCI, 1*(CSCW), 64. https://doi.org/10.1145/3134699 · Livingstone, S., Stoilova, M., & Nandagiri, R. (2021). Children's understanding of personal data and privacy online – a systematic evidence mapping. *Information, Communication & Society, 24*(4). https://doi.org/10.1080/1369118X.2019.1657164
 
 ## Atviros prielaidos
 

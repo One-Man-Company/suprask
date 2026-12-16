@@ -8690,6 +8690,15 @@ const letasIsKvepimas = {
           <div id="lk-bar" style="height:100%;width:0%;background:var(--sun)"></div>
         </div>
         <p style="margin:.35rem 0 0;text-align:center;font-size:1rem;font-weight:700;color:var(--ink-soft)">${esc(L.window || "")}</p>
+        <div id="lk-summary" role="group" aria-label="${esc(L.beats || "tvinksniai")}"
+             style="display:grid;gap:.25rem;margin-top:.5rem;padding:.4rem .55rem;border-radius:12px;
+                    background:var(--paper-2);border:2px solid var(--line);min-width:0">
+          ${MODES.map((m) => `<div data-lk-row="${esc(m.key)}"
+            style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:baseline;min-width:0">
+            <span style="font-weight:700;font-size:1rem;color:var(--ink-soft);min-width:0;overflow-wrap:anywhere">${esc(m.label)}</span>
+            <span style="font-weight:800;font-size:1.05rem;white-space:nowrap"><span aria-hidden="true">♥ </span><span data-lk-value="${esc(m.key)}">—</span></span>
+          </div>`).join("")}
+        </div>
       </div>`;
 
     controls.innerHTML = `
@@ -8708,6 +8717,9 @@ const letasIsKvepimas = {
     const beatsEl = stage.querySelector("#lk-beats");
     const phaseEl = stage.querySelector("#lk-phase");
     const barEl = stage.querySelector("#lk-bar");
+    const summaryBox = stage.querySelector("#lk-summary");
+    const summaryEls = new Map(Array.from(summaryBox.querySelectorAll("[data-lk-value]"))
+      .map((el) => [el.dataset.lkValue, el]));
     const guessBox = controls.querySelector("#lk-guess");
     const modesBox = controls.querySelector("#lk-modes");
     const resetBtn = controls.querySelector("#lk-reset");
@@ -8782,6 +8794,19 @@ const letasIsKvepimas = {
       });
     }
 
+    /* Trys išmatuoti skaičiai lieka po scena, kad vaikas galėtų palyginti
+       visus bandymus, o ne tik paskutinį (proposal #121203). Reikšmės imamos
+       iš to paties `measured`, iš kurio skaičiuojamas ir ruožas, todėl tekstas
+       negali prieštarauti scenai (LL-42). */
+    function paintSummary() {
+      MODES.forEach((m) => {
+        const el = summaryEls.get(m.key);
+        if (!el) return;
+        const beats = measured.get(m.key);
+        el.textContent = beats === undefined ? "—" : String(beats);
+      });
+    }
+
     function idleLabel() {
       const mode = last;
       const beats = mode ? beatsOf(mode) : 0;
@@ -8802,6 +8827,7 @@ const letasIsKvepimas = {
       barEl.style.width = "100%";
       idleLabel();
       paintButtons();
+      paintSummary();
 
       const band = bandOf(beats);
       const allDone = measured.size === MODES.length;
@@ -8917,6 +8943,7 @@ const letasIsKvepimas = {
       phaseEl.textContent = "—";
       barEl.style.width = "0%";
       paintButtons();
+      paintSummary();
       idleLabel();
       api.readout(S.start);
       api.note(S.startNote);
@@ -8926,6 +8953,7 @@ const letasIsKvepimas = {
     draw({});
     idleLabel();
     paintButtons();
+    paintSummary();
     api.readout(S.start);
     api.note(S.startNote);
     api.speak(S.start);

@@ -2639,6 +2639,195 @@ const kiekisIrTvarka = {
   },
 };
 
+/* 9. Tuščias krepšys turi skaičių: nulis (1 klasė, matematika). */
+const krepsysIrNulis = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const L = config.labels || {};
+    const line = (key) => (typeof S[key] === "string" ? S[key].trim() : "");
+    const lab = (key, fallback) => {
+      const v = typeof L[key] === "string" ? L[key].trim() : "";
+      return v || fallback || "";
+    };
+    const totalRaw = Math.round(Number(config.start) || 5);
+    const total = Math.max(1, Math.min(5, totalRaw));
+    const state = {
+      left: total,
+      removed: 0,
+      taken: new Array(total).fill(false),
+      lastAction: "start",
+      lastSaid: "",
+      reported: false,
+    };
+    const tell = (key) => {
+      const t = line(key);
+      if (!t) return;
+      state.lastSaid = key;
+      api.speak(t);
+    };
+
+    if (!Number.isInteger(totalRaw) || totalRaw !== total) {
+      console.error("krepsys-ir-nulis: netinkamas obuolių skaičius", { start: config.start });
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${line("broken")}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return null;
+    }
+
+    const LINE = { x0: 30, dx: 56, y: 34 };
+
+    stage.innerHTML = `
+      <div id="kn-wrap" style="width:100%;max-width:27rem;margin:0 auto;box-sizing:border-box;text-align:center">
+        <div id="kn-scene" style="position:relative;width:100%;max-width:340px;margin:0 auto">
+          <svg id="kn-basket" viewBox="0 0 340 150" width="100%" role="img"
+               aria-label="${lab("basket", "Krepšys su obuoliais")}"
+               style="display:block;width:100%;height:auto">${art.basket(70, 142, 200, 104)}</svg>
+          <div id="kn-fruits" role="group" aria-label="${lab("fruitsGroup", "Krepšyje esantys obuoliai")}"
+               style="position:absolute;left:0;right:0;top:calc(25.3% - 25px);display:flex;justify-content:center;gap:2px"></div>
+        </div>
+        <div style="display:flex;justify-content:center;align-items:stretch;gap:.55rem;margin:.35rem auto 0;flex-wrap:wrap;max-width:340px">
+          <div id="kn-card" style="min-width:7.5rem;padding:.3rem .7rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper-2);box-sizing:border-box">
+            <span style="display:block;font-size:15px;line-height:1.2;color:var(--ink-soft)">${lab("card", "Krepšyje")}</span>
+            <span id="kn-count" style="display:block;font-family:var(--font-head);font-weight:900;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums">${total}</span>
+          </div>
+          <div style="min-width:0;flex:1 1 9rem;padding:.3rem .7rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper-2);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">
+            <span style="display:block;font-size:15px;line-height:1.2;color:var(--ink-soft)">${lab("equation", "Užrašas")}</span>
+            <span id="kn-eq" style="display:block;font-family:var(--font-head);font-weight:900;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums">${total} − 0 = ${total}</span>
+          </div>
+        </div>
+        <svg id="kn-line" viewBox="0 0 340 70" width="100%" role="img"
+             aria-label="${lab("numberLine", "Skaičių tiesė")}"
+             style="display:block;width:100%;height:auto;max-width:340px;margin:.15rem auto 0"></svg>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" aria-label="${lab("actions", "Veiksmai")}"
+           style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:30rem;margin:0 auto">
+        <button type="button" class="btn secondary" id="kn-zero"
+                style="min-height:48px;min-width:0;flex:1 1 8rem">${lab("zero", "Atimk 0")}</button>
+        <button type="button" class="btn ghost" id="kn-reset"
+                style="min-height:48px;min-width:0;flex:1 1 6rem">${lab("reset", "Iš naujo")}</button>
+      </div>`;
+
+    const basketEl = stage.querySelector("#kn-basket");
+    const fruitsEl = stage.querySelector("#kn-fruits");
+    const cardEl = stage.querySelector("#kn-card");
+    const countEl = stage.querySelector("#kn-count");
+    const eqEl = stage.querySelector("#kn-eq");
+    const lineEl = stage.querySelector("#kn-line");
+    const zeroBtn = controls.querySelector("#kn-zero");
+    const resetBtn = controls.querySelector("#kn-reset");
+
+    const ticks = [];
+    for (let i = 0; i <= total; i += 1) {
+      const x = LINE.x0 + i * LINE.dx;
+      ticks.push(`<line x1="${x}" y1="${LINE.y - 6}" x2="${x}" y2="${LINE.y + 6}" stroke="var(--ink)" stroke-width="2"/>`);
+      ticks.push(`<text x="${x}" y="${LINE.y + 26}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)" style="font-family:var(--font-head)">${i}</text>`);
+    }
+    lineEl.innerHTML = `
+      <line x1="${LINE.x0}" y1="${LINE.y}" x2="${LINE.x0 + total * LINE.dx}" y2="${LINE.y}"
+            stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+      ${ticks.join("")}
+      <g id="kn-marker" transform="translate(${LINE.x0 + total * LINE.dx} ${LINE.y})">
+        <path d="M0,-6 L-8,-20 L8,-20 Z" fill="var(--ink)"/>
+        <circle r="8" fill="var(--ink)"/>
+        <circle r="3" fill="var(--paper-2)"/>
+      </g>`;
+    const markerEl = lineEl.querySelector("#kn-marker");
+
+    const items = [];
+    for (let i = 0; i < total; i += 1) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.style.cssText = "width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;"
+        + "background:none;border-radius:50%;cursor:pointer;outline-offset:2px;box-sizing:border-box;flex:0 0 48px";
+      btn.innerHTML = `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"`
+        + ` style="display:block">${art.fruit(24, 25, 1.05, 1)}</svg>`;
+      btn.addEventListener("click", () => take(i));
+      fruitsEl.appendChild(btn);
+      items.push(btn);
+    }
+
+    function equationText() {
+      if (state.lastAction === "zero") return `${state.left} − 0 = ${state.left}`;
+      if (state.removed === 0) return `${total} − 0 = ${total}`;
+      return `${total} − ${state.removed} = ${state.left}`;
+    }
+
+    function paint() {
+      items.forEach((btn, i) => {
+        const taken = state.taken[i];
+        btn.style.opacity = taken ? "0.22" : "1";
+        btn.setAttribute("aria-label", taken
+          ? `${lab("emptySlot", "Tuščia vieta")} ${i + 1}`
+          : `${lab("fruit", "Obuolys")} ${i + 1}`);
+      });
+      countEl.textContent = String(state.left);
+      eqEl.textContent = equationText();
+      markerEl.setAttribute("transform", `translate(${LINE.x0 + state.left * LINE.dx} ${LINE.y})`);
+      cardEl.setAttribute("aria-label", `${lab("card", "Krepšyje")} ${state.left}`);
+      basketEl.setAttribute("aria-label", `${lab("basket", "Krepšys su obuoliais")}: ${state.left}`);
+      lineEl.setAttribute("aria-label",
+        `${lab("numberLine", "Skaičių tiesė")} 0 1 2 3 4 ${total}. ${lab("marker", "Žymeklis")} ${state.left}.`);
+    }
+
+    function take(i) {
+      if (state.taken[i]) {
+        const key = state.taken.every(Boolean) ? "emptyAgain" : "takenAlready";
+        api.note(line(key));
+        if (state.lastSaid !== key) tell(key);
+        return;
+      }
+      state.taken[i] = true;
+      state.left -= 1;
+      state.removed += 1;
+      state.lastAction = "remove";
+      paint();
+
+      const key = state.left === 0 ? "empty" : `left${state.left}`;
+      api.readout(line(key));
+      api.note(line(state.left === 0 ? "noteEmpty" : "noteLeft"));
+      if (state.lastSaid !== key) tell(key);
+
+      if (state.left === 0 && !state.reported) {
+        state.reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function subtractZero() {
+      state.lastAction = "zero";
+      paint();
+      api.readout(line("zero"));
+      api.note(line("noteZero"));
+      if (state.lastSaid !== "zero") tell("zero");
+    }
+
+    function reset() {
+      state.taken = new Array(total).fill(false);
+      state.left = total;
+      state.removed = 0;
+      state.lastAction = "start";
+      state.lastSaid = "";
+      paint();
+      api.readout(line("reset"));
+      api.note(line("again"));
+      tell("reset");
+      if (items[0]) items[0].focus();
+    }
+
+    zeroBtn.addEventListener("click", subtractZero);
+    resetBtn.addEventListener("click", reset);
+
+    paint();
+    api.readout(line("start"));
+    api.note(line("noteStart"));
+    tell("start");
+
+    return null;
+  },
+};
+
 export const SIMS = {
   "erdvines-figuros": erdvinesFiguros,
   "ilgis-ir-vienetas": ilgisIrVienetas,
@@ -2648,4 +2837,5 @@ export const SIMS = {
   "du-pozymiai-paieska": duPozymiaiPaieska,
   "skaicius-ant-daikto": skaiciusAntDaikto,
   "kiekis-ir-tvarka": kiekisIrTvarka,
+  "krepsys-ir-nulis": krepsysIrNulis,
 };

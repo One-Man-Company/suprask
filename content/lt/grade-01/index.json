@@ -421,6 +421,14 @@
           "file": "grade-01/matematika/42-kiek-vienu-daugiau.json",
           "minutes": 10,
           "sim": "poros-ir-skirtumas"
+        },
+        {
+          "id": "44-nulis-yra-skaicius",
+          "title": "Tuščias krepšys turi skaičių 0",
+          "subtitle": "Nuėmei paskutinį obuolį — krepšyje lieka nulis",
+          "file": "grade-01/matematika/44-nulis-yra-skaicius.json",
+          "minutes": 9,
+          "sim": "krepsys-ir-nulis"
         }
       ]
     },

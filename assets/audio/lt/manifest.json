@@ -407,9 +407,21 @@
   "n": "n/2c67b02858fe58d8-1a6aff93.mp3",
   "s": "s/2c67b02858fe58d8-63a8ab31.mp3"
  },
+ "5 − 0 = 0": {
+  "n": "n/23f3f9b5b950874f-93a6a7e8.mp3",
+  "s": "s/23f3f9b5b950874f-0bb6a326.mp3"
+ },
  "5 − 3": {
   "n": "n/0d21d9cf68fc49fe-b609ac62.mp3",
   "s": "s/0d21d9cf68fc49fe-01f778dd.mp3"
+ },
+ "5 − 5 = 0": {
+  "n": "n/38eb57783612e25c-dbb9da4f.mp3",
+  "s": "s/38eb57783612e25c-c7c8605b.mp3"
+ },
+ "5 − 5 = 10": {
+  "n": "n/3fa828bc276e7946-4545d59d.mp3",
+  "s": "s/3fa828bc276e7946-5d05333a.mp3"
  },
  "50": {
   "n": "n/1a6562590ef19d10-b50ddd13.mp3",
@@ -3491,6 +3503,10 @@
   "n": "n/47603269059e499e-ca2f730c.mp3",
   "s": "s/47603269059e499e-2c40d6a2.mp3"
  },
+ "Iš penkių atimk penkis. Kiek tada lieka?": {
+  "n": "n/4de0771f730cfdb9-fc88542b.mp3",
+  "s": "s/4de0771f730cfdb9-1570dcee.mp3"
+ },
  "Iš pradžių paspaudei tik skaičių 2. Kas paryškinta tinklelyje?": {
   "n": "n/6a05120ffb1df022-c0239864.mp3",
   "s": "s/6a05120ffb1df022-00e025d2.mp3"
@@ -4255,6 +4271,10 @@
   "n": "n/b3a5b2ab7c38ae41-4f0e4691.mp3",
   "s": "s/b3a5b2ab7c38ae41-a2837e77.mp3"
  },
+ "Kambaryje nebeliko kamuolių. Kiek kamuolių kambaryje?": {
+  "n": "n/135e073b02b2ea48-12107604.mp3",
+  "s": "s/135e073b02b2ea48-f5c8cc30.mp3"
+ },
  "Kamienas": {
   "n": "n/7ce68ef653a6253c-16171081.mp3",
   "s": "s/7ce68ef653a6253c-36abe1da.mp3"
@@ -4778,6 +4798,10 @@
  "Kiekvienas vaikas atliko po vieną darbą.": {
   "n": "n/d9762634303e4e08-8a2150fd.mp3",
   "s": "s/d9762634303e4e08-628446fe.mp3"
+ },
+ "Kiekvieną kartą obuolių vienu mažiau.": {
+  "n": "n/ffd49e3495c4e325-6736f0de.mp3",
+  "s": "s/ffd49e3495c4e325-ab24f4c9.mp3"
  },
  "Kiemas": {
   "n": "n/9e92cf6af2b42ca8-f7f58338.mp3",
@@ -5323,9 +5347,45 @@
   "n": "n/06ea5805898efad2-88714b03.mp3",
   "s": "s/06ea5805898efad2-c4f6a74f.mp3"
  },
+ "Krepšyje du obuoliai. Kortelėje skaičius 2.": {
+  "n": "n/1fca36f24e59390a-2bd829cd.mp3",
+  "s": "s/1fca36f24e59390a-b3367656.mp3"
+ },
+ "Krepšyje keturi obuoliai. Kortelėje skaičius 4.": {
+  "n": "n/f37949bd55efe33b-37d135e9.mp3",
+  "s": "s/f37949bd55efe33b-234af4c2.mp3"
+ },
  "Krepšyje penki obuoliai, lėkštėje du. Kiek obuolių daugiau krepšyje?": {
   "n": "n/ca602b596839d6e6-c7be55b1.mp3",
   "s": "s/ca602b596839d6e6-c763a3d6.mp3"
+ },
+ "Krepšyje penki obuoliai. Atėmei nulį obuolių. Kiek liko?": {
+  "n": "n/a2df1c167debbf6b-54108419.mp3",
+  "s": "s/a2df1c167debbf6b-36d252ea.mp3"
+ },
+ "Krepšyje penki obuoliai. Nuimk vieną obuolį.": {
+  "n": "n/9657e662a9278f5f-260063f8.mp3",
+  "s": "s/9657e662a9278f5f-161cecc5.mp3"
+ },
+ "Krepšyje trys obuoliai. Kortelėje skaičius 3.": {
+  "n": "n/d42bb46f91f35878-91d0fbeb.mp3",
+  "s": "s/d42bb46f91f35878-91457184.mp3"
+ },
+ "Krepšyje vienas obuolys. Kortelėje skaičius 1.": {
+  "n": "n/2e389841edc37b36-ed4b0afc.mp3",
+  "s": "s/2e389841edc37b36-83e4b2c3.mp3"
+ },
+ "Krepšys jau tuščias. Skaičius vis dar 0.": {
+  "n": "n/27defcf9e5c3dce4-bcb44d08.mp3",
+  "s": "s/27defcf9e5c3dce4-95c22f46.mp3"
+ },
+ "Krepšys tuščias. Kiek obuolių krepšyje?": {
+  "n": "n/3ef87a3dbe6bb1cf-f5bf24c0.mp3",
+  "s": "s/3ef87a3dbe6bb1cf-39351bfd.mp3"
+ },
+ "Krepšys tuščias. Kortelėje skaičius 0.": {
+  "n": "n/e913ab42d92646c1-349f0d4d.mp3",
+  "s": "s/e913ab42d92646c1-830c0308.mp3"
  },
  "Kriaušės": {
   "n": "n/8d2c7775c94a6e6b-0e5ec8ac.mp3",
@@ -5458,6 +5518,10 @@
  "Kur remsis svoris? Pirma spėk.": {
   "n": "n/571b562406a49d23-a8761906.mp3",
   "s": "s/571b562406a49d23-0094e045.mp3"
+ },
+ "Kur skaičių tiesėje stovi nulis?": {
+  "n": "n/428e0e2d8c6af7b1-ea2e61ae.mp3",
+  "s": "s/428e0e2d8c6af7b1-b96a267f.mp3"
  },
  "Kur spaudžia, kai petneša eina per vieną petį? O kai per abu?": {
   "n": "n/2416ad4701101bcf-e34110ae.mp3",
@@ -7559,6 +7623,14 @@
   "n": "n/21d2027da4418010-5d5a4a4b.mp3",
   "s": "s/21d2027da4418010-c17a7f66.mp3"
  },
+ "Nieko neatėmei. Skaičius nepakito.": {
+  "n": "n/37320649f99eddbc-8e8f9b73.mp3",
+  "s": "s/37320649f99eddbc-ef2f69b9.mp3"
+ },
+ "Nieko neatėmei. Suskaičiuok obuolius krepšyje.": {
+  "n": "n/b8c2de100b81c125-2f8bddcd.mp3",
+  "s": "s/b8c2de100b81c125-ab7bcb83.mp3"
+ },
  "Nieko nejaus": {
   "n": "n/a5b61c8d13725222-b4ae4d2e.mp3",
   "s": "s/a5b61c8d13725222-b526b979.mp3"
@@ -7675,6 +7747,10 @@
   "n": "n/684afa92aff21e34-78526203.mp3",
   "s": "s/684afa92aff21e34-aceadbf2.mp3"
  },
+ "Nuimk obuolius po vieną. Stebėk kortelę ir tiesę.": {
+  "n": "n/a316cf1e915eb3e8-c04019db.mp3",
+  "s": "s/a316cf1e915eb3e8-cbf9d790.mp3"
+ },
  "Nuimk vieną kamuoliuką ir suskaičiuok likusius.": {
   "n": "n/957d639db5b31178-a1e65294.mp3",
   "s": "s/957d639db5b31178-4fcc9276.mp3"
@@ -7694,6 +7770,14 @@
  "Nukenčia tik tas, kuris nustojo": {
   "n": "n/b9e45633bd38ca3f-d94bbf62.mp3",
   "s": "s/b9e45633bd38ca3f-0b0a2048.mp3"
+ },
+ "Nulis": {
+  "n": "n/ce42718c777e3226-da085124.mp3",
+  "s": "s/ce42718c777e3226-d8fe691d.mp3"
+ },
+ "Nulis neatima nė vieno obuolio.": {
+  "n": "n/447b7958e52296f2-94082c42.mp3",
+  "s": "s/447b7958e52296f2-e5752761.mp3"
  },
  "Numeris ant bato pasikeitė. Batų skaičius nepakito.": {
   "n": "n/ffb3da35463bb1d9-36d2c53b.mp3",
@@ -7774,6 +7858,10 @@
  "Nustumti kamuolį į šalį": {
   "n": "n/ea33f69070561f60-30d8a0c9.mp3",
   "s": "s/ea33f69070561f60-915a8805.mp3"
+ },
+ "Nuėmei visus penkis obuolius. Kuris užrašas teisingas?": {
+  "n": "n/355c41cf08031a37-4056a7f3.mp3",
+  "s": "s/355c41cf08031a37-3337dcf0.mp3"
  },
  "Nušluostyti į marškinius": {
   "n": "n/01db9aa954f09170-72491c9b.mp3",
@@ -9123,6 +9211,10 @@
   "n": "n/9b7bf6750818503f-0faf97cc.mp3",
   "s": "s/9b7bf6750818503f-2af83b44.mp3"
  },
+ "Pažiūrėk į tiesę po krepšiu. Mažesni skaičiai yra kairėje.": {
+  "n": "n/e4831fbd61eb87aa-eb7a6a5d.mp3",
+  "s": "s/e4831fbd61eb87aa-a6a2fed3.mp3"
+ },
  "Pažiūrėk į tris skaičius po scena.": {
   "n": "n/41fcbd7919d4c1e6-cdbde4d6.mp3",
   "s": "s/41fcbd7919d4c1e6-1eec071b.mp3"
@@ -10155,6 +10247,10 @@
   "n": "n/cc017c89b47faa17-33997a1b.mp3",
   "s": "s/cc017c89b47faa17-a43b1d20.mp3"
  },
+ "Pradedam iš naujo. Krepšyje vėl penki obuoliai.": {
+  "n": "n/0506a6c1d93d77fb-a58e3eee.mp3",
+  "s": "s/0506a6c1d93d77fb-c87cc3ce.mp3"
+ },
  "Pradedam iš naujo. Krūva ta pati.": {
   "n": "n/a9f820c6f3720d11-6b5d366b.mp3",
   "s": "s/a9f820c6f3720d11-71d069de.mp3"
@@ -10330,6 +10426,10 @@
  "Priemonė įveikia tik dalį kelio.": {
   "n": "n/5578d6e70ccfa05f-f8231326.mp3",
   "s": "s/5578d6e70ccfa05f-b3dcf935.mp3"
+ },
+ "Prieš 1": {
+  "n": "n/728bbda9c371b63d-b1819864.mp3",
+  "s": "s/728bbda9c371b63d-f3e39941.mp3"
  },
  "Prieš atsakydamas prie lentos Tomas jaudinasi. Jo širdis plaka greitai. Ką patartum?": {
   "n": "n/28cb54eb1809e4a8-e889a427.mp3",
@@ -11199,6 +11299,10 @@
   "n": "n/f170f431cbb9294a-e4fdf390.mp3",
   "s": "s/f170f431cbb9294a-4f5dff8f.mp3"
  },
+ "Scena nesuderinta su obuoliais.": {
+  "n": "n/598f0ed4984091de-3206b15a.mp3",
+  "s": "s/598f0ed4984091de-41c6b617.mp3"
+ },
  "Segėk atšvaitą dešinėje pusėje, kelių aukštyje.": {
   "n": "n/b5ce5d680a086311-9317a818.mp3",
   "s": "s/b5ce5d680a086311-a61fe6ff.mp3"
@@ -11478,6 +11582,10 @@
  "Skaičius mažėja po vieną. Kiek yra 30 atėmus 1?": {
   "n": "n/f50e850bcdc2f599-3659eec2.mp3",
   "s": "s/f50e850bcdc2f599-33cfc704.mp3"
+ },
+ "Skaičius pasako kiekį. Pažiūrėk, kiek jų liko.": {
+  "n": "n/658f9fa76d97b92b-f5e7638f.mp3",
+  "s": "s/658f9fa76d97b92b-f69025c7.mp3"
  },
  "Skaičius prieš ženklą irgi gali būti visas kiekis. Įsivaizduok abi puses kaip lėkštes.": {
   "n": "n/7a7950391b50ef81-30955523.mp3",
@@ -12851,6 +12959,10 @@
   "n": "n/ea8168ab34a52c56-0d433394.mp3",
   "s": "s/ea8168ab34a52c56-71668445.mp3"
  },
+ "Tarp 1 ir 2": {
+  "n": "n/fe0cb860a9656d7f-74922350.mp3",
+  "s": "s/fe0cb860a9656d7f-85abd4b9.mp3"
+ },
  "Tarp taškų atkarpa su dviem galais. Tiesė neturi galo.": {
   "n": "n/c095a5efbdb25987-f3759fe9.mp3",
   "s": "s/c095a5efbdb25987-432ddd29.mp3"
@@ -13254,6 +13366,14 @@
  "Teisingai! Atsakymas telpa į tuos pačius keturis dūžius. Todėl abi frazės vienodo ilgio.": {
   "n": "n/30e135e992ef0637-c80027de.mp3",
   "s": "s/30e135e992ef0637-58bd41fd.mp3"
+ },
+ "Teisingai! Atėmus nulį kiekis nesikeičia. Liko penki.": {
+  "n": "n/ad9595a3bac34f43-3b885cc0.mp3",
+  "s": "s/ad9595a3bac34f43-76fc2775.mp3"
+ },
+ "Teisingai! Atėmus visus penkis obuolius liko nulis.": {
+  "n": "n/00450d5c0cded884-1358cbf4.mp3",
+  "s": "s/00450d5c0cded884-0c8fd821.mp3"
  },
  "Teisingai! Augalas auga ir reaguoja, o kiti du tik juda.": {
   "n": "n/f7eb36c4d769eb41-eab16047.mp3",
@@ -13695,6 +13815,10 @@
   "n": "n/3407b1a98b519d2c-862fbab0.mp3",
   "s": "s/3407b1a98b519d2c-0c41cc4c.mp3"
  },
+ "Teisingai! Kai nieko nebeliko, vis tiek yra skaičius 0.": {
+  "n": "n/711093e44b8f8215-d8878ce2.mp3",
+  "s": "s/711093e44b8f8215-6f971b4c.mp3"
+ },
  "Teisingai! Kai ploji kiekvieną pulsą, abu sluoksniai sutampa.": {
   "n": "n/54232e6d4542b74a-d36c5733.mp3",
   "s": "s/54232e6d4542b74a-401ea8ab.mp3"
@@ -13907,6 +14031,10 @@
   "n": "n/e07702b2b5aaaedf-79fbc4dc.mp3",
   "s": "s/e07702b2b5aaaedf-c788a6b4.mp3"
  },
+ "Teisingai! Krepšyje 0 obuolių. Nulis yra skaičius.": {
+  "n": "n/c51a8670737c576a-0de09f11.mp3",
+  "s": "s/c51a8670737c576a-9955d92c.mp3"
+ },
  "Teisingai! Kroviklis pildo tik tas baterijas, kurios turi krovimo ženklą.": {
   "n": "n/5be164a9e47f09b9-33f3a0be.mp3",
   "s": "s/5be164a9e47f09b9-2de50643.mp3"
@@ -14114,6 +14242,10 @@
  "Teisingai! Nieko neatėmus, dešimt dėmių ir penkios šalia sudaro penkiolika.": {
   "n": "n/ba4b65490cc09a8f-d390c37f.mp3",
   "s": "s/ba4b65490cc09a8f-d3b7f64d.mp3"
+ },
+ "Teisingai! Nulis yra prieš 1. Tai mažiausias skaičius.": {
+  "n": "n/998934efebfca9bb-ec657a17.mp3",
+  "s": "s/998934efebfca9bb-9c28cec6.mp3"
  },
  "Teisingai! Nuo ketvirto dūžio trys dūžiai sudaro taktą, likę trys — kitą.": {
   "n": "n/5168b34cbbb8131a-31256461.mp3",
@@ -15807,6 +15939,14 @@
   "n": "n/2a4a6afa282a38b6-a037dcb5.mp3",
   "s": "s/2a4a6afa282a38b6-9d0c636f.mp3"
  },
+ "Tuščias kambarys yra kaip tuščias krepšys.": {
+  "n": "n/ad7d7548c40b92b1-06de395c.mp3",
+  "s": "s/ad7d7548c40b92b1-14c3d91b.mp3"
+ },
+ "Tuščias krepšys turi skaičių 0. Tiesėje 0 stovi prieš 1.": {
+  "n": "n/ad3e7c941049de7b-dd8c1a54.mp3",
+  "s": "s/ad3e7c941049de7b-d82691d7.mp3"
+ },
  "Tvarka netinkama. Pagalba atėjo, kol vaikas prie stiklo.": {
   "n": "n/14fd9cd38babf007-df1adf15.mp3",
   "s": "s/14fd9cd38babf007-39c8ec6c.mp3"
@@ -16706,6 +16846,10 @@
  "Vėl geltona. Paveikslas toks pat.": {
   "n": "n/c399364d54a18b91-e0af107e.mp3",
   "s": "s/c399364d54a18b91-a7c1cddf.mp3"
+ },
+ "Vėl krepšyje penki obuoliai. Skaičius 5.": {
+  "n": "n/6973664b0b3ee7f2-3d705c74.mp3",
+  "s": "s/6973664b0b3ee7f2-7fc54f8d.mp3"
  },
  "Vėl mėlyna. Paveikslas toks pat.": {
   "n": "n/fc293c945c8bbe85-c16d0ef9.mp3",
@@ -17790,6 +17934,10 @@
  "Šis luitas jau pasirinktas. Spausk jį.": {
   "n": "n/38871743d519d3ba-fb5e2810.mp3",
   "s": "s/38871743d519d3ba-13531bea.mp3"
+ },
+ "Šis obuolys jau nuimtas. Pasirink kitą.": {
+  "n": "n/55f63d998e1c2e4c-c58c0c5d.mp3",
+  "s": "s/55f63d998e1c2e4c-05018a20.mp3"
  },
  "Šis pasirinkimas jau įjungtas.": {
   "n": "n/6ae01ebeaa6aa64d-d63d53bf.mp3",

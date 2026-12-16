@@ -1,0 +1,147 @@
+{
+  "id": "44-nulis-yra-skaicius",
+  "grade": 1,
+  "strand": "matematika",
+  "title": "Tuščias krepšys turi skaičių 0",
+  "subtitle": "Nuėmei paskutinį obuolį — krepšyje lieka nulis",
+  "minutes": 9,
+  "outcomes": [
+    "Susieju tuščią krepšį su skaičiumi 0.",
+    "Parodau skaičių 0 skaičių tiesėje prieš skaičių 1.",
+    "Paaiškinu, kodėl 5 − 5 = 0 ir kas nutinka atimant nulį."
+  ],
+  "concept": {
+    "title": "Nulis yra skaičius",
+    "big_idea": "Nulis yra skaičius. Kai krepšyje nieko nebelieka, jame vis tiek yra skaičius 0. Skaičių tiesėje 0 turi savo vietą prieš 1.",
+    "steps": [
+      "Nuimk po vieną obuolį iš krepšio.",
+      "Stebėk kortelėje likusį skaičių ir žymeklį tiesėje.",
+      "Kai krepšys tuščias, rask kortelėje skaičių 0.",
+      "Paspausk „Atimk 0“ ir pažiūrėk, ar skaičius keičiasi."
+    ],
+    "example": "Krepšyje 5 obuoliai. Nuimi visus penkis. Krepšys tuščias, kortelė rodo 0."
+  },
+  "sim": {
+    "component": "krepsys-ir-nulis",
+    "config": {
+      "start": 5,
+      "max": 5,
+      "labels": {
+        "basket": "Krepšys su obuoliais",
+        "fruitsGroup": "Krepšyje esantys obuoliai",
+        "fruit": "Obuolys",
+        "emptySlot": "Tuščia vieta",
+        "numberLine": "Skaičių tiesė",
+        "marker": "Žymeklis",
+        "card": "Krepšyje",
+        "equation": "Užrašas",
+        "actions": "Veiksmai",
+        "zero": "Atimk 0",
+        "reset": "Iš naujo"
+      },
+      "sentences": {
+        "start": "Krepšyje penki obuoliai. Nuimk vieną obuolį.",
+        "left4": "Krepšyje keturi obuoliai. Kortelėje skaičius 4.",
+        "left3": "Krepšyje trys obuoliai. Kortelėje skaičius 3.",
+        "left2": "Krepšyje du obuoliai. Kortelėje skaičius 2.",
+        "left1": "Krepšyje vienas obuolys. Kortelėje skaičius 1.",
+        "empty": "Krepšys tuščias. Kortelėje skaičius 0.",
+        "emptyAgain": "Krepšys jau tuščias. Skaičius vis dar 0.",
+        "takenAlready": "Šis obuolys jau nuimtas. Pasirink kitą.",
+        "zero": "Nieko neatėmei. Skaičius nepakito.",
+        "reset": "Vėl krepšyje penki obuoliai. Skaičius 5.",
+        "noteStart": "Nuimk obuolius po vieną. Stebėk kortelę ir tiesę.",
+        "noteLeft": "Kiekvieną kartą obuolių vienu mažiau.",
+        "noteEmpty": "Tuščias krepšys turi skaičių 0. Tiesėje 0 stovi prieš 1.",
+        "noteZero": "Nulis neatima nė vieno obuolio.",
+        "again": "Pradedam iš naujo. Krepšyje vėl penki obuoliai.",
+        "broken": "Scena nesuderinta su obuoliais."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Krepšys tuščias. Kiek obuolių krepšyje?",
+      "options": [
+        "1",
+        "0",
+        "Penki"
+      ],
+      "answer": 1,
+      "hint": "Skaičius pasako kiekį. Pažiūrėk, kiek jų liko.",
+      "why": "Krepšyje 0 obuolių. Nulis yra skaičius."
+    },
+    {
+      "q": "Nuėmei visus penkis obuolius. Kuris užrašas teisingas?",
+      "options": [
+        "5 − 5 = 0",
+        "5 − 5 = 10",
+        "5 − 0 = 0"
+      ],
+      "answer": 0,
+      "hint": "Iš penkių atimk penkis. Kiek tada lieka?",
+      "why": "Atėmus visus penkis obuolius liko nulis."
+    },
+    {
+      "q": "Kur skaičių tiesėje stovi nulis?",
+      "options": [
+        "Tarp 1 ir 2",
+        "Prieš 1",
+        "Po 5"
+      ],
+      "answer": 1,
+      "hint": "Pažiūrėk į tiesę po krepšiu. Mažesni skaičiai yra kairėje.",
+      "why": "Nulis yra prieš 1. Tai mažiausias skaičius."
+    },
+    {
+      "q": "Kambaryje nebeliko kamuolių. Kiek kamuolių kambaryje?",
+      "options": [
+        "Du",
+        "Vienas",
+        "Nulis"
+      ],
+      "answer": 2,
+      "hint": "Tuščias kambarys yra kaip tuščias krepšys.",
+      "why": "Kai nieko nebeliko, vis tiek yra skaičius 0."
+    },
+    {
+      "q": "Krepšyje penki obuoliai. Atėmei nulį obuolių. Kiek liko?",
+      "options": [
+        "Penki",
+        "Nulis",
+        "Keturi"
+      ],
+      "answer": 0,
+      "hint": "Nieko neatėmei. Suskaičiuok obuolius krepšyje.",
+      "why": "Atėmus nulį kiekis nesikeičia. Liko penki.",
+      "optional": true
+    }
+  ],
+  "reflect": "Koks skaičius pasako, kiek obuolių tuščiame krepšyje?",
+  "teacher": {
+    "goal": "Suprasti, kad nulis yra skaičius: tuščias krepšys turi skaičių 0, o skaičių tiesėje 0 turi savo vietą prieš 1. Modelis turi vieną kintamąjį — kiek obuolių liko krepšyje (5 → 4 → 3 → 2 → 1 → 0). Kortelė keičiasi kartu su obuoliais, o žymeklis tiesėje stovi ties tuo pačiu skaičiumi. Paspaudus „Atimk 0“, obuolių skaičius nepakinta, o užrašas tampa 5 − 0 = 5. Todėl vaikas mato, kad nulis ne tuštuma, o skaičius, kuris turi savo vietą ir savo elgesį.",
+    "prompt": "Kiek obuolių krepšyje, kai jis tuščias? Kur tiesėje stovi 0?",
+    "offline": "Padėkite ant stalo nedidelį krepšelį ir penkis obuolius ar sagas. Vaikas po vieną išima ir po kiekvieno karto lapelyje užrašo, kiek liko. Kai krepšelis tuščias, paprašykite, kad užrašytų 0, o ne paliktų lapą tuščią. Tada ant popieriaus juostos nubrėžkite skaičių tiesę 0–5 ir paprašykite pastatyti kamštelį ties 0 tarp 0 ir 1. Pabaigoje paprašykite atimti nulį: nieko neišimti, o skaičių užrašyti tą patį (5 − 0 = 5).",
+    "misconceptions": [
+      "„Kai krepšys tuščias, skaičiaus nėra“ — vaikas parašo tuščią lapą arba sako „nieko“. Modelis ir tuščiam krepšiui rodo kortelę su skaičiumi 0, o žymeklis tiesėje stovi ant 0.",
+      "„Nulis nėra skaičius, o tik tuštuma“ — nulio vieta tiesėje prieš 1 ir lygybė 5 − 5 = 0 rodo, kad nulis elgiasi kaip kiti skaičiai: jį galima rasti tiesėje ir užrašyti.",
+      "„Nulį atėmus kas nors dingsta“ — mygtukas „Atimk 0“ obuolių skaičiaus nekeičia, o užrašas tampa 5 − 0 = 5. Padeda tas pats krepšys ir kortelė, kuri po paspaudimo nepakinta.",
+      "„0 yra tuščia vieta, o ne paskutinis skaičiavimo skaičius“ — modelis skaičiuoja likusius obuolius iki pat 0; kortelė po paskutinio nuėmimo rodo 0, tad skaičiavimas nesibaigia tuštuma."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), matematikos A2.1 užduoties turinio aprašas: „1 klasė. Skaičiai nuo 0 iki 100. Mokomasi skaičiuoti pirmyn ir atgal nuo bet kurio skaičiaus, susieti objektų skaičių su skaičiumi. Aptariamos skaičiaus ir skaitmens sąvokos. Tyrinėjama, kaip sudaryta 100-o skaičių lentelė, skaičių tiesė“, sources/pradinio-bp-rekomendacijos-2024.txt:33739–33740.",
+    "NŠA (2024), ten pat, 1 klasės turinio aprašas: „Skaičiai nuo 0 iki 100. Pasitelkiant įvairius praktinius modelius mokomasi skaičius perskaityti, užrašyti skaitmenimis“, sources/pradinio-bp-rekomendacijos-2024.txt:39544–39545.",
+    "Matematikos bendroji programa (2022), „Skaičiai ir skaičiavimai“, 1 klasė: natūralieji ir sveikieji skaičiai 100 ribose, skaičių 0–100 skaitymas, rašymas ir skaičiavimas pirmyn bei atgal nuo bet kurio skaičiaus.",
+    "research/wiki/curriculum/matematika-1-klase.md:23 — „1 klasė. Skaičiai nuo 0 iki 100… Tyrinėjama, kaip sudaryta 100-o skaičių lentelė, skaičių tiesė“.",
+    "content/lt/grade-01/matematika/33-trukstamas-demuo.json:94 — fiksuota klaidinga nuostata „Nulis netinka“ (0 + 18 vaikui atrodo kaip klaida); šiame modulyje nuostata sprendžiama atskirame modelyje — tuščiame krepšyje, o ne lygybėje su trūkstamuoju dėmeniu.",
+    "Skirtumas nuo esamų modulių: 41-kiekis-ir-skaitavimo-tvarka skaičiuoja esamus kamuoliukus ir lygina paskutinį skaičių; 04-skaiciu-tiese juda tiese, bet tuščio krepšio su skaičiumi 0 neparodo; 27-skaicius-ir-skaitmuo nulis vienetuose yra tik sukeitimo ribinis atvejis. Nė viename vaikas netuština daiktų iki 0 ir nemato, kad 0 lieka skaičiumi kortelėje ir tiesėje."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (nulis yra skaičius, turintis vietą tiesėje). Skaičiai iki 100, sudėtis ir atimtis per dešimtį palikti kitiems moduliams.",
+    "2 žingsnis — vienodas vertinimas: užduotys tikrina tą pačią sąvoką naujose situacijose (tuščias krepšys, lygybė 5 − 5, vieta tiesėje, tuščias kambarys, atimtas nulis).",
+    "3 žingsnis — pagalba laiku: kiekviena užduotis turi užuominą, nukreipiančią į kortelę ar simuliaciją; klaida nebaudžiama, laikmačių nėra, yra praplėtimo užduotis.",
+    "P2 — veiksmas prieš paaiškinimą: vaikas pats tuština krepšį ir stebi kortelę bei tiesę, o paaiškinimas ateina po pirmo patyrimo.",
+    "T5.4 — trumpi sakiniai: veiksmo ir grįžtamojo ryšio sakiniai ne ilgesni kaip 9 žodžiai, o grįžtamasis ryšys pasakoja apie veiksmą, ne apie vaiką."
+  ]
+}

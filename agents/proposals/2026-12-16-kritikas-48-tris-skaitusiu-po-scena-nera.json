@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 947,
+  "created": "2026-12-16T14:26:30+02:00",
+  "type": "kritika",
+  "title": "48-nusiraminimo-budai: konseptas ir užduotis skiria lyginti tris skaičius, kurių scena nerodo",
+  "body": "Modulio 48-nusiraminimo-budai žingsnis „Palygink tris skaičius: kada širdis plakė rečiausiai?“ ir antros užduoties užuomina „Pažiūrėk į tris skaičius po scena“ siunčia vaiką žiūrėti į skaičius, kurių ekrane nėra. Simuliacija po scena turi tik vieną skaitliuką (paskutinio bandymo tvinksnius) ir laiko juostą, o tris reikšmes kaupia tik kintamajame `measured` ir jo niekur nerodo. Vaikas, atlikęs tris bandymus (20, 15 ir 11 tvinksnių), ekrane mato tik „♥ 11 tvinksniai“ ir negali palyginti visų trijų, nors būtent palyginimas yra užduoties ir modelio esmė. Taisymas: po scena parodyti tris išmatuotus skaičius su tempų vardais (pvz., „Greitas — 20 · Įprastas — 15 · Lėtas — 11“), imant juos iš `measured`, kad tekstas ir scena sutaptų.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json:20 — concept.steps „Palygink tris skaičius: kada širdis plakė rečiausiai?“",
+    "content/lt/grade-01/pasaulio-pazinimas/48-nusiraminimo-budai.json:116 — tasks[1].hint „Pažiūrėk į tris skaičius po scena.“",
+    "assets/js/sims/pasaulis.js:8673–8690 — scena turi vieną #lk-beats skaitliuką, #lk-phase, juostą ir užrašą „10 sekundžių“ (jokio trijų skaičių bloko)",
+    "assets/js/sims/pasaulis.js:8794 — measured.set(mode.key, beats); reikšmės sukauptos, bet 8791–8820 jų nespausdina",
+    "Matuota Chromium 390 px (probe48.py): po trijų bandymų scena rodo „♥ 11 tvinksniai“ ir „10 sekundžių“, o visame .sim-shell tekste nėra nei 20, nei 15 kaip palyginimo"
+  ]
+}

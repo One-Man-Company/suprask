@@ -1,0 +1,20 @@
+{
+  "role": "kritikas",
+  "run_id": 947,
+  "created": "2026-12-16T14:26:00+02:00",
+  "type": "kritika",
+  "title": "47-asmens-higiena: „Tik vanduo“ vizualiai sumažina plėvelę, nors tekstas sako „Vanduo riebalų neima“",
+  "body": "Modulis 47-asmens-higiena moko vienos idėjos: vien vanduo riebalų plėvelės nenuneša, muilas padeda jai atsiskirti. Tačiau simuliacijos konfigūracija „Tik vanduo“ būdą daugina iš 0,73, o tai sumažina plėvelės reikšmę nuo 0,85 iki 0,620 ir piešiamo sluoksnio nepermatomumą nuo 0,71 iki 0,56. Vaikas, paspaudęs „Tik vanduo“, ekrane mato aiškų plėvelės pasišviesėjimą, o tuo pačiu metu girdi ir skaito „Vanduo riebalų neima“ ir „Plėvelė beveik visa“. Mokytojo bloke parašyta, kad po vien vandens plėvelė lieka, bet modelis jau ją „nuima“ daugiau kaip ketvirtadalį. Taisymo būdas — konfigūracijoje nustatyti `keep.vanduo = 1` (vanduo plėvelės nekeičia), paliekant trynimui 0,5 ir muilui 0,07; tada trys ruožai išlieka, o vaizdas atitinka sakinį.",
+  "target": "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json:51–55 — keep.start 0.85, keep.vanduo 0.73, keep.trynimas 0.5, keep.muilas 0.07",
+    "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json:15 — concept.big_idea „Vanduo vienas riebalų nenuneša“",
+    "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json:72 — sentences.note_high „Vanduo riebalų neima.“",
+    "content/lt/grade-01/pasaulio-pazinimas/47-asmens-higiena.json:139 — teacher.misconceptions „…po vien vandens plėvelė lieka“",
+    "assets/js/sims/pasaulis.js:8554 — film = Math.round(film * keepOf(key) * 1000) / 1000",
+    "assets/js/sims/art.js:522 — plėvelės sluoksnis opacity = 0.18 + 0.62 * k",
+    "Matuota Chromium 390 px (probe47.py): prieš „Tik vanduo“ film=0.850, opacity=0.71; po — film=0.620, opacity=0.56; readout „Plėvelė beveik visa.“, note „… Vanduo riebalų neima.“"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "role": "kritikas",
+  "run_id": 947,
+  "created": "2026-12-16T14:27:00+02:00",
+  "type": "kritika",
+  "title": "48-nusiraminimo-budai: spėjimą galima pakeisti jau prasidėjus bandymui, todėl sprendimas lyginamas ne su tuo, ką vaikas prognozavo",
+  "body": "Simuliacijoje letas-iskvepimas vaikas pirmiausia spėja („Greitas kvėpavimas“ arba „Lėtas iškvėpimas“), tada paleidžia dešimties sekundžių bandymą. Užraktas `chooseGuess` tikrina `measured.size > 0`, bet į `measured` įrašoma tik pasibaigus bandymui, todėl per pirmąjį matavimą spėjimo mygtukai lieka aktyvūs ir paspaudimas pakeičia `guess` bei readout. Matuota Chromium: pradžioje pasirinkus „Greitas kvėpavimas“ ir paleidus greitą bandymą, bandymo metu paspaudus „Lėtas iškvėpimas“ pakeičiamas aria-pressed ir readout į „Tu sakei: lėtas iškvėpimas ramina.“; po trijų bandymų sprendimas — „Taip ir yra…“, nors vaikas iš pradžių spėjo priešingai. Taip P2 ir T3.2 reikalaujantis spėjimo palyginimas praranda prasmę: prognozę galima pataisyti po to, kai matavimas jau prasidėjo. Taisymas: užrakinti spėjimo mygtukus, kai `running` nelygus null (ir `measured.size > 0`), t. y. nuo bandymo paleidimo iki jo pabaigos.",
+  "target": "assets/js/sims/pasaulis.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/pasaulis.js:8878–8891 — chooseGuess() tikrina tik `if (measured.size > 0)` (8880), o aria-pressed keičia bet kada",
+    "assets/js/sims/pasaulis.js:8794 — measured.set(mode.key, beats) įvyksta tik finish() pabaigoje; per pirmąjį bandymą measured.size vis dar 0",
+    "assets/js/sims/pasaulis.js:8870 — running = { mode, t0, raf: 0 }; bandymo vyksmo niekas nenaudojamas kaip užrakto sąlyga",
+    "assets/js/sims/pasaulis.js:8805 — verdict = allDone ? (guess === \"letai\" ? S.verdictRight : S.verdictWrong) : \"\" — imamas galutinis, ne paleidimo metu įrašytas guess",
+    "Matuota Chromium 390 px (probe48.py): spėjimas „greitai“ → bandymas „greitas“ → bandymo metu paspaustas „letai“: aria-pressed=true, readout „Tu sakei: lėtas iškvėpimas ramina.“, po trijų bandymų verdictRight „Taip ir yra: lėtas iškvėpimas širdį lėtino.“"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "04-saugu-nesaugu",
+  "grade": 1,
+  "strand": "dorinis-ugdymas",
+  "title": "Saugu ar nesaugu: kas eina su tavimi",
+  "subtitle": "Miškas tas pats, o saugumą lemia suaugusysis",
+  "minutes": 9,
+  "outcomes": [
+    "Atpažįstu, kas eina su manimi į mišką.",
+    "Pasakau, kada tas pats miškas yra saugus.",
+    "Moku pasakyti „Ne, stop“ ir eiti pas suaugusį."
+  ],
+  "concept": {
+    "title": "Suaugusysis keičia taisyklę",
+    "big_idea": "Tas pats miškas su mama yra saugus. Su draugu vienam jis nesaugus. Ką galima daryti, sprendžia suaugusysis, ne vieta.",
+    "steps": [
+      "Pirma spėk, ar galima eiti į mišką.",
+      "Pasirink, kas eina su tavimi į mišką.",
+      "Be suaugusiojo sakyk „Ne, stop“.",
+      "Palygink tris atvejus: takas tas pats."
+    ],
+    "example": "Mama siūlo eiti į mišką. Draugas siūlo eiti vieniems. Miškas tas pats, skiriasi suaugusysis."
+  },
+  "sim": {
+    "component": "misko-takas",
+    "config": {
+      "place": "Miško takas",
+      "companions": [
+        { "id": "mama", "label": "Su mama", "adult": true },
+        { "id": "draugas", "label": "Su draugu", "adult": false },
+        { "id": "vienas", "label": "Vienas", "adult": false }
+      ],
+      "predictions": [
+        "Gerai, eikime",
+        "Ne, be suaugusiojo neiname",
+        "Gerai, tik trumpam"
+      ],
+      "sentences": {
+        "ask": "Draugas siūlo eiti vieniems į mišką. Ką sakai?",
+        "predictPrompt": "Pirma pasirink spėjimą.",
+        "choose": "Dabar pasirink, kas eina su tavimi.",
+        "mama": "Mama eina su tavimi. Į mišką galima.",
+        "mamaNote": "Suaugusysis eina šalia tavęs.",
+        "draugas": "Eini su draugu. Suaugusiojo nėra.",
+        "vienas": "Eini vienas. Suaugusiojo nėra.",
+        "compareYes": "Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.",
+        "compareNo": "Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.",
+        "compareShort": "Tu sakei: „Gerai, tik trumpam“. Laikas nekeičia suaugusiojo.",
+        "stopPrompt": "Sakyk: „Ne, stop“. Ir eik pas suaugusį.",
+        "stopSay": "Pasakei „Ne, stop“. Eini pas suaugusį.",
+        "stopNote": "Be suaugusiojo į mišką neini.",
+        "rule": "Takas tas pats. Pasikeitė tik suaugusysis.",
+        "reset": "Pradėk iš naujo.",
+        "adultHere": "SUAUGUSYSIS ŠALIA",
+        "adultGone": "SUAUGUSIOJO NĖRA",
+        "stopButton": "Ne, stop",
+        "again": "Iš naujo",
+        "ruleFirst": "Takas tas pats.",
+        "ruleSecond": "Sprendžia suaugusysis.",
+        "stopSign": "STOP"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Mama siūlo eiti į mišką. Draugas siūlo vieniems. Kada miške saugu?",
+      "options": [
+        "Su draugu vieniems",
+        "Su suaugusiuoju",
+        "Visada, jei miškas gražus"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, kas eina su tavimi.",
+      "why": "Saugumą lemia suaugusysis, o ne miškas."
+    },
+    {
+      "q": "Draugas sako: „Eikime į mišką vieni, tik trumpam.“ Ką sakai?",
+      "options": [
+        "Gerai, eikime vieni.",
+        "Gerai, eikime greitai.",
+        "Ne, stop. Eikime su suaugusiuoju."
+      ],
+      "answer": 2,
+      "hint": "Ar su jumis eina suaugęs?",
+      "why": "Be suaugusiojo į mišką neinama."
+    },
+    {
+      "q": "Parduotuvėje nepažįstamas vyras siūlo ledų. Ką daryti?",
+      "options": [
+        "Paimti ledus ir padėkoti.",
+        "Pasakyti „Ne, stop“ ir eiti prie suaugusiojo.",
+        "Apsimesti, kad negirdi."
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ar jis yra tavo suaugusysis.",
+      "why": "Su nepažįstamu neini: suaugusiojo šalia nėra."
+    },
+    {
+      "q": "Kodėl miškas su mama saugus? O su draugu vienam — ne?",
+      "options": [
+        "Nes su mama yra suaugusysis.",
+        "Nes miškas kartais būna pavojingas.",
+        "Nes su draugu miškas didesnis."
+      ],
+      "answer": 0,
+      "hint": "Kas miške eina kartu su tavimi?",
+      "why": "Su suaugusiuoju tavęs nepalieka vieno.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kuo miškas su mama skiriasi nuo miško su draugu?",
+  "teacher": {
+    "goal": "Suprasti, kad saugumą lemia suaugusysis šalia, o ne vieta ar draugas.",
+    "prompt": "Kas pasikeistų, jei į tą patį mišką eitum su draugu vienam?",
+    "offline": "Paruoškite du vienodus miško paveikslėlius. Prie vieno padėkite suaugusiojo figūrėlę, prie kito — draugo. Vaikai sako, kur saugu eiti, ir paaiškina. Paskui suvaidinkite: vienas sako „Eikime į mišką“, kitas atsako „Ne, stop“ ir eina prie suaugusiojo.",
+    "misconceptions": [
+      "„Pavojinga tik tada, kai vieta atrodo baisi arba siūlo nepažįstamas žmogus.“ Tas pats takas su mama yra saugus, su draugu vieniems — STOP juosta; vieta nekinta.",
+      "„Draugo siūlymas visada saugus.“ Modelis draugo nevaizduoja blogo: jis rodo, kad suaugusiojo nėra, ir įvardija sąlygą, ne draugo savybę.",
+      "„Jei eisiu tik trumpam, bus saugu.“ Laikas modelyje nėra kintamasis: be suaugusiojo būsena nesikeičia, o palyginimas sako „Laikas nekeičia suaugusiojo.“",
+      "„Užteks būti greitam ar atsargiam.“ Kelio neatveria joks kitas veiksmas — takas atviras tik pasirinkus suaugusįjį.",
+      "„Suaugęs visai neleis eiti į mišką.“ Su mama takas atviras ir sakinys sako „Į mišką galima.“"
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), etika, 1 kl. užduotis A3 „Rūpestis dėl savęs ir kitų. Tema: Saugu-nesaugu“.",
+    "Ampofo-Boateng, K., & Thomson, J. A. (1991). Children's perception of safety and danger on the road. British Journal of Psychology, 82(4), 487–505. https://doi.org/10.1111/j.2044-8295.1991.tb02415.x",
+    "Barton, B. K., & Schwebel, D. C. (2007). The roles of age, gender, inhibitory control, and parental supervision in children's pedestrian safety. Journal of Pediatric Psychology, 32(5), 517–526. https://doi.org/10.1093/jpepsy/jsm014",
+    "Moran, E., Warden, D., Macleod, L., Mayes, G., & Gillies, J. (1997). Stranger-danger: What do children know? Child Abuse Review, 6(1), 11–23.",
+    "Johnson, B. M., Miltenberger, R. G., Knudson, P., Egemo-Helm, K., Kelso, P., Jostad, C., & Langley, L. (2006). A preliminary evaluation of two behavioral skills training procedures for teaching abduction-prevention skills to schoolchildren. Journal of Applied Behavior Analysis, 39(1), 25–34. https://doi.org/10.1901/jaba.2006.167-04"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (saugumą lemia suaugusysis), o modelis keičia vieną kintamąjį — kas eina su tavimi.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo perkelti sąlygą į draugo, nepažįstamo su ledais ir paaiškinimo situacijas.",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, spėjimas palyginamas su pasekme, o modelis leidžia bandyti iš naujo."
+  ]
+}

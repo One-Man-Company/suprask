@@ -38,12 +38,12 @@ atnaujinta: 2026-11-09
 | Sąžiningumas ir žaidimai | Sąžiningas dalijimasis · Tiltas: kai dirbame kartu · Akmenėlis, žirklės, popierius | 3 — gyva |
 | Technologijos | Elektra: kelias turi būti vientisas · Medžiagos: tinkamumą parodo bandymas · Vienas kirpimas — kelios skylės · Balti skalbsis atskirai nuo spalvotų · Batas išdžius toks, koks džiūsta · Mygtukas grįžta, jungiklis lieka · Kodėl kojinė pabyra, o džinsai ne · Maistas: vieta sprendžia, ne tik laikas · Baterija: įkraunama ar vienkartinė · Kieta dar nereiškia tvirta · Minkšta dar nereiškia plastiška · Blizgi dar nereiškia šviesi · Ta pati juostelė: forma duoda tvirtumą · Brėžinys sako, ką padaryti · Dėmė plinta toliau, nei palietei | 15 — gyva |
 | Gyvenimo įgūdžiai | Dovana: kodėl vienas džiaugiasi, kitas ne · Jausmas turi savo vardą | 2 — gyva |
-| Dorinis ugdymas | Kai vienas nustoja, nukenčia visi · Ekranas žmogaus nepaslepia · Asmens duomenys: adresas ne viešai | 3 — gyva |
+| Dorinis ugdymas | Kai vienas nustoja, nukenčia visi · Ekranas žmogaus nepaslepia · Asmens duomenys: adresas ne viešai · Saugu ar nesaugu: kas eina su tavimi | 4 — gyva |
 | Dailė | Dailė: ta pati forma, kita spalva · Dailė: raidė iš dalių · Dailė: ta pati linija, trys priemonės · Dailė: ta pati dėmė, trys lapai · Dailė: raštas iš žingsnio · Atspaudas: dažai persikelia į kitą pusę | 6 — gyva |
 
 ## Statusas
 
-**Live.** 118 modulių, 9 kryptys. Skaičius imamas iš `content/lt/grade-01/index.json`; patikra — `python3 scripts/check_docs_facts.py`. Žr. `content/lt/grade-01/`.
+**Live.** 119 modulių, 9 kryptys. Skaičius imamas iš `content/lt/grade-01/index.json`; patikra — `python3 scripts/check_docs_facts.py`. Žr. `content/lt/grade-01/`.
 
 ## Susieti
 

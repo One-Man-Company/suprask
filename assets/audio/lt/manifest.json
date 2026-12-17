@@ -1311,6 +1311,10 @@
   "n": "n/c94d3664a2463006-21014071.mp3",
   "s": "s/c94d3664a2463006-2e18b8a2.mp3"
  },
+ "Apsimesti, kad negirdi.": {
+  "n": "n/f36b42ba673a0869-37228160.mp3",
+  "s": "s/f36b42ba673a0869-84760d9e.mp3"
+ },
  "Apskritimas": {
   "n": "n/ef515f3cf179f20e-4afec982.mp3",
   "s": "s/ef515f3cf179f20e-7c4dfba6.mp3"
@@ -1418,6 +1422,10 @@
  "Ar stiklinės kelias irgi baigsis gamtoje?": {
   "n": "n/1bb5ec81e8be2b76-8239b08a.mp3",
   "s": "s/1bb5ec81e8be2b76-ee6d5cf1.mp3"
+ },
+ "Ar su jumis eina suaugęs?": {
+  "n": "n/e8b7a047e9db6fd8-5e79c1a3.mp3",
+  "s": "s/e8b7a047e9db6fd8-b840fbce.mp3"
  },
  "Ar to užtenka pasakyti, kur sėdi varlytė? Pridėk skaičių.": {
   "n": "n/e7b63df02068ca08-df469c51.mp3",
@@ -1879,6 +1887,10 @@
   "n": "n/78406f4343040a86-90b59df8.mp3",
   "s": "s/78406f4343040a86-c0c39026.mp3"
  },
+ "Be suaugusiojo į mišką neini.": {
+  "n": "n/e3fccaa42cfb5eaf-05b35f88.mp3",
+  "s": "s/e3fccaa42cfb5eaf-7811571e.mp3"
+ },
  "Bendruomenę kuria bendras darbas, o ne kalba namuose.": {
   "n": "n/ac4e994683611588-f255e272.mp3",
   "s": "s/ac4e994683611588-de51e270.mp3"
@@ -2090,6 +2102,10 @@
  "Dabar papuošk raidę. Paskui išjunk puošybą ir palygink.": {
   "n": "n/a931d3156caf116a-f207c787.mp3",
   "s": "s/a931d3156caf116a-021d9af1.mp3"
+ },
+ "Dabar pasirink, kas eina su tavimi.": {
+  "n": "n/50ca71d5f2cbe5a0-b8dd6069.mp3",
+  "s": "s/50ca71d5f2cbe5a0-a372bc8f.mp3"
  },
  "Dabar pažymėk ir dydį. Tiks tik tie, kurie turi abu.": {
   "n": "n/e96340a1275241f8-78f3a611.mp3",
@@ -2599,9 +2615,17 @@
   "n": "n/3691ef3fcbcab3cf-d3426fe4.mp3",
   "s": "s/3691ef3fcbcab3cf-edccce39.mp3"
  },
+ "Draugas sako: „Eikime į mišką vieni, tik trumpam.“ Ką sakai?": {
+  "n": "n/990c0e3d381f8f41-adc836d6.mp3",
+  "s": "s/990c0e3d381f8f41-f28e0834.mp3"
+ },
  "Draugas sako: „Pakaks vieno laido.“ Kaip jam paaiškintum?": {
   "n": "n/3a5be9bad521dee4-34705631.mp3",
   "s": "s/3a5be9bad521dee4-ca90b9df.mp3"
+ },
+ "Draugas siūlo eiti vieniems į mišką. Ką sakai?": {
+  "n": "n/d6312aad3da92a93-0a335b0f.mp3",
+  "s": "s/d6312aad3da92a93-5583f238.mp3"
  },
  "Draugas stato vienas": {
   "n": "n/f4e575dd214c71ab-25b45aaf.mp3",
@@ -2963,6 +2987,14 @@
   "n": "n/2e68de896d26306c-f712d3b7.mp3",
   "s": "s/2e68de896d26306c-2719b459.mp3"
  },
+ "Eini su draugu. Suaugusiojo nėra.": {
+  "n": "n/a73a3dcef68b31e5-b3723844.mp3",
+  "s": "s/a73a3dcef68b31e5-62eee0df.mp3"
+ },
+ "Eini vienas. Suaugusiojo nėra.": {
+  "n": "n/ee5e645d175c5516-dace6fc9.mp3",
+  "s": "s/ee5e645d175c5516-d644dd1a.mp3"
+ },
  "Eisiu prie durų pasilenkęs": {
   "n": "n/513045a09eefbddc-9fad6d17.mp3",
   "s": "s/513045a09eefbddc-aab89955.mp3"
@@ -3162,6 +3194,14 @@
  "Geltona dėmė. Formos tos pačios.": {
   "n": "n/68b5994a2d8b869e-159b3c97.mp3",
   "s": "s/68b5994a2d8b869e-97f53b18.mp3"
+ },
+ "Gerai, eikime greitai.": {
+  "n": "n/d55326baa99974a9-01eb4b4b.mp3",
+  "s": "s/d55326baa99974a9-38fe707d.mp3"
+ },
+ "Gerai, eikime vieni.": {
+  "n": "n/c72f88b69c2dc8e6-d62b4790.mp3",
+  "s": "s/c72f88b69c2dc8e6-ff89f56c.mp3"
  },
  "Gerai, man. Bet kada ateiti? Dabar negaliu.": {
   "n": "n/10d00e2802d2d4eb-079ccdc3.mp3",
@@ -4431,6 +4471,10 @@
   "n": "n/760df83899414279-53644e4f.mp3",
   "s": "s/760df83899414279-53267339.mp3"
  },
+ "Kas miške eina kartu su tavimi?": {
+  "n": "n/b587a6d356accd25-5b7c42bf.mp3",
+  "s": "s/b587a6d356accd25-5a8a48b5.mp3"
+ },
  "Kas nesikeičia, kol vaikas dainuoja?": {
   "n": "n/ca72d83d5061880b-2c108759.mp3",
   "s": "s/ca72d83d5061880b-10297579.mp3"
@@ -5162,6 +5206,10 @@
  "Kodėl maži apskritimai turi aukštesnį stulpelį už didelius trikampius?": {
   "n": "n/a75a58ebd6521a39-e9ae086f.mp3",
   "s": "s/a75a58ebd6521a39-d64a48cb.mp3"
+ },
+ "Kodėl miškas su mama saugus? O su draugu vienam — ne?": {
+  "n": "n/712a44b9a99e7c86-32520d3a.mp3",
+  "s": "s/712a44b9a99e7c86-ded4417b.mp3"
  },
  "Kodėl nubrėžtos tiesės galo nematome?": {
   "n": "n/5b8251feb19e1b9f-ded0f020.mp3",
@@ -6503,9 +6551,17 @@
   "n": "n/8764196ab0219f5c-cf6b0510.mp3",
   "s": "s/8764196ab0219f5c-d496da4a.mp3"
  },
+ "Mama eina su tavimi. Į mišką galima.": {
+  "n": "n/c6770b2653ddea0a-1393309e.mp3",
+  "s": "s/c6770b2653ddea0a-ac01dc32.mp3"
+ },
  "Mama plovė lėkštę vien vandeniu. Ji dar blizga. Ko trūko?": {
   "n": "n/b8372c3dce9087a5-92e540b0.mp3",
   "s": "s/b8372c3dce9087a5-55da50a0.mp3"
+ },
+ "Mama siūlo eiti į mišką. Draugas siūlo vieniems. Kada miške saugu?": {
+  "n": "n/0aabf0560f65c8f2-bc8a08e2.mp3",
+  "s": "s/0aabf0560f65c8f2-5ef88ccb.mp3"
  },
  "Mama įkvepia iki keturių, o iškvepia iki šešių. Kodėl ji taip daro?": {
   "n": "n/2dcdf272f0ace875-1bdf4de2.mp3",
@@ -7127,6 +7183,14 @@
   "n": "n/c3c041ef734c1f2e-2255e837.mp3",
   "s": "s/c3c041ef734c1f2e-a0ee917d.mp3"
  },
+ "Ne, stop": {
+  "n": "n/69e40ad500d112cc-8df4e1c4.mp3",
+  "s": "s/69e40ad500d112cc-9a8d7d85.mp3"
+ },
+ "Ne, stop. Eikime su suaugusiuoju.": {
+  "n": "n/e2f0df9791399c80-545c7bd8.mp3",
+  "s": "s/e2f0df9791399c80-8e7dd4a9.mp3"
+ },
  "Ne, tai bato numeris": {
   "n": "n/2429271a9efbeee8-4c5440bd.mp3",
   "s": "s/2429271a9efbeee8-2ee47581.mp3"
@@ -7471,6 +7535,10 @@
   "n": "n/4d7be3861df9947a-c78c55be.mp3",
   "s": "s/4d7be3861df9947a-72ecc962.mp3"
  },
+ "Nes miškas kartais būna pavojingas.": {
+  "n": "n/3a5cd22fa277fce8-2e492bc1.mp3",
+  "s": "s/3a5cd22fa277fce8-bec199b4.mp3"
+ },
  "Nes mokykloje buvo šalta": {
   "n": "n/961032bf5ab2dbf1-116b7a8a.mp3",
   "s": "s/961032bf5ab2dbf1-33e42d12.mp3"
@@ -7566,6 +7634,14 @@
  "Nes spintoje vėsiau": {
   "n": "n/c62ea669caaba3ca-4a1e1fba.mp3",
   "s": "s/c62ea669caaba3ca-bf9adad3.mp3"
+ },
+ "Nes su draugu miškas didesnis.": {
+  "n": "n/ef981756048f1e1d-4d11674a.mp3",
+  "s": "s/ef981756048f1e1d-f9dc9a2e.mp3"
+ },
+ "Nes su mama yra suaugusysis.": {
+  "n": "n/d95d14200100afe8-20e5bece.mp3",
+  "s": "s/d95d14200100afe8-22f83c5a.mp3"
  },
  "Nes svoris pasiskirsto dviem pečiams": {
   "n": "n/071841bb78396924-3dde5708.mp3",
@@ -8255,6 +8331,10 @@
   "n": "n/86a5629ab561072b-9b001562.mp3",
   "s": "s/86a5629ab561072b-3d94acf6.mp3"
  },
+ "Pagalvok, ar jis yra tavo suaugusysis.": {
+  "n": "n/c467262636e2ae6f-24f8413f.mp3",
+  "s": "s/c467262636e2ae6f-956272bb.mp3"
+ },
  "Pagalvok, ar jis žino, ką parodysi tu.": {
   "n": "n/b43d0491b2d0e766-0404597d.mp3",
   "s": "s/b43d0491b2d0e766-6617cc6e.mp3"
@@ -8358,6 +8438,10 @@
  "Pagalvok, kas dedama į žaislą, o ne į lėkštę.": {
   "n": "n/60ab2282f88d6376-0f65743b.mp3",
   "s": "s/60ab2282f88d6376-94912a44.mp3"
+ },
+ "Pagalvok, kas eina su tavimi.": {
+  "n": "n/69b41310281c5848-2be46af3.mp3",
+  "s": "s/69b41310281c5848-a0836fbf.mp3"
  },
  "Pagalvok, kas gyvūną šeria kiekvieną dieną.": {
   "n": "n/c988149078252d9a-519d9a22.mp3",
@@ -8510,6 +8594,10 @@
  "Paimti 3 iš penkių, gauti dešimt, paskui pridėti 2": {
   "n": "n/90f48e6cca3c4385-0ccabaf9.mp3",
   "s": "s/90f48e6cca3c4385-dca1d584.mp3"
+ },
+ "Paimti ledus ir padėkoti.": {
+  "n": "n/8cd912c5a7250e10-aecde2d9.mp3",
+  "s": "s/8cd912c5a7250e10-bd1ed1d5.mp3"
  },
  "Pakeisk numerį ant bato. Pažiūrėk, kas pasikeis.": {
   "n": "n/df2249abb0e781a7-de722be5.mp3",
@@ -8887,6 +8975,10 @@
   "n": "n/699aff89eb080124-2ada887d.mp3",
   "s": "s/699aff89eb080124-f31764fd.mp3"
  },
+ "Parduotuvėje nepažįstamas vyras siūlo ledų. Ką daryti?": {
+  "n": "n/68ad46e010cf2737-5e494dbb.mp3",
+  "s": "s/68ad46e010cf2737-3c1af9d4.mp3"
+ },
  "Parke vietoj ąžuolo pastatė suoliuką. Kas parke pasikeitė?": {
   "n": "n/9dbec1ba54accc80-664b7f46.mp3",
   "s": "s/9dbec1ba54accc80-2b5d4544.mp3"
@@ -8894,6 +8986,10 @@
  "Parsinešei šlapius batus. Kaip elgsiesi pirmiausia?": {
   "n": "n/8690f128e2247854-7481352e.mp3",
   "s": "s/8690f128e2247854-431048eb.mp3"
+ },
+ "Pasakei „Ne, stop“. Eini pas suaugusį.": {
+  "n": "n/8793efab45564da0-d612a036.mp3",
+  "s": "s/8793efab45564da0-19f93a6e.mp3"
  },
  "Pasakojimas: „Rūta pasėjo sėklą. Sėkla sudygo.“ Kas turi būti tarp jų, kad pasakojimas sueitų?": {
   "n": "n/90729f685b8a8643-3b998456.mp3",
@@ -8942,6 +9038,10 @@
  "Pasakysiu, kad tokių žodžių nėra": {
   "n": "n/6586a4d063d9b4c2-3ef1a79c.mp3",
   "s": "s/6586a4d063d9b4c2-13788cb7.mp3"
+ },
+ "Pasakyti „Ne, stop“ ir eiti prie suaugusiojo.": {
+  "n": "n/de753c968bd1ac8d-346e7fe7.mp3",
+  "s": "s/de753c968bd1ac8d-e1c2622b.mp3"
  },
  "Pasakyti, kad kieme buvo gražu": {
   "n": "n/ceb7aa0ebbc8b92a-9849e1f9.mp3",
@@ -11339,6 +11439,18 @@
   "n": "n/8de0b3c47f112c59-db2f4c1a.mp3",
   "s": "s/8de0b3c47f112c59-e9441265.mp3"
  },
+ "STOP": {
+  "n": "n/04dedf8afeb8a417-deeb90bd.mp3",
+  "s": "s/04dedf8afeb8a417-5e7c000f.mp3"
+ },
+ "SUAUGUSIOJO NĖRA": {
+  "n": "n/7552c31a0384642b-ab4dd3f1.mp3",
+  "s": "s/7552c31a0384642b-5510a6df.mp3"
+ },
+ "SUAUGUSYSIS ŠALIA": {
+  "n": "n/cf6b217972d58f10-afe811cf.mp3",
+  "s": "s/cf6b217972d58f10-0a9c1b02.mp3"
+ },
  "Sagos ir plunksna telpa į kišenę. Kurie daiktai sunkūs kaip kelios knygos?": {
   "n": "n/f8d79442168293b7-f7defb8b.mp3",
   "s": "s/f8d79442168293b7-6f276591.mp3"
@@ -11366,6 +11478,10 @@
  "Sakinyje „Senelis laisto gėles“ kuris žodis atsako į klausimą kas?": {
   "n": "n/dd987454f72f3f9c-a8363a99.mp3",
   "s": "s/dd987454f72f3f9c-4a291caa.mp3"
+ },
+ "Sakyk: „Ne, stop“. Ir eik pas suaugusį.": {
+  "n": "n/6a471e15b118798c-a020dc5e.mp3",
+  "s": "s/6a471e15b118798c-22e062b0.mp3"
  },
  "Sakyti, kad visi mėgsta mėlyną.": {
   "n": "n/4e3d580f184ce038-841c1202.mp3",
@@ -11963,6 +12079,10 @@
   "n": "n/1e957b17660434af-187e2940.mp3",
   "s": "s/1e957b17660434af-1537e904.mp3"
  },
+ "Sprendžia suaugusysis.": {
+  "n": "n/371e34e1f4298109-1af0f326.mp3",
+  "s": "s/371e34e1f4298109-f48ef7d9.mp3"
+ },
  "Spygliai geltoni": {
   "n": "n/f66044b0ae083278-c095d3a8.mp3",
   "s": "s/f66044b0ae083278-ba2aea33.mp3"
@@ -12263,9 +12383,29 @@
   "n": "n/9a2915bce2544c16-cea31696.mp3",
   "s": "s/9a2915bce2544c16-a0349067.mp3"
  },
+ "Su draugu": {
+  "n": "n/7997edfefba43dcf-a2070df4.mp3",
+  "s": "s/7997edfefba43dcf-ecf25526.mp3"
+ },
+ "Su draugu vieniems": {
+  "n": "n/3e4738a225c533d7-717dd255.mp3",
+  "s": "s/3e4738a225c533d7-c182dd42.mp3"
+ },
  "Su kuo jie sutiko prie vartų?": {
   "n": "n/44c260f5b5d34479-ca7da827.mp3",
   "s": "s/44c260f5b5d34479-b61c4b43.mp3"
+ },
+ "Su mama": {
+  "n": "n/c8d6ff23fcd9412d-90199f30.mp3",
+  "s": "s/c8d6ff23fcd9412d-2e92131d.mp3"
+ },
+ "Su suaugusiuoju": {
+  "n": "n/a7357e792a479aeb-85957f7c.mp3",
+  "s": "s/a7357e792a479aeb-aa355c30.mp3"
+ },
+ "Suaugusysis eina šalia tavęs.": {
+  "n": "n/a357818b96f5a6d1-54eca6dd.mp3",
+  "s": "s/a357818b96f5a6d1-ee82fce6.mp3"
  },
  "Suaugęs pašauktas saugioje vietoje.": {
   "n": "n/244bf98d20a5cc87-a0906635.mp3",
@@ -13031,6 +13171,14 @@
   "n": "n/f7dbf311cab9cfb2-07fb3b1b.mp3",
   "s": "s/f7dbf311cab9cfb2-78326933.mp3"
  },
+ "Takas tas pats.": {
+  "n": "n/a5123c966cff12de-21b34e02.mp3",
+  "s": "s/a5123c966cff12de-ae3c3965.mp3"
+ },
+ "Takas tas pats. Pasikeitė tik suaugusysis.": {
+  "n": "n/409a4477b0b008a5-7204e4e3.mp3",
+  "s": "s/409a4477b0b008a5-77606ab1.mp3"
+ },
  "Takto pradžia yra ten, kur kirtis.": {
   "n": "n/816c78ac9a53f854-d3b58511.mp3",
   "s": "s/816c78ac9a53f854-6ea9ed22.mp3"
@@ -13538,6 +13686,10 @@
  "Teisingai! Be poros liko du vaikai, todėl vaikų dviem daugiau.": {
   "n": "n/104f56e94b767930-432f27af.mp3",
   "s": "s/104f56e94b767930-79f96901.mp3"
+ },
+ "Teisingai! Be suaugusiojo į mišką neinama.": {
+  "n": "n/ed40f0ae3d666711-d5b16e46.mp3",
+  "s": "s/ed40f0ae3d666711-716794ee.mp3"
  },
  "Teisingai! Be vieno stulpo stogas neuždedamas, todėl bokštas nebaigtas visiems.": {
   "n": "n/525c0e77b26ac37e-503c1d0e.mp3",
@@ -14707,6 +14859,10 @@
   "n": "n/97c1e61749961c59-ec2b333d.mp3",
   "s": "s/97c1e61749961c59-2f3b1831.mp3"
  },
+ "Teisingai! Saugumą lemia suaugusysis, o ne miškas.": {
+  "n": "n/ca66ea13e85a513a-3a46d7c6.mp3",
+  "s": "s/ca66ea13e85a513a-d1424b8c.mp3"
+ },
  "Teisingai! Savas pavyzdys rodo, kad garsas turi vietą ir keičia žodį.": {
   "n": "n/5905436db2cd5c3e-f2afbf67.mp3",
   "s": "s/5905436db2cd5c3e-0aa02856.mp3"
@@ -14790,6 +14946,14 @@
  "Teisingai! Storis vienodas, bet popierius lankstosi, o mediena ne.": {
   "n": "n/e0b0dfbfe194029f-ca548518.mp3",
   "s": "s/e0b0dfbfe194029f-851ba896.mp3"
+ },
+ "Teisingai! Su nepažįstamu neini: suaugusiojo šalia nėra.": {
+  "n": "n/0990f30c5edb9895-36c89b92.mp3",
+  "s": "s/0990f30c5edb9895-7c26eacd.mp3"
+ },
+ "Teisingai! Su suaugusiuoju tavęs nepalieka vieno.": {
+  "n": "n/d922d14700111fbb-865e6c4f.mp3",
+  "s": "s/d922d14700111fbb-460fc96c.mp3"
  },
  "Teisingai! Sudėliojus poromis lieka tai, kas neturi poros. Būtent tai ir yra skirtumas.": {
   "n": "n/aabf2684e388fa1e-5f7f2aa1.mp3",
@@ -16003,6 +16167,18 @@
   "n": "n/b6878f718239f451-578ac582.mp3",
   "s": "s/b6878f718239f451-3e22baf9.mp3"
  },
+ "Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.": {
+  "n": "n/74ce2117506733e4-40500e70.mp3",
+  "s": "s/74ce2117506733e4-919db912.mp3"
+ },
+ "Tu sakei: „Gerai, tik trumpam“. Laikas nekeičia suaugusiojo.": {
+  "n": "n/cc5bde16a37ca580-8be742f2.mp3",
+  "s": "s/cc5bde16a37ca580-dc80772b.mp3"
+ },
+ "Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.": {
+  "n": "n/74798960e9c056a4-62280032.mp3",
+  "s": "s/74798960e9c056a4-79928f4c.mp3"
+ },
  "Tu spėjai daugiau. Gavosi tas pats skaičius.": {
   "n": "n/643aa4d3a401841d-0c5db8af.mp3",
   "s": "s/643aa4d3a401841d-2213d6e7.mp3"
@@ -16830,6 +17006,10 @@
  "Visada dvigubai ilgesnė": {
   "n": "n/8199f489b48c852e-317bb433.mp3",
   "s": "s/8199f489b48c852e-0f1c670f.mp3"
+ },
+ "Visada, jei miškas gražus": {
+  "n": "n/b26a98470994bbc1-76e159b6.mp3",
+  "s": "s/b26a98470994bbc1-346b48af.mp3"
  },
  "Visada, nes ji metalinė": {
   "n": "n/f9c8ccd481a26557-e8e0fd09.mp3",

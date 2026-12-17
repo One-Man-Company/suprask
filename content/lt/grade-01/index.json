@@ -971,6 +971,14 @@
           "file": "grade-01/dorinis-ugdymas/03-asmens-duomenys.json",
           "minutes": 9,
           "sim": "kortele-ir-auditorija"
+        },
+        {
+          "id": "04-saugu-nesaugu",
+          "title": "Saugu ar nesaugu: kas eina su tavimi",
+          "subtitle": "Miškas tas pats, o saugumą lemia suaugusysis",
+          "file": "grade-01/dorinis-ugdymas/04-saugu-nesaugu.json",
+          "minutes": 9,
+          "sim": "misko-takas"
         }
       ]
     },

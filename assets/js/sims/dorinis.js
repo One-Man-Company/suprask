@@ -1019,8 +1019,315 @@ const korteleIrAuditorija = {
   },
 };
 
+const miskoTakas = {
+  mount({ stage, controls, api, config }) {
+    const S = config.sentences || {};
+    const PLACE = typeof config.place === "string" && config.place.trim()
+      ? config.place.trim() : "Miško takas";
+    const COMPANIONS = (Array.isArray(config.companions) ? config.companions : [])
+      .filter((c) => c && c.id && c.label);
+    const PRED = (Array.isArray(config.predictions) ? config.predictions : [])
+      .filter((p) => typeof p === "string" && p.trim())
+      .slice(0, 3);
+    if (COMPANIONS.length !== 3 || PRED.length !== 3) {
+      stage.innerHTML = `<p style="margin:0;font-weight:800">Modelis nesuderintas.</p>`;
+      api.readout(S.ask || "Ką sakai?");
+      return () => {};
+    }
+
+    const esc = (v) => String(v)
+      .split("&").join("&amp;")
+      .split("<").join("&lt;")
+      .split(">").join("&gt;")
+      .split('"').join("&quot;");
+    const VIEW_W = 328;
+    const GROUND = 246;
+    const KID_X = 96;
+    const BACK_X = 56;
+    const PARTNER_X = 132;
+
+    let prediction = null;
+    let companion = null;
+    let comparedFor = null;
+    let saidStop = false;
+    const seen = new Set();
+    let reported = false;
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.5rem;justify-items:center;width:100%;min-width:0">
+        <div id="mt-scene-wrap" style="width:100%;min-width:0;text-align:center"></div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div style="display:grid;gap:.7rem;width:100%;max-width:30rem;min-width:0;margin:0 auto">
+        <div style="min-width:0">
+          <p id="mt-pred-label" style="font-weight:800;text-align:center;margin:0 0 .35rem">Ką sakai?</p>
+          <div id="mt-pred" role="group" aria-labelledby="mt-pred-label"
+               style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;min-width:0;width:100%">
+            ${PRED.map((p, i) => `
+              <button class="btn secondary" type="button" data-pred="${i}" aria-pressed="false"
+                      style="min-height:3rem;flex:1 1 9rem;min-width:0;max-width:100%;padding:.4rem .7rem;
+                             font-size:1rem;line-height:1.25;white-space:normal;overflow-wrap:anywhere">${esc(p)}</button>`).join("")}
+          </div>
+        </div>
+        <div style="min-width:0">
+          <p id="mt-comp-label" style="font-weight:800;text-align:center;margin:0 0 .35rem">Kas eina su tavimi?</p>
+          <div id="mt-comp" role="group" aria-labelledby="mt-comp-label"
+               style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;min-width:0;width:100%">
+            ${COMPANIONS.map((c) => `
+              <button class="btn secondary" type="button" data-comp="${c.id}" aria-pressed="false"
+                      aria-disabled="true" aria-label="${esc(c.label)}: ${c.adult ? "suaugusysis eina su tavimi" : "suaugusiojo nėra"}"
+                      style="min-height:3rem;flex:1 1 8rem;min-width:0;max-width:100%;padding-left:.7rem;padding-right:.7rem;
+                             opacity:.55">${esc(c.label)}</button>`).join("")}
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;min-width:0;width:100%">
+          <button class="btn" type="button" id="mt-stop"
+                  style="display:none;min-width:0;flex:1 1 8rem;max-width:100%;padding-left:1rem;padding-right:1rem">${esc(S.stopButton || "Ne, stop")}</button>
+          <button class="btn ghost" type="button" id="mt-reset"
+                  style="min-width:0;flex:0 1 auto;max-width:100%;padding-left:1rem;padding-right:1rem">${esc(S.again || "Iš naujo")}</button>
+        </div>
+      </div>`;
+
+    const sceneWrap = stage.querySelector("#mt-scene-wrap");
+    const predBtns = Array.from(controls.querySelectorAll("[data-pred]"));
+    const compBtns = Array.from(controls.querySelectorAll("[data-comp]"));
+    const stopBtn = controls.querySelector("#mt-stop");
+    const resetBtn = controls.querySelector("#mt-reset");
+
+    const compOf = (id) => COMPANIONS.find((c) => c.id === id) || null;
+
+    function updateUI() {
+      predBtns.forEach((b) => {
+        const on = Number(b.dataset.pred) === prediction;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.style.borderColor = on ? "var(--ink)" : "var(--line)";
+        b.style.background = on ? "var(--sun-soft, #fff3cf)" : "";
+      });
+      compBtns.forEach((b) => {
+        const on = b.dataset.comp === companion;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-disabled", prediction === null ? "true" : "false");
+        b.style.borderColor = on ? "var(--ink)" : "var(--line)";
+        b.style.background = on ? "var(--sun-soft, #fff3cf)" : "";
+        b.style.opacity = prediction === null ? ".55" : "1";
+      });
+      const cur = compOf(companion);
+      stopBtn.style.display = (cur && !cur.adult) ? "" : "none";
+    }
+
+    function sceneLabel() {
+      const cur = compOf(companion);
+      let out = `${PLACE}. Vaikas prie tako įėjimo.`;
+      if (!cur) return out;
+      if (cur.adult) {
+        out += ` ${cur.label}. ${S.adultHere || "SUAUGUSYSIS ŠALIA"}.`;
+      } else {
+        out += ` ${cur.label}. ${S.adultGone || "SUAUGUSIOJO NĖRA"}. ${S.stopSign || "STOP"}.`;
+      }
+      if (saidStop) out += " " + (S.stopSay || "");
+      if (seen.size >= 3) out += ` ${S.ruleFirst || ""} ${S.ruleSecond || ""}`.trimEnd();
+      return out;
+    }
+
+    function sceneSVG() {
+      const parts = [];
+      const cur = compOf(companion);
+      parts.push(art.defs("mt"));
+      parts.push(art.hills(VIEW_W, 194, "#cfe4b8", "#b9d6a4"));
+      parts.push(art.tree(32, 196, 0.85, "vasara"));
+      parts.push(art.tree(292, 196, 0.9, "vasara"));
+      parts.push(art.grass(90, 242, 1));
+      parts.push(art.grass(238, 242, 1));
+      parts.push(`<path d="M124 246 Q 140 220 156 202 Q 170 188 196 180"
+        fill="none" stroke="#d9c49a" stroke-width="10" stroke-linecap="round"/>`);
+
+      if (cur && cur.adult) {
+        parts.push(art.kid(PARTNER_X, GROUND, 1.25, "#5f7d8c"));
+      } else if (cur && cur.id === "draugas") {
+        parts.push(art.kid(PARTNER_X, GROUND, 0.95, "#7cc0ea"));
+      }
+      parts.push(art.kid(saidStop ? BACK_X : KID_X, GROUND, 0.95));
+
+      if (cur) {
+        const signText = cur.adult
+          ? (S.adultHere || "SUAUGUSYSIS ŠALIA")
+          : (S.adultGone || "SUAUGUSIOJO NĖRA");
+        parts.push(`<g data-sign="${cur.adult ? "adult-here" : "adult-gone"}">
+          <rect x="52" y="8" width="224" height="28" rx="9"
+                fill="${cur.adult ? "#e9f6e4" : "#fdecea"}"
+                stroke="${cur.adult ? "#357a3a" : "#8f2e22"}" stroke-width="2"/>
+          <text x="164" y="27.5" text-anchor="middle" font-family="system-ui, sans-serif"
+                font-size="15.5" font-weight="800"
+                fill="${cur.adult ? "#245a27" : "#7a2118"}">${esc(signText)}</text>
+        </g>`);
+        if (!cur.adult) {
+          parts.push(`<g data-stop="band">
+            <rect x="142" y="212" width="54" height="8" rx="2" fill="#c8503f"/>
+          </g>`);
+          parts.push(`<g data-stop="sign">
+            <rect x="218" y="168" width="52" height="24" rx="4"
+                  fill="#c8503f" stroke="#8f2e22" stroke-width="2"/>
+            <text x="244" y="186" text-anchor="middle" font-family="system-ui, sans-serif"
+                  font-size="15.5" font-weight="800" fill="#ffffff">${esc(S.stopSign || "STOP")}</text>
+          </g>`);
+        }
+      }
+
+      if (seen.size >= 3) {
+        parts.push(`<g data-rule="card">
+          <rect x="14" y="254" width="300" height="40" rx="10"
+                fill="#fdfbf3" stroke="#d8d2c4" stroke-width="1.5"/>
+          <text x="164" y="271" text-anchor="middle" font-family="system-ui, sans-serif"
+                font-size="15.5" font-weight="800" fill="#5f574d">${esc(S.ruleFirst || "Takas tas pats.")}</text>
+          <text x="164" y="288" text-anchor="middle" font-family="system-ui, sans-serif"
+                font-size="15.5" font-weight="800" fill="#5f574d">${esc(S.ruleSecond || "Sprendžia suaugusysis.")}</text>
+        </g>`);
+      }
+
+      return `<svg id="mt-scene" viewBox="0 0 ${VIEW_W} 300" width="100%"
+        style="display:block;max-width:328px;height:auto;margin:0 auto"
+        role="img" aria-label="${esc(sceneLabel())}">${parts.join("")}</svg>`;
+    }
+
+    function render() {
+      sceneWrap.innerHTML = sceneSVG();
+    }
+
+    function say(text) {
+      if (!text) return;
+      api.readout(text);
+      if (typeof api.speak === "function") api.speak(text, { rate: 0.95 });
+    }
+
+    function checkProgress() {
+      if (reported) return;
+      if (seen.size >= 3 && saidStop) {
+        reported = true;
+        api.progress({ correct: true });
+      }
+    }
+
+    function selectPrediction(i) {
+      prediction = i;
+      comparedFor = null;
+      updateUI();
+      render();
+      say(S.choose || "Dabar pasirink, kas eina su tavimi.");
+      api.note(PRED[i] || "");
+    }
+
+    function selectCompanion(id) {
+      if (prediction === null) {
+        api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+        if (predBtns[0]) predBtns[0].focus();
+        return;
+      }
+      const cur = compOf(id);
+      if (!cur) return;
+      companion = cur.id;
+      saidStop = false;
+      seen.add(cur.id);
+      let readout = "";
+      let note = "";
+      if (cur.adult) {
+        readout = S.mama || "Mama eina su tavimi. Į mišką galima.";
+        note = S.mamaNote || "Suaugusysis eina šalia tavęs.";
+      } else if (comparedFor !== prediction) {
+        comparedFor = prediction;
+        readout = prediction === 0
+          ? (S.compareYes || "")
+          : prediction === 1 ? (S.compareNo || "") : (S.compareShort || "");
+        note = S.stopPrompt || "";
+      } else {
+        readout = cur.id === "draugas"
+          ? (S.draugas || "")
+          : (S.vienas || "");
+        note = S.stopPrompt || "";
+      }
+      if (seen.size >= 3) note = S.rule || note;
+      updateUI();
+      render();
+      say(readout);
+      api.note(note);
+    }
+
+    function stopNow() {
+      if (prediction === null) {
+        api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+        return;
+      }
+      const cur = compOf(companion);
+      if (!cur || cur.adult) return;
+      saidStop = true;
+      updateUI();
+      render();
+      say(S.stopSay || "Pasakei „Ne, stop“. Eini pas suaugusį.");
+      api.note(S.stopNote || "Be suaugusiojo į mišką neini.");
+      checkProgress();
+    }
+
+    function resetAll() {
+      prediction = null;
+      companion = null;
+      comparedFor = null;
+      saidStop = false;
+      seen.clear();
+      updateUI();
+      render();
+      say(S.ask || "Draugas siūlo eiti vieniems į mišką. Ką sakai?");
+      api.note(S.reset || "Pradėk iš naujo.");
+      if (predBtns[0]) predBtns[0].focus();
+    }
+
+    predBtns.forEach((b, i) => {
+      b.addEventListener("click", () => selectPrediction(i));
+    });
+    compBtns.forEach((b) => {
+      b.addEventListener("click", () => selectCompanion(b.dataset.comp));
+    });
+    stopBtn.addEventListener("click", stopNow);
+    resetBtn.addEventListener("click", resetAll);
+
+    function onKeydown(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        resetAll();
+        return;
+      }
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const target = e.target && e.target.closest ? e.target.closest("[data-pred],[data-comp]") : null;
+      if (!target || !controls.contains(target)) return;
+      const attr = target.hasAttribute("data-pred") ? "data-pred" : "data-comp";
+      const list = Array.from(controls.querySelectorAll("[" + attr + "]"));
+      const idx = list.indexOf(target);
+      if (idx < 0 || list.length < 2) return;
+      e.preventDefault();
+      const step = e.key === "ArrowRight" ? 1 : list.length - 1;
+      const next = list[(idx + step) % list.length];
+      if (next.getAttribute("aria-disabled") === "true") {
+        api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+        if (predBtns[0]) predBtns[0].focus();
+        return;
+      }
+      next.focus();
+      next.click();
+    }
+
+    controls.addEventListener("keydown", onKeydown);
+    updateUI();
+    render();
+    api.readout(S.ask || "Draugas siūlo eiti vieniems į mišką. Ką sakai?");
+    api.note(S.predictPrompt || "Pirma pasirink spėjimą.");
+
+    return () => controls.removeEventListener("keydown", onKeydown);
+  },
+};
+
 export const SIMS = {
   "susitarimo-bokstas": susitarimoBokstas,
   "zodis-per-ekrana": zodisPerEkrana,
   "kortele-ir-auditorija": korteleIrAuditorija,
+  "misko-takas": miskoTakas,
 };

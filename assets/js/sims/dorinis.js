@@ -1098,11 +1098,15 @@ const miskoTakas = {
     const compOf = (id) => COMPANIONS.find((c) => c.id === id) || null;
 
     function updateUI() {
+      const locked = companion !== null;
       predBtns.forEach((b) => {
-        const on = Number(b.dataset.pred) === prediction;
+        const i = Number(b.dataset.pred);
+        const on = i === prediction;
         b.setAttribute("aria-pressed", on ? "true" : "false");
         b.style.borderColor = on ? "var(--ink)" : "var(--line)";
         b.style.background = on ? "var(--sun-soft, #fff3cf)" : "";
+        if (locked) b.setAttribute("aria-label", `${PRED[i] || ""}, spėjimas nebekeičiamas`);
+        else b.removeAttribute("aria-label");
       });
       compBtns.forEach((b) => {
         const on = b.dataset.comp === companion;
@@ -1209,6 +1213,15 @@ const miskoTakas = {
     }
 
     function selectPrediction(i) {
+      /* Spėjimas užfiksuojamas prieš pirmą palyginimą ir nekeičiamas, kol
+         vaikas nemato pasekmės: kitaip po pasekmės būtų galima paspausti
+         „teisingą“ spėjimą ir išgirsti „Taip ir yra“ (LL-331, P2). */
+      if (companion !== null) {
+        const locked = S.predLocked || "Spėjimas liko toks, koks buvo.";
+        say(locked);
+        api.note(locked);
+        return;
+      }
       prediction = i;
       comparedFor = null;
       updateUI();

@@ -50,6 +50,7 @@
         "stopSay": "Pasakei „Ne, stop“. Eini pas suaugusį.",
         "stopNote": "Be suaugusiojo į mišką neini.",
         "rule": "Takas tas pats. Pasikeitė tik suaugusysis.",
+        "predLocked": "Spėjimas liko toks, koks buvo.",
         "reset": "Pradėk iš naujo.",
         "adultHere": "SUAUGUSYSIS ŠALIA",
         "adultGone": "SUAUGUSIOJO NĖRA",

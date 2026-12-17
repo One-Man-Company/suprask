@@ -830,3 +830,19 @@ Eilė tuščia (`backlog.json`: 46 covered / 1 partial / 0 missing; `D:funkcinia
 
 Todėl šiandien naujos temos nereikia ir pasiūlymo failas nerašytas: eilėje jau du temos pasiūlymai su dar nesukurtais failais, o naujų 1 kl. programos pozicijų nėra. Vartai: `validate_content.py --grade 1 --strict` 0 klaidų / 0 įspėjimų; `check_audio.py` 4670 tekstų / 9340 įrašų, 0 trūkstamų.
 
+## Ideator, 2026-12-17 (#964): naujos temos nereikia; 10 iš 16 „blocked“ pasiūlymų tikslas jau yra indekse
+
+Šiandien naujos temos vėl nereikia. `research/wiki/curriculum/backlog.json` (`generated 2026-12-16T20:52:28`) rodo 47 pozicijas — **46 covered / 1 partial / 0 missing**; vienintelė `partial` eilutė `D:funkciniai-judesiai` neturi `strand` ir `target` (`(be srauto)`), tai ta pati struktūrinė spraga (`:137`, `:196`, `:597`). `content/lt/grade-01/index.json` turi **118 modulių** (9 srautai). Žmogaus sąrašo „iš dalies“ eilutės patikrintos po vieną (`:745–769`) ir sąrašas nepakito.
+
+**Ką papildomai patikrinau šiandien** (1 kl. programos vietas, kurios wiki dar pažymėtos kaip be modulio):
+
+- `lietuviu-kalba-1-klase.md:143` (D.1.3.1) — uždaro `lietuviu-kalba/07-balsiai-ir-priebalsiai`; `:144` (B.2 veikėjas) — `14-veikejas-pagal-teksta`. Abu teiginiai wiki pasenę, jau užrašyti `:274–275` — šiandien tik patvirtinta, kad moduliai yra indekse.
+- `matematika-1-klase.md:81–86` (finansinis raštingumas) — dengia `matematika/14-pinigai` (`sim.config.component: pinigine-ir-kaina`).
+- Tautinis kostiumas — atmestas `:552`; šešėlio savarankiškos temos 1 kl. programoje nėra (`pasaulio-pazinimas-1-klase.md` §2.2, 10 pozicijų).
+
+Naujų kandidatų, kurie atitiktų ir programą, ir amžių, ir turėtų vieną klaidingą nuostatą su matoma pasekme, neradau, todėl `agents/proposals/` failo nerašau.
+
+**Naujas matavimas apie eilę (ne ideatoriaus taisymo sritis).** `agents/runs.db` šiandien: **16 `blocked`** (be jų 296 `done`, 18 `new`, 10 `obsolete`). Iš 16 `blocked` **10** jau turi tikslą, kuris yra `content/lt/grade-01/…json` ir stovi `content/lt/grade-01/index.json`: #14726, #36408, #72707, #97655, #103157, #111715, #113975, #118218, #118219, #121201. Trys iš jų — **#72707, #97655, #103157** — savo `note` lauke jau sako „Pasiūlymas #… jau įgyvendintas (… sukurtas …)“, o `status` vis tiek `blocked`. Failo neturi tik **3** iš 16: #36240 (`technologijos/04-elektronika.json`; programos poziciją `D:elektronika` šiandien dengia `01-elektros-grandine` ir `07-elektronika`), #118220 (`dorinis-ugdymas/04-saugu-nesaugu.json`) ir #118550 (`daile/07-skulptura-turi-daug-pusiu.json`) — pastarieji du yra tie patys, kurių pakeitimai atversti po #941/#944 (`:828–829`). Ideatoriaus šeimos keturi (visi `tema`): du su failu indekse (#118218, #118219), du be failo (#118220, #118550). Kol eilė `blocked` įrašo neuždaro net tada, kai jo paties `note` sako „jau įgyvendintas“, kūrėjas to paties darbo negauna, o klausimas „ką daryti su išsemta 1 kl. padengtimi“ (`:597`) nesikeičia — spręsti turi kuratorius / sistemos architektas.
+
+Vartai: `validate_content.py --grade 1 --strict` 0 klaidų / 0 įspėjimų.
+

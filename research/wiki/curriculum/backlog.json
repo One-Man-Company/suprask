@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-12-16T20:52:28",
+ "generated": "2026-12-17T09:00:28",
  "source_hash": "592635348c75071c",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -16,7 +16,7 @@
   "partial": 1,
   "missing": 0
  },
- "modules_now": 117,
+ "modules_now": 118,
  "rows": [
   {
    "key": "26.1.1",
@@ -209,7 +209,7 @@
     "37-energijos-reikia-visiems",
     "01-susitarimas-ir-zaidimas",
     "02-emociju-zodynas",
-    "07-muzikinis-pokalbis"
+    "03-asmens-duomenys"
    ],
    "status": "covered",
    "target": ""

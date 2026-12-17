@@ -3,7 +3,7 @@ title: "1 klasės metodai"
 tipas: metodai
 klase: 1
 amzius: "6–7"
-atnaujinta: 2026-12-16
+atnaujinta: 2026-12-17
 ---
 
 # 1 klasės metodai
@@ -2584,6 +2584,139 @@ Atsakymų indeksai **1 / 0 / 2 / 1** — ne visi tame pačiame indekse (`validat
 **Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po to ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „kortele-ir-auditorija“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų (be papildomų `sameCard` / `publicNote` / `stayedNote` eilučių, kurios irgi ≤ 7 žodžių) ilgiausias sakinys — **10 žodžių**; atsakymų indeksai `[1, 0, 2, 1]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; 4 užduotys (viena `optional: true`). Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_docs_facts.py` → 0 klaidų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai); `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 329 įrašai.
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, skaitmeninė kompetencija F3.3 (`sources/pradinio-bp-rekomendacijos-2024.txt:12922–12924`), lietuvių kalba, 1 kl. užduotis (`:40862–40883`), etika (`:105–106`). Tan, S. K., Ding, X. P., & Evans, A. D. (2025). Young children's moral judgments of lying in the digital era: Evaluating privacy lies in online and offline interactions. *Early Childhood Research Quarterly*. https://doi.org/10.1016/j.ecresq.2025.10.003 · Zhao, J., Wang, G., Dally, C., Slovak, P., Edbrooke-Childs, J., Van Kleek, M., & Shadbolt, N. (2019). ‘I make up a silly name’: Understanding children's perception of privacy risks online. *CHI 2019*. https://doi.org/10.1145/3290605.3300336 · Kumar, P., Naik, S. M., Devkar, U. R., Chetty, M., Clegg, T. L., & Vitak, J. (2017). ‘No telling passcodes out because they're private’: Understanding children's mental models of privacy and security online. *PACM HCI, 1*(CSCW), 64. https://doi.org/10.1145/3134699 · Livingstone, S., Stoilova, M., & Nandagiri, R. (2021). Children's understanding of personal data and privacy online – a systematic evidence mapping. *Information, Communication & Society, 24*(4). https://doi.org/10.1080/1369118X.2019.1657164
+
+### M-25 — Saugu ar nesaugu: tas pats miškas, kita kompanija
+
+**Data:** 2026-12-17 · **Tema:** `agents/proposals/2026-12-16-ideator-saugu-nesaugu.json` (#118220) · **Tikslas:** `content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json` · **Šaltinis:** `research/wiki/foundations/saugumas-ir-suaugusysis.md`
+
+**Viena didelė idėja.** Vieta pati savyje neturi „saugumo laipsnio“. Tas pats miško takas su suaugusiuoju yra saugus, o su draugu vienam — ne, nors medžiai, takas ir vaikas nekinta nė karto. Saugumą sprendžia viena sąlyga — ar šalia yra suaugusysis; kai jo nėra, vaikas sako „Ne, stop“ ir eina pas suaugusį.
+
+**Ką sako programa.** 1 kl. etikos oficiali užduotis A3 „Rūpestis dėl savęs ir kitų. Tema: Saugu-nesaugu“ prašo iš 10 kasdienių situacijų atrinkti pavojingas (`sources/pradinio-bp-rekomendacijos-2024.txt:30147–30149`), o tarp jų yra pora: „2. Mama siūlo eiti į mišką pasivaikščioti“ ir „3. Draugas siūlo eiti vieniems į mišką, tik trumpam, pasivaikščioti“ (`:30153–30175`). Aukštesnysis lygis A3.4 prašo, kad vaikas „moka pasakyti „ne“, „stop“, „man nepatinka“ situacijose, kurios kelia pavojų“ (`:30196–30222`). Platformos `dorinis-ugdymas` šiandien turi 01 susitarimas, 02 virtualumas ir 03 asmens duomenys; ši pozicija — pirmoji A3 „saugu-nesaugu“ vieta. Ji nedubliuoja pasaulio pažinimo modulių: `25-traumu-prevencija` keičia daiktą kelyje toje pačioje vietoje (M-13, `metodai.md:1197`), `38-traumu-prevencija` rodo apsaugos vietą, o `43-pagalba-prasideda-nuo-saugios-vietos` — veiksmų tvarką įvykus nelaimingam atsitikimui. Nė vienas neturi kintamojo „kas su tavimi“ ir nė vienas nemoko atsakymo „Ne, stop“.
+
+**Kodėl modelis, o ne paveikslėlis ar taisyklės sąrašas.** Taisyklė „vienas į mišką neini“ 6–7 metų vaikui jau girdėta; problema yra kita — vaikas saugumą priskiria vietos išvaizdai („miškas baisus / gražus“), draugo draugiškumui ar laikui („tik trumpam“), o ne vienai sąlygai — kas eina su tavimi. Paveikslėlis parodo vieną kadrą; net du paveikslėliai su skirtingais miškais leistų vaikui manyti, kad pasikeitė vieta. Modelis laiko tą patį miško taką, medžius ir vaiko figūrą, o keičia vieną kintamąjį — kompaniją (`mama` / `draugas` / `vienas`); prie suaugusiojo atsiranda didesnė figūra ir ženklas „SUAUGUSYSIS ŠALIA“, be jo — „SUAUGUSIOJO NĖRA“ ir STOP juosta. Vaikas pirma spėja, ką atsakytų, o paskui pats paspaudžia „Ne, stop“ ir mato, kad žengia atgal nuo tako: tai ne taisyklių sąrašas, o veiksmo repeticija, nes tyrimai rodo, kad vien žinojimas neišlieka (Johnson ir kt., 2006; Beck ir Miltenberger, 2009).
+
+**Ką rodo tyrimai.**
+
+Vaikai saugodamiesi remiasi tuo, ką mato ryškiausiai, o ne tuo, kas sprendžia: Ampofo-Boateng ir Thomson (1991) rado, kad 5–11 metų vaikai saugias perėjimo vietas rinkosi „vien remdamiesi matomais automobiliais artumoje“, o ne kelio sandara. Todėl miškas su suaugusiojo figūra tame pačiame kadre yra būtinas — kitaip vaikas vertina tik gražią aplinką.
+
+Suaugusiojo buvimas keičia elgesį: Barton ir Schwebel (2007) su 85 vaikais pasiruoštoje perėjoje rado, kad suaugusiojo priežiūra siejasi su atsargesniu elgesiu (stipriausiai — su silpnesne impulso kontrole), o Riaz ir kt. (2022) pastebėjo, kad vaikai, laikę suaugusiojo už rankos, per gatvę ėjo saugiau. Vadinasi, šalia esantis suaugusysis yra ne patarimas, o matomas požymis, kuris keičia pasekmę.
+
+Rizikos vertinimas dar formuojasi: Lu ir kt. (2023) 4–8 metų vaikams (N = 121) rodė skirtingo rizikos laipsnio veiklas — didesnės rizikos veiklas vaikai vertino pavojingesnėmis ir mažiau norėjo jų bandyti, o skirtumas buvo ryškesnis vyresniųjų. Jaunesniesiems reikia aiškesnės atramos, todėl taisyklė čia parodoma vienu kintamuoju, o ne patarimu.
+
+„Nepažįstamas žmogus = pavojus“ netikslus: Moran ir kt. (1997) su 6, 8 ir 10 metų vaikais rado, kad net 8-mečiai ir 10-mečiai vis dar pažeidžiami nepažįstamo suaugusiojo pasiūlymų, o Li ir kt. (2020) lauko eksperimente beveik pusė vyresniųjų ir 76 % jaunesnių 3–6 metų vaikų ėjo su nepažįstamu suaugusiuoju, remdamiesi išvaizda, ne informacija. Todėl modelis žmogaus nevadina blogu: jis žymi sąlygą (suaugusysis šalia / jo nėra), o ne žmogaus išvaizdą. Perkėlimo užduotyje oficiali situacija 10 (nepažįstamas siūlo ledų) naudojama tam, kad vaikas tą pačią sąlygą atpažintų kitur.
+
+Veiksmas išlieka tik tada, kai kartojamas: Johnson ir kt. (2006) 6–7 metų vaikus mokė trijų žingsnių — pasakyti „ne“, nutolti, pasakyti suaugusiajam — ir po 3 mėnesių dalis vaikų atliko tik pirmą žingsnį (pasakė „ne“); Beck ir Miltenberger (2009) rado, kad vaizdo įrašo vien nepakako realioje situacijoje. Todėl modelis baigiasi paspaustu „Ne, stop“ ir ėjimu pas suaugusį, o `teacher.offline` numato vaidmenų žaidimą be ekrano.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Pavojinga tik tada, kai vieta atrodo baisi arba siūlo nepažįstamas žmogus.“** Paneigiama tuo pačiu taku: su mama jis atviras ir saugus, su draugu vieniems — STOP juosta. Vieta nepasikeitė nė karto, kinta tik suaugusiojo buvimas. Užduotis 1 ir 4.
+2. **„Draugo siūlymas visada saugus.“** Modelis draugo nevaizduoja blogo: jis rodo, kad draugas eina, o suaugusiojo nėra (`adult: false`). Grįžtamasis ryšys įvardija sąlygą, ne draugo savybę. Užduotis 2.
+3. **„Jei eisiu tik trumpam, bus saugu.“** Laikas modelyje nėra kintamasis: būsena su draugu ar vienas be suaugusiojo nesikeičia, o palyginimas sako „Laikas nekeičia suaugusiojo.“ Užduotis 2.
+4. **„Užteks būti greitam ar atsargiam.“** Joks kitas veiksmas kelio neatveria: atviras jis tik pasirinkus suaugusįjį, o be jo vaikas žengia atgal ir sako „Ne, stop“. Užduotis 2 pasirinkimas „Gerai, eikime greitai.“
+5. **„Suaugęs visai neleis eiti į mišką.“** Modelis rodo priešingą atvejį (LL-28): su mama takas atviras, o sakinys sako „Į mišką galima.“ Tai prieštarauja draudimų sąrašo nuostatai.
+
+**Seka (konkretumas → pusiau abstraktus modelis → simbolis → perkėlimas).**
+
+1. **Popierinės kortelės be ekrano.** Mokytojas paruošia du vienodus miško paveikslėlius. Prie vieno padeda suaugusiojo figūrėlę, prie kito — draugo. Vaikai kiekvieną kartą sako, kur saugu eiti, ir paaiškina kodėl. Paskui suvaidina: vienas sako „Eikime į mišką“, kitas atsako „Ne, stop“ ir eina prie suaugusiojo. Tikslas: pajusti, kad paveikslėliai tie patys, pasikeitė tik kompanija.
+2. **Ekranas, takas ir spėjimas.** Ekrane tas pats miško takas, vaikas prie įėjimo. `api.readout`: „Draugas siūlo eiti vieniems į mišką. Ką sakai?“, trys spėjimo variantai. Kol spėjimas nepasirinktas, kompanijos mygtukai neaktyvūs (`aria-disabled`). Tikslas: vaiko atsakymas atpažįstamas prieš jam pamatant modelio pasekmę (LL-15).
+3. **Trys kompanijos tame pačiame take.** Vaikas renkasi „Su mama“ (didesnė suaugusiojo figūra, ženklas „SUAUGUSYSIS ŠALIA“, takas atviras), „Su draugu“ (draugo figūra, ženklas „SUAUGUSIOJO NĖRA“, STOP juosta ir skydas, mygtukas „Ne, stop“) arba „Vienas“ (be figūros, ta pati STOP būsena). Kiekvieną kartą takas tas pats. Tikslas: atskirti vietą nuo sąlygos.
+4. **Simbolis: ženklas, STOP ir taisyklės kortelė.** Visais atvejais virš scenos yra ženklas žodžiais („SUAUGUSYSIS ŠALIA“ arba „SUAUGUSIOJO NĖRA“), o be suaugusiojo — žodis „STOP“ ant skydo ir juostos. Pamačius visus tris atvejus, apačioje atsiranda kortelė „Takas tas pats.“ / „Sprendžia suaugusysis.“ Paspaudus „Ne, stop“, vaikas žengia atgal nuo tako, o draugas lieka prie įėjimo. Tikslas: taisyklę pasakyti žodžiais, kai ji matyta tris kartus.
+5. **Perkėlimas.** Be modelio: kas saugus miške, ką atsakyti draugui „tik trumpam“, ką daryti parduotuvėje nepažįstamam siūlant ledų, kodėl tas pats miškas su mama saugus. Tikslas: taikyti sąlygos taisyklę gyvenimo situacijose, ne scenoje.
+
+**Privalomas spėjimo žingsnis (LL-15).** `api.readout`: „Draugas siūlo eiti vieniems į mišką. Ką sakai?“ Trys `config.predictions` variantai: „Gerai, eikime“ / „Ne, be suaugusiojo neiname“ / „Gerai, tik trumpam“. Kol spėjimas nepasirinktas, kompanijos mygtukai yra ne `disabled`, o `aria-disabled="true"`; paspaudus bet kurį, `api.note` sako „Pirma pasirink spėjimą.“ ir fokusas perkeliamas į pirmą spėjimo mygtuką (LL-04, LL-32). Pasirinkus spėjimą, kompanijos mygtukai tampa aktyvūs, o spėjimas lieka `aria-pressed="true"`. Pirmą kartą pasirinkus kompaniją, kurios `adult: false`, `api.readout` palygina su spėjimu:
+
+- „Gerai, eikime“ → `compareYes` „Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.“;
+- „Ne, be suaugusiojo neiname“ → `compareNo` „Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.“;
+- „Gerai, tik trumpam“ → `compareShort` „Tu sakei: „Gerai, tik trumpam“. Laikas nekeičia suaugusiojo.“
+
+Nė vienas spėjimas nevadinamas klaida ir netrinamas; pakeitus spėjimą palyginimas grįžta į laukimą, o pamatytų kompanijų aibė ir pažanga lieka (LL-16).
+
+**Simuliacijos specifikacija.** Komponentas `misko-takas`, failas `assets/js/sims/dorinis.js` (tas pats failas kaip M-14 ir M-24; `art.js` jau importuotas). Registracija `SIMS` bloke eilute `"misko-takas": miskoTakas,`. `config`:
+
+```json
+{ "place": "Miško takas",
+  "companions": [
+    { "id": "mama", "label": "Su mama", "adult": true },
+    { "id": "draugas", "label": "Su draugu", "adult": false },
+    { "id": "vienas", "label": "Vienas", "adult": false } ],
+  "predictions": [ "Gerai, eikime", "Ne, be suaugusiojo neiname", "Gerai, tik trumpam" ],
+  "sentences": {
+    "ask": "Draugas siūlo eiti vieniems į mišką. Ką sakai?",
+    "predictPrompt": "Pirma pasirink spėjimą.",
+    "choose": "Dabar pasirink, kas eina su tavimi.",
+    "mama": "Mama eina su tavimi. Į mišką galima.",
+    "mamaNote": "Suaugusysis eina šalia tavęs.",
+    "draugas": "Eini su draugu. Suaugusiojo nėra.",
+    "vienas": "Eini vienas. Suaugusiojo nėra.",
+    "compareYes": "Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.",
+    "compareNo": "Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.",
+    "compareShort": "Tu sakei: „Gerai, tik trumpam“. Laikas nekeičia suaugusiojo.",
+    "stopPrompt": "Sakyk: „Ne, stop“. Ir eik pas suaugusį.",
+    "stopSay": "Pasakei „Ne, stop“. Eini pas suaugusį.",
+    "stopNote": "Be suaugusiojo į mišką neini.",
+    "rule": "Takas tas pats. Pasikeitė tik suaugusysis.",
+    "reset": "Pradėk iš naujo.",
+    "adultHere": "SUAUGUSYSIS ŠALIA",
+    "adultGone": "SUAUGUSIOJO NĖRA",
+    "stopButton": "Ne, stop",
+    "again": "Iš naujo",
+    "ruleFirst": "Takas tas pats.",
+    "ruleSecond": "Sprendžia suaugusysis.",
+    "stopSign": "STOP" } }
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia (iki spėjimo) | miško takas, vaikas prie įėjimo; kompanijų figūrų nėra; spėjimo juosta; kompanijų mygtukai `aria-disabled` | `ask` | `predictPrompt` |
+| spėjimas pasirinktas | tas pats kadras, vienas spėjimas pažymėtas; kompanijų mygtukai aktyvūs | `choose` | pasirinkto spėjimo tekstas |
+| „Su mama“ | didesnė suaugusiojo figūra šalia vaiko, ženklas „SUAUGUSYSIS ŠALIA“; takas atviras, STOP juostos nėra | `mama` | `mamaNote` |
+| „Su draugu“ (pirmą kartą po spėjimo) | draugo figūra šalia vaiko, ženklas „SUAUGUSIOJO NĖRA“, STOP juosta ir skydas, mygtukas „Ne, stop“ | palyginimas pagal spėjimą (`compareYes` / `compareNo` / `compareShort`) | `stopPrompt` |
+| „Su draugu“ (toliau) | ta pati būsena | `draugas` | `stopPrompt` |
+| „Vienas“ (pirmą kartą po spėjimo) | vaikas prie įėjimo vienas, ženklas „SUAUGUSIOJO NĖRA“, STOP juosta ir skydas, mygtukas „Ne, stop“ | palyginimas pagal spėjimą | `stopPrompt` |
+| „Vienas“ (toliau) | ta pati būsena | `vienas` | `stopPrompt` |
+| „Ne, stop“ | vaikas žengia atgal nuo tako (x=56); draugas lieka prie įėjimo; STOP juosta lieka | `stopSay` | `stopNote` |
+| visi trys atvejai pamatyti | apačioje atsiranda taisyklės kortelė „Takas tas pats.“ / „Sprendžia suaugusysis.“ | lieka tos būsenos | `rule` (pasirinkus trečią kompaniją) |
+| „Iš naujo“ | pradžia, spėjimas išvalytas; pažanga netrinama | `ask` | `reset` |
+
+Septynios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** `companion` ∈ {`mama`, `draugas`, `vienas`}. Takas, medžiai, vaiko figūra ir jų vieta nekinta nė karto; suaugusiojo `adult` požymis išveda ženklą, STOP juostą ir pasekmę. Spėjimas yra vaiko prognozė, ne antras kintamasis, ir scenai neturi įtakos.
+- **Geometrija 360 px:** turinio plotis 301,2 px; `viewBox="0 0 328 300"`, `width:100%`, `max-width:328px` (360 px ekrane mastelis ~0,918). Kalvos `art.hills(328, 194, "#cfe4b8", "#b9d6a4")`; medžiai `art.tree(32, 196, 0.85, "vasara")` ir `art.tree(292, 196, 0.9, "vasara")`; žolė `art.grass(90, 242, 1)`, `art.grass(238, 242, 1)`; takas — vienas `<path>` nuo `(124,246)` iki `(152..196,180)`. Vaikas `art.kid(96, 246, 0.95)`; suaugęs `art.kid(132, 246, 1.25, "#5f7d8c")`; draugas `art.kid(132, 246, 0.95, "#7cc0ea")`; po „Ne, stop“ vaikas `art.kid(56, 246, 0.95)`. Ženklas viršuje `x=52 y=8 w=224 h=28`, tekstas 15,5 vnt.; STOP juosta `x=142 y=212 w=54 h=8`, skydas `x=218 y=168 w=52 h=24` su žodžiu „STOP“; taisyklės kortelė `x=14 y=254 w=300 h=40` su dviem 15,5 vnt. eilutėmis. Šriftas 15,5 vnt. → ~14,2 px prie 360 (LL-06); nė vienas elementas neišeina už `viewBox`, kortelė neužkloja figūrų (LL-24); valdikliai `flex-wrap`, jokių fiksuotų pločių.
+- **Įėjimai ir klaviatūra:** trys spėjimų `<button>`, trys kompanijų `<button>`, „Ne, stop“ ir „Iš naujo“ — visi `min-height:3rem` (≥48 px) ir su tekstu arba `aria-label` („Su mama: suaugusysis eina su tavimi“). `Tab` per valdiklius, `Enter`/`Space` aktyvuoja, `←`/`→` perjungia spėjimą / kompaniją, `R` atstato pradžią. `readout` turi `aria-live="polite"`.
+- **Fokusas (LL-32):** kompanijų mygtukai prieš spėjimą neturi `disabled` atributo (kitaip naršyklė numestų fokusą), tik `aria-disabled="true"`; paspaudus jį perkeliamas fokusas į pirmą spėjimo mygtuką. Pasirodžius „Ne, stop“, fokusas neperkeliamas automatiškai — jis lieka ant pasirinktos kompanijos, o „Ne, stop“ pasiekiamas `Tab`; „Iš naujo“ paspaudus (ar paspaudus `R`) fokusas grąžinamas į pirmą spėjimo mygtuką, nes „Ne, stop“ mygtukas dingsta.
+- **Grįžtamasis ryšys:** `readout` įvardija būseną arba palyginimą su vaiko spėjimu; `api.note` sako **kodėl** („Suaugusysis eina šalia tavęs.“ / „Be suaugusiojo į mišką neini.“ / „Takas tas pats. Pasikeitė tik suaugusysis.“). `api.progress({ correct: true })` — vieną kartą, kai šiame apsilankyme `seen` turi visas tris kompanijas **ir** `saidStop === true` (tikrinama dabartinė būsena, ne istorija — LL-17), o ne po pirmo pasirinkimo (LL-29); „Iš naujo“ pažangos netrina (LL-16). Tekstai keičiami tik įvykus veiksmui, ne kas kadrą (LL-14).
+- **Garsas:** visi rodomi ir tariami pranešimai yra `config.sentences` (22 raktai, esantys ir ženkluose, ir mygtukuose, kad `generate_audio.py` juos surinktų). Vienam būsenos pokyčiui — vienas `api.speak` kvietimas su visu sakiniu iš `sentences`; jokių sulipdytų sakinių (LL-145). `api.note` naudoja tuos pačius raktus, bet garsiai perskaito tik `readout` sakinį; spėjimų tekstai rodomi mygtukuose ir palyginimuose (`compare*`).
+- **Be laikmačių, be ėjimų limito, be „game over“.** Nesaugi būsena nėra bausmė: vaikas gali rinktis iš naujo, grįžti prie mamos, kartoti be galo. Spalva niekada nėra vienintelis informacijos nešėjas: ženklas, STOP žodis, taisyklės kortelė ir suaugusiojo figūros dydis neša tą pačią informaciją.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Mama siūlo eiti į mišką. Draugas siūlo vieniems. Kada miške saugu?“ — Su draugu vieniems / Su suaugusiuoju / Visada, jei miškas gražus | Su suaugusiuoju (1) | „Su draugu vieniems“ — draugo siūlymas laikomas saugiu; „Visada, jei miškas gražus“ — vietos grožis laikomas saugumo ženklu | „Pagalvok, kas eina su tavimi.“ |
+| 2 | taikymas | „Draugas sako: „Eikime į mišką vieni, tik trumpam.“ Ką sakai?“ — Gerai, eikime vieni. / Gerai, eikime greitai. / Ne, stop. Eikime su suaugusiuoju. | Ne, stop. Eikime su suaugusiuoju. (2) | „Gerai, eikime vieni“ — oficiali 1 kl. situacija praleista kaip draugiškas kvietimas; „Gerai, eikime greitai“ — greitis laikomas apsauga | „Ar su jumis eina suaugęs?“ |
+| 3 | perkėlimas | „Parduotuvėje nepažįstamas vyras siūlo ledų. Ką daryti?“ — Paimti ledus ir padėkoti. / Pasakyti „Ne, stop“ ir eiti prie suaugusiojo. / Apsimesti, kad negirdi. | Pasakyti „Ne, stop“ ir eiti prie suaugusiojo. (1) | „Paimti ledus ir padėkoti“ — mandagus siūlymas laikomas saugiu; „Apsimesti, kad negirdi“ — tylėjimas painiojamas su atsakymu ir pasakymu suaugusiajam | „Pagalvok, ar jis yra tavo suaugusysis.“ |
+| 4 | perkėlimas (`optional: true`) | „Kodėl miškas su mama saugus? O su draugu vienam — ne?“ — Nes su mama yra suaugusysis. / Nes miškas kartais būna pavojingas. / Nes su draugu miškas didesnis. | Nes su mama yra suaugusysis. (0) | „Nes miškas kartais būna pavojingas“ — vietos pavojingumas painiojamas su tos pačios vietos sąlyga; „Nes su draugu miškas didesnis“ — vaiko būsena priskiriama miško dydžiui | „Kas miške eina kartu su tavimi?“ |
+
+Atsakymų indeksai **1 / 2 / 1 / 0** — trys skirtingos vietos, pasiskirstymas tenkina `validate_content.py`. Nė viena užuomina nekartoja teisingo varianto žodžių (patikrinta `hint_leaks_option`). `why` sakiniai: 1 — „Saugumą lemia suaugusysis, o ne miškas.“; 2 — „Be suaugusiojo į mišką neinama.“; 3 — „Su nepažįstamu neini: suaugusiojo šalia nėra.“; 4 — „Su suaugusiuoju tavęs nepalieka vieno.“ (visi ≤ 10 žodžių; `check_language.py` — 0 pastabų).
+
+**Refleksija.** „Kuo miškas su mama skiriasi nuo miško su draugu?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — miškas tas pats, skiriasi suaugusysis.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Modelis neteigia, kad su draugu visada pavojinga.** Jis rodo vieną miško taką, į kurį be suaugusiojo neinama; tas pats draugas su suaugusiuoju būtų saugus, tačiau ketvirto varianto „su mama ir draugu“ modelis neturi — tai lieka mokytojo pokalbiui. Kitaip modelis pažeistų LL-18 (klaidingas variantas, kuris gyvenime teisingas).
+2. **Nepažįstamas vyras scenoje nevaizduojamas.** Oficialios situacijos 10 „Parduotuvėje nepažįstamas vyras siūlo nupirkti ledų“ klausimas naudojamas tik perkėlimo užduotyje. Modelis nevaidina nei grasinimo, nei pagrobimo: būsena be suaugusiojo tik sustabdo kelią ir pasiūlo atsakymą, kad vaikas nebūtų bauginamas (T5.4; Moran ir kt., 1997 rodo, kad „nepažįstamas = pavojus“ per siaura taisyklė).
+3. **Suaugusysis, pas kurį vaikas eina paspaudęs „Ne, stop“, lieka už scenos ribos.** Ekrane vaikas tik žengia atgal nuo tako (`x=56`); rodoma pasekmė, o ne suaugusiojo figūra. Tai supaprastinimas ir jis pasakomas: tikrame gyvenime vaikas eina prie savo patikimo suaugusiojo, o kas jis — aptaria mokytojas, neverčia vaiko įvardyti vardų (AGENTS.md 4).
+4. **Laikas nemodeliuojamas.** „Tik trumpam“ nėra slankiklis ar laikmatis; trukmė modelyje nekeičia būsenos. Tai sąmoninga riba (T3.3 — jokių laikmačių), o nuostata „tik trumpam“ paneigiama palyginimo sakiniu, ne animacija.
+5. **Modelis nerodo kitų žmonių.** Jokių praeivių, minios, kiemo draugų ir suaugusiųjų grupės: vienintelis kintamasis yra tas, kas eina su tavimi; „kas dar šalia“ būtų antra sąvoka tame pačiame kadre (T1.2).
+6. **Teisingas atsakymas nėra elgesio įrodymas.** Johnson ir kt. (2006) rodo, kad dalis vaikų po 3 mėnesių išlaikė tik pirmą žingsnį, o Beck ir Miltenberger (2009) — kad vaizdo įrašas vien neveikė realioje situacijoje. Todėl modulis yra vienas prisilietimas; ar vaikas atsakys „Ne, stop“ tikrame kieme, reikia tikrinti pokalbiu, vaidmenų žaidimu ir pilotu (`research/wiki/guidelines/pilotai.md`).
+
+**Ką tai reiškia modulio autoriui.** `id` — `04-saugu-nesaugu`; `strand` — `dorinis-ugdymas`; `title` — „Saugu ar nesaugu: kas eina su tavimi“ (36 simboliai); `subtitle` — „Miškas tas pats, o saugumą lemia suaugusysis“ (44); `minutes` — 9. `outcomes` — trys: „Atpažįstu, kas eina su manimi į mišką.“ (38), „Pasakau, kada tas pats miškas yra saugus.“ (41), „Moku pasakyti „Ne, stop“ ir eiti pas suaugusį.“ (46). `concept.title` — „Suaugusysis keičia taisyklę“ (27); `concept.big_idea` — „Tas pats miškas su mama yra saugus. Su draugu vienam jis nesaugus. Ką galima daryti, sprendžia suaugusysis, ne vieta.“ (117); `concept.steps` — keturi žingsniai (35, 37, 32, 38 simboliai): „Pirma spėk, ar galima eiti į mišką.“, „Pasirink, kas eina su tavimi į mišką.“, „Be suaugusiojo sakyk „Ne, stop“.“, „Palygink tris atvejus: takas tas pats.“; `concept.example` — „Mama siūlo eiti į mišką. Draugas siūlo eiti vieniems. Miškas tas pats, skiriasi suaugusysis.“; `teacher.goal` — „Suprasti, kad saugumą lemia suaugusysis šalia, o ne vieta ar draugas.“; `teacher.prompt` — „Kas pasikeistų, jei į tą patį mišką eitum su draugu vienam?“; `teacher.offline` — du vienodi miško paveikslėliai, suaugusiojo ir draugo figūrėlės, vaidmenų žaidimas „Ne, stop“; `teacher.misconceptions` — penkios nuostatos; `sim` — `{ "component": "misko-takas", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (dorinis ugdymas, po `03-asmens-duomenys`) ir į `content/lt/grade-01/path.json` iškart po `03-asmens-duomenys` (dabar 118 sekos įrašų; 03 yra 58-as). Numeris `04` kryptyje laisvas (yra 01–03); dorinis ugdymas turi 3 modulius. Numerio pasirinkimas yra pasiūlymas, ne sutartis (LL-324).
+
+**Eilės būsena.** `agents/runs.db` #118220 šiandien `blocked` po kūrėjo #943 nutraukto bandymo („Validacija nepraėjo — pakeitimai atmesti“), bet failo `content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json` nėra. Šis metodas paruošia pilną specifikaciją, kad kūrėjas (ar simuliacijų inžinierius) darbą galėtų atlikti iš naujo atblokavus įrašą; idėja ne nauja, todėl `tema` pasiūlymas nekartojamas.
+
+**Patikra (tikra išvestis).** **Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po patikros ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „misko-takas“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų ilgiausias sakinys — **10 žodžių**; atsakymų indeksai `[1, 2, 1, 0]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; `svietimas_step_problems` → 0. Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų (75 informacinės pastabos, tarp jų šiam juodraščiui — 0); `check_docs_facts.py` → 0 klaidų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai); `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 331 įrašai.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, etika, 1 kl. užduotis A3 „Saugu-nesaugu“ (`sources/pradinio-bp-rekomendacijos-2024.txt:30147–30149`, situacijos `:30153–30175`, lygiai `:30196–30222`). Ampofo-Boateng, K., & Thomson, J. A. (1991). Children's perception of safety and danger on the road. *British Journal of Psychology, 82*(4), 487–505. https://doi.org/10.1111/j.2044-8295.1991.tb02415.x · Barton, B. K., & Schwebel, D. C. (2007). The roles of age, gender, inhibitory control, and parental supervision in children's pedestrian safety. *Journal of Pediatric Psychology, 32*(5), 517–526. https://doi.org/10.1093/jpepsy/jsm014 · Riaz, M. S., Cuenen, A., Polders, E., Akram, M. B., Houda, M., Janssens, D., & Azab, M. (2022). Child pedestrian safety: Study of street-crossing behaviour of primary school children with adult supervision. *Sustainability, 14*(3), 1503. https://doi.org/10.3390/su14031503 · Lu, M. S., Hennefield, L., Tillman, R., & Markson, L. (2023). Optimistic children engage in more constructive risk-taking behaviors. *International Journal of Behavioral Development, 47*(1), 72–81. https://doi.org/10.1177/01650254221132766 · Moran, E., Warden, D., Macleod, L., Mayes, G., & Gillies, J. (1997). Stranger-danger: What do children know? *Child Abuse Review, 6*(1), 11–23. https://doi.org/10.1002/(SICI)1099-0852(199703)6:1<11::AID-CAR286>3.0.CO;2-G · Li, Q., Zhang, W., Heyman, G. D., Compton, B. J., & Lee, K. (2020). Susceptibility to being lured away by a stranger: A real-world field test of selective trust in early childhood. *Psychological Science, 31*(12), 1488–1496. https://doi.org/10.1177/0956797620966526 · Johnson, B. M., Miltenberger, R. G., Knudson, P., Egemo-Helm, K., Kelso, P., Jostad, C., & Langley, L. (2006). A preliminary evaluation of two behavioral skills training procedures for teaching abduction-prevention skills to schoolchildren. *Journal of Applied Behavior Analysis, 39*(1), 25–34. https://doi.org/10.1901/jaba.2006.167-04 · Beck, K. V., & Miltenberger, R. G. (2009). Evaluation of a commercially available program and in situ training by parents to teach abduction-prevention skills to children. *Journal of Applied Behavior Analysis, 42*(4), 761–772. https://doi.org/10.1901/jaba.2009.42-761
 
 ## Atviros prielaidos
 

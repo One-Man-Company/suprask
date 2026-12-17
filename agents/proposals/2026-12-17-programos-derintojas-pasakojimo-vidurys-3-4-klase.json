@@ -1,0 +1,21 @@
+{
+  "role": "programos-derintojas",
+  "run_id": 971,
+  "created": "2026-12-17T15:14:31+02:00",
+  "type": "atitiktis",
+  "title": "13-pasakojimo-vidurys lygių šaltiniai yra 3–4 kl. rašymo pavyzdžiai, ne 1–2 kl.",
+  "body": "Modulio teacher.goal (13-pasakojimo-vidurys.json:116) vadina C.2.1.1 „slenkstinis, 1–2 kl.“, o sources (:126–128) prideda C.2.1.2 ir C.2.2.1, pastarąjį vėl su išgalvotu paaiškinimu „2 kl. slenkstinis“. Visos trys citatos (:33119–33121, :33153–33155, :33191–33193) yra 3–4 klasės rašymo pavyzdžių bloke, kuris prasideda :32980, o :33214 prasideda dar kitas 3–4 klasės rašymo (laiško) pavyzdžių blokas; dokumente C.2.2.1 niekur nepriskiriamas 2 klasei — eilutė :33191 tepasako „Slenkstinis C. 2. 2.1.“. Pats modelis (vidurinio įvykio parinkimas pasakojimo pabaigai paaiškinti) dera su 1–2 kl. turiniu :12153–12156 (rašyti pasakojimą/kelis sakinius) ir bendrąja C.2 sritimi. Siūloma perrašyti teacher.goal ir sources: išimti 1–2 kl. ir 2 kl. lygio priskyrimus tiems trims kodams, remtis 1–2 kl. turinio eilutėmis :12153–12156, o vietinio katalogo lygio aprašą žymėti [PATIKRINTI]. Modulio užduočių ir simuliacijos keisti nereikia.",
+  "target": "content/lt/grade-01/lietuviu-kalba/13-pasakojimo-vidurys.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/13-pasakojimo-vidurys.json:116 — teacher.goal „C.2.1.1 (slenkstinis, 1–2 kl.)“ ir teiginys apie C.2.2.1 „2 klasei“",
+    "content/lt/grade-01/lietuviu-kalba/13-pasakojimo-vidurys.json:126–128 — sources cituoja :33153–33155, :33119–33121 ir :33191–33193",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:32980 — „3–4 KLASĖS RAŠYMO PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“ (prieš :33000–33213)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33119–33121 — „Patenkinamas C.2.1.2. Rašo pasakojimą…” (3–4 kl. blokas)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33153–33155 — „Slenkstinis C.2.1.1. Sukuria kelių sakinių pagrindinę pasakojimo dalį…” (3–4 kl. blokas)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33191–33193 — „Slenkstinis C. 2.2.1. Sukuria kelių sakinių pasakojimo dalį…” (3–4 kl. blokas, ne „2 kl.“)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33214 — „3–4 KLASĖS RAŠYMO (LAIŠKO) PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12153–12156 — 1–2 kl. lietuvių kalbos turinys: „Rašyti kelių sakinių tekstus… (pvz., … pasakojimą/pasaką)“"
+  ]
+}

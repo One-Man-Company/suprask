@@ -1,0 +1,20 @@
+{
+  "role": "programos-derintojas",
+  "run_id": 971,
+  "created": "2026-12-17T15:14:31+02:00",
+  "type": "atitiktis",
+  "title": "10-garsine-sandara: D.1.3.1 rodo ne tą lygį, o bendrą lentelę vadina 1 kl. planu",
+  "body": "Modulio teacher.goal (:99) ir sources (:112–113) kaip pagrindą nurodo D.1.3.1, tačiau šio lygio aprašas yra „Naudodamasis pagalbine medžiaga, skiria balsius, priebalsius (nevartojant terminų), taisyklingai juos taria“ (:39749–39752), o modulio rezultatai (:9–11) ir visos užduotys (:48–94) moko skiemenų skaičiaus ir dvibalsių — tai D.1.3.3–D.1.3.4 lygmenys (:39756–39766: „Skiria balsius (ilguosius, trumpuosius) priebalsius, dvibalsius…“). Antra, sources :113 eilutes :14497–14500 vadina „1 klasės ilgalaikis planas, „Garsas““, bet jos stovi „1 lentelė. Kalbinių gebėjimų ugdymas lietuvių kalbos pamokose integruojant informacines technologijas“ (:14415), kuri yra bendra pradinio ugdymo lentelė, ne 1 klasės ilgalaikis planas; lietuvių kalbos 1 kl. ilgalaikio plano šiame dokumente nėra (yra tik matematikos :17169). Siūloma teacher.goal susieti su D.1.3.3–D.1.3.4 (ir pasakyti, kad modulis viršija slenkstinį D.1.3.1 lygį), o sources[1] perskaityti taip, kad :14497–14500 yra bendra pradinio ugdymo lentelė, ne 1 kl. planas, arba ją pakeisti teisinga programos nuoroda. :17002 kaip skaitymo technikos prielaidą galima palikti, nes ji cituojama tiksliai.",
+  "target": "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:9–11 — outcomes apie skiemenų skaičių ir dvibalsius",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:99 — teacher.goal „D.1.3.1 — slenkstinis pasiekimo D.1.3 lygis“",
+    "content/lt/grade-01/lietuviu-kalba/10-garsine-sandara.json:112–113 — sources: D.1.3.1 :39749–39752 ir „1 klasės ilgalaikis planas“ :14497–14500",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:39756–39766 — D.1.3.3–D.1.3.4 apie dvibalsius",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:14415 — „1 lentelė. Kalbinių gebėjimų ugdymas lietuvių kalbos pamokose integruojant informacines technologijas“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:14497–14500 — „Žinos lietuvių kalbos garsinę sandarą: balsius, priebalsius, dvibalsius“ (lentelės eilutė)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:17169 — vienintelis „Matematikos ilgalaikis (metų) planas 1 klasei“"
+  ]
+}

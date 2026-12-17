@@ -1,0 +1,21 @@
+{
+  "role": "programos-derintojas",
+  "run_id": 971,
+  "created": "2026-12-17T15:14:31+02:00",
+  "type": "atitiktis",
+  "title": "12-zinute-skaitytojui 3–4 kl. rašymo lygį vadina 1–2 kl. C.1.2.1",
+  "body": "Modulio teacher.goal (12-zinute-skaitytojui.json:138) ir sources (:148–149) skelbia C.1.2.1 „slenkstinis, 1–2 kl.“ ir C.1.2.2 „patenkinamas, 1–2 kl.“, cituodami sources/pradinio-bp-rekomendacijos-2024.txt:33185–33189 ir :33147–33149. Šios eilutės stovi po antrašte „3–4 KLASĖS RAŠYMO PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“ (:32980), o po jomis dar viena 3–4 klasės rašymo (laiško) pavyzdžių antraštė (:33214) — tai 3–4 klasės lygio aprašai, ne 1–2 klasės. Pats modulio turinys (žinutė su kam/kada/kur) yra 1–2 klasei tinkamas ir remiamas 1–2 klasės turinio eilutėmis :12153–12156 ir :40705–40707, todėl modelio ir užduočių keisti nereikia. Siūloma pataisyti teacher.goal ir sources: nuorią šios mokymo programos paruoštą nurodą pakeisti į C.1 srities 1–2 kl. turinį (:40705–40707; :12153–12156), o 1–2 kl. rašymo lygio aprašą žymėti [PATIKRINTI], jei jo vietiniame kataloge nėra, vietoj 3–4 klasės lygio citavimo. Taip pat pašalinti :33147–33149 ir :33185–33189 citatas kaip klaidingas klasei.",
+  "target": "content/lt/grade-01/lietuviu-kalba/12-zinute-skaitytojui.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/12-zinute-skaitytojui.json:138 — teacher.goal „C.1.2.1 (slenkstinis, 1–2 kl.)“",
+    "content/lt/grade-01/lietuviu-kalba/12-zinute-skaitytojui.json:148–149 — sources cituoja C.1.2.1 :33185–33189 ir C.1.2.2 :33147–33149 kaip 1–2 kl.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:32980 — „3–4 KLASĖS RAŠYMO PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“ (bloko pradžia prieš :33000–33213)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:32613 — „3-4 KLASĖS SKAITYMO IR TEKSTO SUPRATIMO PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“ (1–2 kl. pavyzdžiai baigėsi prieš šią antraštę)",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:33214 — „3–4 KLASĖS RAŠYMO (LAIŠKO) PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:40705–40707 — „1-2 klasės. Teksto kūrimas. Mokomasi… parašyti trumpą žinutę, kvietimą, skelbimą…”",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:12153–12156 — 1–2 kl. lietuvių kalbos turinys: „Rašyti kelių sakinių tekstus… siekiant perduoti informaciją (pvz., raštelis, žinutė, skelbimas)…“",
+    "docs/SVIETIMAS-1-GAIRES.md T2.1 — pasiekimo nuoroda turi būti konkreti ir teisingos klasės"
+  ]
+}

@@ -2,7 +2,7 @@
 title: "Lietuvių kalba ir literatūra, 1 klasė"
 tipas: curriculum
 klase: 1
-atnaujinta: 2026-11-19
+atnaujinta: 2026-12-17
 saltinis: "Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (NŠA, 2024)"
 ---
 
@@ -120,6 +120,9 @@ Ko dokumentas **nereikalauja** 1 klasėje: skaitymo greičio normos, privalomų 
 
 ## 9. Modulių atitiktis programai (patikra 2026-11-19, paleidimas #385)
 
+> **2026-12-17 (#971):** lentelė žemiau yra istorinis 2026-11-19 šešių modulių momentas. Visi 17 modulių
+> peržiūrėti iš naujo ir suvesti §9.6; čia pateiktos §9.2–§9.3 išvados pažymėtos, kas nuo to laiko pataisyta.
+
 Tikrinti **visi šeši** 1 klasės lietuvių kalbos moduliai (#250 patikra 2026-11-12 ėmė keturis — `05` ir `06` dar nebuvo). Eilutės numeriai — `sources/pradinio-bp-rekomendacijos-2024.txt`.
 
 | Modulis | Pasiekimas programoje (citata) | Ką modelis iš tikrųjų daro | Sprendimas |
@@ -139,19 +142,19 @@ Tikrinti **visi šeši** 1 klasės lietuvių kalbos moduliai (#250 patikra 2026-
 
 ### 9.2. Ko platformoje nėra (1 klasė, lietuvių kalba)
 
-- **C sritis (rašymas ir teksto kūrimas) — nė vieno modulio.** Visi šeši moduliai yra B ir D srityse. Tai didžiausia šio dalyko spraga, bet ne šio paleidimo darbas: reikia atskiro ideatoriaus pasiūlymo su patikrintu 1–2 kl. C pasiekimo kodu. *(2026-11-23, paleidimas #475: spraga uždaryta moduliu `12-zinute-skaitytojui`, C.1.2.1 — žr. §9.4.)*
-- **D.1.3.1 tikrąja prasme (balsiai ≠ priebalsiai be terminų) — nė vieno modulio.** `06-garso-trukme` į jį pretenduoja, bet modelis skirsto pagal trukmę (§9.3).
-- **B.2 (veikėjo įvardijimas ir apibūdinimas) — nė vieno modulio.** `03-sakinio-zodziai` randa veikėją, bet neapibūdina jo; B.2 srities slenkstinis lygis („Įvardija ir apibūdina bent vieną veikėją“) lieka neuždengtas.
+- **C sritis (rašymas ir teksto kūrimas) — nė vieno modulio.** Visi šeši moduliai yra B ir D srityse. Tai didžiausia šio dalyko spraga, bet ne šio paleidimo darbas: reikia atskiro ideatoriaus pasiūlymo su patikrintu 1–2 kl. C pasiekimo kodu. *(2026-11-23, paleidimas #475: turinys uždarytas moduliu `12-zinute-skaitytojui`; 2026-12-17 #971: tas modulis ir `13-pasakojimo-vidurys` remiasi 3–4 kl. lygio aprašais, žr. §9.6 ir du atitikties pasiūlymus.)*
+- **D.1.3.1 tikrąja prasme (balsiai ≠ priebalsiai be terminų) — nė vieno modulio.** `06-garso-trukme` į jį pretenduoja, bet modelis skirsto pagal trukmę (§9.3). *(2026-12-17 #971: ši spraga uždaryta moduliu `07-balsiai-ir-priebalsiai`; `06-garso-trukme` po #401 jau remiasi D.1.1 ir D.1.3.1 nebesiekia.)*
+- **B.2 (veikėjo įvardijimas ir apibūdinimas) — nė vieno modulio.** `03-sakinio-zodziai` randa veikėją, bet neapibūdina jo; B.2 srities slenkstinis lygis („Įvardija ir apibūdina bent vieną veikėją“) lieka neuždengtas. *(2026-12-17 #971: uždaryta moduliu `14-veikejas-pagal-teksta`, B.2.1.1.)*
 - **Teksto skaitymas su supratimu (B.1.2 tiesiogine prasme)** — `05-plakatas-ir-informacija` randa informaciją plakate, bet nė vienas modulis nepateikia kelių sakinių teksto, apie kurį būtų klausiama. *(2026-11-30, paleidimas #653: spraga uždaryta moduliu `19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p` — tas pats tekstas, kuriame du klausimai atsakomi, du ne; žr. §9.5.)*
 
 ### 9.3. Rasti neatitikimai (pasiūlymai 2026-11-19)
 
-1. **`02-skiemenu-jungimas` — trys skirtingos „mokykla“ skaidymo versijos tame pačiame faile.** `sim.config` skaido `mo / ky / kla` (:64–69), `teacher.misconceptions[3]` sako „mokykla tariama mo-ky-kla“ ir baigiasi bešakniu „(klaida)“ (:130), o `sources[3]` cituoja šaltinį, kuriame `mo-ky-kla` pažymėta kaip **klaida** (:137). Garso manifeste jau yra atskiri „ky“ ir „kla“ įrašai, tad vaikas girdi būtent tą skaidymą. Pasiūlymas: `agents/proposals/2026-11-19-programos-derintojas-skiemens-riba-mokykla.json`.
-2. **`06-garso-trukme` — pasiekimo priskyrimas, kurio modelis nepateisina.** `teacher.goal` žada D.1.3.1 (balsiai / priebalsiai be terminų), o modelis skirsto pagal trukmę, kur m, s, š patenka į „ilgųjų“ pusę (:83–88). Rezultatai nepriskiriami jokiam lygiui (T2.1). Pasiūlymas: `agents/proposals/2026-11-19-programos-derintojas-garso-trukme-d131.json`.
+1. **`02-skiemenu-jungimas` — trys skirtingos „mokykla“ skaidymo versijos tame pačiame faile.** `sim.config` skaido `mo / ky / kla` (:64–69), `teacher.misconceptions[3]` sako „mokykla tariama mo-ky-kla“ ir baigiasi bešakniu „(klaida)“ (:130), o `sources[3]` cituoja šaltinį, kuriame `mo-ky-kla` pažymėta kaip **klaida** (:137). Garso manifeste jau yra atskiri „ky“ ir „kla“ įrašai, tad vaikas girdi būtent tą skaidymą. Pasiūlymas: `agents/proposals/2026-11-19-programos-derintojas-skiemens-riba-mokykla.json`. **Sutvarkyta #894:** sim.config dabar `mo / kyk / la`, mokytojo blokas suderintas.
+2. **`06-garso-trukme` — pasiekimo priskyrimas, kurio modelis nepateisina.** `teacher.goal` žada D.1.3.1 (balsiai / priebalsiai be terminų), o modelis skirsto pagal trukmę, kur m, s, š patenka į „ilgųjų“ pusę (:83–88). Rezultatai nepriskiriami jokiam lygiui (T2.1). Pasiūlymas: `agents/proposals/2026-11-19-programos-derintojas-garso-trukme-d131.json`. **Sutvarkyta #401:** teacher.goal dabar remiasi D.1.1 ir tiesiogiai pasako, kad D.1.3.1 nesiekia; žr. §9.6.
 
 ### 9.4. Papildyta po patikros (2026-11-23, paleidimas #475)
 
-Sukurtas modulis `12-zinute-skaitytojui` — pirma C srities vieta platformoje. Jis remiasi C.1.2.1 (slenkstinis, 1–2 kl.): „Naudodamasis pagalba arba pavyzdžiu rašo taip, kad skaitytojas gali suprasti parašytas mintis; laikosi vieno-kito susitarimo arba užduoties reikalavimo“ (:33185–:33189). Informacijos karkasas („kam? kada? kur?“) imtas iš veiklos „Kokias žinutes siunčiame telefonu?“ kriterijų (:517–524), bet pats pavyzdys ten priskirtas 2 klasei (:477–478), todėl 1 klasei imta tik informacijos branduolio dalis: pasirašymas, skyryba ir vardų rašyba palikti veiklai be ekrano. Modelis: lapelis „Ateik!“ ir mama, kuri elgiasi tik pagal tai, kas parašyta; kol nėra kam, kada ir kur, ji klausia ir niekur neina, o nuėmus kortelę klausimas grįžta.
+Sukurtas modulis `12-zinute-skaitytojui` — pirma C srities vieta platformoje. Jis remiasi C.1.2.1 (slenkstinis, 1–2 kl.): „Naudodamasis pagalba arba pavyzdžiu rašo taip, kad skaitytojas gali suprasti parašytas mintis; laikosi vieno-kito susitarimo arba užduoties reikalavimo“ (:33185–:33189). *(2026-12-17 #971 pataisa: :33185–:33189 yra 3–4 kl. rašymo pavyzdžių bloke po :32980, tad priskyrimas 1–2 kl. klaidingas; žr. §9.6.)* Informacijos karkasas („kam? kada? kur?“) imtas iš veiklos „Kokias žinutes siunčiame telefonu?“ kriterijų (:517–524), bet pats pavyzdys ten priskirtas 2 klasei (:477–478), todėl 1 klasei imta tik informacijos branduolio dalis: pasirašymas, skyryba ir vardų rašyba palikti veiklai be ekrano. Modelis: lapelis „Ateik!“ ir mama, kuri elgiasi tik pagal tai, kas parašyta; kol nėra kam, kada ir kur, ji klausia ir niekur neina, o nuėmus kortelę klausimas grįžta.
 
 ### 9.5. Papildyta po patikros (2026-11-30, paleidimas #653)
 
@@ -161,6 +164,32 @@ Kodėl to reikėjo: `11-teksto-supratimas` jau duoda penkių sakinių tekstą ir
 
 Modelis turi vieną kintamąjį — kuri kortelė yra tekste (`null`, `vardas`, `amzius`, `spalva`); pats tekstas ir klausimai nekeičiami nė karto. Atsakymo būsena išvedama (`q.control || card.answers === q.id`), o ne įrašyta, todėl config ir ekranas negali išsiskirti. Invariantus, kurių akimis netikrinsi („nebuvimo“ teiginį), tikrina `scripts/probe_kas_parasyta.py` — 9 lūkesčiai ir 4 neigiamos kontrolės (LL-272).
 
+### 9.6. Patikra 2026-12-17 (paleidimas #971): visi 17 modulių
+
+Patikrinti visi 17 gyvi 1 klasės lietuvių kalbos moduliai (nuo #385 buvo 6), vienas dalykas ir viena klasė. Eilutės `:N` — `sources/pradinio-bp-rekomendacijos-2024.txt`; modulių eilutės — failo eilutės. **Verdiktai: atitinka 12, iš dalies 5, neatitinka 0.** Du nauji radiniai — 3–4 kl. rašymo lygio aprašai, cituoti kaip 1–2 kl. (12, 13), ir bendra lentelė, pavadinta 1 kl. planu (10).
+
+| Modulis | Verdiktas | Programa (`sources/…txt`) | Pastaba |
+|---|---|---|---|
+| `01-garsas-ir-raide` | atitinka | D.1.1 „Skiria lietuvių kalbos garsus kalbos sraute, užrašo juos atitinkamomis raidėmis; paaiškina, kuo raidė skiriasi nuo garso“ (`:382–386`); 1 kl. veikla „Kuo raidė skiriasi nuo garso?“ (`:374`) | sources (`:166–167`) neturi numerio ar eilučių — T2.1 reikalavimą pildo tik turinys; siūlymas neįrašytas dėl 3 pasiūlymų ribos |
+| `02-skiemenu-jungimas` | iš dalies | Atskiro 1–2 kl. pasiekimo nėra (§2.4); B.1.2 (`:7604–7607`), pažinimo kompetencijos aprašas (`:17002`) | Sąsaja sąžiningai įvardyta `teacher.goal` ir `sources`; skaidymas `mo / kyk / la` sutvarkytas #894, klaida (§9.3) nebegalioja |
+| `03-sakinio-zodziai` | atitinka | D.3.3.1–D.3.3.4 (`:39798–39810`); 1–2 kl. sakinio turinys (`:39795–39796`) | 4-a užduotis „kur?“ — D.3.3.4 lygmuo, pažymėta `optional` |
+| `04-kaip-zmones-sveikinasi` | atitinka | D.5.2 (`:324–329`); 1 kl. veikla „Kaip žmonės sveikinasi?“ (`:317–352`) | Išvada iš visų, ne pirmo pastebėjimo — oficialaus tyrimo branduolys |
+| `05-plakatas-ir-informacija` | atitinka | B.1.2 (`:7604–7607`), B.3.1 (`:7610–7611`); 1–2 kl. veikla „Mokausi rasti man svarbią informaciją“ (`:7590`) | Užrašas ir piešinys kaip du informacijos kanalai |
+| `06-garso-trukme` | atitinka | D.1.1 (`:382–386`); D.1.3.1 (`:39749–39752`) sąmoningai nesiekiama | Po #401 `teacher.goal` nebeskaito D.1.3.1 ir sako, kad modelis moko garso tęstinumo sraute; ankstesnis neatitikimas (§9.3) pataisytas |
+| `07-balsiai-ir-priebalsiai` | atitinka | D.1.3.1 (1–2 kl., I lygis): „Naudodamasis pagalbine medžiaga, skiria balsius, priebalsius (nevartojant terminų), taisyklingai juos taria“ (`:39749–39752`) | Uždaro §9.2 D.1.3.1 spragą; terminų ekrane nevartoja, m, s, š prieštaravimas yra modelio šerdis |
+| `10-garsine-sandara` | iš dalies | D.1.3.3–D.1.3.4 apie dvibalsius (`:39756–39766`); skiemens prielaida (`:17002`); `:14497–14500` yra bendra lentelė (`:14415`), ne 1 kl. planas | **Naujas neatitikimas.** `teacher.goal` (`:99`) ir `sources` (`:112–113`) nurodo D.1.3.1, bet modelis moko D.1.3.3–4 lygmens (skiemenų ir dvibalsių), o `:14497–14500` vadina „1 klasės ilgalaikis planas“ — tai 1 lentelės eilutė (:14415). Pasiūlymas `2026-12-17-programos-derintojas-garsine-sandara-planas-ir-lygis.json` (normal) |
+| `11-teksto-supratimas` | atitinka | B.1.2.1 (`:32449–32452`), B.1.2.2 (`:32463–32467`); veikla `:7590` | Klausimas rodo sakinį, kuriame ieškoti — B.1.2 tiesioginė informacija |
+| `12-zinute-skaitytojui` | iš dalies | Turinys: 1–2 kl. tekstų kūrimas `:12153–12156`, `:40705–40707`; C.1.2.1 `:33185–33189` ir C.1.2.2 `:33147–33149` yra 3–4 kl. rašymo bloke (`:32980`, `:33214`) | **Naujas neatitikimas (LL-158 šeima).** `teacher.goal` (`:138`) ir `sources` (`:148–149`) 3–4 kl. lygį vadina 1–2 kl.; pats modelis ir informacijos branduolys (kam/kada/kur) 1–2 klasei tinka. Pasiūlymas `2026-12-17-programos-derintojas-zinute-3-4-klase.json` (high) |
+| `13-pasakojimo-vidurys` | iš dalies | Turinys: 1–2 kl. „Rašyti kelių sakinių tekstus… pasakojimą/pasaką“ (`:12153–12156`); C.2.1.1 `:33153–33155`, C.2.1.2 `:33119–33121`, C.2.2.1 `:33191–33193` yra 3–4 kl. bloke (`:32980`) | **Naujas neatitikimas.** `teacher.goal` (`:116`) ir `sources` (`:126–128`) priskiria šiuos lygius 1–2 kl., o C.2.2.1 — dar ir „2 kl.“; eilutė `:33191` tepasako „Slenkstinis C. 2. 2.1“, o visas blokas yra 3–4 kl. pavyzdžiai. Pasiūlymas `2026-12-17-programos-derintojas-pasakojimo-vidurys-3-4-klase.json` (high) |
+| `14-veikejas-pagal-teksta` | atitinka | B.2.1.1 „Įvardija ir apibūdina bent vieną veikėją“ (`:32540–32541`; 1–2 kl. pavyzdžiai prasideda `:32407`) | Uždaro §9.2 B.2 spragą; apibūdinimas grindžiamas poelgiu sakinyje |
+| `15-nezinomas-zodis` | atitinka | B.1.2 (`:7604–7607`), B.3.1 (`:7610–7611`); „ieško tinkamiausio būdo nežinomam žodžiui išsiaiškinti“ yra `:235–236`, ne `:233–234` | Citata ir sąsaja teisingos; tik eilučių numeriai modulyje paslinkę dvi eilėmis — cheminė pastaba, ne atitikties defektas |
+| `16-pokalbio-eile` | atitinka | A.2.3.1 (1 lygis): „Klausydamas ar kalbėdamas iš dalies atsižvelgia į adresatą… stengiasi laikytis tam tikrų mandagaus bendravimo susitarimų“ (`:40708–40713`); 1–2 kl. turinys `:40838–40841` | Pirma A srities vieta; kalbėjimasis pakaitomis čia yra mandagaus susitarimo modelis |
+| `17-kalbos-srautas` | iš dalies | D.1.1 (`:382–386`); 1–2 kl. turinys „įsiklausys į kalbos garsus ir mokės juos išgirsti kalbos sraute“ (`:14491–14494`) | Modelis moko ne garsų, o žodžių ribų sraute; tai skaitymo technikos prielaida (kaip `02`), o D.1.1 formuluotė apie garsus. Siūlymas šiame paleidime neįrašytas dėl 3 pasiūlymų ribos — siūlytina pataisyti `teacher.goal`/`sources` kaip `02` modulyje |
+| `18-garso-vieta` | atitinka | D.1.1 „Skiria lietuvių kalbos garsus kalbos sraute, užrašo juos atitinkamomis raidėmis; paaiškina, kuo raidė skiriasi nuo garso“ (`:382–386`); turinys `:14488–14494` | Garso vietos pokytis grindžiamas girdimu žodžiu ir raidžių eilute; pirmoji garsas-raidė atskirtis palikta `01` |
+| `19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p` | atitinka | B.1.2.1 (`:32449–32452`), B.1.2.2 (`:32463–32467`) | „Tekstas to nesako“ būsena išvedama iš kortelės, ne įrašyta; žr. §9.5 |
+
+**Ataskaitos išvados.** Trys neatitikimų šeimos rastos ir įformintos 3 pasiūlymais (12, 13 — high; 10 — normal). Trys smulkūs trūkumai (`01` sources be D.1.1 numerio; `17` D.1.1 pritaikymas žodžių riboms; `15` eilučių numeriai paslinkę) užrašyti lentelėje be atskirų pasiūlymų, nes paleidimui leidžiama daugiausiai 3. Visi §9.2 nurodyti turinio trūkumai dabar turi bent po vieną modulį; §9.3 abu defektai pataisyti (#894, #401). Turinio failai nekeisti — šio vaidmens išėjimas yra pasiūlymai ir wiki įrašas.
+
 Susiję: [[matematika-1-klase]] · [[pasaulio-pazinimas-1-klase]] · [[kti-dalykai-1-klase]] · [[1-klases-temų-žemėlapis]]
 
 
@@ -169,7 +198,7 @@ Susiję: [[matematika-1-klase]] · [[pasaulio-pazinimas-1-klase]] · [[kti-dalyk
 1. **Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (projektas)**. Nacionalinė švietimo agentūra (NŠA), 2024. 864 p.
    - Vietinis failas: `/home/zoltanas/workspace/suprask/sources/pradinio-bp-rekomendacijos-2024.txt`
    - Oficiali prieiga: https://www.emokykla.lt/bendrosios-programos/visos-bendrosios-programos · https://emokykla.lt/naujienos/perziura/bendruju-programu-igyvendinimo-rekomendacijos-1/48994
-   - Naudoti skyriai: „Lietuvių kalba ir literatūra“ (esminių pokyčių lentelė), „Kalbos pažinimo mokymasis tyrinėjant“, „Tyrinėjimu grįsto kalbos pažinimo mokymosi veiklų pavyzdžiai“ (1–2 pavyzdžiai), „4. Kalbinių gebėjimų ugdymas per dalyko pamokas“ (1 lentelė), „Skaitmeninio turinio kūrimas“, 9 skyriaus B.1 / C.1 pasiekimų lygių lentelės.
+   - Naudoti skyriai: „Lietuvių kalba ir literatūra“ (esminių pokyčių lentelė), „Kalbos pažinimo mokymasis tyrinėjant“, „Tyrinėjimu grįsto kalbos pažinimo mokymosi veiklų pavyzdžiai“ (1–2 pavyzdžiai), „4. Kalbinių gebėjimų ugdymas per dalyko pamokas“ (1 lentelė), „Skaitmeninio turinio kūrimas“, 9 skyriaus B.1 / C.1 pasiekimų lygių lentelės (1–2 kl. skaitymo pavyzdžiai `:32407–32612`, 3–4 kl. skaitymo `:32613–32979`, 3–4 kl. rašymo `:32980–33213` ir `:33214+`; 1–2 kl. rašymo lygio aprašo vietiniame kataloge nėra).
 2. **Pradinio ugdymo bendrosios programos (2022, atnaujintos)**. Švietimo, mokslo ir sporto ministerija / NŠA.
    - Oficiali prieiga: https://www.emokykla.lt/bendrosios-programos/visos-bendrosios-programos
    - Pastaba: pirminio BP teksto su pilnu 1 klasės turiniu vietiniame kataloge nėra — su juo reikia sulyginti [PATIKRINTI] žymėtas vietas.

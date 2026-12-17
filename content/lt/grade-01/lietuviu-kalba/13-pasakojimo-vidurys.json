@@ -113,7 +113,7 @@
   ],
   "reflect": "Kodėl močiutei nepakako pradžios ir pabaigos? Pasakyk savais žodžiais.",
   "teacher": {
-    "goal": "Rašymo sritis C, pasiekimas C.2.1.1 (slenkstinis, 1–2 kl.): „Sukuria kelių sakinių pagrindinę pasakojimo dalį – įvykio(ų) raidą. Pradžia ir pabaiga sunkiai įžvelgiamos.“ Modulis liečia būtent įvykio raidą: vaikas renkasi įvykį, kuris paaiškina perėjimą tarp dviejų duotų kadrų. Pradžios ir pabaigos karkaso modulis sąmoningai nereikalauja — visas tris dalis (pradžia – įvykių raida – pabaiga) programa priskiria aukštesniam lygiui C.2.1.2, o vienos dalies išplėtimą — 2 klasei (C.2.2.1). Todėl ir užduotys klausia tik apie vidurį.",
+    "goal": "1–2 klasės lietuvių kalbos rašymo turinys: „Rašyti kelių sakinių tekstus saviraiškos tikslais (pvz., ketureilį, pasakojimą/pasaką)…“ (sources/pradinio-bp-rekomendacijos-2024.txt:12153–12156). Modulis liečia pasakojimo įvykio raidą: vaikas renkasi įvykį, kuris paaiškina perėjimą tarp dviejų duotų kadrų, o pradžios ir pabaigos karkaso nereikalauja. Pasiekimų lygio kodo modulis nereiškia: šaltinyje cituojami C.2.1.1, C.2.1.2 ir C.2.2.1 aprašai priklauso 3–4 klasės rašymo pavyzdžių blokui (:32980), o ne 1–2 klasei.",
     "prompt": "Kas nutiko tarp pradžios ir pabaigos? Kodėl be to įvykio pabaiga nesuprantama?",
     "offline": "Užrašykite ant trijų popieriaus lapelių po vieną sakinį: pradžią („Tomas bėgo su kamuoliu“), pabaigą („Vanduo išsiliejo“) ir vidurį („Kamuolys trenkė į stiklinę“). Padėkite pradžią ir pabaigą į šalis, o vidurį laikykite rankoje. Papasakokite vaikui pasakojimą be vidurio ir paklauskite: „Ar supratai, kaip tai atsitiko?“ Kai vaikas įdeda vidurinį lapelį, papasakokite dar kartą. Paskui pakeiskite vidurį neįvykusiu sakiniu („Tomas turėjo mėlyną kepurę“) ir vėl paklauskite, ar pabaiga paaiškinta. Veikla telpa ant vieno stalo, be interneto ir be ekrano.",
     "misconceptions": [
@@ -123,9 +123,9 @@
     ]
   },
   "sources": [
-    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, C.2.1.1 (slenkstinis, 1–2 kl.): „Sukuria kelių sakinių pagrindinę pasakojimo dalį – įvykio(ų) raidą. Pradžia ir pabaiga sunkiai įžvelgiamos“ (sources/pradinio-bp-rekomendacijos-2024.txt:33153–33155).",
-    "Ten pat, C.2.1.2 (patenkinamas lygis): „Rašo pasakojimą, kuriame ryškėja pagrindinės struktūrinės dalys (pradžia – įvykių raida – pabaiga)“ (sources/pradinio-bp-rekomendacijos-2024.txt:33119–33121) — tai jau aukštesnis lygis, todėl 1 klasės modulis lieka ties įvykio raida.",
-    "Ten pat, C.2.2.1 (2 kl. slenkstinis): „Sukuria kelių sakinių pasakojimo dalį, išplėtodamas pradžią arba įvykį arba pabaigą“ (sources/pradinio-bp-rekomendacijos-2024.txt:33191–33193) — rodo, kad 1–2 klasei pakanka vienos dalies, o ne viso trijų dalių karkaso.",
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, 1–2 klasės turinys: „Rašyti kelių sakinių tekstus saviraiškos tikslais (pvz., ketureilį, pasakojimą/pasaką)…“ (sources/pradinio-bp-rekomendacijos-2024.txt:12153–12156).",
+    "Ten pat, „3–4 KLASĖS RAŠYMO PASIEKIMUS ILIUSTRUOJANTYS PAVYZDŽIAI“ (blokas prasideda :32980): slenkstinis C.2.1.1 „Sukuria kelių sakinių pagrindinę pasakojimo dalį – įvykio(ų) raidą. Pradžia ir pabaiga sunkiai įžvelgiamos“ (:33153–33155) — tai 3–4 klasės lygis, ne 1–2 klasės; modulis juo tik remiasi kaip įvykio raidos aprašu, o ne kaip savo lygiu.",
+    "Ten pat, tame pačiame 3–4 klasės bloke: patenkinamas C.2.1.2 „Rašo pasakojimą, kuriame ryškėja pagrindinės struktūrinės dalys (pradžia – įvykių raida – pabaiga)“ (:33119–33121) ir slenkstinis C.2.2.1 „Sukuria kelių sakinių pasakojimo dalį, išplėtodamas pradžią arba įvykį arba pabaigą“ (:33191–33193) — abu yra 3–4 klasės lygiai, o dokumente C.2.2.1 nėra priskiriamas 2 klasei.",
     "Lietuvių kalbos ir literatūros bendroji programa (2022), rašymo ir teksto kūrimo sritis C.2, 1–2 klasė."
   ],
   "svietimas1": [

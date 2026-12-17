@@ -94,7 +94,7 @@
       ],
       "answer": 1,
       "hint": "Pagalvok, ar jis yra tavo suaugusysis.",
-      "why": "Su nepažįstamu neini: suaugusiojo šalia nėra."
+      "why": "Nepažįstamas vyras nėra tavo suaugusysis: sakyk „Ne, stop“."
     },
     {
       "q": "Kodėl miškas su mama saugus? O su draugu vienam — ne?",

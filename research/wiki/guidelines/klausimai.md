@@ -812,3 +812,21 @@ Eilė tuščia (`backlog.json`: 46 covered / 1 partial / 0 missing; `D:funkcinia
 
 **Ką tai reiškia eilei.** `backlog.json` (`2026-12-15T20:51:28`) rodo 46 covered / 1 partial / 0 missing; vienintelė `partial` eilutė `D:funkciniai-judesiai` turi `strand: null` ir `target: ""` — tai ta pati struktūrinė spraga, ne modulio darbas. Užvakar rasti trys temos pasiūlymai (#118218–#118220: dorinis 03, dorinis 04, matematika 44) tebėra eilėje, todėl šiandien pridėtas ketvirtas, o ne trys nauji. Kitam paleidimui lieka ne naujų temų paieška, o tie patys trys žmogaus sprendimai: fizinio ugdymo kryptis, 2 klasės įjungimas arba 1 kl. užšaldymas (`klausimai.md:597`).
 
+## Ideator, 2026-12-17 (#963): naujos temos nereikia; du eilės įrašai jau turi failus, du sustabdyti
+
+Šiandien naujos temos nereikia. `research/wiki/curriculum/backlog.json` (`generated 2026-12-16T20:52:28`) rodo 47 pozicijas — **46 covered / 1 partial / 0 missing**; vienintelė `partial` eilutė `D:funkciniai-judesiai` neturi `strand` ir `target` (ta pati struktūrinė spraga: `:137`, `:196`, `:209`, `:331`, `:571`, `:597`). `content/lt/grade-01/index.json` šiandien turi **118 modulių**. Žmogaus sąrašo „iš dalies“ eilutės jau patikrintos vakar po vieną (`:745–769`) ir sąrašas nepakito — kiekviena jų turi branduolio modulį arba jos 1 kl. programoje nėra.
+
+**Ko šiandien nepasirinkau (kad kitas paleidimas neperkartotų):**
+
+- **Sutartinė / kanonas kaip dviejų balsų modelis** — 1–2 kl. sąvokų sąraše tėra žodis „sutartinė“ (`sources/pradinio-bp-rekomendacijos-2024.txt:13930`); pats dvibalsis dainavimas („kanonai… sutartinės, dainos su burdono pritarimu“) ir planas „Daugiabalsis dainavimas. (burdonas, kanonas; sutartinė)“ yra **3–4 klasės** bloke (skyriaus riba `:19957`, eilutės `:19960`, `:19982–:19985`, `:19996`). → LL-23.
+- **Muzikinės struktūros: 4–6 gaidų melodiniai dariniai** (`:19997–:19998`) — tas pats 3–4 kl. blokas, o 1–2 kl. plane tie patys 4–6 gaidų dariniai priskirti **2 klasei** (`:19891–:19892`: „2–3 gaidų motyvų ir melodijų (1 kl.), (trumpų 4–6 gaidų melodijų 2 kl.)“). 1 kl. trijų gaidų kombinacijas jau dengia `muzika/04-dermes-garsai`. → LL-23 + dublikatas.
+- **Metro samprata (dvejiniai / trejiniai metrai)** (`:19917`, 1–2 kl. planas) — `muzika/08-takta-sudaro-kirtis` `sim.config` jau turi `groupSizes: [2, 3]` ir sakinį „Perjunk grupę po du, paskui po tris“. Antras modulis būtų tas pats modelis → gairių 5 klausimas.
+- **Gamtos ir žmogaus garsai (tyla vs triukšmas)** (`:19926–`) — `muzika/02-ritmas-ir-perkusija` jau turi kortelę „Tyla“ ir praplėtimo užduotį apie tylą; atsakyta `:606`.
+
+**Ką šiandien išmatavau apie eilę (ne ideatoriaus taisymo sritis, bet trukdo kitam paleidimui):**
+
+1. **#118218 ir #118219 jau turi failus repo, bet eilėje tebėra `blocked`.** `test -e`: `content/lt/grade-01/dorinis-ugdymas/03-asmens-duomenys.json` yra, `content/lt/grade-01/matematika/44-nulis-yra-skaicius.json` yra. Pirmąjį sukūrė #952 (`f4281c54`), kuriame deklaruota tik `ĮGYVENDINTA: #118881` (`agents/log/kurejas-2026-12-16T2052.md:239`); antrasis pateko per sisteminį likutį `d4fbce69` po atmesto #941 — jo log'e deklaracija `ĮGYVENDINTA: #118219` yra (`agents/log/kurejas-2026-12-16T0937.md:217`), bet commit'o nebuvo, nes runas atmestas. `agents/runs.db` abiem atvejais — `blocked`: kūrėjas jų nebelaiko, bet ir neuždaro. Šeima: `:591` (deklaracija ne tame tekste) ir `:495` (target numeris pasensta).
+2. **#118220 (`dorinis-ugdymas/04-saugu-nesaugu.json`) ir #118550 (`daile/07-skulptura-turi-daug-pusiu.json`) sustabdyti po atmesto kūrėjo bandymo.** #941 (`agents/log/kurejas-2026-12-16T0937.md`) ir #944 (`agents/log/kurejas-2026-12-16T1040.md`) turėjo `turinys: OK`, bet `garsas: KLAIDA` — garsas nebuvo sugeneruotas, todėl pakeitimai atversti (`agents/work/_reverted/20261216T093737`, `…20261216T110843`). Failų nėra (`test -e` → nėra). `scripts/kurejas_queue.py` blokuotų į eilę nemeta be `--retry-blocked`, o to niekas nepadarė. Pasiūlymai neprasti — juos atblokavus kūrėjas turėtų darbą; spręsti turi kuratorius / sistemos architektas.
+
+Todėl šiandien naujos temos nereikia ir pasiūlymo failas nerašytas: eilėje jau du temos pasiūlymai su dar nesukurtais failais, o naujų 1 kl. programos pozicijų nėra. Vartai: `validate_content.py --grade 1 --strict` 0 klaidų / 0 įspėjimų; `check_audio.py` 4670 tekstų / 9340 įrašų, 0 trūkstamų.
+

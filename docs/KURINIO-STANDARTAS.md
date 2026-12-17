@@ -235,7 +235,11 @@ ne `page.goto`, ir turi dvi neigiamas kontroles (§8 aukščiau — `#app` vis d
 realus naudotojas, bet raudoni vartai be pataisymo moko juos apeiti. Režimas
 spausdina konkretų išlindusį elementą ir jo perteklių pikseliais, o `--json`
 laukas `scaled_unapplied` pasako, jei šaknies šriftas nepakilo (tada matavimas
-būtų apie nieką, o ne apie „telpa“).
+būtų apie nieką, o ne apie „telpa“). Papildomai jis matuoja vieno žodžio
+eilutes valdikliuose (`Range.getClientRects()`): žodis, perlaužtas viduryje,
+rodomas kaip diagnostika `scaled_broken_words` su selektoriumi ir žodžiu
+(pvz. `overflow-wrap:anywhere` pašalina slinktį, bet sulaužo žodį — LL-55), ir
+`ok` nekeičia, kol defektai nesutvarkyti.
 
 Validatorius tikrina: JSON validumą, privalomus laukus, ID unikalumą, nuorodų į failus egzistavimą, simuliacijos registravimą, užduočių skaičių, `hint`/`why` buvimą, atsakymų pasiskirstymą, teksto ilgį, diakritiką, draudžiamus žodžius, `renamed_from` vienareikšmiškumą (§7.1) ir jo sutapimą su `scripts/known_renames.json`. Jis taip pat tikrina `sim.config.words[].syllables` invariantą — skiemenys be tarpų turi sudaryti patį žodį, o kiekvienas skiemuo turi būti su balsiu (LL-108) — ir `sim.config` žemėlapį „zone/miss“: jei klausimas turi `zone`, tai `miss` turi aprašyti kiekvieną kitą zoną, o raktai turi egzistuoti `zones[]` sąraše (LL-117).
 

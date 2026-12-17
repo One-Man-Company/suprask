@@ -155,12 +155,66 @@ MEASURE_SCALED = r"""
     // ataskaitoje matytųsi tikrasis kaltininkas, o ne jo tėvai.
     offenders.sort((a, b) => (b.bleed - a.bleed) || (a.text.length - b.text.length));
   }
+  // Žodis, perlaužtas viduryje (#38781): `scrollWidth` matuoja puslapio
+  // slinktį, o ne tai, ar žodis liko sveikas. 2026-11-23 išmatuota: `min-width:0`
+  // pašalino 21 px slinktį, bet mygtuke „Į spalvotus“ žodis „spalvotus“ lūžo į
+  // tris eilutes — senasis matuoklis sakė „0 problemų“ (LL-55 šeima).
+  // Kiekvieno MATOMO valdiklio kiekvienas žodis apvyniojamas Range'u ir
+  // skaičiuojamos jo eilutės pagal rect viršūnes; vienas žodis dviejose
+  // eilutėse yra diagnostika su elemento selektoriumi ir žodžiu.
+  const brokenWords = [];
+  const selOf = (el) => {
+    const cls = typeof el.className === 'string' ? el.className : (el.getAttribute('class') || '');
+    return el.tagName.toLowerCase() + (cls ? '.' + cls.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  };
+  const hiddenBySelfOrAncestor = (el) => {
+    let n = el;
+    while (n && n !== document.body) {
+      if (n.getAttribute && n.getAttribute('aria-hidden') === 'true') return true;
+      const st = getComputedStyle(n);
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return true;
+      n = n.parentElement;
+    }
+    return false;
+  };
+  for (const el of document.querySelectorAll('button, label, a, [role="button"]')) {
+    if (hiddenBySelfOrAncestor(el) || !el.getClientRects().length) continue;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const txt = node.textContent || '';
+      if (!txt.trim()) continue;
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(txt))) {
+        const range = document.createRange();
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+        const tops = [];
+        for (const r of rects) {
+          if (!tops.some(t => Math.abs(t - r.top) < 2)) tops.push(r.top);
+        }
+        if (tops.length > 1) {
+          brokenWords.push({
+            sel: selOf(el),
+            word: m[0].slice(0, 28),
+            lines: tops.length,
+            text: txt.trim().slice(0, 48),
+          });
+        }
+      }
+    }
+  }
+  brokenWords.sort((a, b) => (b.lines - a.lines) || (a.word.length - b.word.length));
   return {
     width: vw,
     scrollWidth: document.documentElement.scrollWidth,
     overflow: over,
     rootFont: parseFloat(getComputedStyle(document.documentElement).fontSize) || 0,
     offenders: offenders.slice(0, 4),
+    brokenWordCount: brokenWords.length,
+    brokenWords: brokenWords.slice(0, 8),
   };
 }
 """
@@ -908,6 +962,9 @@ def main() -> int:
     font_low.sort(key=lambda r: r["simFonts"]["min"])
     font_bad = font_low if args.sim_font_strict else []
     scaled_bad = [r for r in scaled if not r.get("ok")]
+    # Žodis, perlaužtas viduryje (#38781) — `--text-scale` diagnostika:
+    # slinkties matuoklis jo nemato, todėl rodomas atskirai ir nekeičia `ok`.
+    scaled_broken = [r for r in scaled if r.get("brokenWordCount")]
     # Šaknies šriftas, kuris nepakilo, reiškia, kad matavimas buvo apie nieką.
     # Tai atskiriama nuo „telpa“ (LL-37), nes kitaip žalias rezultatas
     # reikštų priešingai, nei rodo.
@@ -978,6 +1035,12 @@ def main() -> int:
             "text_scale": args.text_scale or None,
             "scaled_checked": len(scaled) if args.text_scale else None,
             "scaled_problems": scaled_bad if args.text_scale else None,
+            "scaled_broken_words": (
+                [{"route": r["route"], "viewport": r["viewport"],
+                  "count": r["brokenWordCount"], "worst": (r.get("brokenWords") or [{}])[0]}
+                 for r in scaled_broken]
+                if args.text_scale else None
+            ),
             "scaled_unapplied": [r["route"] for r in scale_unapplied] if args.text_scale else None,
             "all": results,
             "scaled_all": scaled if args.text_scale else None,
@@ -1111,6 +1174,16 @@ def main() -> int:
                 for e in (r.get("errors") or [])[:1]:
                     bits.append(e[:60])
                 print(f"  ✗ {r['route']} @{r['viewport']}px: " + "; ".join(bits))
+            if scaled_broken:
+                print(f"  · žodis perlaužtas viduryje (diagnostika, ne vartas): "
+                      f"{len(scaled_broken)} patikros")
+                for r in scaled_broken[:10]:
+                    w = (r.get("brokenWords") or [{}])[0]
+                    print(f"      {w.get('sel', '?')} „{w.get('word', '')}“ "
+                          f"({w.get('lines', '?')} eilutės) {r['route']} @{r['viewport']}px")
+                if len(scaled_broken) > 10:
+                    print(f"      … ir dar {len(scaled_broken) - 10} "
+                          f"(visi — --json scaled_broken_words)")
             if not scaled_bad:
                 print("  ✔ Tekstas telpa ir 200 % dydžiu.")
 

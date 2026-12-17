@@ -332,8 +332,14 @@ main { display: block; max-width: var(--maxw); margin: 0 auto; padding: clamp(1r
   display: grid; gap: .45rem; margin-top: .5rem;
   /* 14rem: tiek, kad „Pasaulio pažinimas“ netiltų į dvi eilutes. Telefone
      lieka viena pilno pločio eilutė kiekvienai krypčiai (sąrašas atviras tik
-     tada, kai jo prašoma), 1440 px — keturios. */
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+     tada, kai jo prašoma), 1440 px — keturios.
+     `min(100%, 14rem)` — prie 200 % teksto (šaknis 32 px) 14rem yra 448 px,
+     daugiau už 331 px juostą @360 ir 359 px @390, todėl takelis išlipo ir
+     puslapis slinko horizontaliai (matuota: docSW 462 prie 360 ir 464 prie
+     390, krypties pill 448 px, dešinys kraštas 462/464). `min()` laiko
+     takelį juostos pločio, o įprastu 16 px šriftu (14rem = 224 px) nieko
+     nekeičia: @360–1440 takeliai tokie patys. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
 }
 .subject-pill {
   display: flex; align-items: center; justify-content: space-between; gap: .45rem;
@@ -596,6 +602,20 @@ details.teacher summary { cursor: pointer; font-weight: 800; color: var(--ink-so
 .brand { min-height: var(--tap); }
 .foot-links a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: .35rem; }
 details > summary { min-height: var(--tap); display: flex; align-items: center; gap: .4rem; }
+/* Lankstomų blokų rodyklė. `display: flex` (aukštis 48 px) naikina
+   naršyklės `::marker` trikampį: matuota Chromium @1440 `details.teacher`
+   ir `.subject-box` — teksto kairė sutampa su summary kairiu (208 = 208),
+   tamsių stulpelių prieš tekstą 0; pakeitus į `list-item` atsiranda 10 px
+   trikampis ir tekstas pastumiamas 18,3 px. Todėl rodyklė piešiama čia:
+   `content` su tuščiu alternatyviu tekstu (`/ ""`), kad būtų neskaitoma
+   balsu (T5.5), ir sukama atidarius. Plotis `.9em`, todėl eilutė lieka
+   vienoje eilutėje ir taikinys išlieka 48 px. */
+details > summary::before {
+  content: "▸" / "";
+  flex: none; display: inline-block; width: .9em; text-align: center;
+  color: var(--ink-faint); transition: transform .15s ease;
+}
+details[open] > summary::before { transform: rotate(90deg); }
 
 .progress-dots { display: flex; gap: .4rem; flex-wrap: wrap; }
 .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); }

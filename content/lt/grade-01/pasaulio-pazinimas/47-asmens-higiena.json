@@ -50,7 +50,7 @@
       ],
       "keep": {
         "start": 0.85,
-        "vanduo": 0.73,
+        "vanduo": 1,
         "trynimas": 0.5,
         "muilas": 0.07
       },

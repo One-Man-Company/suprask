@@ -8391,8 +8391,10 @@ const medzioNaudos = {
 /* ------------------------------------------------------------------ */
 /* Modelio klausimas vienas: ar vien vandens užtenka? Todėl kinta TIK
    priemonė (vanduo / vanduo ir trynimas / muilas, vanduo ir trynimas), o
-   matomas dydis — plėvelės storis ant delnų. Kiekviena priemonė plėvelę
-   tik SUMAŽINA (`keep` < 1), todėl ji negali „ataugti“ išbandžius kitą
+   matomas dydis — plėvelės storis ant delnų. Priemonė plėvelę arba
+   mažina, arba palieka tokią pačią (`keep` ≤ 1): vanduo jos nekeičia
+   (`keep` = 1), todėl ekrane nesikeičia nė vienas pikselis, o trynimas
+   ir muilas ją mažina. Dėl to plėvelė negali „ataugti“ išbandžius kitą
    būdą atvirkščia tvarka. Tekstas imamas iš DABARTINĖS plėvelės, ne iš
    paspausto mygtuko — kitaip sakinys „plėvelė liko“ atsirastų po to, kai
    jos jau nebėra (LL-17, LL-42).

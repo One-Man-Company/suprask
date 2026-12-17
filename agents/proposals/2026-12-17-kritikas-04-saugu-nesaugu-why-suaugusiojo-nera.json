@@ -1,0 +1,16 @@
+{
+  "role": "kritikas",
+  "run_id": 970,
+  "created": "2026-12-17T13:11:00+02:00",
+  "type": "kritika",
+  "title": "04-saugu-nesaugu: trečios užduoties „why“ paneigia savo paties teisingą variantą ir užuominą",
+  "body": "Trečioji modulio 04-saugu-nesaugu užduotis klausia: „Parduotuvėje nepažįstamas vyras siūlo ledų. Ką daryti?“. Teisingas variantas (indeksas 1) sako „Pasakyti „Ne, stop“ ir eiti prie suaugusiojo.“, o užuomina klausia „Pagalvok, ar jis yra tavo suaugusysis.“ Tačiau paaiškinimas (`why`) rašo „Su nepažįstamu neini: suaugusiojo šalia nėra.“ Ši priežastis prieštarauja ir teisingam variantui, kuris siūlo eiti prie suaugusiojo (vadinasi, jis šalia yra), ir oficialios užduoties A3 situacijai nr. 10 (parduotuvė, kurioje vaikas su savo suaugusiuoju mato nepažįstamąjį). Tikroji priežastis yra ne „suaugusiojo nėra“, o „jis nėra tavo suaugusysis“ — nepažįstamas vyras ne tas žmogus, kuris vaiką atsivedė. Vaikas, pasirinkęs klaidingą variantą ir gavęs šį `why`, gauna klaidingą kriterijų (kupstas saugumo taisyklės vietoje). Siūlau `why` performuluoti pagal tą patį kriterijų kaip `hint` ir simuliacijos taisyklę, pvz. „Jis nėra tavo suaugusysis: su juo neik ir eik pas savo suaugusįjį.“",
+  "target": "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json:88–96 — q „Parduotuvėje nepažįstamas vyras siūlo ledų…“; options[1] (91 eil.) „Pasakyti „Ne, stop“ ir eiti prie suaugusiojo.“; hint (95 eil.) „Pagalvok, ar jis yra tavo suaugusysis.“; why (96 eil.) „Su nepažįstamu neini: suaugusiojo šalia nėra.“",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:30174 — 1 kl. etikos A3 situacija „10. Parduotuvėje nepažįstamas vyras siūlo nupirkti ledų.“ (vaikas su savo suaugusiuoju parduotuvėje)",
+    "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json:52 — simuliacijos taisyklė „Takas tas pats. Pasikeitė tik suaugusysis.“ ir :51 — „Be suaugusiojo į mišką neini.“: kriterijus yra suaugusiojo buvimas su vaiku, o minėtoje užduotyje suaugusysis yra šalia (vaikas eina pas jį)"
+  ]
+}

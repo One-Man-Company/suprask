@@ -1,0 +1,19 @@
+{
+  "role": "kritikas",
+  "run_id": 970,
+  "created": "2026-12-17T13:12:00+02:00",
+  "type": "kritika",
+  "title": "Gairės reikalauja 3–4 užduočių vartuose, standartas leidžia 3–5, o 55 moduliai turi 5",
+  "body": "Dokumentų ir tikrovės patikra (`check_docs_facts.py` → 0 klaidų) sutvirtino skaičius README ir ARCHITEKTŪROJE, bet atskleidė nelyginamą normatyvinį skaičių: `docs/SVIETIMAS-1-GAIRES.md` §6 „Kokybinių vartų“ 2 punktas reikalauja „3–4 užduotys su `hint` ir `why`“, o `docs/KURINIO-STANDARTAS.md` §2 lentelė leidžia „3–5 užduotys“, ir README skelbia „4–5 užduotys“. Perskaičiavus 119 modulių: 64 turi 4 užduotis, 55 turi 5 — t. y. 55 moduliai (46 %) neatitiktų gairių vartų, jei jis būtų skaitomas pažodžiui. Vartai šio skaičiaus neperskaičiuoja (LL-21 šeima): `validate_content.py` priima 3–5, todėl prieštaravimas dokumentuose lieka nepastebėtas. Siūlau gairių 2 punktą suvienodinti su standartu („3–5 užduotys, iš jų bent viena `hint` ir `why`“) arba aiškiai pasakyti, kad 3–4 yra būtinasis branduolys, o 5-oji — `optional` praplėtimas; dabar kiekvienas skaitytojas gali pasirinkti sau patogią ribą.",
+  "target": "docs/SVIETIMAS-1-GAIRES.md",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "docs/SVIETIMAS-1-GAIRES.md:103 — „Pedagoginė patikra — 1–3 rezultatai, 1 didelė idėja, būtinas branduolys + praplėtimas, 3–4 užduotys su `hint` ir `why`.“",
+    "docs/KURINIO-STANDARTAS.md:34 — `tasks` | object[] | ✔ | „3–5 užduotys (žr. 3 skyrių)“",
+    "README.md:26 — „Kiekvienas modulis: … 4–5 užduotys …“",
+    "Perskaičiavus content/lt/grade-01/*/*.json: 119 modulių — 64 su 4 užduotimis, 55 su 5 užduotimis (n=119; modulių su <4 arba >5 nėra)",
+    "python3 scripts/validate_content.py --grade 1 --strict → „0 klaidų, 0 įspėjimų“ (vartai priima 5 užduotis, prieštaravimo nemato)",
+    "python3 scripts/check_docs_facts.py → „Dokumentų skaičiai: 0 klaidų, 0 įspėjimų. Sutampa su failais.“ — šio skaičiaus (užduočių skaičiaus modulyje) jis nelygina"
+  ]
+}

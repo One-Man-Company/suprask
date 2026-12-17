@@ -1,0 +1,20 @@
+{
+  "role": "kritikas",
+  "run_id": 970,
+  "created": "2026-12-17T13:10:00+02:00",
+  "type": "kritika",
+  "title": "04-saugu-nesaugu: spėjimą galima pakeisti pamatytam pasekmei, o simuliacija tada sako „Taip ir yra“",
+  "body": "Modulyje 04-saugu-nesaugu vaikas pirmiausia spėja („Gerai, eikime“ / „Ne, be suaugusiojo neiname“ / „Gerai, tik trumpam“), tada renkasi, kas eina su juo į mišką. Pasirinkus „Su draugu“ su pirmuoju spėjimu, ekranas pasako „Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.“, bet spėjimo mygtukai lieka aktyvūs: vaikas gali perspausti „Ne, be suaugusiojo neiname“, ir tada dar kartą pasirinkęs „Su draugu“ išgirsta „Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.“ Taigi prognozė pataisoma po to, kai pasekmė jau matyta, o simuliacija ją patvirtina kaip iš anksto teisingą — tas pats defektas, kurį LL-331 aprašo simuliacijai 48-nusiraminimo-budai. Taisymas: `selectPrediction` turi atstumti spėjimo keitimą, kai bent viena kompanija jau pasirinkta (arba kai įvyko pirmas palyginimas su pasekme), ir pridėti paaiškinantį užrakto sakinį į `sim.config.sentences`; atrakinti tik per „Iš naujo“.",
+  "target": "assets/js/sims/dorinis.js",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "assets/js/sims/dorinis.js:1211–1218 — selectPrediction(i) tiesiog nustato `prediction = i` ir `comparedFor = null`; jokio užrakto, kai kompanija jau pasirinkta",
+    "assets/js/sims/dorinis.js:1236–1241 — palyginimo sakinys imamas iš dabartinio `prediction` (`prediction === 1 ? S.compareNo …`), o `comparedFor` nustatomas iš naujo po kiekvieno spėjimo pakeitimo",
+    "assets/js/sims/dorinis.js:1283–1285 — spėjimo mygtukai klauso `click` visą laiką, be jokios būsenos sąlygos",
+    "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json:17–20 — concept.steps „Pirma spėk, ar galima eiti į mišką.“ … „Palygink tris atvejus: takas tas pats.“",
+    "content/lt/grade-01/dorinis-ugdymas/04-saugu-nesaugu.json:46–48 — compareYes / compareNo / compareShort: „Tu sakei: … Taip ir yra.“",
+    "research/wiki/guidelines/pamokos.md:2352–2358 — LL-331 (spėjimas, kurį galima pakeisti prasidėjus bandymui) ir jos 2 taisyklė: sprendimas lyginamas su spėjimu, užfiksuotu prieš bandymą",
+    "Matuota Chromium 390 px (probe970.py, 2026-12-17): spėjimas „Gerai, eikime“ + „Su draugu“ → readout „Tu sakei: „Gerai, eikime“. O suaugusiojo nėra.“; paspaudus spėjimą „Ne, be suaugusiojo neiname“ (aria-pressed=true) ir vėl „Su draugu“ → readout „Tu sakei: „Ne, be suaugusiojo neiname“. Taip ir yra.“"
+  ]
+}

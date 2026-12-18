@@ -8483,10 +8483,6 @@
   "n": "n/1306b9c296864192-ceee2752.mp3",
   "s": "s/1306b9c296864192-1b200339.mp3"
  },
- "Pagalvok, kam tau pačiam praverčia tvarka.": {
-  "n": "n/e5523826d8e38fa6-f93432da.mp3",
-  "s": "s/e5523826d8e38fa6-dd3fa33a.mp3"
- },
  "Pagalvok, kas abiem rutuliams vienoda.": {
   "n": "n/a08c99059295d1df-c6aa897b.mp3",
   "s": "s/a08c99059295d1df-1e9d96b3.mp3"
@@ -8582,6 +8578,10 @@
  "Pagalvok, kur ta priemonė juda: ant žemės ar ant vandens.": {
   "n": "n/91ddd993342a5c91-8b1f7186.mp3",
   "s": "s/91ddd993342a5c91-69dd703c.mp3"
+ },
+ "Pagalvok, kur tau praverčia tvarka.": {
+  "n": "n/8228e4c8b024ad85-74c07e01.mp3",
+  "s": "s/8228e4c8b024ad85-afe943ea.mp3"
  },
  "Pagalvok, kur yra suaugęs ir kur vaikas.": {
   "n": "n/d69920b45dae509f-9723c7f8.mp3",
@@ -8842,6 +8842,10 @@
  "Palygink P ir R paveikslėlius. Ko R turi, o P neturi?": {
   "n": "n/72ee44b46f63a0fc-75290e79.mp3",
   "s": "s/72ee44b46f63a0fc-789d633f.mp3"
+ },
+ "Palygink abi grupes.": {
+  "n": "n/98582c2c1126daf6-e484e323.mp3",
+  "s": "s/98582c2c1126daf6-5ac9e7c9.mp3"
  },
  "Palygink abi linijas ekrane: kuri atrodo vienodai?": {
   "n": "n/4502ba78de85b776-44fa450c.mp3",
@@ -9434,10 +9438,6 @@
  "Pažiūrėk į akmenį, kai pučia stipriausias vėjas.": {
   "n": "n/4d61c1b282895def-71a6f3c5.mp3",
   "s": "s/4d61c1b282895def-5e71f588.mp3"
- },
- "Pažiūrėk į antrą grupę. Kiek elementų joje yra?": {
-  "n": "n/823783dba036883b-f67d99b2.mp3",
-  "s": "s/823783dba036883b-18e98588.mp3"
  },
  "Pažiūrėk į daiktus aplinkui. Gal jų vardai skiriasi vienu garsu?": {
   "n": "n/cd0cf85967ce780c-fdba8016.mp3",
@@ -11179,10 +11179,6 @@
   "n": "n/138c0dc5a19628f0-7d238ff6.mp3",
   "s": "s/138c0dc5a19628f0-ad95d158.mp3"
  },
- "Rask taisyklę: kiek aukštyn, kiek žemyn?": {
-  "n": "n/0677684768972cd5-e4ef6c71.mp3",
-  "s": "s/0677684768972cd5-f9a5dbab.mp3"
- },
  "Rastos visos šešios eilės.": {
   "n": "n/a5adde61039788ff-4a474c12.mp3",
   "s": "s/a5adde61039788ff-9e4b9389.mp3"
@@ -11651,9 +11647,9 @@
   "n": "n/a2d46cc0b121b4bf-dba84405.mp3",
   "s": "s/a2d46cc0b121b4bf-12a554a2.mp3"
  },
- "Seka: 1, 2, 1, 2, 1, … Kas toliau?": {
-  "n": "n/991361077f386c49-56939d9a.mp3",
-  "s": "s/991361077f386c49-047337a9.mp3"
+ "Seka: 1, 2, 1, 2, 1, … Kuris skaičius eina toliau?": {
+  "n": "n/a5b3d976cde56453-fa8f06c3.mp3",
+  "s": "s/a5b3d976cde56453-6b7e3aaf.mp3"
  },
  "Seka: pirmyn, kairėn, pirmyn. Roboto priekis rodo į viršų. Kur jis pajudės trečia komanda?": {
   "n": "n/3e968f780b0935ab-4d95e5f4.mp3",
@@ -11663,9 +11659,9 @@
   "n": "n/1ede805c988f6ff9-6338e172.mp3",
   "s": "s/1ede805c988f6ff9-d60b28d1.mp3"
  },
- "Seka: 🔺🔺🔻 🔺🔺🔻 … Kas bus po dviejų vienodų trikampių?": {
-  "n": "n/e26120483175a0f0-6d05e893.mp3",
-  "s": "s/e26120483175a0f0-b84dd168.mp3"
+ "Seka: 🔺🔺🔻 🔺🔺 … Kuri figūra eina toliau?": {
+  "n": "n/14f0fa0123a9be78-0fe44e69.mp3",
+  "s": "s/14f0fa0123a9be78-a669d897.mp3"
  },
  "Sekti liniją, kuri kyla ir leidžiasi": {
   "n": "n/b3ef1efaa74f7f4f-d197d93e.mp3",
@@ -12819,6 +12815,10 @@
   "n": "n/9ed0cba23432a50c-b1baac57.mp3",
   "s": "s/9ed0cba23432a50c-afb64046.mp3"
  },
+ "Suskaičiuok, kiek trikampių rodo aukštyn.": {
+  "n": "n/1fbc3cbfd14d5b61-a2ad020c.mp3",
+  "s": "s/1fbc3cbfd14d5b61-8d848bdf.mp3"
+ },
  "Sustabdyta.": {
   "n": "n/e358e7bc4c1c3bd7-204f1457.mp3",
   "s": "s/e358e7bc4c1c3bd7-65c8466f.mp3"
@@ -13927,6 +13927,10 @@
   "n": "n/a1d69c54676a4e0d-2c278b3d.mp3",
   "s": "s/a1d69c54676a4e0d-2d22389b.mp3"
  },
+ "Teisingai! Du trikampiai rodo aukštyn, vienas žemyn.": {
+  "n": "n/b5a33d30fe8f7109-4755bcfb.mp3",
+  "s": "s/b5a33d30fe8f7109-000d2885.mp3"
+ },
  "Teisingai! Du žodžiu, vienas linktelėjo, todėl išvadoje — „daugiausia“.": {
   "n": "n/6ac60dfdca867e54-2f83f939.mp3",
   "s": "s/6ac60dfdca867e54-1cbf23a9.mp3"
@@ -14039,9 +14043,9 @@
   "n": "n/3e3d53e6c32792a1-7bc12ec6.mp3",
   "s": "s/3e3d53e6c32792a1-4c373e70.mp3"
  },
- "Teisingai! Grupėje trys elementai: du apskritimai ir viena žvaigždė.": {
-  "n": "n/af94b0b91a0ba1b5-40e1034c.mp3",
-  "s": "s/af94b0b91a0ba1b5-0bb79ba0.mp3"
+ "Teisingai! Grupėje trys figūros: du apskritimai ir viena žvaigždė.": {
+  "n": "n/b800e935d56fa47c-1b15c0f9.mp3",
+  "s": "s/b800e935d56fa47c-b584de2a.mp3"
  },
  "Teisingai! Grąžinus kamuoliuką eilė vėl tokia pati. Todėl ir kiekis toks pat.": {
   "n": "n/ba262e0c169104a9-6840a42d.mp3",
@@ -14275,9 +14279,9 @@
   "n": "n/afd5809ba9f0d46c-50fc0fac.mp3",
   "s": "s/afd5809ba9f0d46c-cec2d7a8.mp3"
  },
- "Teisingai! Kartojasi pora 1, 2 — todėl po 1 eina 2.": {
-  "n": "n/e8a22a76fd3d033d-f45b08d6.mp3",
-  "s": "s/e8a22a76fd3d033d-e32e5011.mp3"
+ "Teisingai! Kartojasi pora 1 ir 2. Todėl po 1 eina 2.": {
+  "n": "n/0f5f537bbc4979f4-d3639c6f.mp3",
+  "s": "s/0f5f537bbc4979f4-d724b144.mp3"
  },
  "Teisingai! Karvei maistą duoda žmogus, o gandras varles gaudo pats.": {
   "n": "n/dff2a1c15bb69454-01e12fa4.mp3",
@@ -15134,10 +15138,6 @@
  "Teisingai! Taisyklė yra grupė, kuri kartojasi visur, o ne vien pradžioje.": {
   "n": "n/e2c5e3b3b9f1031c-8837df3f.mp3",
   "s": "s/e2c5e3b3b9f1031c-fc25c48f.mp3"
- },
- "Teisingai! Taisyklė „du aukštyn, vienas žemyn“.": {
-  "n": "n/f03fc36df769ef75-484834a7.mp3",
-  "s": "s/f03fc36df769ef75-88fb2c94.mp3"
  },
  "Teisingai! Taktas prasideda nuo kirčio, o ne nuo pirmo eilės dūžio.": {
   "n": "n/7f1c94f528207f05-b868c246.mp3",

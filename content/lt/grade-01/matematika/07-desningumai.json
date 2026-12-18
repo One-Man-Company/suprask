@@ -12,12 +12,12 @@
   ],
   "concept": {
     "title": "Taisyklė, kuri kartojasi",
-    "big_idea": "Dėsningumas — tai tvarka, kuri kartojasi. Kai taisyklę randi, numatai, kas bus toliau.",
+    "big_idea": "Dėsningumas yra tvarka, kuri kartojasi. Kai taisyklę randi, numatai, kas bus toliau.",
     "steps": [
       "Pažiūrėk į seką: raudonas, mėlynas, raudonas, mėlynas…",
-      "Taisyklė: du skirtingi elementai kartojasi iš eilės.",
+      "Taisyklė: raudonas ir mėlynas kartojasi iš eilės.",
       "Todėl toliau bus raudonas. Tai jau numatymas, o ne spėjimas.",
-      "Kartais vieno elemento trūksta viduryje. Tada žiūrėk į visą grupę."
+      "Kartais viduryje trūksta vienos figūros. Tada žiūrėk į visą grupę."
     ],
     "example": "Seka: 🟡🟡🟢 🟡🟡🟢 … Taisyklė „du geltoni, vienas žalias“. Kas bus po dviejų geltonų? Žalias."
   },
@@ -47,7 +47,7 @@
             "zalias-staciakampis"
           ],
           "answer": 1,
-          "prompt": "Kas eina toliau?"
+          "prompt": "Kuri figūra eina toliau?"
         },
         {
           "seq": [
@@ -64,7 +64,7 @@
             "raudonas-apskritimas"
           ],
           "answer": 0,
-          "prompt": "Grupėje trys figūros. Kas eina toliau?"
+          "prompt": "Grupėje trys figūros. Kuri figūra eina toliau?"
         },
         {
           "seq": [
@@ -81,7 +81,7 @@
             "geltonas-trikampis"
           ],
           "answer": 0,
-          "prompt": "Grupėje trys skirtingos figūros. Kas eina toliau?"
+          "prompt": "Grupėje trys skirtingos figūros. Kuri figūra eina toliau?"
         },
         {
           "seq": [
@@ -98,7 +98,7 @@
             "raudonas-apskritimas"
           ],
           "answer": 1,
-          "prompt": "Kas eina toliau? Skaičiuok grupę nuo pradžios."
+          "prompt": "Kuri figūra eina toliau? Skaičiuok nuo pradžios."
         },
         {
           "seq": [
@@ -115,14 +115,14 @@
             "melynas-kvadratas"
           ],
           "answer": 1,
-          "prompt": "Viduryje trūksta vienos figūros. Kas ten stovi?"
+          "prompt": "Sekoje trūksta vienos figūros. Kas stovi tuščioje vietoje?"
         }
       ]
     }
   },
   "tasks": [
     {
-      "q": "Seka: 1, 2, 1, 2, 1, … Kas toliau?",
+      "q": "Seka: 1, 2, 1, 2, 1, … Kuris skaičius eina toliau?",
       "options": [
         "2",
         "1",
@@ -130,18 +130,18 @@
       ],
       "answer": 0,
       "hint": "Suskaičiuok, kiek skaičių kartojasi vienoje grupėje.",
-      "why": "Kartojasi pora 1, 2 — todėl po 1 eina 2."
+      "why": "Kartojasi pora 1 ir 2. Todėl po 1 eina 2."
     },
     {
-      "q": "Seka: 🔺🔺🔻 🔺🔺🔻 … Kas bus po dviejų vienodų trikampių?",
+      "q": "Seka: 🔺🔺🔻 🔺🔺 … Kuri figūra eina toliau?",
       "options": [
         "🔺",
         "🔻",
         "⬛"
       ],
       "answer": 1,
-      "hint": "Rask taisyklę: kiek aukštyn, kiek žemyn?",
-      "why": "Taisyklė „du aukštyn, vienas žemyn“."
+      "hint": "Suskaičiuok, kiek trikampių rodo aukštyn.",
+      "why": "Du trikampiai rodo aukštyn, vienas žemyn."
     },
     {
       "q": "Kodėl dėsningumas yra naudingas?",
@@ -151,7 +151,7 @@
         "Nes padeda numatyti, kas bus toliau"
       ],
       "answer": 2,
-      "hint": "Pagalvok, kam tau pačiam praverčia tvarka.",
+      "hint": "Pagalvok, kur tau praverčia tvarka.",
       "why": "Kai randi taisyklę, numatai, kas bus toliau."
     },
     {
@@ -162,12 +162,12 @@
         "⬛"
       ],
       "answer": 1,
-      "hint": "Pažiūrėk į antrą grupę. Kiek elementų joje yra?",
-      "why": "Grupėje trys elementai: du apskritimai ir viena žvaigždė.",
+      "hint": "Palygink abi grupes.",
+      "why": "Grupėje trys figūros: du apskritimai ir viena žvaigždė.",
       "optional": true
     }
   ],
-  "reflect": "Sugalvok savo seką iš trijų spalvų. Pasakyk ją draugui. Ar jis supras taisyklę?",
+  "reflect": "Sugalvok savo seką iš trijų spalvų. Pasakyk ją draugui. Ar draugas supras taisyklę?",
   "teacher": {
     "goal": "Algoritminio mąstymo pradmenys: pasikartojančios struktūros atpažinimas ir tęsimas.",
     "prompt": "Kokia taisyklė šioje sekoje? Kaip sužinojai?",

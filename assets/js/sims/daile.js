@@ -2288,6 +2288,12 @@ const skulpturaIsPusiu = {
       state.guess = "";
       state.compared = false;
       state.said = "";
+      /* `reported` TURI būti išvalytas ir šiame modelyje: kitaip antras ciklas
+         po „Iš naujo“ baigsis tyliai — vaikas vėl pamatys visas tris puses,
+         bet baigties sakinys „Katė ta pati. Pasukai ją, o ne pakeitei.“ ir
+         taisyklės tekstas bus praleisti, nes žymė liko nuo pirmo karto.
+         Pažangos žymos „Iš naujo“ netrina (LL-16) — tik ši vėliava. */
+      state.reported = false;
       seen = new Set([startView.id]);
       paint();
       api.readout(say(line("guess")));

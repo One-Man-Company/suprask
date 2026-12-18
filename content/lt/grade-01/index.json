@@ -772,7 +772,7 @@
         {
           "id": "12-bendradarbiavimo-tiltas",
           "title": "Tiltas: kai dirbame kartu",
-          "subtitle": "Kai vienas negali, o dviese — gali",
+          "subtitle": "Kai vienas negali, o dviese gali",
           "file": "grade-01/zaidimu-teorija/12-bendradarbiavimo-tiltas.json",
           "minutes": 10,
           "sim": "bendradarbiavimo-tiltas"

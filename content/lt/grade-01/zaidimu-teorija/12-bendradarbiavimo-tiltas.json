@@ -3,23 +3,23 @@
   "grade": 1,
   "strand": "zaidimu-teorija",
   "title": "Tiltas: kai dirbame kartu",
-  "subtitle": "Kai vienas negali, o dviese — gali",
+  "subtitle": "Kai vienas negali, o dviese gali",
   "minutes": 10,
   "outcomes": [
-    "Suprantu, kada dirbti kartu yra naudingiau nei vienam.",
-    "Pastebiu, kad kai kurie tikslai nepasiekiami vienam.",
-    "Susitariu dėl sąžiningo indėlio."
+    "Suprantu, kada dirbti kartu geriau nei vienam.",
+    "Pastebiu, kad ne viską galiu padaryti vienas.",
+    "Susitariu su draugu, kad dalytumės sąžiningai."
   ],
   "concept": {
     "title": "Kartu galima tai, kas neįmanoma vienam",
-    "big_idea": "Tiltui reikia šešių blokų. Draugas turi keturis, o vienas jo nepastatysi. Duok du savo blokus. Abiem atsiras kelias per upę.",
+    "big_idea": "Tiltui reikia šešių blokų. Tu turi keturis blokus, draugas turi keturis blokus. Vienas tiltą nepastatysi, todėl duok du savo blokus. Tada abiem atsiras kelias per upę.",
     "steps": [
-      "Tikslas: pastatyti tiltą. Reikia 6 blokų.",
-      "Tu turi 4, draugas turi 4. Vienas nepastatysi — trūksta 2.",
-      "Kai duodi 2, draugas duoda 4 — bendrai 6. Tiltas pastatytas ir abu pereina.",
-      "Duoti 4 irgi galima. Tiltas stovės, o 2 blokai liks tau."
+      "Reikia pastatyti tiltą. Tiltui reikia 6 blokų.",
+      "Tu turi 4 blokus, draugas turi 4 blokus. Vienas tiltą nepastatysi. Trūksta 2 blokų.",
+      "Kai duodi 2 blokus, draugas duoda savo 4. Iš viso 6 blokai. Tiltas pastatytas ir abu pereina.",
+      "Galima duoti ir 4 blokus. Tiltas pastatytas, o 2 blokai lieka tau."
     ],
-    "example": "Kai pasilieki visus keturis blokus, tiltas nebaigtas ir įstrigote abu. Kai pasidalini, laimi abu — nors vienas jų atidavė daugiau."
+    "example": "Kai pasilieki visus 4 blokus, tiltas nebaigtas. Tada abu negalite pereiti. Kai pasidalini, laimi abu, nors vienas atiduoda daugiau blokų."
   },
   "sim": {
     "component": "bendradarbiavimo-tiltas",
@@ -31,7 +31,7 @@
         "kartu": "Kai dalijamės, kelias atsiranda abiem.",
         "is-naujo": "Pradedam iš naujo.",
         "riba": "Daugiau blokų neturi.",
-        "maziau": "Mažiau negu nulį blokų duoti negalima."
+        "maziau": "Mažiausiai gali būti nulis blokų."
       },
       "labels": {
         "give": "Kiek blokų duosi?",
@@ -42,7 +42,7 @@
       },
       "notes": {
         "pradzia": "Draugas visada duoda savo blokus. Tu sprendi, kiek duosi.",
-        "mazai": "Jei pasiliksi visus blokus sau, tiltas liks nepastatytas.",
+        "mazai": "Blokų nepakako. Tiltas nepastatytas.",
         "pastatyta": "Tiltas iš tavo ir draugo blokų.",
         "abu": "Matei abu atvejus: vienam blokų nepakako, dviese pavyko.",
         "is-naujo": "Vėl 0 blokų. Pabandyk kitaip.",
@@ -53,52 +53,52 @@
   },
   "tasks": [
     {
-      "q": "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek mažiausiai blokų turi duoti, kad tiltas būtų pastatytas?",
+      "q": "Tiltui reikia 6 blokų. Tu turi 4 blokus, draugas turi 4 blokus. Kiek mažiausiai blokų duosi, kad tiltas būtų pastatytas?",
       "options": [
         "2",
         "4",
         "0"
       ],
       "answer": 0,
-      "hint": "Suskaičiuok, kiek blokų ant tilto jau bus su draugo blokais. Kiek vietų liks tuščių?",
-      "why": "Keturi irgi pastatytų tiltą, bet užtenka dviejų: 2 + 4 = 6."
+      "hint": "Suskaičiuok, kiek blokų ant tilto duoda draugas. Kiek vietų lieka tuščių?",
+      "why": "Keturi blokai irgi pastatytų tiltą. Bet užtenka dviejų blokų. 2 + 4 = 6."
     },
     {
       "q": "Kai pasilieki visus savo blokus, kas nutinka?",
       "options": [
         "Tu pereini vienas",
-        "Niekas neperžengia upės",
+        "Niekas nepereina per upę",
         "Draugas pereina vienas"
       ],
       "answer": 1,
-      "hint": "Simuliacijoje išbandyk 0 blokų.",
-      "why": "Be bendro tilto perėti negali niekas."
+      "hint": "Simuliacijoje pamėgink duoti 0 blokų.",
+      "why": "Be tilto pereiti negalima."
     },
     {
-      "q": "Kodėl šiame žaidime „laimi abu“?",
+      "q": "Kodėl šiame žaidime laimi abu?",
       "options": [
-        "Nes blokų daug",
-        "Nes kas nors atidavė daugiau",
-        "Nes tikslas pasiekiamas tik kartu"
+        "Nes blokų yra daug",
+        "Nes vienas duoda daugiau blokų",
+        "Nes tiltą pastatyti galima tik kartu"
       ],
       "answer": 2,
-      "hint": "Ar galėjo laimėti tik vienas, jei tiltas bendras?",
-      "why": "Tikslas bendras, todėl laimėjimas negali būti vieno."
+      "hint": "Ar vienas laimi be draugo?",
+      "why": "Tiltą pastatyti galima tik kartu. Todėl laimi abu."
     },
     {
-      "q": "Tiltui reikia 6 blokų. Tu duodi 1, draugas 4. Kas nutinka?",
+      "q": "Tiltui reikia 6 blokų. Tu duodi 1 bloką, o draugas duoda 4 blokus. Kas nutinka?",
       "options": [
         "Trūksta 1 bloko",
         "Tiltas pastatytas",
         "Draugas stato vienas"
       ],
       "answer": 0,
-      "hint": "Sudėk 1 ir 4. Kiek dar reikia iki 6?",
-      "why": "1 + 4 = 5, todėl trūksta vieno bloko.",
+      "hint": "Kiek blokų turite abu? Kiek dar reikia iki 6?",
+      "why": "1 + 4 = 5. Todėl trūksta vieno bloko.",
       "optional": true
     }
   ],
-  "reflect": "Kada tau padėjo draugas, o kada padėjai tu? Papasakok vieną atvejį.",
+  "reflect": "Kada tau padėjo draugas? Kada tu padėjai draugui? Papasakok, kaip buvo.",
   "teacher": {
     "goal": "Kooperacijos ir bendro tikslo supratimas; įžanga į socialines dilemas be termino.",
     "prompt": "Ar galėjai laimėti vienas, jei draugas liktų kitame krante?",

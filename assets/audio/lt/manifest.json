@@ -1343,10 +1343,6 @@
   "n": "n/5e86ce3efa0a5592-2e04ef7d.mp3",
   "s": "s/5e86ce3efa0a5592-36fde2ff.mp3"
  },
- "Ar galėjo laimėti tik vienas, jei tiltas bendras?": {
-  "n": "n/8dfb2eb69fee6ff5-3497e930.mp3",
-  "s": "s/8dfb2eb69fee6ff5-82d49729.mp3"
- },
  "Ar ji lankstosi, ar išlaiko?": {
   "n": "n/a623b952d986cc86-7b3ca44a.mp3",
   "s": "s/a623b952d986cc86-2ef9a00c.mp3"
@@ -1438,6 +1434,10 @@
  "Ar vien vandens užteks?": {
   "n": "n/1dda7d7e268fff03-273d53f1.mp3",
   "s": "s/1dda7d7e268fff03-e043f53c.mp3"
+ },
+ "Ar vienas laimi be draugo?": {
+  "n": "n/236ecbd5a54c6f9c-9cc50744.mp3",
+  "s": "s/236ecbd5a54c6f9c-6bdaed8c.mp3"
  },
  "Ar visus penkis reikia dėti į dešimtuką?": {
   "n": "n/87ee78c0db8c899e-15819bb6.mp3",
@@ -4787,6 +4787,10 @@
   "n": "n/6e57d8e4d1eb04ae-d2eed0e6.mp3",
   "s": "s/6e57d8e4d1eb04ae-4a7ca2b7.mp3"
  },
+ "Kiek blokų turite abu? Kiek dar reikia iki 6?": {
+  "n": "n/a2f7e737704c793a-365ab0c2.mp3",
+  "s": "s/a2f7e737704c793a-100f1ba8.mp3"
+ },
  "Kiek darbų reikia šventei? Ar juos atlieka tas pats vaikas?": {
   "n": "n/b991b956b7647e66-27de0719.mp3",
   "s": "s/b991b956b7647e66-f882f526.mp3"
@@ -5291,9 +5295,9 @@
   "n": "n/47bd1618f6ebd840-fc2dc281.mp3",
   "s": "s/47bd1618f6ebd840-d56abd27.mp3"
  },
- "Kodėl šiame žaidime „laimi abu“?": {
-  "n": "n/90f32ac54ea1affa-feeedb16.mp3",
-  "s": "s/90f32ac54ea1affa-fbf1bce5.mp3"
+ "Kodėl šiame žaidime laimi abu?": {
+  "n": "n/094ad6d56dca45d3-6a0e2a08.mp3",
+  "s": "s/094ad6d56dca45d3-999ea6bd.mp3"
  },
  "Kodėl žiemą medžiai atrodo „be lapų“?": {
   "n": "n/0b81a40c3ed85347-c926b917.mp3",
@@ -6675,10 +6679,6 @@
   "n": "n/0d5f71e17a45c92e-a6c0c71a.mp3",
   "s": "s/0d5f71e17a45c92e-173996ae.mp3"
  },
- "Mažiau negu nulį blokų duoti negalima.": {
-  "n": "n/3b9d406fa42f965b-bb9f553f.mp3",
-  "s": "s/3b9d406fa42f965b-232eec90.mp3"
- },
  "Mažiau negu viena dešimtis — tada skaičius būtų vienaženklis.": {
   "n": "n/962f057eecf421c6-01157fd8.mp3",
   "s": "s/962f057eecf421c6-2f9ddfc2.mp3"
@@ -6690,6 +6690,10 @@
  "Mažiau, nes ledas ištirpo": {
   "n": "n/c18000c9242fa3d1-924ec9f3.mp3",
   "s": "s/c18000c9242fa3d1-7a1d9fd8.mp3"
+ },
+ "Mažiausiai gali būti nulis blokų.": {
+  "n": "n/2f2bcea28a154df4-8f58c34c.mp3",
+  "s": "s/2f2bcea28a154df4-3d846d51.mp3"
  },
  "Mažo šuniuko": {
   "n": "n/f4ade6d7d708f50f-88c0b610.mp3",
@@ -7327,9 +7331,9 @@
   "n": "n/20c3b1c74da76a5a-2904a386.mp3",
   "s": "s/20c3b1c74da76a5a-b5136b59.mp3"
  },
- "Nes blokų daug": {
-  "n": "n/a71333aeb8b76b43-79a8e47d.mp3",
-  "s": "s/a71333aeb8b76b43-d80f7fd0.mp3"
+ "Nes blokų yra daug": {
+  "n": "n/b8912922809a2dd4-1c4f9b96.mp3",
+  "s": "s/b8912922809a2dd4-244ad0a9.mp3"
  },
  "Nes daiktų krūvoje sumažėjo": {
   "n": "n/66859fd75367529d-cc0b5af3.mp3",
@@ -7506,10 +7510,6 @@
  "Nes kartonas labai storas": {
   "n": "n/4ad712df3191f36f-5a8e5e80.mp3",
   "s": "s/4ad712df3191f36f-4d5e9215.mp3"
- },
- "Nes kas nors atidavė daugiau": {
-  "n": "n/6be6edf7a9680d2f-6cd4cb70.mp3",
-  "s": "s/6be6edf7a9680d2f-a64ec53f.mp3"
  },
  "Nes kas nors juos nuskynė": {
   "n": "n/909c350118d286c1-43a9a317.mp3",
@@ -7719,9 +7719,9 @@
   "n": "n/49489f0f29ef73b1-ae2cad19.mp3",
   "s": "s/49489f0f29ef73b1-7b425d7e.mp3"
  },
- "Nes tikslas pasiekiamas tik kartu": {
-  "n": "n/1f8e81ac229c0efc-7939242c.mp3",
-  "s": "s/1f8e81ac229c0efc-7a18c60c.mp3"
+ "Nes tiltą pastatyti galima tik kartu": {
+  "n": "n/a362a48e85e54a5d-c1a216c1.mp3",
+  "s": "s/a362a48e85e54a5d-91fcf8d2.mp3"
  },
  "Nes tinka tik raudoni ir dideli kartu": {
   "n": "n/c824afc6dec8c097-c52480ad.mp3",
@@ -7738,6 +7738,10 @@
  "Nes viduje popierius banguotas": {
   "n": "n/47f49212b367a4a1-0708a28a.mp3",
   "s": "s/47f49212b367a4a1-2a63a13b.mp3"
+ },
+ "Nes vienas duoda daugiau blokų": {
+  "n": "n/2fd39982eacffbdf-2aec4e1f.mp3",
+  "s": "s/2fd39982eacffbdf-f07e7222.mp3"
  },
  "Nes vienas ledas buvo šaltesnis": {
   "n": "n/64c2b4988c99b463-2474f741.mp3",
@@ -7815,9 +7819,9 @@
   "n": "n/591c964c586dca64-f21079c2.mp3",
   "s": "s/591c964c586dca64-cc408fca.mp3"
  },
- "Niekas neperžengia upės": {
-  "n": "n/fa4dd1cf1be057b2-eb8f910d.mp3",
-  "s": "s/fa4dd1cf1be057b2-cdf8d03e.mp3"
+ "Niekas nepereina per upę": {
+  "n": "n/6ec6b66c1bb5d7d0-0ddb3530.mp3",
+  "s": "s/6ec6b66c1bb5d7d0-32d6a72d.mp3"
  },
  "Niekas nieko nesako. Iš veido ir vietos tikslaus žodžio nežinome.": {
   "n": "n/eac22a803fe65ba4-27e02c4f.mp3",
@@ -11731,10 +11735,6 @@
   "n": "n/6abcbc59a6abb4cd-89296fab.mp3",
   "s": "s/6abcbc59a6abb4cd-5f2e4d64.mp3"
  },
- "Simuliacijoje išbandyk 0 blokų.": {
-  "n": "n/7f99b138755302ec-e9da91d5.mp3",
-  "s": "s/7f99b138755302ec-132591f0.mp3"
- },
  "Simuliacijoje kamuoliukus suskaičiavai iš kairės. Paskutinis skaičius — penki. Kiek kamuoliukų eilėje?": {
   "n": "n/d13749f61434ec02-1c919779.mp3",
   "s": "s/d13749f61434ec02-bb30fc61.mp3"
@@ -11746,6 +11746,10 @@
  "Simuliacijoje nustatyk šviesą iki nulio ir spausk „Diena →“ kelias dienas.": {
   "n": "n/b7b5fb612674451a-693ff3cf.mp3",
   "s": "s/b7b5fb612674451a-eea355a4.mp3"
+ },
+ "Simuliacijoje pamėgink duoti 0 blokų.": {
+  "n": "n/42a44d996bf0c193-7d3d1284.mp3",
+  "s": "s/42a44d996bf0c193-504870ce.mp3"
  },
  "Simuliacijoje parašyta 13. Sukeisk skaitmenis vietomis. Kuris skaičius dabar parašytas?": {
   "n": "n/ef02df3358afa9f8-b0c970b3.mp3",
@@ -12523,10 +12527,6 @@
   "n": "n/bab4b469f1d89d49-4803e7a0.mp3",
   "s": "s/bab4b469f1d89d49-209d609d.mp3"
  },
- "Sudėk 1 ir 4. Kiek dar reikia iki 6?": {
-  "n": "n/3c6b5c860560896e-794062d1.mp3",
-  "s": "s/3c6b5c860560896e-ed45903e.mp3"
- },
  "Sudėk 16 ir 12. Kiek gausis dešimčių?": {
   "n": "n/c03a76e8346646d9-3d2105b3.mp3",
   "s": "s/c03a76e8346646d9-7ca106e6.mp3"
@@ -12771,9 +12771,9 @@
   "n": "n/da40ebe26ad223e1-f7ead799.mp3",
   "s": "s/da40ebe26ad223e1-5be1bfff.mp3"
  },
- "Suskaičiuok, kiek blokų ant tilto jau bus su draugo blokais. Kiek vietų liks tuščių?": {
-  "n": "n/66bc9927b153715c-b86d61a3.mp3",
-  "s": "s/66bc9927b153715c-02786b75.mp3"
+ "Suskaičiuok, kiek blokų ant tilto duoda draugas. Kiek vietų lieka tuščių?": {
+  "n": "n/dd113a0bac66af68-afad0547.mp3",
+  "s": "s/dd113a0bac66af68-43bc8e92.mp3"
  },
  "Suskaičiuok, kiek dėmių trūksta iki pilno antro dešimtuko.": {
   "n": "n/6fc915259bbba377-e7ef90f8.mp3",
@@ -13467,9 +13467,9 @@
   "n": "n/58c328e3daf9cff7-5f1776a0.mp3",
   "s": "s/58c328e3daf9cff7-0eac2945.mp3"
  },
- "Teisingai! 1 + 4 = 5, todėl trūksta vieno bloko.": {
-  "n": "n/2e47f2fc0752b653-e8d7dcf9.mp3",
-  "s": "s/2e47f2fc0752b653-adf9e246.mp3"
+ "Teisingai! 1 + 4 = 5. Todėl trūksta vieno bloko.": {
+  "n": "n/e2ff41b8328d3c08-ed3d64ef.mp3",
+  "s": "s/e2ff41b8328d3c08-3103185f.mp3"
  },
  "Teisingai! 10 − 3 = 7.": {
   "n": "n/68f0ff2603fa8b00-a93f1645.mp3",
@@ -13799,10 +13799,6 @@
   "n": "n/39978dc9463f38be-5174e178.mp3",
   "s": "s/39978dc9463f38be-3da6b8ce.mp3"
  },
- "Teisingai! Be bendro tilto perėti negali niekas.": {
-  "n": "n/8ad4e9b176a8a580-c04a4f4f.mp3",
-  "s": "s/8ad4e9b176a8a580-32df9942.mp3"
- },
  "Teisingai! Be poros liko du vaikai, todėl vaikų dviem daugiau.": {
   "n": "n/104f56e94b767930-432f27af.mp3",
   "s": "s/104f56e94b767930-79f96901.mp3"
@@ -13810,6 +13806,10 @@
  "Teisingai! Be suaugusiojo į mišką neinama.": {
   "n": "n/ed40f0ae3d666711-d5b16e46.mp3",
   "s": "s/ed40f0ae3d666711-716794ee.mp3"
+ },
+ "Teisingai! Be tilto pereiti negalima.": {
+  "n": "n/f02f94aff32be58c-65d6bd88.mp3",
+  "s": "s/f02f94aff32be58c-a0ff8a9f.mp3"
  },
  "Teisingai! Be vieno stulpo stogas neuždedamas, todėl bokštas nebaigtas visiems.": {
   "n": "n/525c0e77b26ac37e-503c1d0e.mp3",
@@ -14323,6 +14323,10 @@
   "n": "n/1ddd5b180650f353-0a1ad821.mp3",
   "s": "s/1ddd5b180650f353-79ab5c9f.mp3"
  },
+ "Teisingai! Keturi blokai irgi pastatytų tiltą. Bet užtenka dviejų blokų. 2 + 4 = 6.": {
+  "n": "n/db219f800ef66b7d-c16a313d.mp3",
+  "s": "s/db219f800ef66b7d-f92169c5.mp3"
+ },
  "Teisingai! Keturi geltoni, trys iš jų dideli. Mažas lieka vienas.": {
   "n": "n/4b4b61f051c30147-1f8357bf.mp3",
   "s": "s/4b4b61f051c30147-17b7c4d1.mp3"
@@ -14330,10 +14334,6 @@
  "Teisingai! Keturi ir trys yra septyni. Iš viso septyni obuoliai.": {
   "n": "n/131018703d3ddcf7-0b12d267.mp3",
   "s": "s/131018703d3ddcf7-95a1ee89.mp3"
- },
- "Teisingai! Keturi irgi pastatytų tiltą, bet užtenka dviejų: 2 + 4 = 6.": {
-  "n": "n/539f6e2133787d62-8ee856e1.mp3",
-  "s": "s/539f6e2133787d62-957332a2.mp3"
  },
  "Teisingai! Keturios dešimtys ir nė vieno vieneto — tai 40.": {
   "n": "n/befeef40d1d175e6-dce1175b.mp3",
@@ -15243,9 +15243,9 @@
   "n": "n/b8654e517dfe44da-e89eddfe.mp3",
   "s": "s/b8654e517dfe44da-6991a8ed.mp3"
  },
- "Teisingai! Tikslas bendras, todėl laimėjimas negali būti vieno.": {
-  "n": "n/f6799b2b3bea39fb-d7b80ed4.mp3",
-  "s": "s/f6799b2b3bea39fb-8f169785.mp3"
+ "Teisingai! Tiltą pastatyti galima tik kartu. Todėl laimi abu.": {
+  "n": "n/14e85e83dc3ad5bc-cda107cb.mp3",
+  "s": "s/14e85e83dc3ad5bc-aa38c948.mp3"
  },
  "Teisingai! Tinkamumą parodo bandymas, o ne išvaizda.": {
   "n": "n/2690f9948f7fe99d-3be57921.mp3",
@@ -15775,13 +15775,13 @@
   "n": "n/f6a9336447a74cd0-8d8ebb73.mp3",
   "s": "s/f6a9336447a74cd0-71ce5d9c.mp3"
  },
- "Tiltui reikia 6 blokų. Tu duodi 1, draugas 4. Kas nutinka?": {
-  "n": "n/61f777678fd0e6a7-c4ed2554.mp3",
-  "s": "s/61f777678fd0e6a7-2a4e12df.mp3"
+ "Tiltui reikia 6 blokų. Tu duodi 1 bloką, o draugas duoda 4 blokus. Kas nutinka?": {
+  "n": "n/95de0ed6e5537310-fe932c23.mp3",
+  "s": "s/95de0ed6e5537310-4d69fe37.mp3"
  },
- "Tiltui reikia 6 blokų. Tu turi 4, draugas 4. Kiek mažiausiai blokų turi duoti, kad tiltas būtų pastatytas?": {
-  "n": "n/2d2e083be8723700-6cdb7042.mp3",
-  "s": "s/2d2e083be8723700-dceafecb.mp3"
+ "Tiltui reikia 6 blokų. Tu turi 4 blokus, draugas turi 4 blokus. Kiek mažiausiai blokų duosi, kad tiltas būtų pastatytas?": {
+  "n": "n/82aa380024854c11-5f1d1e7d.mp3",
+  "s": "s/82aa380024854c11-dadde713.mp3"
  },
  "Tinka:": {
   "n": "n/bfdd3580d320f60e-f14b2dcd.mp3",

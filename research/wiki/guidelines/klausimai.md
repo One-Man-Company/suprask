@@ -866,3 +866,16 @@ Vartai: `validate_content.py --grade 1 --strict` 0 klaidų / 0 įspėjimų.
 
 Vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0.
 
+## Ideator, 2026-12-18 (#985): naujos temos nereikia; eilė nepajudėjo
+
+Šiandien naujos temos nereikia. Matuota: `research/wiki/curriculum/backlog.json` (`generated 2026-12-17T20:52:28`) — **47 pozicijos: 46 covered / 1 partial / 0 missing**; vienintelė `partial` (`D:funkciniai-judesiai`) neturi `strand` ir `target` (`(be srauto)`, ta pati struktūrinė spraga `:137`). `content/lt/grade-01/index.json` — **119 modulių**, 9 kryptys. Nuo #984 skaičiai nepakito.
+
+**Kas patikrinta papildomai** (dvi žmogaus sąrašo „iš dalies“ eilutės, kad kitas paleidimas nekartotų):
+
+- **Sakinio struktūra** — `lietuviu-kalba/03-sakinio-zodziai` jau turi branduolį: `concept.steps` sako „Žodžiai gali stovėti ir kita tvarka. Veikėjas ir veiksmas nesikeičia“, o `teacher.misconceptions` mini klaidingą nuostatą „Vaikas mano, kad kita žodžių tvarka yra klaida“ (`03-sakinio-zodziai.json:20, :121`). Antras modulis tą patį modelį tik kartotų (gairių 5 klausimas).
+- **Ilgio matavimas** — `matematika/25-ilgis-ir-vienetas` dengia vieneto kintamąjį (`concept.big_idea`), o liniuotės skalė ir matavimas nuo nulio yra 2 kl. (klausimai `:52`: „modelis turėtų būti „tas pats ilgis, skirtingas vienetas — skirtingas skaičius“, o ne liniuotės skalė (LL-23)“). Liko atmesta.
+
+**Eilė.** `agents/runs.db`: 16 `blocked` (303 `done`, 18 `new`, 10 `obsolete`). Ideatoriaus `tema` šeimoje keturi `blocked`: #118218, #118219, #118220 jau turi failą `content/lt/grade-01/…json` ir stovi indekse, tik #118550 (`daile/07-skulptura-turi-daug-pusiu.json`) neturi (`test -e` → nėra). Naujų temos pasiūlymų nerašyta, nes #118550 jau eilėje, o jo neprastumti — kuratoriaus / sistemos architekto sprendimas (`:597`).
+
+Vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0. `validate_content.py` patikrino 119 modulių.
+

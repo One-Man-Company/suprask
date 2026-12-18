@@ -566,9 +566,9 @@ const sakinioZodziai = {
    žmogų“), o tris galimus teiginius vaikas pasirenka pats.
    Teiginiai skiriasi TIK apimtimi, o teisingas apskaičiuojamas iš
    lentelės kiekvieną akimirką:
-     all  — „Visi žmonės…“  — nepagrįsta: sutikti žmonės nėra visi žmonės;
-     seen — „Visi sutikti…“ — teisinga, kol visi sutiktieji vienodi;
-     most — „Daugiausia…“   — teisinga, kai sutiktieji sveikinasi įvairiai;
+     all  — „Visi žmonės…“  — nepagrįsta: pastebėti žmonės nėra visi žmonės;
+     seen — „Visi žmonės, kuriuos sutikai…“ — teisinga, kol visi pastebėtieji vienodi;
+     most — „Daugiausia…“   — teisinga, kai pastebėtieji sveikinasi įvairiai;
      tie  — „Dvi grupės lygios…“ — kai dviejų grupių skaičiai vienodi.
    Todėl nėra spėjimo, kurį modelis pameta (LL-15), ir nėra klaidingo
    varianto, kuris gyvenime teisingas (LL-18): kiekvienas netinkamas
@@ -714,7 +714,7 @@ const kaipZmonesSveikinasi = {
     }
 
     /* Teisinga išvada — ne tekstas iš sąrašo, o skaičiavimas iš duomenų:
-       kol sutiktieji vienodi, galima kalbėti apie visus SUTIKTUS žmones;
+       kol pastebėtieji vienodi, galima kalbėti apie visus pastebėtus žmones;
        kai jie sveikinasi įvairiai, belieka palyginti. */
     function correctKind() {
       if (!seen || !textsReady) return "";
@@ -759,7 +759,7 @@ const kaipZmonesSveikinasi = {
       const kind = correctKind();
       if (kind === "most") return `Tinka. Lentelėje: ${summary()}. Tai dažniausias būdas.`;
       if (kind === "tie") return `Tinka. Dvi grupės lygios: ${summary()}.`;
-      return "Tinka. Visi sutikti žmonės sveikinasi vienodai. Apie kitus dar nežinai.";
+      return "Tinka. Visi žmonės, kuriuos sutikai, sveikinasi vienodai. Apie kitus dar nežinai.";
     }
 
     function wrongText(opt) {
@@ -767,11 +767,11 @@ const kaipZmonesSveikinasi = {
       if (opt.kind === "seen") {
         return topGroups().length > 1
           ? `Netinka. Dvi grupės lygios: ${summary()}.`
-          : `Netinka. Lentelėje: ${summary()}. Sutikti žmonės sveikinasi įvairiai.`;
+          : `Netinka. Lentelėje: ${summary()}. Žmonės, kuriuos sutikai, sveikinasi įvairiai.`;
       }
       if (opt.kind === "most") {
         return activeGroups().length <= 1
-          ? "Netinka. Kol kas visi sutikti žmonės sveikinasi vienodai. Ar jau su kuo palyginti?"
+          ? "Netinka. Kol kas visi žmonės, kuriuos sutikai, sveikinasi vienodai. Ar jau su kuo palyginti?"
           : `Netinka. Lentelėje: ${summary()}. Palygink, kuri grupė didžiausia.`;
       }
       if (opt.kind === "tie") return `Netinka. Viena grupė didžiausia: ${summary()}.`;

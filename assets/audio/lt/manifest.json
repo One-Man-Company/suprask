@@ -2031,6 +2031,10 @@
   "n": "n/68eeeae1e0ded5fd-1d9bca3b.mp3",
   "s": "s/68eeeae1e0ded5fd-f2ea65f5.mp3"
  },
+ "Buvo 4 laimėjimai, 2 pralaimėjimai ir 3 lygiosios. Kuri juosta ilgiausia?": {
+  "n": "n/9d62642a7f238de2-22f01576.mp3",
+  "s": "s/9d62642a7f238de2-0341f5d3.mp3"
+ },
  "Buvo daugiau, liko vienu mažiau. Kiekis keičiasi su kamuoliukais.": {
   "n": "n/aa3a216857e4bd23-39cc0137.mp3",
   "s": "s/aa3a216857e4bd23-93d9fd02.mp3"
@@ -3123,9 +3127,9 @@
   "n": "n/9047d71491bb5f87-9fe2355a.mp3",
   "s": "s/9047d71491bb5f87-ff910e0e.mp3"
  },
- "Galėjo, taip nutinka": {
-  "n": "n/82c8333d39c249a9-788be0cb.mp3",
-  "s": "s/82c8333d39c249a9-2f2321c3.mp3"
+ "Galėjo, lygiųjų gali nebūti.": {
+  "n": "n/c4533e30977702b6-1176e728.mp3",
+  "s": "s/c4533e30977702b6-44e75288.mp3"
  },
  "Gamta yra ir miškas, ir smėlis.": {
   "n": "n/3a558ffe7ddd63f4-7a5ad432.mp3",
@@ -3503,9 +3507,9 @@
   "n": "n/96853be56f14af10-cf1387dc.mp3",
   "s": "s/96853be56f14af10-7e115859.mp3"
  },
- "Iš devynių atimk laimėjimus, paskui pralaimėjimus.": {
-  "n": "n/6c7b09bccd18c4c7-1b3ed3cd.mp3",
-  "s": "s/6c7b09bccd18c4c7-63f699af.mp3"
+ "Iš devynių atimk laimėjimus ir pralaimėjimus.": {
+  "n": "n/2a1ea9c6bcd77bf6-88fe220e.mp3",
+  "s": "s/2a1ea9c6bcd77bf6-a19b9823.mp3"
  },
  "Iš garo, kuris kilo iš puodo": {
   "n": "n/5b08e46a627e209f-f20c5f17.mp3",
@@ -6095,17 +6099,9 @@
   "n": "n/c91cd8edce6c0d11-1682c91b.mp3",
   "s": "s/c91cd8edce6c0d11-be9a0edb.mp3"
  },
- "Laimėjai 4, pralaimėjai 2, lygiosios 3. Kiek ėjimų buvo?": {
-  "n": "n/b2c535993cbb1825-6bf0d3ab.mp3",
-  "s": "s/b2c535993cbb1825-1e9df015.mp3"
- },
- "Laimėjimų": {
-  "n": "n/66bf2fa300aebed6-544d7d9b.mp3",
-  "s": "s/66bf2fa300aebed6-c7def0d6.mp3"
- },
- "Laimėjimų 4, pralaimėjimų 2, lygiųjų 3. Kuri juosta ilgiausia?": {
-  "n": "n/a26a65674d76fd1b-797fd00c.mp3",
-  "s": "s/a26a65674d76fd1b-c758c64c.mp3"
+ "Laimėjimų juosta": {
+  "n": "n/3990ab806fe4c03e-d282b9f9.mp3",
+  "s": "s/3990ab806fe4c03e-45682f87.mp3"
  },
  "Laisvų dvi. Kiek dėmių reikia paimti iš dešimtuko?": {
   "n": "n/3c7d4f6da13495f6-58668c7b.mp3",
@@ -6495,9 +6491,9 @@
   "n": "n/e8f8397e285c5f87-8a122b20.mp3",
   "s": "s/e8f8397e285c5f87-99131409.mp3"
  },
- "Lygiųjų": {
-  "n": "n/bf373a978aec514a-57ed48fe.mp3",
-  "s": "s/bf373a978aec514a-c157355c.mp3"
+ "Lygiųjų juosta": {
+  "n": "n/9c77f0a56ad72922-40d9ae8b.mp3",
+  "s": "s/9c77f0a56ad72922-518a990c.mp3"
  },
  "Lygybė užrašyta taip: 8 = 5 + ▢. Kuris skaičius turi būti langelyje?": {
   "n": "n/bdb479807f37fabe-9d640f1c.mp3",
@@ -7135,9 +7131,13 @@
   "n": "n/f95fe70c2e0b77ec-8c3147e2.mp3",
   "s": "s/f95fe70c2e0b77ec-2312fa58.mp3"
  },
- "Ne, lygiosios būna visada": {
-  "n": "n/1fed51428ff332db-03625e4e.mp3",
-  "s": "s/1fed51428ff332db-42b1770a.mp3"
+ "Ne, lygiosios būna bent kartą.": {
+  "n": "n/d54fb6c9bb5440dd-b3e4c94b.mp3",
+  "s": "s/d54fb6c9bb5440dd-20c8e604.mp3"
+ },
+ "Ne, lygiosios būna kiekvieną kartą.": {
+  "n": "n/ea740e7fff084819-7a3e998a.mp3",
+  "s": "s/ea740e7fff084819-9cd6d921.mp3"
  },
  "Ne, melodija ta pati": {
   "n": "n/f0160bdd2898faf5-2a6b0539.mp3",
@@ -7246,10 +7246,6 @@
  "Ne, tai veikiantis sprendimas": {
   "n": "n/ad7663f7951e8ffc-fe459dd5.mp3",
   "s": "s/ad7663f7951e8ffc-992f3074.mp3"
- },
- "Ne, taip nebūna": {
-  "n": "n/62ed8a82a19fb5f2-cbd9af52.mp3",
-  "s": "s/62ed8a82a19fb5f2-91094a15.mp3"
  },
  "Ne, taisyklė turi galioti kiekvienoje grupėje": {
   "n": "n/d5c984ec6e88301d-3c24f3be.mp3",
@@ -8391,6 +8387,10 @@
   "n": "n/7373cc5f843da949-cef5116d.mp3",
   "s": "s/7373cc5f843da949-c25ccda4.mp3"
  },
+ "Pagalvok, ar draugas žino, ką parodysi.": {
+  "n": "n/ce11d8fcceaf853d-e93a5e4f.mp3",
+  "s": "s/ce11d8fcceaf853d-1924cc77.mp3"
+ },
  "Pagalvok, ar garsiau dainuodamas vaikas dainuoja aukščiau.": {
   "n": "n/47f9e304b619caf8-1096f3bd.mp3",
   "s": "s/47f9e304b619caf8-439ca79b.mp3"
@@ -8402,10 +8402,6 @@
  "Pagalvok, ar jis yra tavo suaugusysis.": {
   "n": "n/c467262636e2ae6f-24f8413f.mp3",
   "s": "s/c467262636e2ae6f-956272bb.mp3"
- },
- "Pagalvok, ar jis žino, ką parodysi tu.": {
-  "n": "n/b43d0491b2d0e766-0404597d.mp3",
-  "s": "s/b43d0491b2d0e766-6617cc6e.mp3"
  },
  "Pagalvok, ar lašus pagamino veidrodis.": {
   "n": "n/56e4a94ba0ca2c87-13f828dd.mp3",
@@ -10659,9 +10655,9 @@
   "n": "n/1b4ed9470469a710-03f84c32.mp3",
   "s": "s/1b4ed9470469a710-113fad5f.mp3"
  },
- "Pralaimėjimų": {
-  "n": "n/6536827b5d535a03-90d66110.mp3",
-  "s": "s/6536827b5d535a03-1e67b18f.mp3"
+ "Pralaimėjimų juosta": {
+  "n": "n/15d8ca31a19ab535-a02ee0c1.mp3",
+  "s": "s/15d8ca31a19ab535-bc8c9d70.mp3"
  },
  "Praėjo dešimt metų. Kas pasikeitė?": {
   "n": "n/f68be0afef2d9532-2fa58d15.mp3",
@@ -10819,9 +10815,9 @@
   "n": "n/0625038c98279f94-9af2af95.mp3",
   "s": "s/0625038c98279f94-881d623c.mp3"
  },
- "Prisimink, jog abu galite parodyti skirtingus ėjimus.": {
-  "n": "n/77811b473e916728-3225014e.mp3",
-  "s": "s/77811b473e916728-502428f5.mp3"
+ "Prisimink, kad abu galite parodyti skirtingus ėjimus.": {
+  "n": "n/7627d0574449f3a3-08234cb0.mp3",
+  "s": "s/7627d0574449f3a3-760cd4ce.mp3"
  },
  "Prisimink, kad popierius liko tas pats, o pasikeitė jo forma.": {
   "n": "n/75931d59a9a13a2f-ae7cf3d2.mp3",
@@ -12555,9 +12551,9 @@
   "n": "n/23c691bfa4e5f669-f60e5b20.mp3",
   "s": "s/23c691bfa4e5f669-0208c50e.mp3"
  },
- "Sudėk tris skaičius: laimėjimus, pralaimėjimus ir lygiąsias.": {
-  "n": "n/951aedd8ff71cbf2-36637736.mp3",
-  "s": "s/951aedd8ff71cbf2-fa61e3f6.mp3"
+ "Sudėk tris skaičius.": {
+  "n": "n/ca009d55c779b512-e0d01f35.mp3",
+  "s": "s/ca009d55c779b512-477ecf31.mp3"
  },
  "Sudėk šeši ir keturi": {
   "n": "n/1f4d09a3a9a72420-72082df1.mp3",
@@ -13095,9 +13091,9 @@
   "n": "n/431dd23c369ace68-9f660778.mp3",
   "s": "s/431dd23c369ace68-e314cbbf.mp3"
  },
- "Taip, jei gerai pažiūriu": {
-  "n": "n/f57c021224ee6852-b8d6b031.mp3",
-  "s": "s/f57c021224ee6852-ce9e8dc8.mp3"
+ "Taip, jei gerai pažįstu draugą": {
+  "n": "n/aebe78476b77795b-e7e6acf5.mp3",
+  "s": "s/aebe78476b77795b-188580fa.mp3"
  },
  "Taip, jei grupės ilgos": {
   "n": "n/945d91f6cc2ce4c3-2357a175.mp3",
@@ -13555,9 +13551,9 @@
   "n": "n/32ca548a6b65fc8f-920fbb88.mp3",
   "s": "s/32ca548a6b65fc8f-d783d7cf.mp3"
  },
- "Teisingai! 4 + 2 + 3 = 9, todėl ėjimų buvo devyni.": {
-  "n": "n/bd2a61467da10ea4-c6c2575a.mp3",
-  "s": "s/bd2a61467da10ea4-e3a63290.mp3"
+ "Teisingai! 4 + 2 + 3 = 9. Iš viso buvo devyni ėjimai.": {
+  "n": "n/abdf9b4d65252205-164c28f5.mp3",
+  "s": "s/abdf9b4d65252205-d108746f.mp3"
  },
  "Teisingai! 40 − 1 = 39: dešimtis mažėja, o vienetai prasideda nuo devynių.": {
   "n": "n/113be4f3a0b27edd-0236ff55.mp3",
@@ -13627,9 +13623,9 @@
   "n": "n/f7671daa9f858450-815c7523.mp3",
   "s": "s/f7671daa9f858450-95a395b4.mp3"
  },
- "Teisingai! 9 − 4 − 2 = 3, todėl lygiosios buvo trys.": {
-  "n": "n/94e36f79cdc1bc52-a7a2b110.mp3",
-  "s": "s/94e36f79cdc1bc52-15fadeaf.mp3"
+ "Teisingai! 9 − 4 − 2 = 3. Lygiosios buvo trys.": {
+  "n": "n/1c69419e9691d00c-2b0f2987.mp3",
+  "s": "s/1c69419e9691d00c-d67b0226.mp3"
  },
  "Teisingai! 92 − 30 = 62. Tiesėje 62 yra tarp 60 ir 70.": {
   "n": "n/59411a9c82ec5d9b-c4df120d.mp3",
@@ -13911,9 +13907,9 @@
   "n": "n/aa1daca2efe54422-8704a8c1.mp3",
   "s": "s/aa1daca2efe54422-302f6ca6.mp3"
  },
- "Teisingai! Draugas kiekvieną ėjimą renkasi iš naujo. Todėl visų laimėjimų žinoti negalima.": {
-  "n": "n/363ca5d5cac5a20f-231fb745.mp3",
-  "s": "s/363ca5d5cac5a20f-9ebe1dcb.mp3"
+ "Teisingai! Draugas kiekvieną ėjimą renkasi iš naujo. Todėl nežinai, kas laimės.": {
+  "n": "n/5d156dfc144698c1-404e2671.mp3",
+  "s": "s/5d156dfc144698c1-4f973c61.mp3"
  },
  "Teisingai! Du batai turi tą patį numerį, todėl numeris neskaičiuoja batų.": {
   "n": "n/cf7c08cc3a476ade-b48e4299.mp3",
@@ -14079,6 +14075,10 @@
   "n": "n/3edcd149d1316d45-9b055bbe.mp3",
   "s": "s/3edcd149d1316d45-8759a95a.mp3"
  },
+ "Teisingai! Iš 4, 2 ir 3 daugiausia yra 4. Todėl ilgiausia laimėjimų juosta.": {
+  "n": "n/4090b7e2ed20c425-48fd5006.mp3",
+  "s": "s/4090b7e2ed20c425-b9228bdd.mp3"
+ },
  "Teisingai! Iš abiejų pusių po tris žingsnius, viso šeši.": {
   "n": "n/2bfc214b163b0d74-6b538486.mp3",
   "s": "s/2bfc214b163b0d74-afbf683d.mp3"
@@ -14127,13 +14127,13 @@
   "n": "n/4774195c5bc59f30-d7d1428e.mp3",
   "s": "s/4774195c5bc59f30-d65b5ee0.mp3"
  },
- "Teisingai! Jei niekada neparodėte to paties ėjimo, lygiųjų nebūna.": {
-  "n": "n/45bb3b3b4911d687-e057ab77.mp3",
-  "s": "s/45bb3b3b4911d687-e095a382.mp3"
- },
  "Teisingai! Jei nori sužinoti, stebėk kelis kartus, o ne vieną.": {
   "n": "n/741de107adba3993-d2fdd30c.mp3",
   "s": "s/741de107adba3993-a9dc677b.mp3"
+ },
+ "Teisingai! Jei visada abu parodėte skirtingus ėjimus, lygiųjų nebuvo.": {
+  "n": "n/1784f4308a70c8c1-5a946142.mp3",
+  "s": "s/1784f4308a70c8c1-78e6790f.mp3"
  },
  "Teisingai! Ji augo po žeme. Todėl tai šaknis, nors ir oranžinė.": {
   "n": "n/c7db9e56e24680b0-4166d6da.mp3",
@@ -14330,10 +14330,6 @@
  "Teisingai! Keturi irgi pastatytų tiltą, bet užtenka dviejų: 2 + 4 = 6.": {
   "n": "n/539f6e2133787d62-8ee856e1.mp3",
   "s": "s/539f6e2133787d62-957332a2.mp3"
- },
- "Teisingai! Keturi yra daugiausia, todėl ilgiausia laimėjimų juosta.": {
-  "n": "n/55eed96dfae74697-04b7a43c.mp3",
-  "s": "s/55eed96dfae74697-53b49cda.mp3"
  },
  "Teisingai! Keturios dešimtys ir nė vieno vieneto — tai 40.": {
   "n": "n/befeef40d1d175e6-dce1175b.mp3",
@@ -16146,6 +16142,10 @@
  "Tu galvoji apie stiklą. Butelis lankstus, o stiklas kietas.": {
   "n": "n/2aa5580db299a5b8-9d1ec6aa.mp3",
   "s": "s/2aa5580db299a5b8-5de2d760.mp3"
+ },
+ "Tu laimėjai 4 kartus, o pralaimėjai 2 kartus. Lygiųjų buvo 3. Kiek iš viso ėjimų?": {
+  "n": "n/e41a1bef610865ff-d61d75a4.mp3",
+  "s": "s/e41a1bef610865ff-aaa026c7.mp3"
  },
  "Tu laukei, kad keisis forma. Keitėsi tik spalva — dėmė liko toje pat vietoje.": {
   "n": "n/a501f0d964780807-2d95bcbf.mp3",
@@ -18679,9 +18679,9 @@
   "n": "n/44adc66853ea8fee-f460d664.mp3",
   "s": "s/44adc66853ea8fee-cefe4d11.mp3"
  },
- "Žaidei devynis ėjimus. Ar galėjo būti nulis lygiųjų?": {
-  "n": "n/141dcb1cf3fb2dfd-142f491b.mp3",
-  "s": "s/141dcb1cf3fb2dfd-dc350193.mp3"
+ "Žaidei devynis ėjimus. Ar galėjo būti, kad lygiųjų nebuvo?": {
+  "n": "n/5e92ab3845feb5a6-016997f1.mp3",
+  "s": "s/5e92ab3845feb5a6-2e8eee79.mp3"
  },
  "Žaidime sutarta, kad kiekvienas gauna po tris korteles. Vienas vaikas pasiima penkias. Ką tai reiškia kitiems?": {
   "n": "n/7a1dbc8b82935b39-7a8e09ac.mp3",

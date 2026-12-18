@@ -8,18 +8,18 @@
   "outcomes": [
     "Skaičiuoju laimėjimus, pralaimėjimus ir lygiąsias.",
     "Palyginu, kurio rezultato buvo daugiausia.",
-    "Paaiškinu, kodėl ėjimo iš anksto žinoti negalima."
+    "Paaiškinu, kodėl negalima žinoti draugo ėjimo."
   ],
   "concept": {
     "title": "Skaičiuok, o ne spėk",
-    "big_idea": "Žaidime trys ėjimai. Nė vienas nėra stipresnis: kiekvienas nugali vieną ir pralaimi kitam. Todėl iš anksto nežinai, kas laimės.",
+    "big_idea": "Žaidime yra trys ėjimai. Nė vienas ėjimas nėra stipresnis. Kiekvienas nugali vieną ėjimą ir pralaimi kitam ėjimui. Todėl iš anksto nežinai, kas laimės.",
     "steps": [
       "Parodyk savo ėjimą: akmenėlį, žirkles ar popierių.",
-      "Kiekvienas ėjimas nugali vieną ir pralaimi kitam.",
-      "Po kiekvieno ėjimo pažymėk, kas laimėjo.",
-      "Po daug ėjimų palygink, kiek buvo kiekvieno rezultato."
+      "Akmenėlis nugali žirkles. Žirklės nugali popierių. Popierius nugali akmenėlį.",
+      "Po kiekvieno ėjimo pažiūrėk, kas laimėjo.",
+      "Po kelių ėjimų palygink, kuri juosta ilgiausia."
     ],
-    "example": "Tu parodei akmenėlį, draugas — žirkles. Akmenėlis nugalėjo. Kitą kartą gali būti atvirkščiai."
+    "example": "Tu parodei akmenėlį, o draugas parodė žirkles. Akmenėlis nugalėjo. Kitą kartą draugas gali nugalėti."
   },
   "sim": {
     "component": "akmenelis-popierius",
@@ -27,15 +27,15 @@
   },
   "tasks": [
     {
-      "q": "Laimėjai 4, pralaimėjai 2, lygiosios 3. Kiek ėjimų buvo?",
+      "q": "Tu laimėjai 4 kartus, o pralaimėjai 2 kartus. Lygiųjų buvo 3. Kiek iš viso ėjimų?",
       "options": [
         "6",
         "9",
         "12"
       ],
       "answer": 1,
-      "hint": "Sudėk tris skaičius: laimėjimus, pralaimėjimus ir lygiąsias.",
-      "why": "4 + 2 + 3 = 9, todėl ėjimų buvo devyni."
+      "hint": "Sudėk tris skaičius.",
+      "why": "4 + 2 + 3 = 9. Iš viso buvo devyni ėjimai."
     },
     {
       "q": "Po devynių ėjimų buvo 4 laimėjimai ir 2 pralaimėjimai. Kiek buvo lygiųjų?",
@@ -45,41 +45,41 @@
         "9"
       ],
       "answer": 0,
-      "hint": "Iš devynių atimk laimėjimus, paskui pralaimėjimus.",
-      "why": "9 − 4 − 2 = 3, todėl lygiosios buvo trys."
+      "hint": "Iš devynių atimk laimėjimus ir pralaimėjimus.",
+      "why": "9 − 4 − 2 = 3. Lygiosios buvo trys."
     },
     {
-      "q": "Laimėjimų 4, pralaimėjimų 2, lygiųjų 3. Kuri juosta ilgiausia?",
+      "q": "Buvo 4 laimėjimai, 2 pralaimėjimai ir 3 lygiosios. Kuri juosta ilgiausia?",
       "options": [
-        "Pralaimėjimų",
-        "Lygiųjų",
-        "Laimėjimų"
+        "Pralaimėjimų juosta",
+        "Lygiųjų juosta",
+        "Laimėjimų juosta"
       ],
       "answer": 2,
       "hint": "Palygink tris skaičius: 4, 2 ir 3.",
-      "why": "Keturi yra daugiausia, todėl ilgiausia laimėjimų juosta."
+      "why": "Iš 4, 2 ir 3 daugiausia yra 4. Todėl ilgiausia laimėjimų juosta."
     },
     {
       "q": "Ar žinai iš anksto, ką parodys draugas?",
       "options": [
-        "Taip, jei gerai pažiūriu",
+        "Taip, jei gerai pažįstu draugą",
         "Ne, jis renkasi iš naujo",
         "Taip, jei žaidžiu greitai"
       ],
       "answer": 1,
-      "hint": "Pagalvok, ar jis žino, ką parodysi tu.",
-      "why": "Draugas kiekvieną ėjimą renkasi iš naujo. Todėl visų laimėjimų žinoti negalima."
+      "hint": "Pagalvok, ar draugas žino, ką parodysi.",
+      "why": "Draugas kiekvieną ėjimą renkasi iš naujo. Todėl nežinai, kas laimės."
     },
     {
-      "q": "Žaidei devynis ėjimus. Ar galėjo būti nulis lygiųjų?",
+      "q": "Žaidei devynis ėjimus. Ar galėjo būti, kad lygiųjų nebuvo?",
       "options": [
-        "Galėjo, taip nutinka",
-        "Ne, taip nebūna",
-        "Ne, lygiosios būna visada"
+        "Galėjo, lygiųjų gali nebūti.",
+        "Ne, lygiosios būna bent kartą.",
+        "Ne, lygiosios būna kiekvieną kartą."
       ],
       "answer": 0,
-      "hint": "Prisimink, jog abu galite parodyti skirtingus ėjimus.",
-      "why": "Jei niekada neparodėte to paties ėjimo, lygiųjų nebūna.",
+      "hint": "Prisimink, kad abu galite parodyti skirtingus ėjimus.",
+      "why": "Jei visada abu parodėte skirtingus ėjimus, lygiųjų nebuvo.",
       "optional": true
     }
   ],

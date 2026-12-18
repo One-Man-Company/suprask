@@ -1,0 +1,30 @@
+{
+  "role": "metodininkas",
+  "run_id": 986,
+  "created": "2026-12-18T08:49:57+02:00",
+  "type": "metodas",
+  "title": "M-26 — Skulptūra: ta pati molio katė, kita pusė",
+  "body": "1 klasės dailės programos reikšminiai žodžiai įvardija skulptūrą kaip erdvinius kūrinius, o 1 kl. pavyzdys „Dekoruotos ir erdvinės raidės“ numato lipdymą iš molio ar plastilino (`sources:13565`, `:13579`, `:13585`, `:2638`), bet platformoje skulptūros modulio dar nėra: dailėje yra 01–06, numeris 07 laisvas. Siūlau M-26: viena molio katė ant sukamo padėklo, vaikas keičia vieną kintamąjį — kuri pusė rodoma (Priekis / Šonas / Nugara). Iš priekio matyti veidas, dvi akys ir ūsai, iš šono — viena akis, viena ausis ir uodega, iš nugaros — nė vienos akies, dvi ausys ir uodega; katė, padėklas ir etiketė „Ta pati molio katė“ nesikeičia, o grįžimas į priekį atkuria tą patį vaizdą. Prieš pirmąjį pasukimą vaikas spėja, kiek akių matys iš šono, ir palyginimas su šono būsena įvardija jo paties spėjimą, o ne „neteisingai“; spėjimas po palyginimo užrakinamas, kad jo nebūtų galima pataisyti pamatytam rezultatui (LL-331). Visos trys pusės pamatytos → taisyklės kortelė „Ta pati katė.“ / „Pasukus matyti kita pusė.“, o paveikslas su žuvele lieka tik perkėlimo užduotyse (3 ir 4), kad kadre nebūtų antro objekto. Visa specifikacija — `research/wiki/grades/01/metodai.md` M-26 ir `research/wiki/foundations/skulptura-ir-ziurovo-kampas.md`: config su 20 `sentences` raktų, 8 būsenų, 360 px geometrija, 4 užduotys (viena papildoma) ir 7 modelio ribos. Skirtumas nuo `02-erdvines-raides` (dalys vs puošyba) ir `21-erdvines-figuros` (geometrinių kūnų atpažinimas): čia kintamasis yra žiūrėjimo pusė, o ne formos dalys.",
+  "target": "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json",
+  "priority": "high",
+  "status": "new",
+  "evidence": [
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13565 — dailė, 1–2 kl. reikšminiai žodžiai: „Dailės rūšys tapyba, skulptūra, grafika, keramika“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13579 — „Erdvinė raiška popieriaus plastika, paprastos origamio formos, konstravimas iš gamtos medžiagų ir antrinių žaliavų, lipdyba iš molio ar plastilino“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:13585 — „Skulptūra dailės rūšis: erdviniai kūriniai paminklas, statula“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2638 ir :2679–2680 — 1 kl. pavyzdys „Dekoruotos ir erdvinės raidės“: „Lipdo iš molio ir plastilino“; veikla „iš plastilino lipdo erdvines raides, jas palygina, kuo skiriasi“.",
+    "sources/pradinio-bp-rekomendacijos-2024.txt:2701–2711 — dailės pasiekimai 1–2 klasei A2 (dailės technikos, eksperimentavimas), B1 (sąvokų paaiškinimas), B3 (dailės kūrinių stebėjimas ir aptarimas).",
+    "agents/proposals/2026-12-16-ideator-skulptura-turi-daug-pusiu.json — ideatoriaus #939 temos pasiūlymas (#118550); `agents/runs.db` jį žymi `blocked` po kūrėjo #944 nepavykusio bandymo, tikslo failo nėra.",
+    "content/lt/grade-01/daile/ — yra 01–06 (`01-spalva-ir-nuotaika` … `06-monotipija-atspaudas`); `test -e content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json` → nėra; `content/lt/grade-01/index.json` dailės kryptis turi 6 modulius, `content/lt/grade-01/path.json` turi 119 įrašų.",
+    "research/wiki/grades/01/metodai.md:2721–2848 — M-26 (šis paleidimas): seka, 8 simuliacijos būsenų, config su 20 sentences raktų, 360 px geometrija, 4 užduotys, 7 modelio ribos, patikra.",
+    "research/wiki/foundations/skulptura-ir-ziurovo-kampas.md — naujas foundations įrašas (šis paleidimas) ir nuoroda `research/wiki/foundations/README.md`.",
+    "Frick, A., Möhring, W., & Newcombe, N. S. (2014). Picturing perspectives: development of perspective-taking abilities in 4- to 8-year-olds. Frontiers in Psychology, 5, 386. https://doi.org/10.3389/fpsyg.2014.00386",
+    "Flavell, J. H., Everett, B. A., Croft, K., & Flavell, E. R. (1981). Young children's knowledge about visual perception: Further evidence for the Level 1–Level 2 distinction. Developmental Psychology, 17(1), 99–103. https://doi.org/10.1037/0012-1649.17.1.99",
+    "Masangkay, Z. S., McCluskey, K. A., McIntyre, C. W., Sims-Knight, J., Vaughn, B. E., & Flavell, J. H. (1974). The early development of inferences about the visual percepts of others. Child Development, 45(2), 357–366. https://doi.org/10.2307/1127956",
+    "Borke, H. (1975). Piaget's mountains revisited: Changes in the egocentric landscape. Developmental Psychology, 11(2), 240–243. https://doi.org/10.1037/h0076459",
+    "Newcombe, N., & Huttenlocher, J. (1992). Children's early ability to solve perspective-taking problems. Developmental Psychology, 28(4), 635–643. https://doi.org/10.1037/0012-1649.28.4.635",
+    "Roberts, R. J., & Aman, C. J. (1993). Developmental differences in giving directions: Spatial frames of reference and mental rotation. Child Development, 64(4), 1258–1270. https://doi.org/10.2307/1131338",
+    "validate_content.check_module (modulio juodraštis, vėliau ištrintas) — 1 laukiama klaida („simuliacija „skulptura-is-pusiu“ neegzistuoja registre“), 0 įspėjimų; check_language.check_module — 0 radinių; ilgiausias vaikui rodomas sakinys 10 žodžių; atsakymų indeksai [1, 0, 1, 2]; hint_leaks_option — 0 radinių visose 4 užduotyse; svietimas_step_problems — 0; teksto kiekis 54 žodžiai (1 kl. riba 60).",
+    "research/wiki/guidelines/pamokos.md:2373–2379 — naujas LL-334: validatorius draudžiamų UI žodžių ieško visame JSON, įskaitant `sources`; todėl Flavell šaltinio antraštė su žodžiu „Level“ modulyje duoda anglicizmo klaidą. check_lessons.py → 334 įrašai."
+  ]
+}

@@ -29,6 +29,7 @@
 | [[sujungti-dydziai]] | sujungti rodikliai modelyje; teisingas rezultatas be supratimo | modelis su jungtimi reikalauja spėjimo ir perkėlimo užduoties |
 | [[taisykle-ir-daiktas]] | taisyklė kaip sąryšis, o ne daikto savybė; „arba“ reikšmė priklauso nuo užduoties | daiktas fiksuojamas, keičiama tik kortelė; kortelė pati pasako savo reikšmę; kiekviena taisyklė atskiriama bent vienu atveju |
 | [[saugumas-ir-suaugusysis]] | saugumas kaip sąlyga (kas šalia), o ne vietos ar žmogaus savybė | ta pati vieta, keičiama tik kompanija; ženklas ir STOP užrašo sąlygą žodžiais |
+| [[skulptura-ir-ziurovo-kampas]] | skulptūra kaip daugiapusis daiktas, paveikslas kaip vienas vaizdas | ta pati molio katė sukama iš trijų pusių; skaičiuojamas matomų akių skaičius; paveikslas tik perkėlimo užduotyje |
 | [[iliuzija-ir-faktas]] | iliuzijos branduolys netinka, kai jos stiprumas su amžiumi didėja | modelio matas — suskaičiuojamas kraštas, o ne juntamas atspalvis; dėmė ir fonas yra tas pats dažų sluoksnis |
 | [[nera-ir-neirodyta]] | nebuvimo negalima parodyti paveikslu, jį galima įrodyti tik išvardijus visą tekstą | „tekstas to nesako“ yra lygiavertis trečias variantas; neigiamas atvejis tikrinamas skaičiuotuvu (`quote`/`absent`), o ne akimis |
 | [[kiek-valdikliu-vienu-metu]] | darbinė atmintis ir valdikliai: 2–3 vienetai 7 m.; taikinys vs. parametras | viename kadre ne daugiau kaip 2 judinami parametrai; taikinių skaičius nėra riba |

@@ -3,7 +3,7 @@ title: "1 klasės metodai"
 tipas: metodai
 klase: 1
 amzius: "6–7"
-atnaujinta: 2026-12-17
+atnaujinta: 2026-12-18
 ---
 
 # 1 klasės metodai
@@ -2717,6 +2717,134 @@ Atsakymų indeksai **1 / 2 / 1 / 0** — trys skirtingos vietos, pasiskirstymas 
 **Patikra (tikra išvestis).** **Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po patikros ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „misko-takas“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų ilgiausias sakinys — **10 žodžių**; atsakymų indeksai `[1, 2, 1, 0]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; `svietimas_step_problems` → 0. Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų (75 informacinės pastabos, tarp jų šiam juodraščiui — 0); `check_docs_facts.py` → 0 klaidų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai); `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 331 įrašai.
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, etika, 1 kl. užduotis A3 „Saugu-nesaugu“ (`sources/pradinio-bp-rekomendacijos-2024.txt:30147–30149`, situacijos `:30153–30175`, lygiai `:30196–30222`). Ampofo-Boateng, K., & Thomson, J. A. (1991). Children's perception of safety and danger on the road. *British Journal of Psychology, 82*(4), 487–505. https://doi.org/10.1111/j.2044-8295.1991.tb02415.x · Barton, B. K., & Schwebel, D. C. (2007). The roles of age, gender, inhibitory control, and parental supervision in children's pedestrian safety. *Journal of Pediatric Psychology, 32*(5), 517–526. https://doi.org/10.1093/jpepsy/jsm014 · Riaz, M. S., Cuenen, A., Polders, E., Akram, M. B., Houda, M., Janssens, D., & Azab, M. (2022). Child pedestrian safety: Study of street-crossing behaviour of primary school children with adult supervision. *Sustainability, 14*(3), 1503. https://doi.org/10.3390/su14031503 · Lu, M. S., Hennefield, L., Tillman, R., & Markson, L. (2023). Optimistic children engage in more constructive risk-taking behaviors. *International Journal of Behavioral Development, 47*(1), 72–81. https://doi.org/10.1177/01650254221132766 · Moran, E., Warden, D., Macleod, L., Mayes, G., & Gillies, J. (1997). Stranger-danger: What do children know? *Child Abuse Review, 6*(1), 11–23. https://doi.org/10.1002/(SICI)1099-0852(199703)6:1<11::AID-CAR286>3.0.CO;2-G · Li, Q., Zhang, W., Heyman, G. D., Compton, B. J., & Lee, K. (2020). Susceptibility to being lured away by a stranger: A real-world field test of selective trust in early childhood. *Psychological Science, 31*(12), 1488–1496. https://doi.org/10.1177/0956797620966526 · Johnson, B. M., Miltenberger, R. G., Knudson, P., Egemo-Helm, K., Kelso, P., Jostad, C., & Langley, L. (2006). A preliminary evaluation of two behavioral skills training procedures for teaching abduction-prevention skills to schoolchildren. *Journal of Applied Behavior Analysis, 39*(1), 25–34. https://doi.org/10.1901/jaba.2006.167-04 · Beck, K. V., & Miltenberger, R. G. (2009). Evaluation of a commercially available program and in situ training by parents to teach abduction-prevention skills to children. *Journal of Applied Behavior Analysis, 42*(4), 761–772. https://doi.org/10.1901/jaba.2009.42-761
+
+### M-26 — Skulptūra: ta pati molio katė, kita pusė
+
+**Data:** 2026-12-18 · **Tema:** `agents/proposals/2026-12-16-ideator-skulptura-turi-daug-pusiu.json` (#118550) · **Tikslas:** `content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json` · **Šaltinis:** `research/wiki/foundations/skulptura-ir-ziurovo-kampas.md`
+
+**Viena didelė idėja.** Skulptūra yra erdvinis daiktas: ji turi priekį, šoną ir nugarą, todėl vienu metu matoma tik dalis jos. Ta pati molio katė iš priekio rodo veidą ir dvi akis, iš šono — vieną akį, vieną ausį ir uodegą, iš nugaros — uodegą ir dvi ausis, o veido nebėra. Paveikslas turi vieną vaizdą ir nuo žiūrėjimo kampo nesikeičia. Modelyje vaikas pasuka tą pačią katę ir perskaito, kas matoma, o kas paslėpta; grįžimas į priekį atkuria lygiai tą patį vaizdą.
+
+**Ką sako programa.** Dailės 1–2 kl. reikšminiai žodžiai įvardija „Dailės rūšys: tapyba, **skulptūra**, grafika, keramika“ (`sources/pradinio-bp-rekomendacijos-2024.txt:13565`) ir „Skulptūra dailės rūšis: erdviniai kūriniai: paminklas, statula“ (`:13585`), o erdvinė raiška apima „lipdybą iš molio ar plastilino“ (`:13579`). 1 kl. veiklų pavyzdyje „Dekoruotos ir erdvinės raidės“ mokymosi turinys sako „Lipdo iš molio ir plastilino“ (`:2638`), o veikla — „iš plastilino lipdo erdvines raides, jas palygina, kuo skiriasi“ (`:2679–2680`). Pasiekimai, į kuriuos remiamasi: A2 „Taiko pasiūlytas dailės technikas, saugiai naudoja kūrybos įrankius ir medžiagas. Eksperimentuoja, negalvodamas apie galutinį rezultatą“ (`:2701–2703`), B1 „Trumpai paaiškina išmoktas dailės sąvokas, vartoja jas apibūdindamas dailės kūrinius“ (`:2706–2708`), B3 „Atidžiai stebi dailės kūrinius ir pasako, kodėl patiko kūrinys“ (`:2709–2711`). Dailėje yra 6 moduliai (`01`–`06`), numeris `07` laisvas (`test -e content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json` → nėra). Ankstesnis ideatoriaus pasiūlymas šiam tikslui yra `agents/runs.db` `blocked` būsenoje po kūrėjo #944 nepavykusio bandymo; failo nėra.
+
+**Kodėl modelis, o ne paveikslėlis ar taisyklės sąrašas.** Statiška iliustracija parodo tik vieną pusę, o būtent to ir pakanka klaidingai nuostatai „užtenka pažiūrėti iš priekio“. Du paveikslai greta taip pat neįrodo, kad abu vaizdai yra tas pats daiktas: vaikas neturi būdo patikrinti, ar antras paveikslas ne nupieštas iš naujo. Modelis laiko vieną molio katę ant sukamo padėklo, keičia vieną kintamąjį — kuri pusė rodoma — ir grįžimas į priekį grąžina lygiai tą patį vaizdą. Tai kontrolinis bandymas, kurio paveikslėlis negali duoti (ta pati sąlyga kaip M-06, M-18, M-21).
+
+**Kodėl trys pusės, o ne keturios.** Trys būsenos (`priekis`, `sonas`, `nugara`) pakartoja oficialų žodyną „skulptūra — erdviniai kūriniai“ ir atkartoja klausimą, ką vaikas gali pasakyti per vieną pamokos ciklą. Kairė/dešinė sąmoningai nevartojamos: Roberts ir Aman (1993) rado, kad 6 ir 8 metų vaikai kairės–dešinės kryptį iš svetimos padėties nustato naudodamiesi minties sukimu ir jaunesnieji klysta; 1 klasės programoje kryptys yra atskira tema (`17-kryptys-ir-vieta`). Vietoj to trys pusių pavadinimai: priekis, šonas, nugara. Taip pat ne keturios skulptūros ir ne keturi daiktai: Frick ir kt. (2014) rado, kad 6–7 metų vaikams perspektyvų užduotis palengvėja, kai scena paprasta ir joje vienas daiktas. Vienas daiktas, vienas kintamasis, viena taisyklė (T1.2, T1.6).
+
+**Kodėl molio katė, o ne abstrakti forma.** Programa šį pavyzdį sieja su lipdymu iš molio ar plastilino; 6–7 metų vaikui reikia daikto, kurį galima pavadinti ir atpažinti (Borke, 1975; Frick ir kt., 2014). Katė turi veidą, ausis, akis ir uodegą — dalis, kurias galima suskaičiuoti ir įvardyti, todėl pasekmė tampa skaičiuojama, o ne „atrodo kitaip“. Kilpinė katė taip pat turi „priekį“ ir „nugarą“, o rutulys ar kubas neturi: todėl katė brėžiama asimetriška ir modelis nepretenduoja, kad kiekviena skulptūra iš visų pusių atrodo visiškai kitaip.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Skulptūra yra paveikslas su iškiliomis vietomis, todėl užtenka pažiūrėti iš priekio.“** Paneigiama pasukus tą pačią katę: iš šono atsiranda uodega, jos iš priekio nesimato, o veidas iš šono lieka tik viena akimi. Užduotys 1 ir 2.
+2. **„Skulptūra iš visų pusių atrodo taip pat.“** Paneigiama trimis vaizdais ir skaičiumi: priekis — dvi akys, šonas — viena akis, nugara — nė vienos akies; ausų ir uodegos skaičius irgi keičiasi. Užduotis 1.
+3. **„Kad pamatyčiau kitą pusę, reikia kitos skulptūros.“** Paneigiama tuo, kad tas pats padėklas, ta pati molio spalva ir ta pati etiketė „Ta pati molio katė“ lieka; grįžimas į priekį atkuria pradinį vaizdą. Užduotis 2 ir refleksija.
+4. **„Paveikslą pažiūrėjus iš šono pamatysi ir jo antrą pusę.“** Paneigiama perkėlimo užduotyje: paveikslas su žuvele turi vieną vaizdą ir paslinkus nepasikeičia. Užduotys 3 ir 4.
+5. **„Skulptūrą reikia apžiūrėti iš kelių pusių todėl, kad ji didesnė (arba sunkesnė).“** Paneigiama palyginimu su paveikslu: tiek skulptūra, tiek paveikslas gali būti bet kokio dydžio; skirtumas ne dydyje, o tame, kad skulptūra turi kelias puses. Užduotis 4.
+
+**Seka (konkretumas → pusiau abstraktus modelis → simbolis → perkėlimas).**
+
+1. **Molio katė ant padėklo be ekrano.** Mokytojas padeda vieną molio ar plastilino katę (arba jos paveikslėlį ant sukamo padėklo) ant stalo. Vaikai eina ratu aplink ją ir sako, ką mato iš priekio, šono ir nugaros. Paskui rodo į katės paveikslėlį ant sienos ir bando jį pasukti: vaizdas nesikeičia. Tikslas: pajusti, kad daiktą reikia apžiūrėti judant ar sukant patį daiktą, o paveikslo — ne.
+2. **Ekranas, viena molio katė ir spėjimas.** Ekrane ta pati molio katė priekiu, viršuje kortelė „Priekis“ ir trys žodžiai („Veidas · Dvi akys · Ūsai“), po padėklu etiketė „Ta pati molio katė“. `api.readout`: „Pirma spėk: iš šono kiek akių matysi?“, trys spėjimų mygtukai: „Dvi akys“, „Viena akis“, „Nė viena akis“. Kol spėjimas nepasirinktas, pusių mygtukai neaktyvūs (`aria-disabled`). Tikslas: vaiko prognozė užfiksuojama prieš jam pamatant šoną (LL-15).
+3. **Trys pusės tame pačiame daikte.** Vaikas pasirenka „Priekis“, „Šonas“ arba „Nugara“. Katė sukasi ant to paties padėklo; kortelė keičia žodžius pagal tą pačią būseną (`eyes`, `ears`, `tail`): priekis — 2 akys, 2 ausys, uodegos nesimato; šonas — 1 akis, 1 ausis, uodega; nugara — 0 akių, 2 ausys, uodega. Tikslas: neatskiriant nuo daikto, pamatyti, kad ta pati katė duoda skirtingą matomą dalį.
+4. **Simbolis: kortelės žodžiai ir taisyklės kortelė.** Prie kiekvienos pusės kortelė rodo žodžius („Veidas · Dvi akys · Ūsai“ ir panašiai), kuriuos vaikas perskaito; skaičius ir žodžiai ateina iš tų pačių `views` laukų. Kai šiame apsilankyme pamatytos visos trys pusės, apačioje atsiranda taisyklės kortelė „Ta pati katė.“ / „Pasukus matyti kita pusė.“ Tikslas: įvardyti taisyklę žodžiais po trijų patirtų vaizdų, o ne prieš juos.
+5. **Perkėlimas.** Be modelio: kiek akių matyti iš šono, ko nesimato iš nugaros, ar paveikslą su žuvele paslinkus pamatysi žuvį iš nugaros, kodėl skulptūrą apžiūri iš kelių pusių, o paveikslo ne. Tikslas: taikyti „matoma dalis priklauso nuo pusės“ ne tik ekrano kortelei, bet ir paveikslui bei gyvai skulptūrai.
+
+**Privalomas spėjimo žingsnis ir jo palyginimas (LL-15).** `api.readout`: „Pirma spėk: iš šono kiek akių matysi?“ Trys `config.predictions` variantai: „Dvi akys“, „Viena akis“, „Nė viena akis“. Kol spėjimas nepasirinktas, pusių mygtukai yra ne `disabled`, o `aria-disabled="true"`; paspaudus bet kurį, `api.note` sako `locked` („Pirma pasirink spėjimą.“) ir fokusas perkeliamas į pirmą spėjimo mygtuką (LL-04, LL-32). Pasirinkus spėjimą, pusių mygtukai tampa aktyvūs, o spėjimas lieka `aria-pressed="true"`. Pirmą kartą pasirinkus „Šonas“, `api.readout` palygina su spėjimu:
+
+- „Dvi akys“ → `guessWrongTwo`: „Tu sakei: dvi akys. O iš šono matyti viena.“
+- „Viena akis“ → `guessRight`: „Taip ir yra: iš šono matyti viena akis.“
+- „Nė viena akis“ → `guessWrongNone`: „Tu sakei, kad akies nesimatys. O matyti viena.“
+
+Palyginus spėjimo mygtukai užrakinami (`aria-disabled="true"`), paspaudus gaunamas `guessLocked` („Spėjimas jau palygintas.“) ir jokie būsena nekeičiama — taip pašalinamas LL-331 defektas (spėjimo negalima pataisyti pamatytam rezultatui). Nė vienas spėjimas nevadinamas klaida ir netrinamas; „Iš naujo“ išvalo spėjimą ir grąžina pradžią. Teisingas spėjimas komponente **išvedamas** iš `views[sonas].eyes` (lyginama su `predictions[].eyes`), o ne įrašomas atskiru `truth` lauku: jei `predictions` neturi lygiai vieno atitikmens šono `eyes`, komponentas rašo `console.error`, o ne tyliai rodo kitą teisingą.
+
+**Simuliacijos specifikacija.** Komponentas `skulptura-is-pusiu`, failas `assets/js/sims/daile.js` (tas pats failas kaip M-06, M-18, M-21; ten jau importuojamas `art.js`). Registracija `SIMS` bloke eilute `"skulptura-is-pusiu": skulpturaIsPusiu,`. `config`:
+
+```json
+{ "start": "priekis",
+  "objectLabel": "Ta pati molio katė",
+  "views": [
+    { "id": "priekis", "label": "Priekis", "eyes": 2, "ears": 2, "tail": false,
+      "words": ["Veidas", "Dvi akys", "Ūsai"] },
+    { "id": "sonas", "label": "Šonas", "eyes": 1, "ears": 1, "tail": true,
+      "words": ["Viena akis", "Viena ausis", "Uodega"] },
+    { "id": "nugara", "label": "Nugara", "eyes": 0, "ears": 2, "tail": true,
+      "words": ["Nugara", "Dvi ausys", "Uodega"] } ],
+  "predictions": [
+    { "id": "dvi", "label": "Dvi akys", "eyes": 2 },
+    { "id": "viena", "label": "Viena akis", "eyes": 1 },
+    { "id": "nulis", "label": "Nė viena akis", "eyes": 0 } ],
+  "sentences": {
+    "guess": "Pirma spėk: iš šono kiek akių matysi?",
+    "locked": "Pirma pasirink spėjimą.",
+    "ready": "Dabar pasuk katę į kitą pusę.",
+    "afterGuess": "Spėjimas bus palygintas pasukus į šoną.",
+    "priekis": "Priekis. Matyti veidas ir dvi akys.",
+    "sonas": "Šonas. Matyti viena akis ir uodega.",
+    "nugara": "Nugara. Veido nesimato, matyti uodega.",
+    "guessRight": "Taip ir yra: iš šono matyti viena akis.",
+    "guessWrongTwo": "Tu sakei: dvi akys. O iš šono matyti viena.",
+    "guessWrongNone": "Tu sakei, kad akies nesimatys. O matyti viena.",
+    "guessLocked": "Spėjimas jau palygintas.",
+    "noteFront": "Veidas matomas iš priekio. Uodega paslėpta už kūno.",
+    "noteSide": "Kita akis paslėpta už galvos.",
+    "noteBack": "Priekyje veidas, nugaroje uodega. Molio katė ta pati.",
+    "sameCat": "Katė ta pati. Pasukai ją, o ne pakeitei.",
+    "ruleOne": "Ta pati katė.",
+    "ruleTwo": "Pasukus matyti kita pusė.",
+    "reset": "Katė vėl stovi iš priekio. Pradėk iš naujo.",
+    "buttonReset": "Iš naujo",
+    "broken": "Katė nesuderinta su pusėmis." } }
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia (priekis, iki spėjimo) | molio katė priekiu ant padėklo; viršuje kortelė „Priekis“ ir „Veidas · Dvi akys · Ūsai“; po padėklu „Ta pati molio katė“; spėjimų juosta; pusių mygtukai `aria-disabled` | `guess` | `locked` |
+| spėjimas pasirinktas | tas pats kadras, vienas spėjimas pažymėtas; pusių mygtukai aktyvūs | `ready` | `afterGuess` |
+| „Priekis“ | katė priekiu, kortelė su `priekis` žodžiais; spėjimas jau užrakintas | `priekis` | `noteFront` |
+| „Šonas“ (pirmą kartą po spėjimo) | katė šonu: viena akis, viena ausis, uodega; kortelė „Šonas“ ir jos žodžiai | palyginimas pagal spėjimą (`guessRight` / `guessWrongTwo` / `guessWrongNone`) | `noteSide` |
+| „Šonas“ (toliau) | ta pati būsena | `sonas` | `noteSide` |
+| „Nugara“ | katė nugara: nė vienos akies, dvi ausys, uodega; kortelė „Nugara“ ir jos žodžiai | `nugara` | `noteBack` |
+| visos trys pusės pamatytos | lieka paskutinis vaizdas; apačioje atsiranda taisyklės kortelė | lieka paskutinis `readout` | `sameCat` ir `ruleOne` / `ruleTwo` |
+| „Iš naujo“ | pradžia, spėjimas išvalytas, katė vėl priekiu, pusių mygtukai vėl `aria-disabled`; vietinė `seen` aibė išvalyta, pažanga netrinama | `guess` | `reset` |
+
+Septynios savybės, kurių negalima praleisti:
+
+- **Vienas kintamasis:** `view` ∈ {`priekis`, `sonas`, `nugara`}. Katė, padėklas, molio spalva, etiketė ir figūros vieta nekinta nė karto; spėjimas yra vaiko prognozė, ne antras kintamasis, ir scenai neturi įtakos.
+- **Ką mato, išveda iš tų pačių duomenų.** `eyes` (0/1/2) nusprendžia, kiek akių bus nupiešta ir ką rašo kortelė (`Dvi akys` / `Viena akis` / `Nė viena akis`); `ears` (1/2) — ausų skaičių ir žodį (`Viena ausis` / `Dvi ausys`); `tail` (loginis) — uodegos brėžimą ir žodį `Uodega`. Jei `words` nesutampa su šiais trimis laukais arba `views` neturi lygiai trijų pusių (`priekis`, `sonas`, `nugara`), komponentas rašo `console.error("skulptura-is-pusiu: pusė nesuderinta su žodžiais", { view: id })` ir rodo `broken`, o ne piešia klaidingą būseną. Tai ta pati taisyklė kaip M-07 (`kiekis = board.px / unit.px`) ir M-24 (`personal` išveda skliaustą).
+- **Geometrija 360 px:** turinio plotis 301,2 px; scena `viewBox="0 0 328 270"`, `width:100%`, `max-width:328px` (360 px ekrane mastelis ~0,918). Viršuje kortelė `x=10 y=8 w=308 h=44` su dviem eilutėmis (15,5 vnt. → ~14,2 px prie 360, LL-06); katė centre x=164: galva `circle cx=164 cy=132 r=42`, kūnas `ellipse cx=164 cy=202 rx=44 ry=40`, ausys — dvi trikampės viršūnės ties `y=86–94`, uodega priekyje nebrėžiama, šone — `path` nuo kūno kairės link `x≈92` (už galvos, ne ant jos), nugaroje — `path` dešinėje link `x≈230`; padėklas `ellipse cx=164 cy=246 rx=96 ry=16`; etiketė po padėklu `y=264`; visi elementai telpa į `viewBox`, kortelė neužkloja katės (LL-24). Spalvos: molis `#b9795a`, kraštas `#8a563e`, padėklas `#d8c9b8`; informacijos neša žodžiai, skaičius ir forma, ne vien spalva. Valdikliai `flex-wrap`, jokių fiksuotų pločių.
+- **Įėjimai ir klaviatūra:** trys spėjimų `<button>`, trys pusių `<button>` ir „Iš naujo“ — visi `min-height:3rem` (≥48 px), su tekstu arba `aria-label` („Priekis: matyti veidas, dvi akys“ ir pan.). `Tab` per visus, `Enter`/`Space` aktyvuoja, `←`/`→` perjungia spėjimą arba pusę, `R` atstato. `aria-pressed` žymi spėjimą ir dabartinę pusę; `readout` turi `aria-live="polite"`.
+- **Fokusas (LL-32):** prieš spėjimą pusių mygtukai neturi `disabled` — tik `aria-disabled="true"`; paspaudus kurį nors, `api.note` paaiškina ir fokusas perkeliamas į pirmą spėjimo mygtuką. Pasirinkus spėjimą, fokusas lieka tame pačiame spėjimo mygtuke, o pusių mygtukai tampa pasiekiami `Tab`. Po palyginimo spėjimo mygtukai užrakinami `aria-disabled`, bet fokuso nenumeta. Paspaudus „Iš naujo“, fokusas grąžinamas į pirmą spėjimo mygtuką.
+- **Grįžtamasis ryšys:** `readout` įvardija būseną arba palyginimą su spėjimu; `api.note` sako **kodėl** („Kita akis paslėpta už galvos.“ / „Priekyje veidas, nugaroje uodega. Molio katė ta pati.“). `api.progress({ correct: true })` — vieną kartą, kai šiame apsilankyme `seen` turi visas tris puses (`priekis`, `sonas`, `nugara`; pradinė `priekis` įskaitoma nuo įkrovimo), o ne po pirmo pasirinkimo (LL-17, LL-29); „Iš naujo“ pažangos netrina (LL-16). Tekstai keičiami tik įvykus veiksmui, ne kas kadrą (LL-14).
+- **Garsas:** visi rodomi ir tariami pranešimai yra `config.sentences` (20 raktų; `label` ir `words` yra atskiri surašyti žodžiai, kuriuos `generate_audio.py` renka iš `label`/`words` raktų). Vienam būsenos pokyčiui — vienas `api.speak` kvietimas su visu sakiniu iš `sentences`; jokių sulipdytų sakinių (LL-145). `api.note` naudoja tuos pačius raktus, bet balsas garsiai perskaito tik `readout` sakinį.
+- **Be laikmačių, be ėjimų limito, be „game over“.** Katės pusę galima keisti be galo; jokia būsena nėra bausmė. Spalva niekada nėra vienintelis informacijos nešėjas: akys, ausys ir uodega skaičiuojamos ir įvardijamos žodžiais, o skirtumas tarp pusių matomas ir be spalvų.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Molio katė stovi šonu. Kiek akių matyti?“ — Dvi akys / Viena akis / Nė viena akis | Viena akis (1) | „Dvi akys“ — atmintis iš priekio; „Nė viena akis“ — manyta, kad šonas visai nerodo veido | „Pagalvok, kuri akis paslėpta už galvos.“ |
+| 2 | taikymas | „Molio katę pasukai nugara. Ko dabar nesimato?“ — Veido / Uodegos / Ausų | Veido (0) | „Uodegos“ — nugara sumaišyta su priekiu; „Ausų“ — ausys matyti ir iš nugaros | „Pagalvok, kas yra katės priekyje, o kas gale.“ |
+| 3 | perkėlimas | „Paveikslas su žuvele kabo ant sienos. Paslink į šoną. Ką pamatysi?“ — Žuvį iš nugaros / Tą patį žuvies vaizdą / Tuščią popierių | Tą patį žuvies vaizdą (1) | „Žuvį iš nugaros“ — paveikslas laikomas skulptūra; „Tuščią popierių“ — manyta, kad kampas keičia vaizdą | „Pagalvok, ar nupieštas daiktas turi nugarą.“ |
+| 4 | perkėlimas (`optional: true`) | „Kodėl skulptūrą apžiūri iš kelių pusių, o paveikslo ne?“ — Nes skulptūra yra didesnė / Nes skulptūra yra sunkesnė / Nes skulptūra turi kelias puses | Nes skulptūra turi kelias puses (2) | „Nes skulptūra yra didesnė“ ir „Nes skulptūra yra sunkesnė“ — dydis ar svoris painiojamas su pusių skaičiumi | „Pagalvok, ką pasukei, kad pamatytum katę kitaip.“ |
+
+Atsakymų indeksai **1 / 0 / 1 / 2** — trys skirtingi indeksai, pasiskirstymas tenkina `validate_content.py`. Nė viena užuomina nekartoja teisingo varianto žodžių ir nepasako atsakymo (patikrinta `hint_leaks_option`: 0 radinių visose 4 užduotyse). `why` sakiniai: 1 — „Iš šono matyti tik viena akis, kita paslėpta.“; 2 — „Iš nugaros matyti uodega, o veidas paslėptas.“; 3 — „Paveikslas turi vieną vaizdą, jis nesikeičia.“; 4 — „Pasukus skulptūrą matyti kita pusė, o paveikslo vaizdas nesikeičia.“ (visi ≤ 10 žodžių).
+
+**Refleksija.** „Kuo molio katė iš priekio skiriasi nuo jos iš nugaros?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — matoma kita dalis: iš priekio veidas ir dvi akys, iš nugaros uodega ir ausys, o veido nebėra.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Katė nupiešta schematiškai, ne 3D.** Modelis rodo, kurių dalių matyti iš kiekvienos pusės ir kiek jų, bet nevaizduoja perspektyvos, trumpėjimo ar šešėlių. Tai supaprastinimas; svarbus kriterijus — akių ir ausų skaičius bei uodegos matomumas, o ne geometrinis tikslumas.
+2. **Modelio katės uodega užlenkta už nugaros.** Tikra katė gali laikyti uodegą šone, todėl iš priekio kartais matyti uodegos galiuką; modelis kalba apie **šią** molio skulptūrą, kurios uodega paslėpta už kūno. Tai pasakoma mokytojui ir vaikui, kad modelio taisyklė nebūtų klaidingai perkelta visoms katėms (LL-18).
+3. **Trys pusės, ne keturios ir be kairės/dešinės.** Modelis neturi 90° ir 270° atskirties, nes 1 klasės kryptys dar formuojasi, o kairė/dešinė iš svetimos padėties reikalauja minties sukimosi (Roberts ir Aman, 1993). Tai sąmoningas amžiaus apribojimas (LL-23), ne užmirštas valdiklis.
+4. **Modelis rodo tik matomą kanalą.** Tikros skulptūros galima liesti, o molio katę galima apžiūrėti rankomis; tai lieka `teacher.offline` veiklai. Ekrane nevaizduojamas lietimas, kad nebūtų antro kintamojo.
+5. **Ne kiekviena skulptūra iš visų pusių atrodo visiškai kitaip.** Rutulys ar kubas iš kelių pusių atrodo panašiai; modelio katė yra sąmoningai asimetriška, kad skirtumą būtų galima suskaičiuoti. Taisyklė formuluojama „skulptūra gali turėti dalis, kurių iš priekio nesimato“, o ne „visa skulptūra visada atrodo kitaip“. Mokytojas šį skirtumą gali parodyti su rutuliu ar kamuoliu.
+6. **Paveikslas modelyje neparodomas.** Jis pasirodo tik 3 ir 4 užduotyse, kad vaikas atskirtų „skulptūra turi kelias puses“ nuo „paveikslas turi vieną vaizdą“. Jei paveikslas būtų scenoje, kadre būtų du objektai ir du kintamieji (T1.2).
+7. **Teisingas atsakymas nėra ilgalaikio supratimo įrodymas.** Frick ir kt. (2014) rado didelę individualią skirtį net tarp 8-mečių; modulis yra vienas prisilietimas. Ar vaikas pasukdamas molio katę tikrame kieme / klasėje išskirs kitą pusę, reikia tikrinti pokalbiu ir pilotu (`research/wiki/guidelines/pilotai.md`).
+
+**Ką tai reiškia modulio autoriui.** `id` — `07-skulptura-turi-daug-pusiu`; `strand` — `daile`; `title` — „Skulptūrą apžiūri iš visų pusių“ (31 simbolis); `subtitle` — „Tą pačią molio katę pasukus atsiranda kita pusė“ (47); `minutes` — 9. `outcomes` — trys: „Pasuku skulptūrą ir pasakau, ką matau iš trijų pusių.“, „Suskaičiuoju, kiek akių matyti iš kiekvienos pusės.“, „Paaiškinu, kodėl pasukus paveikslą vaizdas nesikeičia.“. `concept.title` — „Skulptūra turi kelias puses“ (26); `concept.big_idea` — „Skulptūra yra erdvinis daiktas. Pasukus tą pačią molio katę matai kitą pusę. Iš priekio matyti tik dalis jos.“ (109); `concept.steps` — keturi žingsniai iš šios sekos (37, 35, 58, 43 simboliai); `concept.example` — „Molio katė stovi ant sukamo padėklo. Pasukus ją šonu, vietoj veido matyti viena akis ir uodega.“; `teacher.goal`, `teacher.prompt`, `teacher.offline`, `teacher.misconceptions` — keturios nuostatos iš šio skyriaus; `reflect` — „Kuo molio katė iš priekio skiriasi nuo jos iš nugaros?“; `sim` — `{ "component": "skulptura-is-pusiu", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (dailė, po `06-monotipija-atspaudas`) ir į `content/lt/grade-01/path.json` po `06-monotipija-atspaudas`. Numeris `07` kryptyje laisvas (dailėje yra 01–06); dailėje šiandien 6 moduliai. Numerio pasirinkimas yra pasiūlymas, ne sutartis (LL-324): jei kūrėjas renkasi kitą laisvą numerį, `id`, failo vardas ir `index.json` turi sutapti, o šio metodo `target` tada atnaujinamas.
+
+**Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po patikros ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „skulptura-is-pusiu“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų ilgiausias sakinys — **10 žodžių** (du sakiniai, abu 10); atsakymų indeksai `[1, 0, 1, 2]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; `svietimas_step_problems` → 0; teksto kiekis (`subtitle` + `concept.steps` + `concept.big_idea`) — **54 žodžiai** (1 kl. riba 60); `title` 31, `subtitle` 47, `big_idea` 109 simboliai. **Atkreipkite dėmesį:** oficiali Flavell ir kt. (1981) šaltinio antraštė turi žodį „Level“ („Further evidence for the Level 1–Level 2 distinction“), o `validate_content.py` draudžiamų UI žodžių paiešką taiko **visam** JSON (įskaitant `sources`), todėl toks šaltinio įrašas modulyje duoda klaidą „vartotojo sąsajoje rastas anglicizmas „level““. Todėl modulio `sources` sąraše Flavell šaltinio nėra (pilna citata yra šiame metode ir `foundations/skulptura-ir-ziurovo-kampas.md`), o modulio `sources` cituoja NŠA, Frick, Borke ir Roberts. Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai po darbo: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų (75 pastabos), rc 0; `check_docs_facts.py` → 0 klaidų, 0 įspėjimų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai), rc 0; `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 334 įrašai, visi su 4 laukais (naujas LL-334 apie validatoriaus anglicizmų paiešką `sources` lauke); `check_art.py` → 10 simuliacijų failų naudoja `art.js`, legacy 1; `check_ui.py` → 0 klaidų, 0 įspėjimų.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, dailė, 1 kl. veiklos pavyzdys „Dekoruotos ir erdvinės raidės“ (`sources/pradinio-bp-rekomendacijos-2024.txt:2638`, `:2679–2680`), pasiekimai A2, B1, B3 (`:2701–2711`), reikšminiai žodžiai (`:13565`, `:13579`, `:13585`). Frick, A., Möhring, W., & Newcombe, N. S. (2014). Picturing perspectives: development of perspective-taking abilities in 4- to 8-year-olds. *Frontiers in Psychology, 5*, 386. https://doi.org/10.3389/fpsyg.2014.00386 · Flavell, J. H., Everett, B. A., Croft, K., & Flavell, E. R. (1981). Young children's knowledge about visual perception: Further evidence for the Level 1–Level 2 distinction. *Developmental Psychology, 17*(1), 99–103. https://doi.org/10.1037/0012-1649.17.1.99 · Masangkay, Z. S., McCluskey, K. A., McIntyre, C. W., Sims-Knight, J., Vaughn, B. E., & Flavell, J. H. (1974). The early development of inferences about the visual percepts of others. *Child Development, 45*(2), 357–366. https://doi.org/10.2307/1127956 · Borke, H. (1975). Piaget's mountains revisited: Changes in the egocentric landscape. *Developmental Psychology, 11*(2), 240–243. https://doi.org/10.1037/h0076459 · Newcombe, N., & Huttenlocher, J. (1992). Children's early ability to solve perspective-taking problems. *Developmental Psychology, 28*(4), 635–643. https://doi.org/10.1037/0012-1649.28.4.635 · Roberts, R. J., & Aman, C. J. (1993). Developmental differences in giving directions: Spatial frames of reference and mental rotation. *Child Development, 64*(4), 1258–1270. https://doi.org/10.2307/1131338
 
 ## Atviros prielaidos
 

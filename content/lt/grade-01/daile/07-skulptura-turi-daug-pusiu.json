@@ -8,7 +8,7 @@
   "outcomes": [
     "Pasuku skulptūrą ir pasakau, ką matau iš trijų pusių.",
     "Suskaičiuoju, kiek akių matyti iš kiekvienos pusės.",
-    "Paaiškinu, kodėl pasukus paveikslą vaizdas nesikeičia."
+    "Paaiškinu, kodėl paėjus į šoną matai tą patį paveikslą."
   ],
   "concept": {
     "title": "Skulptūra turi kelias puses",
@@ -132,7 +132,7 @@
   "teacher": {
     "goal": "Suprasti, kad skulptūra yra erdvinis daiktas: ją pasukus matai kitą pusę, o paveikslo vaizdas nesikeičia.",
     "prompt": "Ką matai, kai molio katę pasuki šonu? Ko nėra iš priekio?",
-    "offline": "Mokytojas padeda vieną molio ar plastilino katę ant sukamo padėklo. Vaikai eina ratu aplink ją ir sako, ką mato iš priekio, šono ir nugaros. Paskui rodo į katės paveikslėlį ant sienos ir bando jį pasukti: vaizdas nesikeičia.",
+    "offline": "Mokytojas padeda vieną molio ar plastilino katę ant sukamo padėklo. Vaikai eina ratu aplink ją ir sako, ką mato iš priekio, šono ir nugaros. Paskui rodo į katės paveikslėlį ant sienos, o vaikai nueina į šoną: vaizdas nesikeičia.",
     "misconceptions": [
       "„Skulptūra yra paveikslas su iškiliomis vietomis, todėl užtenka pažiūrėti iš priekio.“ Modelis pasuka tą pačią katę: iš šono atsiranda uodega, kurios iš priekio nesimato, o veidas lieka tik viena akimi.",
       "„Skulptūra iš visų pusių atrodo taip pat.“ Trys vaizdai skiriasi skaičiumi: priekis — dvi akys, šonas — viena akis, nugara — nė vienos akies.",

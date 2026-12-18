@@ -2,8 +2,8 @@
   "note": "Užfiksuota užduočių tapatybė. Įrašas čia reiškia: kiekvieno modulio `tasks[]` klausimai šia tvarka yra sutartis su vaiko `localStorage` (`solved` saugo INDEKSUS, ne klausimus). Naršyklė šio failo neskaito — jis yra vartų etalonas. Įterpus užduotį į vidurį ar pakeitus klausimą toje pačioje vietoje, vaiko žyma ima rodyti kitą klausimą, todėl tokį pakeitimą reikia priimti sąmoningai: `python3 scripts/check_task_identity.py --accept --apply --run-id <nr.>`. Naujos užduotys gale yra saugios ir priimamos be klausimų.",
   "grades": {
     "grade-01": {
-      "accepted_at": "2026-12-18T11:49:04+02:00",
-      "run": 989,
+      "accepted_at": "2026-12-18T16:14:40+02:00",
+      "run": 994,
       "modules": {
         "01-dovana-ir-noras": [
           "b580e97365",
@@ -208,8 +208,8 @@
           "1010141e84"
         ],
         "07-desningumai": [
-          "e8513d56c9",
-          "3ef38e8522",
+          "8b7bcd43d6",
+          "3c59dce00d",
           "dc50226b30",
           "f29aa8895f"
         ],
@@ -303,10 +303,10 @@
           "05c3ec2922"
         ],
         "12-bendradarbiavimo-tiltas": [
-          "f917a94d79",
+          "051ec26811",
           "973d6fe522",
-          "83ec2589ce",
-          "93a325c693"
+          "4ff7a86af6",
+          "29447ed044"
         ],
         "12-kieta-dar-nereiskia-tvirta": [
           "275cee5d70",
@@ -322,11 +322,11 @@
           "853543b5c1"
         ],
         "13-akmenelis-popierius": [
-          "5b0bf53250",
+          "8b7bbeb631",
           "36279fc8e6",
-          "fdc31c29c3",
+          "b659114d17",
           "aac77021a7",
-          "e4556c1014"
+          "cbdc29f08d"
         ],
         "13-minksta-dar-nereiskia-plastiska": [
           "22183f7ffb",

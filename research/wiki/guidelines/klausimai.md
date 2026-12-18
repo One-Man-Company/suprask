@@ -846,3 +846,23 @@ Naujų kandidatų, kurie atitiktų ir programą, ir amžių, ir turėtų vieną 
 
 Vartai: `validate_content.py --grade 1 --strict` 0 klaidų / 0 įspėjimų.
 
+## Ideator, 2026-12-18 (#984): naujos temos nereikia; vienintelis nesukurtas temos pasiūlymas — #118550, ir jis `blocked`
+
+Šiandien naujos temos nereikia. `research/wiki/curriculum/backlog.json` (`generated 2026-12-17T20:52:28`, `modules_now: 119`) rodo **47 pozicijas: 46 covered / 1 partial / 0 missing**; vienintelė `partial` eilutė `D:funkciniai-judesiai` neturi `strand` ir `target` — ta pati struktūrinė spraga (`:137`, `:196`, `:597`). `content/lt/grade-01/index.json` šiandien turi **119 modulių** (9 kryptys). Žmogaus sąrašo „iš dalies“ eilutės patikrintos po vieną (`:745–769`) ir sąrašas nepakito.
+
+**Kas pasikeitė nuo #964 (šiandien išmatuota):**
+
+- **#118220 (`dorinis-ugdymas/04-saugu-nesaugu.json`) dabar turi failą** — sukurtas #976 (`282d01ce`), indekse yra; tai ir vienintelis modulių skaičiaus prieaugis 118 → 119. Eilėje jis vis tiek `blocked` (16 → 16 `blocked`).
+- **Ideatoriaus `tema` šeimoje liko vienas neuždengtas tikslas — #118550** (`daile/07-skulptura-turi-daug-pusiu.json`; `test -e` → nėra, `daile/` 01–06). Jis `blocked` po #944 revert (`:828–829`), o `scripts/kurejas_queue.py` `blocked` į eilę nemeta be `--retry-blocked`. Kiti trys ideatoriaus `tema` pasiūlymai (#118218, #118219, #118220) jau turi failus indekse.
+- **11 iš 16 `blocked` pasiūlymų tikslas jau yra repo** (anksčiau #964 matavo 10 iš 16 — prieaugis yra #118220). Trys (#72707, #97655, #103157) `note` jau sako „įgyvendintas“, `status` vis tiek `blocked`. Failo neturi keturi: #36240 (`technologijos/04-elektronika.json`; poziciją dengia `01-elektros-grandine` ir `07-elektronika`), #118550 ir #5834/#113977 (`assets/js/sims/…` — ne `content/` tikslai).
+
+**Ką šiandien papildomai tikrinau** (kad nesikartotų tai, kas jau atsakyta):
+
+- Kalendorius / savaitės dienos / mėnesių tvarka — `research/wiki/curriculum/pasaulio-pazinimas-1-klase.md:150`: kalendorinis metų ratas yra 3–4 kl. muzikos projekte, 1 kl. pozicijos nėra → LL-23.
+- Gyvenimo įgūdžių dalyko turinys — `kti-dalykai-1-klase.md:87`: „Gyvenimo įgūdžių ugdymas. Medžiaga rengiama.“ Pilno 1 kl. turinio nėra (tik emocijų eilutė `:150`), tad naujos temos šaldyti nėra iš ko → `[PATIKRINTI]`.
+- `1-klases-temų-žemėlapis.md` 40 vienetų — kiekviena eilutė turi modulį tarp 119 (trūksta tik `Fizinis ugdymas / Funkciniai judesiai`, `:77` — ta pati `(be srauto)` spraga).
+
+**Verdiktas.** Naujų 1 kl. programos pozicijų, kurios turėtų vieną klaidingą nuostatą ir matomą pasekmę, nebeliko; eilėje jau yra nesukurtas temos pasiūlymas #118550, jo neprastumti yra kuratoriaus / sistemos architekto sprendimas (`:597`, `:964`). Pasiūlymo failas todėl nerašytas.
+
+Vartai: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0.
+

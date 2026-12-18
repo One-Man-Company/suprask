@@ -190,7 +190,18 @@ def role_stats() -> list[dict]:
 
 
 def upsert_proposals(files: list[pathlib.Path]) -> int:
-    """Nuskaito agents/proposals/*.json ir įrašo į DB (idempotentiškai)."""
+    """Nuskaito agents/proposals/*.json ir įrašo į DB (idempotentiškai).
+
+    `ON CONFLICT` atnaujina turinį, bet būseną keičia KRYPTINGAI: failo
+    `"status": "new"` niekada nepanaikina DB `done` / `blocked` / `obsolete`
+    (triage ir publikavimo sprendimai turi išlikti). Tačiau aiškiai faile
+    įrašyta galutinė būsena (`done`, `obsolete`, `blocked`) pažymi dar `new`
+    esantį įrašą — kaip žadama agents/README.md. Anksčiau `upsert_proposals()`
+    ignoravo VISAS failo būsenas: #41652 buvo įgyvendintas #484 ir jo failas
+    pažymėtas `done`, bet DB liko `new`, todėl eilė 25 dienas kartojo jį kaip
+    neatliktą darbą (LL-101). Atgal (terminalus → `new`) būsena niekada
+    negrįžta — žmogaus atblokavimas per `queue_repair` yra atskiras veiksmas.
+    """
     count = 0
     with connect() as conn:
         for f in files:
@@ -204,10 +215,22 @@ def upsert_proposals(files: list[pathlib.Path]) -> int:
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(file) DO UPDATE SET
                      title=excluded.title, body=excluded.body, target=excluded.target,
-                     priority=excluded.priority, evidence=excluded.evidence
-                   -- „status“ SAMONINGAI neperrašomas: pasiūlymo failas visada sako
-                   -- „new“, o tikroji būsena (done / blocked / obsolete) gyvena DB.
-                   -- Anksčiau ši eilutė grąžindavo įgyvendintus pasiūlymus į eilę.""",
+                     priority=excluded.priority, evidence=excluded.evidence,
+                     status=CASE
+                       WHEN status = 'new'
+                            AND excluded.status IN ('done', 'obsolete', 'blocked')
+                       THEN excluded.status
+                       ELSE status
+                     END,
+                     note=CASE
+                       WHEN status = 'new'
+                            AND excluded.status IN ('done', 'obsolete', 'blocked')
+                            AND (note IS NULL OR note = '')
+                       THEN 'būsena iš pasiūlymo failo: ' || excluded.status
+                       ELSE note
+                     END
+                   -- „status“ iš failo perrašomas TIK kryptingai: šabloninis
+                   -- `new` niekada neatidaro jau uždaryto įrašo.""",
                 (
                     rel,
                     data.get("role"),

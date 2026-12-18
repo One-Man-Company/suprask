@@ -1,6 +1,6 @@
 # Agentų sistema
 
-Dvylika vaidmenų, kurie kasdien vysto SUPRASK: randa temų, kuria metodus, rašo modulius, tobulina simuliacijas ir tikrina rezultatą. Šis dokumentas aprašo, **kaip darbas patenka į svetainę** ir kaip diagnozuoti, kai nepatenka.
+Penkiolika vaidmenų, kurie kasdien vysto SUPRASK: randa temų, kuria metodus, rašo modulius, tobulina simuliacijas ir tikrina rezultatą. Šis dokumentas aprašo, **kaip darbas patenka į svetainę** ir kaip diagnozuoti, kai nepatenka.
 
 ## Grandinė
 
@@ -81,9 +81,12 @@ ideatorius, metodininkas ir kūrėjas mato tą patį susitarimą.
    720 minučių vienam paleidimui (12 h, `TimeoutStartSec` 13 h).
 
 **Laikas parinktas pagal kitus agentus:** ideatorius siūlo 07:10, metodininkas prideda metodus
-08:20, o kūrėjas pradeda 09:00 — eilė jau pripildyta ir su metodais. Kūrėjas dirba iki 12 h, bet
-turi **savo užraktą** (`.run.kurejas.lock`), todėl sim inžinierius (11:00), dizaineris (12:30) ir
-kritikas (14:00) nebelieka užblokuoti. Git operacijos serializuojamos atskiru `.git.lock`.
+08:20, o kūrėjas pradeda 09:00 — eilė jau pripildyta ir su metodais. Kūrėjas dirba eilės režimu:
+kiekvienas pasiūlymas — atskiras paleidimas, po jo bendras rašymo užraktas (`.run.lock`)
+atleidžiamas, o laukiantys vaidmenys (sim inžinierius 11:00, dizaineris 12:30, kritikas 14:00)
+imami atėjimo tvarka (FIFO) ir nelieka praleisti. Ypatingo „savo užrakto“ vaidmeniui
+nebėra — `.run.<vaidmuo>.lock` failai likę tik istoriškai. Git operacijos serializuojamos
+atskiru `.git.lock`.
 
 Todėl per dieną apdorojama iki 8 pasiūlymų, o ne vienas, ir eilė gali išsekti. Kai eilė tuščia,
 paleidimas baigiasi — kitas tikrina vėl pagal grafiką (09:30).

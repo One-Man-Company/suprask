@@ -64,7 +64,7 @@ Kiekvienas paleidimas:
 
 `system_report.py` rodo `exhausted` atskira kolona `talpa`: paleidimas prarastas (todėl įskaičiuojamas į „nenaud.“), bet priežastis yra biudžetas, o ne tuščias darbas.
 
-Užraktai: kiekvienas vaidmuo turi savo `.run.<vaidmuo>.lock`, todėl kūrėjo eilė neblokuoja kitų agentų; git operacijos (commit + merge + push) serializuojamos atskiru `.git.lock`. Du skirtingi vaidmenys vis tiek dirba viename darbiniame kataloge, todėl prieš paleidimą bėgiklis sutvarko paliktus pakeitimus (`[sistema]` commit'as).
+Užraktai: visi vaidmenys dalijasi vienu rašymo užraktu `.run.lock`, kuris laikomas visą paleidimą ir perduodamas atėjimo tvarka (`agents/.wait/`); antrasis vaidmuo laukia, o ne praleidžia savo lango, iki kol paleidžiamas laikytojas baigia arba pasiekia keitimų tašką (žr. `docs/AGENTU-SISTEMA.md` „Rašymo užraktas“). Kūrėjo eilė dirba po vieną pasiūlymą atskirame paleidime, todėl tarp jų užraktas atleidžiamas kitiems. Git operacijos (commit + merge + push) serializuojamos atskiru `.git.lock`. Du skirtingi vaidmenys vis tiek dirba viename darbiniame kataloge, todėl prieš paleidimą bėgiklis sutvarko paliktus pakeitimus (`[sistema]` commit'as).
 
 ## Pasiūlymai
 

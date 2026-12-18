@@ -1,0 +1,17 @@
+{
+  "role": "kalbu-redaktorius",
+  "run_id": 995,
+  "created": "2026-12-18T17:01:44+02:00",
+  "type": "ux",
+  "title": "Sim kodo grįžtamasis ryšys vis dar sako „sutikti žmonės“",
+  "body": "Modulio 04-kaip-zmones-sveikinasi sim.config teiginiai perrašyti iš „Visi sutikti žmonės…“ į „Visi žmonės, kuriuos sutikai…“, nes žodis „sutikti“ vaikui gali reikšti „pritarti“ (sutikę žmonės), o ne „pamatyti“. Tačiau `assets/js/sims/calba.js` grįžtamajame ryšyje liko tos pačios senos formuluotės: `rightText()` (eil. 762) saus „Tinka. Visi sutikti žmonės sveikinasi vienodai. Apie kitus dar nežinai.“, o `wrongText()` (eil. 770) — „Sutikti žmonės sveikinasi įvairiai.“ Vaikas po teisingo pasirinkimo išgirsta kitokį sakinį nei matė variantuose ir vėl susiduria su daugiareikšmiu dalyviu. Siūloma abi eilutes pakeisti ta pačia forma kaip JSON: „Visi žmonės, kuriuos sutikai, sveikinasi taip pat…“ ir „Žmonės, kuriuos sutikai, sveikinasi įvairiai.“ Tai simuliacijos kodo sritis (simuliacijų inžinierius), todėl pats netaisiau.",
+  "target": "assets/js/sims/calba.js:762,770",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/lietuviu-kalba/04-kaip-zmones-sveikinasi.json:33–50 — sim.config groups[].seen/most perrašyti į „žmonės, kuriuos sutikai“",
+    "assets/js/sims/calba.js:762 — rightText(): „Tinka. Visi sutikti žmonės sveikinasi vienodai. Apie kitus dar nežinai.“",
+    "assets/js/sims/calba.js:770 — wrongText(): „Netinka. Lentelėje: … Sutikti žmonės sveikinasi įvairiai.“",
+    "Patikra (paleidimas #995): DOM zondas 390 px po 1 žmogaus — pasirinkimų tekstas rodo „Visi žmonės, kuriuos sutikai, linkteli.“, o sim readout „Nieko nesakė. Jau sutikai 1 žmogų iš 8. Daugiausia — „Linktelėjo“.“"
+  ]
+}

@@ -3,22 +3,22 @@
   "grade": 1,
   "strand": "lietuviu-kalba",
   "title": "Kaip žmonės sveikinasi",
-  "subtitle": "Iš vieno karto negalime spręsti apie visus",
+  "subtitle": "Vienas žmogus dar nepasako apie visus",
   "minutes": 9,
   "outcomes": [
-    "Atlieku nesudėtingą kalbos vartojimo tyrimą: stebiu, kaip sveikinasi žmonės.",
-    "Grupuoju pastebėjimus pagal sveikinimosi būdą.",
-    "Sakau išvadą, kuri remiasi visais pastebėjimais, ne vienu."
+    "Stebiu, kaip žmonės sveikinasi, ir skaičiuoju.",
+    "Skirstau žmones į grupes pagal tai, kaip jie sveikinasi.",
+    "Sakau išvadą iš visų pastebėjimų, ne iš vieno."
   ],
   "concept": {
     "title": "Išvada iš visų pastebėjimų",
-    "big_idea": "Vienas sutiktas žmogus nepasako, kaip sveikinasi visi. Išvadą darome iš visų pastebėjimų.",
+    "big_idea": "Vienas žmogus nepasako, kaip sveikinasi visi. Išvadai reikia visų pastebėjimų.",
     "steps": [
       "Sugalvok klausimą: kaip žmonės sveikinasi prie mokyklos?",
-      "Stebėk ir skaičiuok. Kiekvieną žmogų priskirk vienai grupei.",
-      "Išvadą sakyk po daug pastebėjimų, ne po pirmo."
+      "Stebėk žmones. Skaičiuok. Kiekvieną žmogų dėk į vieną grupę.",
+      "Išvadą sakyk, kai pamatysi kelis žmones."
     ],
-    "example": "Prie durų sutikai vieną berniuką. Jis pasakė „labas“. Iškart sakai: „visi sveikinasi žodžiu“. Bet antras žmogus gali parodyti kitaip."
+    "example": "Prie durų sutikai vieną berniuką. Jis pasakė „labas“. Iškart sakai, kad visi sveikinasi žodžiu. Bet kitas žmogus gali mostelėti."
   },
   "sim": {
     "component": "kaip-zmones-sveikinasi",
@@ -30,24 +30,24 @@
           "label": "Žodžiu",
           "emoji": "💬",
           "all": "Visi žmonės prie mokyklos sveikinasi žodžiu.",
-          "seen": "Visi sutikti žmonės sveikinasi žodžiu.",
-          "most": "Daugiausia sutiktų žmonių sveikinasi žodžiu."
+          "seen": "Visi žmonės, kuriuos sutikai, sveikinasi žodžiu.",
+          "most": "Daugiausia žmonių, kuriuos sutikai, sveikinasi žodžiu."
         },
         {
           "id": "mostas",
           "label": "Mostelėjo",
           "emoji": "👋",
           "all": "Visi žmonės prie mokyklos mosteli.",
-          "seen": "Visi sutikti žmonės mosteli.",
-          "most": "Daugiausia sutiktų žmonių mosteli."
+          "seen": "Visi žmonės, kuriuos sutikai, mosteli.",
+          "most": "Daugiausia žmonių, kuriuos sutikai, mosteli."
         },
         {
           "id": "linkt",
           "label": "Linktelėjo",
           "emoji": "🙂",
           "all": "Visi žmonės prie mokyklos linkteli.",
-          "seen": "Visi sutikti žmonės linkteli.",
-          "most": "Daugiausia sutiktų žmonių linkteli."
+          "seen": "Visi žmonės, kuriuos sutikai, linkteli.",
+          "most": "Daugiausia žmonių, kuriuos sutikai, linkteli."
         }
       ],
       "tie": "Dvi grupės yra lygios.",
@@ -66,52 +66,52 @@
   },
   "tasks": [
     {
-      "q": "Pastebėjai tris žmones. Du pasakė „labas“, vienas linktelėjo. Kaip pasakytum išvadą?",
+      "q": "Pastebėjai tris žmones. Du pasakė „labas“, vienas linktelėjo. Kokia tavo išvada?",
       "options": [
         "Visi sveikinasi žodžiu.",
         "Visi linktelėjo.",
         "Daugiausia sveikinasi žodžiu."
       ],
       "answer": 2,
-      "hint": "Skaičiuok visus tris žmones, ne tik pirmą.",
-      "why": "Du žodžiu, vienas linktelėjo, todėl išvadoje — „daugiausia“."
+      "hint": "Pagalvok, ar du yra visi trys.",
+      "why": "Du pasakė „labas“, o vienas linktelėjo. Todėl daugiausia sveikinasi žodžiu."
     },
     {
-      "q": "Prie mokyklos vienas žmogus linktelėjo. Ar jau gali pasakyti, kaip sveikinasi kiti?",
+      "q": "Prie mokyklos vienas žmogus linktelėjo. Ar jau gali pasakyti, kaip sveikinasi kiti žmonės?",
       "options": [
         "Taip, visi linkteli.",
         "Ne, reikia pastebėti daugiau žmonių.",
         "Taip, visi sveikinasi žodžiu."
       ],
       "answer": 1,
-      "hint": "Kiek kartų matei tą patį sveikinimą? Vieno karto mažai.",
-      "why": "Išvada apie kitus remiasi visais pastebėjimais, ne vienu."
+      "hint": "Kiek žmonių jau matei? Vieno žmogaus neužtenka.",
+      "why": "Išvadą apie kitus sakyk iš visų pastebėjimų."
     },
     {
-      "q": "Stebėjai penkis žmones. Trys pasakė „labas“, vienas pamojo ranka, vienas linktelėjo. Ar visi sveikinosi taip pat?",
+      "q": "Stebėjai penkis žmones. Trys pasakė „labas“, vienas mostelėjo, vienas linktelėjo. Kokia išvada?",
       "options": [
         "Visi sveikinasi žodžiu.",
         "Daugiausia sveikinasi žodžiu.",
         "Visi mostelėjo."
       ],
       "answer": 1,
-      "hint": "Kuris sveikinimosi būdas kartojosi dažniausiai?",
-      "why": "Trys iš penkių sveikinasi žodžiu, todėl „daugiausia“."
+      "hint": "Kiek žmonių sveikinasi žodžiu, o kiek kitaip?",
+      "why": "Trys iš penkių pasakė „labas“. Todėl daugiausia sveikinasi žodžiu."
     },
     {
-      "q": "Pirmas draugas sako, kad mėgsta mėlyną. Kaip sužinoti, kokias spalvas mėgsta visi?",
+      "q": "Pirmas draugas sako, kad mėgsta mėlyną spalvą. Kaip sužinoti, kokias spalvas mėgsta visi?",
       "options": [
-        "Klausti dar draugų ir skaičiuoti atsakymus.",
-        "Sakyti, kad visi mėgsta mėlyną.",
+        "Klausti kitų draugų ir skaičiuoti.",
+        "Sakyti, kad visi mėgsta mėlyną spalvą.",
         "Nebeklausti draugų."
       ],
       "answer": 0,
-      "hint": "Vienas balsas dar nepasako apie klasę. Kiek balsų reikia?",
-      "why": "Jei nori sužinoti, stebėk kelis kartus, o ne vieną.",
+      "hint": "Vieno draugo atsakymas dar nepasako apie visus. Kiek draugų reikia paklausti?",
+      "why": "Kad sužinotum, ką mėgsta visi, klausk kitų draugų.",
       "optional": true
     }
   ],
-  "reflect": "Kaip šiandien pasisveikinai su pirmu sutiktu žmogumi? O kaip sveikinasi tavo šeimos nariai?",
+  "reflect": "Su kuo šiandien pasisveikinai pirmiausia? Kaip sveikinasi tavo šeimos nariai?",
   "teacher": {
     "goal": "Kalbinis tyrimas pagal pavyzdį (D.5.2): išsiaiškinti, kaip žmonės sveikinasi, surinkti pastebėjimus ir padaryti išvadą.",
     "prompt": "Kiek žmonių pastebėjai? Ar tavo pirma išvada dar tinka?",

@@ -4823,10 +4823,6 @@
   "n": "n/e918a6a89273eaec-1229eadd.mp3",
   "s": "s/e918a6a89273eaec-970025cd.mp3"
  },
- "Kiek kartų matei tą patį sveikinimą? Vieno karto mažai.": {
-  "n": "n/925511909f27a461-a44e3cf4.mp3",
-  "s": "s/925511909f27a461-c65113e2.mp3"
- },
  "Kiek laiko lašai ten buvo": {
   "n": "n/80623f6b244904fa-8415f4d2.mp3",
   "s": "s/80623f6b244904fa-30eb6962.mp3"
@@ -4894,6 +4890,14 @@
  "Kiek trūksta nuo 5 iki 6?": {
   "n": "n/3736458c62e74056-4744a047.mp3",
   "s": "s/3736458c62e74056-4af4d4fe.mp3"
+ },
+ "Kiek žmonių jau matei? Vieno žmogaus neužtenka.": {
+  "n": "n/d137d7cab054e85e-dbbcaaef.mp3",
+  "s": "s/d137d7cab054e85e-85a1cb33.mp3"
+ },
+ "Kiek žmonių sveikinasi žodžiu, o kiek kitaip?": {
+  "n": "n/e94930d4a77c5b4c-96a17d67.mp3",
+  "s": "s/e94930d4a77c5b4c-07ad5ac9.mp3"
  },
  "Kiekviena gaida gali būti pirma. Kiek eilių tada lieka?": {
   "n": "n/894cbd2763caef53-8f0e2a55.mp3",
@@ -5111,9 +5115,9 @@
   "n": "n/c3a119b474870058-8fd719c2.mp3",
   "s": "s/c3a119b474870058-c5c9135a.mp3"
  },
- "Klausti dar draugų ir skaičiuoti atsakymus.": {
-  "n": "n/7166566935de18c5-6540647f.mp3",
-  "s": "s/7166566935de18c5-3659e080.mp3"
+ "Klausti kitų draugų ir skaičiuoti.": {
+  "n": "n/3afacccf6a70f290-930c3b28.mp3",
+  "s": "s/3afacccf6a70f290-4a199d0b.mp3"
  },
  "Klausyk abiejų frazių vienu metu.": {
   "n": "n/d3359533257a4186-53a84383.mp3",
@@ -5862,10 +5866,6 @@
  "Kuris skaičius yra vienu langeliu žemyn nuo 46?": {
   "n": "n/6b32d650dc88f653-6e790f8a.mp3",
   "s": "s/6b32d650dc88f653-b836454b.mp3"
- },
- "Kuris sveikinimosi būdas kartojosi dažniausiai?": {
-  "n": "n/955d700fe183a12b-bb32c172.mp3",
-  "s": "s/955d700fe183a12b-de86b810.mp3"
  },
  "Kuris užrašas kalba apie atšvaitą, o ne apie gatvę?": {
   "n": "n/11c66d8d16cd2a85-ac4749a7.mp3",
@@ -8395,6 +8395,10 @@
   "n": "n/ce11d8fcceaf853d-e93a5e4f.mp3",
   "s": "s/ce11d8fcceaf853d-1924cc77.mp3"
  },
+ "Pagalvok, ar du yra visi trys.": {
+  "n": "n/e9eee8750e8ad9bf-3e220b01.mp3",
+  "s": "s/e9eee8750e8ad9bf-b2016819.mp3"
+ },
  "Pagalvok, ar garsiau dainuodamas vaikas dainuoja aukščiau.": {
   "n": "n/47f9e304b619caf8-1096f3bd.mp3",
   "s": "s/47f9e304b619caf8-439ca79b.mp3"
@@ -9307,9 +9311,9 @@
   "n": "n/f15934ed90402479-a2480633.mp3",
   "s": "s/f15934ed90402479-7c530199.mp3"
  },
- "Pastebėjai tris žmones. Du pasakė „labas“, vienas linktelėjo. Kaip pasakytum išvadą?": {
-  "n": "n/a8bbf64e0fee4df7-585b452c.mp3",
-  "s": "s/a8bbf64e0fee4df7-bf421938.mp3"
+ "Pastebėjai tris žmones. Du pasakė „labas“, vienas linktelėjo. Kokia tavo išvada?": {
+  "n": "n/b02770b07f2c5a03-fe9a503d.mp3",
+  "s": "s/b02770b07f2c5a03-4c7612f5.mp3"
  },
  "Pasuk ir palygink su dėže: kas pasikeitė, o kas liko?": {
   "n": "n/73903ff411387423-db9a4336.mp3",
@@ -10215,9 +10219,9 @@
   "n": "n/1e85120cfafa25e7-1e86427a.mp3",
   "s": "s/1e85120cfafa25e7-aeb63f1b.mp3"
  },
- "Pirmas draugas sako, kad mėgsta mėlyną. Kaip sužinoti, kokias spalvas mėgsta visi?": {
-  "n": "n/bee08d6b79ac8a72-5296917a.mp3",
-  "s": "s/bee08d6b79ac8a72-5e691f4e.mp3"
+ "Pirmas draugas sako, kad mėgsta mėlyną spalvą. Kaip sužinoti, kokias spalvas mėgsta visi?": {
+  "n": "n/990fe5320ec29de9-0eb61fec.mp3",
+  "s": "s/990fe5320ec29de9-da1ec816.mp3"
  },
  "Pirmas muša kas pulsą, antras — du kartus. Kas nepakito?": {
   "n": "n/ada261db5f0f0450-90c73fa4.mp3",
@@ -10691,9 +10695,9 @@
   "n": "n/746736c3df8d6c28-b308c8e6.mp3",
   "s": "s/746736c3df8d6c28-ec3c6aed.mp3"
  },
- "Prie mokyklos vienas žmogus linktelėjo. Ar jau gali pasakyti, kaip sveikinasi kiti?": {
-  "n": "n/9ecf31f03c68a69d-d660c5bd.mp3",
-  "s": "s/9ecf31f03c68a69d-f624f0b4.mp3"
+ "Prie mokyklos vienas žmogus linktelėjo. Ar jau gali pasakyti, kaip sveikinasi kiti žmonės?": {
+  "n": "n/9e811e4c7b9a930b-e4d77f54.mp3",
+  "s": "s/9e811e4c7b9a930b-dca3da35.mp3"
  },
  "Prie ugnies oras įšyla. Ką daro šiltas oras?": {
   "n": "n/b72d7d71846fae6e-8e31f8fe.mp3",
@@ -11587,9 +11591,9 @@
   "n": "n/6a471e15b118798c-a020dc5e.mp3",
   "s": "s/6a471e15b118798c-22e062b0.mp3"
  },
- "Sakyti, kad visi mėgsta mėlyną.": {
-  "n": "n/4e3d580f184ce038-841c1202.mp3",
-  "s": "s/4e3d580f184ce038-f854aa55.mp3"
+ "Sakyti, kad visi mėgsta mėlyną spalvą.": {
+  "n": "n/e6521df49b221998-10b33d7b.mp3",
+  "s": "s/e6521df49b221998-61f15d19.mp3"
  },
  "Saugi vieta pirma. Dabar gali kviesti pagalbą.": {
   "n": "n/9b62b0f3cdbc0ac5-18d7580d.mp3",
@@ -11862,10 +11866,6 @@
  "Skaičiuok tuos kamuoliukus, kurie dar guli eilėje.": {
   "n": "n/ffafafc76d90535a-573fb33e.mp3",
   "s": "s/ffafafc76d90535a-cad21b96.mp3"
- },
- "Skaičiuok visus tris žmones, ne tik pirmą.": {
-  "n": "n/04a9be864f485f07-315409c0.mp3",
-  "s": "s/04a9be864f485f07-afd1df98.mp3"
  },
  "Skaičiuok, kiek gurkšnių telpa per vieną pripylimą.": {
   "n": "n/563d8caa934975d5-9685b4d2.mp3",
@@ -12411,9 +12411,9 @@
   "n": "n/8e83fef04200b9f4-f2a4c557.mp3",
   "s": "s/8e83fef04200b9f4-7d2f5fc0.mp3"
  },
- "Stebėjai penkis žmones. Trys pasakė „labas“, vienas pamojo ranka, vienas linktelėjo. Ar visi sveikinosi taip pat?": {
-  "n": "n/4eff577185a8ee79-8d43befe.mp3",
-  "s": "s/4eff577185a8ee79-04079224.mp3"
+ "Stebėjai penkis žmones. Trys pasakė „labas“, vienas mostelėjo, vienas linktelėjo. Kokia išvada?": {
+  "n": "n/44a9975c5cdd3fb7-48185f9b.mp3",
+  "s": "s/44a9975c5cdd3fb7-7aa13483.mp3"
  },
  "Stebėk kelis kartus ir užrašyk, ką matai.": {
   "n": "n/a990ce122c2b7cb8-2b810e67.mp3",
@@ -13919,6 +13919,10 @@
   "n": "n/ccde6b7ff62508ec-077d84af.mp3",
   "s": "s/ccde6b7ff62508ec-2f498d63.mp3"
  },
+ "Teisingai! Du pasakė „labas“, o vienas linktelėjo. Todėl daugiausia sveikinasi žodžiu.": {
+  "n": "n/ad89733fbcb719cf-9db30264.mp3",
+  "s": "s/ad89733fbcb719cf-2d020b66.mp3"
+ },
  "Teisingai! Du pečiai dalijasi svorį, todėl vienai pusei tenka mažiau.": {
   "n": "n/684a3e72e7483fb7-f0f0f5c7.mp3",
   "s": "s/684a3e72e7483fb7-685aeb1b.mp3"
@@ -13930,10 +13934,6 @@
  "Teisingai! Du trikampiai rodo aukštyn, vienas žemyn.": {
   "n": "n/b5a33d30fe8f7109-4755bcfb.mp3",
   "s": "s/b5a33d30fe8f7109-000d2885.mp3"
- },
- "Teisingai! Du žodžiu, vienas linktelėjo, todėl išvadoje — „daugiausia“.": {
-  "n": "n/6ac60dfdca867e54-2f83f939.mp3",
-  "s": "s/6ac60dfdca867e54-1cbf23a9.mp3"
  },
  "Teisingai! Dvi laisvos ir šešios iš dešimtuko — aštuonios. Liko keturios.": {
   "n": "n/9038f77a44e2400c-f6d09186.mp3",
@@ -14119,9 +14119,9 @@
   "n": "n/771cd895cba190f4-f1795234.mp3",
   "s": "s/771cd895cba190f4-efe2a605.mp3"
  },
- "Teisingai! Išvada apie kitus remiasi visais pastebėjimais, ne vienu.": {
-  "n": "n/2511fb4960db9524-54b36da2.mp3",
-  "s": "s/2511fb4960db9524-cb31ae08.mp3"
+ "Teisingai! Išvadą apie kitus sakyk iš visų pastebėjimų.": {
+  "n": "n/7b0d6e767adde820-27be61d6.mp3",
+  "s": "s/7b0d6e767adde820-56dead00.mp3"
  },
  "Teisingai! Išėjimas liko tas pats, todėl trumpesnis laikas atimtas iš pusryčių.": {
   "n": "n/e7fa20a37c292d80-74fc7264.mp3",
@@ -14130,10 +14130,6 @@
  "Teisingai! Jei kitas rinksis pirmas, dalijantysis norės padalinti lygiai.": {
   "n": "n/4774195c5bc59f30-d7d1428e.mp3",
   "s": "s/4774195c5bc59f30-d65b5ee0.mp3"
- },
- "Teisingai! Jei nori sužinoti, stebėk kelis kartus, o ne vieną.": {
-  "n": "n/741de107adba3993-d2fdd30c.mp3",
-  "s": "s/741de107adba3993-a9dc677b.mp3"
  },
  "Teisingai! Jei visada abu parodėte skirtingus ėjimus, lygiųjų nebuvo.": {
   "n": "n/1784f4308a70c8c1-5a946142.mp3",
@@ -14198,6 +14194,10 @@
  "Teisingai! Juostą laiko tolygus žingsnis, o ne vienodi motyvai.": {
   "n": "n/f85ef3a1c54ea6a7-a031c364.mp3",
   "s": "s/f85ef3a1c54ea6a7-9ea63fd3.mp3"
+ },
+ "Teisingai! Kad sužinotum, ką mėgsta visi, klausk kitų draugų.": {
+  "n": "n/c937ce134d0cbc0f-fcad9496.mp3",
+  "s": "s/c937ce134d0cbc0f-8cdb0fee.mp3"
  },
  "Teisingai! Kai atimi, skaičius mažėja, todėl eini į kairę.": {
   "n": "n/70c69bf6ec5228bf-1f1def6f.mp3",
@@ -15287,9 +15287,9 @@
   "n": "n/c98ea1b2a2bc0d9e-8d751754.mp3",
   "s": "s/c98ea1b2a2bc0d9e-064712e2.mp3"
  },
- "Teisingai! Trys iš penkių sveikinasi žodžiu, todėl „daugiausia“.": {
-  "n": "n/faa7c15c4f9ed938-ac212731.mp3",
-  "s": "s/faa7c15c4f9ed938-3f068c8d.mp3"
+ "Teisingai! Trys iš penkių pasakė „labas“. Todėl daugiausia sveikinasi žodžiu.": {
+  "n": "n/ecd5bc5cd286fab3-6bbb8107.mp3",
+  "s": "s/ecd5bc5cd286fab3-27b8f756.mp3"
  },
  "Teisingai! Tvarka keičia darinį ir muzikoje, ir juostose.": {
   "n": "n/d61319213edb0375-2b4d29c4.mp3",
@@ -16963,10 +16963,6 @@
   "n": "n/1fb34da8f28918db-3a0656a7.mp3",
   "s": "s/1fb34da8f28918db-3e012ea6.mp3"
  },
- "Vienas balsas dar nepasako apie klasę. Kiek balsų reikia?": {
-  "n": "n/33352069eaf63608-a312f131.mp3",
-  "s": "s/33352069eaf63608-f8dc5d76.mp3"
- },
  "Vienas banknotas atstojo kelias monetas.": {
   "n": "n/6c9af7476a67ef8e-d77aaffc.mp3",
   "s": "s/6c9af7476a67ef8e-9cef0004.mp3"
@@ -17078,6 +17074,10 @@
  "Vienkartinę bateriją palikai kroviklyje per naktį. Kas ryte?": {
   "n": "n/380c5835ae7333c7-42fffd99.mp3",
   "s": "s/380c5835ae7333c7-24576be1.mp3"
+ },
+ "Vieno draugo atsakymas dar nepasako apie visus. Kiek draugų reikia paklausti?": {
+  "n": "n/3f4a3ddef6b523c4-e6950c9b.mp3",
+  "s": "s/3f4a3ddef6b523c4-2974ee32.mp3"
  },
  "Vieno kamuoliuko eilėje nebėra. Skaičiuok likusius.": {
   "n": "n/67e4d0469276c3b4-9b724c52.mp3",

@@ -509,3 +509,52 @@ Modulis **12-bendradarbiavimo-tiltas** (1 kl., žaidimų teorija). Audito #137 r
 
 **Naujų pasiūlymų ar pamokų šį paleidimą neteikta.**
 
+## Taisymo būsena (paleidimas #995, 2026-12-18)
+
+Modulis **04-kaip-zmones-sveikinasi** (1 kl., lietuvių kalba). Audito #137 radinys #22 („nesudėtingą kalbos vartojimo tyrimą“) iki šio paleidimo tebebuvo vietoje; 2026-11-17 audito radiniai R4/R5 ir V4 jau uždaryti (#352, #363). Modulis skaitytas iš naujo, nuo 6–7 m. vaiko, kuris skaito lėtai ir kiekvieną kortelę skaito atskirai. `check_language.py` modulyje rodė **0 įrašų ir prieš, ir po** — visi radiniai buvo žmogaus akių lauke (vertinys ir abstrakti forma `outcomes`, daugiareikšmis dalyvis „sutikti“, klausimas, neatitinkantis variantų, pamojo/mostelėjo dvejopas pavadinimas, užuominos kryptis ir žodis iš teisingo varianto, praplėtimo užduotyje kitas veiksmas negu `why`).
+
+| Laukas | Prieš | Po | Priežastis |
+|---|---|---|---|
+| `subtitle` (+ `index.json`) | „Iš vieno karto negalime spręsti apie visus“ | „Vienas žmogus dar nepasako apie visus“ | „iš vieno karto“ ir „spręsti apie visus“ — suaugusiojo konstrukcija, trūksta daikto (`apie visus ką?`); sinchronizuota `index.json` (LL-05) |
+| `outcomes[0]` | „Atlieku nesudėtingą kalbos vartojimo tyrimą: stebiu, kaip sveikinasi žmonės.“ | „Stebiu, kaip žmonės sveikinasi, ir skaičiuoju.“ | audito #22: suaugusiojo vertinys „nesudėtingą kalbos vartojimo tyrimą“; naujasis sako, ką vaikas daro |
+| `outcomes[1]` | „Grupuoju pastebėjimus pagal sveikinimosi būdą.“ | „Skirstau žmones į grupes pagal tai, kaip jie sveikinasi.“ | „grupuoju pastebėjimus“ — abstraktu; simuliacija skirsto žmones, o „jie“ rodo į tuos pačius žmones |
+| `outcomes[2]` | „Sakau išvadą, kuri remiasi visais pastebėjimais, ne vienu.“ | „Sakau išvadą iš visų pastebėjimų, ne iš vieno.“ | „remiasi“ — abstraktus veiksmažodis, „ne vienu“ — elipsė be daikto |
+| `concept.big_idea` | „Vienas sutiktas žmogus nepasako… Išvadą darome iš visų pastebėjimų.“ | „Vienas žmogus nepasako, kaip sveikinasi visi. Išvadai reikia visų pastebėjimų.“ | dalyvis „sutiktas“ ir 1-oji daugiskaita „darome“ (T5.4 — 2-asis asmuo); mintis ta pati |
+| `concept.steps[1]` | „Stebėk ir skaičiuok. Kiekvieną žmogų priskirk vienai grupei.“ | „Stebėk žmones. Skaičiuok. Kiekvieną žmogų dėk į vieną grupę.“ | dvi instrukcijos viename sakinyje + formalus „priskirk“; „dėk“ — kasdienis žodis |
+| `concept.steps[2]` | „Išvadą sakyk po daug pastebėjimų, ne po pirmo.“ | „Išvadą sakyk, kai pamatysi kelis žmones.“ | „po daug pastebėjimų“ — netaisyklinga, „ne po pirmo“ — elipsė; 7 ž. |
+| `concept.example` | „…Iškart sakai: „visi sveikinasi žodžiu“. Bet antras žmogus gali parodyti kitaip.“ | „…Iškart sakai, kad visi sveikinasi žodžiu. Bet kitas žmogus gali mostelėti.“ | dvitaškis ir kabliukai vietoj sakinio; „parodyti kitaip“ nepasako veiksmo, o „mostelėti“ yra sim kortelė |
+| `sim.config.groups[].seen/most` | „Visi sutikti žmonės sveikinasi žodžiu.“ / „Daugiausia sutiktų žmonių…“ (visos 3 grupės) | „Visi žmonės, kuriuos sutikai, sveikinasi žodžiu.“ / „Daugiausia žmonių, kuriuos sutikai…“ | „sutikti žmonės“ skaitomas arba „pamatyti“, arba „pritarę“ (nauja pamoka LL-336); šalutinis pažyminys palieka veiksmažodį su asmeniu |
+| `tasks[0].q` | „…Kaip pasakytum išvadą?“ | „…Kokia tavo išvada?“ | klausimas atitinka variantų formą („Visi…“ / „Daugiausia…“) ir sim „Tavo pasirinkimas“ |
+| `tasks[0].hint` | „Skaičiuok visus tris žmones, ne tik pirmą.“ | „Pagalvok, ar du yra visi trys.“ | sena nukreipė skaičiuoti, bet skaičius jau pasakytas sąlygoje; naujoji taikosi į klaidą „du = visi“ |
+| `tasks[0].why` | „Du žodžiu, vienas linktelėjo, todėl išvadoje — „daugiausia“.“ | „Du pasakė „labas“, o vienas linktelėjo. Todėl daugiausia sveikinasi žodžiu.“ | elipsė „du žodžiu“, brūkšninė elipsė ir kabliukai; du trumpi sakiniai |
+| `tasks[1].q` | „…kaip sveikinasi kiti?“ | „…kaip sveikinasi kiti žmonės?“ | „kiti“ be daikto |
+| `tasks[1].hint` | „Kiek kartų matei tą patį sveikinimą? Vieno karto mažai.“ | „Kiek žmonių jau matei? Vieno žmogaus neužtenka.“ | „vieno karto mažai“ — nevaikietiška; „matai“ sąlygoje, „matei“ praeityje |
+| `tasks[1].why` | „Išvada apie kitus remiasi visais pastebėjimais, ne vienu.“ | „Išvadą apie kitus sakyk iš visų pastebėjimų.“ | tas pats „remiasi“ ir elipsė; aiškiai pasakytas veiksmas |
+| `tasks[2].q` | „…vienas pamojo ranka, vienas linktelėjo. Ar visi sveikinosi taip pat?“ | „…vienas mostelėjo, vienas linktelėjo. Kokia išvada?“ | „Ar visi…?“ neatitiko teisingo varianto „Daugiausia…“; „pamojo ranka“ ir varianto „mostelėjo“ — du pavadinimai tam pačiam veiksmui |
+| `tasks[2].hint` | „Kuris sveikinimosi būdas kartojosi dažniausiai?“ | „Kiek žmonių sveikinasi žodžiu, o kiek kitaip?“ | abstraktus „sveikinimosi būdas“ ir „kartojosi dažniausiai“; naujoji prašo palyginti skaičius |
+| `tasks[2].why` | „Trys iš penkių sveikinasi žodžiu, todėl „daugiausia“.“ | „Trys iš penkių pasakė „labas“. Todėl daugiausia sveikinasi žodžiu.“ | kabliukai ir elipsė; sakinys atsako į „Kokia išvada?“ |
+| `tasks[3].q` | „…kad mėgsta mėlyną.“ | „…kad mėgsta mėlyną spalvą.“ | daiktavardis prie būdvardžio |
+| `tasks[3].options[0]` | „Klausti dar draugų ir skaičiuoti atsakymus.“ | „Klausti kitų draugų ir skaičiuoti.“ | „atsakymus“ — perteklinis daiktavardis, „dar“ — laiko prieveiksmis, o klausiama apie kitus žmones |
+| `tasks[3].options[1]` | „Sakyti, kad visi mėgsta mėlyną.“ | „Sakyti, kad visi mėgsta mėlyną spalvą.“ | tas pats daiktavardis kaip klausime |
+| `tasks[3].hint` | „Vienas balsas dar nepasako apie klasę. Kiek balsų reikia?“ | „Vieno draugo atsakymas dar nepasako apie visus. Kiek draugų reikia paklausti?“ | „balsas“ — ne vaiko žodis, o „apie klasę“ nebuvo pasakyta užduotyje („visi“) |
+| `tasks[3].why` | „Jei nori sužinoti, stebėk kelis kartus, o ne vieną.“ | „Kad sužinotum, ką mėgsta visi, klausk kitų draugų.“ | sena kalbėjo apie „stebėjimą“ ir „kartus“, o užduotis — klausti draugų |
+| `reflect` | „Kaip šiandien pasisveikinai su pirmu sutiktu žmogumi? O kaip sveikinasi tavo šeimos nariai?“ | „Su kuo šiandien pasisveikinai pirmiausia? Kaip sveikinasi tavo šeimos nariai?“ | dalyvis „sutiktu žmogumi“; du klausimai atskirti į du sakinius |
+
+**Skaičiai.** `check_language.py --grade 1`: klaidos **0 → 0**, įspėjimai **0 → 0**, pastabos **75 → 75**; modulyje **0 įrašų ir prieš, ir po** (LL-52/LL-53 šeima: vertinys, daugiareikšmis dalyvis, klausimo ir variantų forma). Žmogaus akių radiniai: **24 → 0**. `validate_content.py` (be parametrų ir `--grade 1`): **0 klaidų, 0 įspėjimų** (tarpinė versija su žodžiu „pastebėti“ užuominoje gavo 1 įspėjimą LL-22 — užuomina perrašyta „matau“ forma). `check_audio.py`: **4765 tekstų / 9530 įrašų**; pakeisti 14 tariamų tekstų (4 klausimai, 4 užuominos, 4 `why` su „Teisingai!“, 2 variantai) → 28 nauji įrašai × 2 tempus (Piper `lt_LT-reginute1`), 28 seni našlaičiai pašalinti (`--prune`), visi 9530 mp3 naudojami.
+
+**`check_view.py` (Brave skydų imitacija, 127.0.0.1:8972, `--module 04-kaip-zmones-sveikinasi`), prieš = po:**
+
+| Plotis | overflow | smallCount | minTaskFont | tasksVisible | clipped | simFont min | loading/fatal | problems |
+|---|---|---|---|---|---|---|---|---|
+| 1440 | 0 | 0 | 21,44 px | 4/4 | [] | 15,2 px | false | [] |
+| 1024 | 0 | 0 | 21,44 px | 4/4 | [] | 15,2 px | false | [] |
+| 390 | 0 | 0 | 19,14 px | 4/4 | [] | 15,2 px | false | [] |
+
+Papildomai `small` (360 px): `overflow` 0, `smallCount` 0, `minTaskFont` 18,96 px, `tasksVisible` 4/4, `clipped []`; `--text-scale 200` @390: `scaled_problems []`, `scaled_unapplied []` (12 dviejų eilučių variantų žodžių yra informacija); atskiras zondas 200 % tekstu @390 ir @360 po 2 paspaudimų: `scrollWidth = innerWidth`, visi sim pasirinkimų mygtukai telpa (`scrollWidth ≤ clientWidth`).
+
+**DOM zondas** (`scratch/probe995.py`, 390 px, `localStorage`/`crypto.subtle`/`speechSynthesis` užblokuoti, ne vietiniai URL nutraukti): 15 naujų tekstų matomi iškart, 20 senų tekstų puslapyje **0**; 1 užduotis po klaidingo „Visi sveikinasi žodžiu.“ → „Pagalvok, ar du yra visi trys.“, po teisingo → „Teisingai! Du pasakė „labas“, o vienas linktelėjo. Todėl daugiausia sveikinasi žodžiu.“; 2 → „Teisingai! Išvadą apie kitus sakyk iš visų pastebėjimų.“; 3 po klaidingo → „Kiek žmonių sveikinasi žodžiu, o kiek kitaip?“; 4 po klaidingo → „Vieno draugo atsakymas dar nepasako apie visus. Kiek draugų reikia paklausti?“, po teisingo → „Teisingai! Kad sužinotum, ką mėgsta visi, klausk kitų draugų.“; sim po pirmo žmogaus rodo variantus „Visi žmonės, kuriuos sutikai, linkteli.“, „Daugiausia žmonių, kuriuos sutikai, linkteli.“, „Visi žmonės prie mokyklos linkteli.“; konsolės klaidų **0**.
+
+**Palikta sąmoningai:** `title` („Kaip žmonės sveikinasi“ — trumpas ir tikslus); `concept.title` „Išvada iš visų pastebėjimų“; `concept.steps[0]` „Sugalvok klausimą: kaip žmonės sveikinasi prie mokyklos?“ (7 ž., vienas nurodymas su pavyzdžiu); `sim.config.question`, `groups[].label/all`, `tie`, `quiet`, `people[].label/say` (trumpi ir vienareikšmiai; „sutikti“ nebeliko tik `seen/most`, nes tik jie sudaro kriterijaus sakinius); `tasks[0].options`, `tasks[1].options`, `tasks[2].options`, `tasks[3].options[2]` (variantai skiriasi prasme; `answer` indeksai 2, 1, 1, 0 ir tvarka nepaliesti); `teacher.*`, `sources`, `svietimas1` (suaugusiojo tekstas ir šaltiniai); sim kodas (`assets/js/sims/calba.js` — simuliacijų inžinieriaus sritis; `rightText`/`wrongText` „sutikti žmonės“ perduoti pasiūlymu).
+
+**Nauji pasiūlymai:** `2026-12-18-kalbu-redaktorius-sutikti-zmones-sim-kode.json` (`calba.js:762,770` vis dar vartoja „sutikti žmonės“, kai modulio JSON jau perrašytas į „žmonės, kuriuos sutikai“). Nauja pamoka: **LL-336** („sutikti“ — ir pamatyti, ir pritarti vienoje formoje).
+

@@ -1,0 +1,19 @@
+{
+  "role": "kritikas",
+  "run_id": 992,
+  "created": "2026-12-18T15:33:22+02:00",
+  "type": "kritika",
+  "title": "agents/README.md aprašo po vieną kiekvieno vaidmens užraktą, o run.py laiko bendrą .run.lock ir antrąjį vaidmenį sustabdo",
+  "body": "`agents/README.md:67` skelbia: „kiekvienas vaidmuo turi savo `.run.<vaidmuo>.lock`, todėl kūrėjo eilė neblokuoja kitų agentų; git operacijos (commit + merge + push) serializuojamos atskiru `.git.lock`“. Tikrovėje `agents/run.py:45` turi vieną `LOCK_FILE = AGENTS / \".run.lock\"`, o `main()` jį ima visam paleidimui su komentaru „RAŠYMO UŽRAKTAS — VIENAS VISIEMS VAIDMENIMS“ (:2709–2718); `docs/AGENTU-SISTEMA.md:19–26` tą patį aprašo kaip dabartinę tvarką, o antrasis vaidmuo laukia eilėje (FIFO) ir po termino tampa `skipped: lock`. Vadinasi, kai kūrėjo eilė laiko užraktą, simuliacijų inžinierius 11:00 ar kitas vaidmuo blokuojamas — priešingai nei skelbia README; agentas ar operatorius, skaitantis šį sakinį, klaidingai manytų, kad lygiagretus darbas yra saugus arba kad blokavimas yra gedimas. Taisymas: agents/README.md:67 pakeisti bendro `.run.lock` ir laukimo eilės aprašymu; tą patį pasenusį sakinį išbraukti ir `docs/AGENTU-SISTEMA.md:83–86` („turi savo užraktą (`.run.kurejas.lock`), todėl … nebelieka užblokuoti“), nes jis prieštarauja to paties dokumento 19–26 eilutėms.",
+  "target": "agents/README.md",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "agents/README.md:67 — „kiekvienas vaidmuo turi savo `.run.<vaidmuo>.lock`, todėl kūrėjo eilė neblokuoja kitų agentų“",
+    "agents/run.py:45 — `LOCK_FILE = AGENTS / \".run.lock\"      # bendras rašymo užraktas (flock)`",
+    "agents/run.py:2709–2718 — „RAŠYMO UŽRAKTAS — VIENAS VISIEMS VAIDMENIMS“ ir `lock_handle = open(LOCK_FILE, \"w\")`, laukiama `while True`, kol `flock` laisvas",
+    "docs/AGENTU-SISTEMA.md:19–26 — „`agents/.run.lock` imamas **visiems vaidmenims** viso paleidimo metu; antrasis agentas **laukia**, o ne praleidžia“",
+    "docs/AGENTU-SISTEMA.md:85 — tas pats pasenęs teiginys: „turi **savo užraktą** (`.run.kurejas.lock`), todėl sim inžinierius (11:00), dizaineris (12:30) ir … nebelieka užblokuoti“",
+    "agents/run.py:49–56 — `role_lock_file()` likęs seno per-vaidmens modelio likutis; `main()` jo nenaudoja užraktui, tik `active_role_locks()` skaito kaip papildomą šaltinį (:2043)"
+  ]
+}

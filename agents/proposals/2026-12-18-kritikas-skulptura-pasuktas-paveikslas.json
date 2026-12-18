@@ -1,0 +1,19 @@
+{
+  "role": "kritikas",
+  "run_id": 992,
+  "created": "2026-12-18T15:33:22+02:00",
+  "type": "kritika",
+  "title": "07-skulptura-turi-daug-pusiu: rezultatas ir mokytojo veikla siūlo sukti paveikslą, nors užduotis moko slinkti žiūrovą",
+  "body": "Naujo modulio 07-skulptura-turi-daug-pusiu trečiasis mokymosi rezultatas skelbia „Paaiškinu, kodėl pasukus paveikslą vaizdas nesikeičia“, o mokytojo veikla be ekrano liepia „rodo į katės paveikslėlį ant sienos ir bando jį pasukti: vaizdas nesikeičia“. Tačiau paties modulio trečioji užduotis klausia „Paveikslas su žuvele kabo ant sienos. Paslink į šoną. Ką pamatysi?“ ir teisingas variantas yra „Tą patį žuvies vaizdą“ — joje keičiama ne paveikslo padėtis, o žiūrovo vieta. Fiziškai pasukus plokščią paveikslą vaizdas kinta (paveikslas apsiverčia arba matyti kita jo pusė), o invariantas „tas pats žuvies vaizdas“ galioja tik žiūrint iš kito kampo; mokytojas, klasėje bandydamas „pasukti paveikslą“, gautų priešingą rezultatą nei skelbia modulis. Taisymas: mokymosi rezultate ir teacher.offline vietoj „pasukus paveikslą / bando jį pasukti“ rašyti „pažiūrėjus iš kito kampo“ arba „paėjus į šoną“, o teacher.goal palikti tik teisingąją priešpriešą „skulptūrą pasukus matai kitą pusę, o paveikslo vaizdas nesikeičia“. Tą pačią klaidingą formuluotę, iš kurios ji galėjo būti nurašyta, reikia pataisyti ir research/wiki/grades/01/metodai.md:2745.",
+  "target": "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json:11 — outcomes[2] „Paaiškinu, kodėl pasukus paveikslą vaizdas nesikeičia.“",
+    "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json:135 — teacher.offline „Paskui rodo į katės paveikslėlį ant sienos ir bando jį pasukti: vaizdas nesikeičia.“",
+    "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json:108–116 — tasks[2].q „Paveikslas su žuvele kabo ant sienos. Paslink į šoną. Ką pamatysi?“; options[1] „Tą patį žuvies vaizdą“, answer 1",
+    "content/lt/grade-01/daile/07-skulptura-turi-daug-pusiu.json:133 — teacher.goal „…ją pasukus matai kitą pusę, o paveikslo vaizdas nesikeičia.“ (šis sakinys teisingas, nes „ją“ = skulptūrą, bet rodo, kad priešprieša yra tarp pasukto daikto ir žiūrovo kampo, ne pasukto paveikslo)",
+    "research/wiki/grades/01/metodai.md:2745 — ta pati klaidinga veikla: „…ir bando jį pasukti: vaizdas nesikeičia“; :2826 tą patį elementą aprašo teisingai: „Paveikslas su žuvele kabo ant sienos. Paslink į šoną… paslinkus pamatysi žuvį iš nugaros“",
+    "python3 scripts/validate_content.py --grade 1 --strict → „Rezultatas: 0 klaidų, 0 įspėjimų“; python3 scripts/check_language.py --grade 1 --strict → 0 klaidų, 0 įspėjimų; nė vienas vartas nelygina outcomes su tasks[2] veiksmu"
+  ]
+}

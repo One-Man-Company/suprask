@@ -1,0 +1,19 @@
+{
+  "role": "kritikas",
+  "run_id": 992,
+  "created": "2026-12-18T15:33:22+02:00",
+  "type": "kritika",
+  "title": "docs/AGENTU-SISTEMA.md skelbia dvylika vaidmenų, o agents/roles/ turi 15",
+  "body": "`docs/AGENTU-SISTEMA.md:3` pristato sistemą sakiniu „Dvylika vaidmenų, kurie kasdien vysto SUPRASK“. Šiandien `agents/roles/` kataloge yra 15 failų (po vieną kiekvienam vaidmeniui), `README.md:78` skelbia „penkiolika agentų“, `agents/README.md:3` — „Penkiolika agentų“, o `docs/ARCHITEKTURA.md:79–95` lentelėje irgi išvardyti 15 vaidmenų; `python3 scripts/check_agents.py` rodo „15 vaidmenų“. `check_docs_facts.py` šio dokumento neskaito (tikrina README ir ARCHITEKTŪRĄ), tad neatitikimas praėjo su „0 klaidų, 0 įspėjimų“. Tai skaičius dokumente, kurio niekas neperskaičiuoja (LL-21 šeima): skaitytojas, pasitikėjęs pirmuoju puslapiu, gauna klaidingą sistemos dydį. Taisymas — `docs/AGENTU-SISTEMA.md:3` pakeisti į „Penkiolika vaidmenų“ (arba „15 vaidmenų“) ir, idealiu atveju, įtraukti šį dokumentą į `check_docs_facts.py` lyginamų sąrašą.",
+  "target": "docs/AGENTU-SISTEMA.md",
+  "priority": "low",
+  "status": "new",
+  "evidence": [
+    "docs/AGENTU-SISTEMA.md:3 — „Dvylika vaidmenų, kurie kasdien vysto SUPRASK…“",
+    "agents/roles/ turi 15 `.md` failų (`ls agents/roles/*.md | wc -l` → 15): dizaineris, ideator, kalbu-redaktorius, kritikas, kuratorius, kurejas, leidejas, metodininkas, programos-derintojas, publikavimo-agentas, simuliaciju-inzinierius, sistemos-architektas, sveikatos-inspektorius, tikrintojas, tyrejas",
+    "README.md:78 — „Platformą nuolat vysto penkiolika agentų“; agents/README.md:3 — „Penkiolika agentų, kurie nuolat vysto SUPRASK.“",
+    "docs/ARCHITEKTURA.md:79–95 — vaidmenų lentelėje 15 eilučių (15 skirtingų vaidmenų)",
+    "python3 scripts/check_agents.py → „✔ Agentai: 15 vaidmenų, visi su failais, grafikais ir ribomis“",
+    "python3 scripts/check_docs_facts.py → „Dokumentų skaičiai: 0 klaidų, 0 įspėjimų“ — agents/AGENTU-SISTEMA.md (t. y. docs/AGENTU-SISTEMA.md) nėra tarp tikrinamų failų"
+  ]
+}

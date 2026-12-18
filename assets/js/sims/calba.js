@@ -4986,8 +4986,210 @@ const kasParasytaTekste = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* 18. Kalbos vartojimo tyrimas: kuris žodis kartojasi dažniausiai    */
+/* ------------------------------------------------------------------ */
+const kalbosVartojimoTyrimas = {
+  mount({ stage, controls, api, config }) {
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const lines = (Array.isArray(config.lines) ? config.lines : [])
+      .filter((l) => l && Array.isArray(l.words) && l.words.length)
+      .map((l, li) => ({
+        id: String(l.id ?? `s${li + 1}`),
+        words: l.words.map((w) => String(w ?? "").trim()).filter(Boolean),
+      }));
+    const guesses = (Array.isArray(config.guess) ? config.guess : [])
+      .filter((g) => g && String(g.id ?? "").trim() && String(g.label ?? "").trim())
+      .map((g) => ({ id: String(g.id).trim(), label: String(g.label).trim() }));
+    const S = config.sentences && typeof config.sentences === "object" ? config.sentences : {};
+    const say = (k, fallback = "") => String(S[k] ?? fallback).trim();
+    const truthId = String(config.truth ?? "").trim();
+
+    /* Žodžiai numeruojami VIENĄ kartą, o sakinio ribos lieka atskirai:
+       lentelė skaičiuoja iš to paties sąrašo, iš kurio piešiamas tekstas,
+       todėl ekrane rodomas žodis ir suskaičiuotas žodis negali išsiskirti. */
+    const tokens = [];
+    const lineTokens = lines.map((line) => line.words.map((word) => {
+      const idx = tokens.length;
+      tokens.push({ word, line: line.id });
+      return idx;
+    }));
+
+    const valid = tokens.length >= 4 && guesses.length >= 2
+      && guesses.some((g) => g.id === truthId)
+      && say("question") && say("done") && say("chosen") && say("guessLock");
+
+    if (!valid) {
+      console.error("[kalbos-vartojimo-tyrimas] reikia bent 4 žodžių, 2 spėjimų, „truth“ ir sentences.*", config);
+      stage.innerHTML = `<p class="error-box">Tyrimo duomenys nesuderinti.</p>`;
+      controls.innerHTML = "";
+      api.readout("Tyrimo duomenys nesuderinti.");
+      api.note("");
+      return () => {};
+    }
+
+    let guessId = null;      // pasirinkto spėjimo id
+    const counted = new Set(); // suskaičiuotų žodžių indeksai
+    let reported = false;    // api.progress — tik suskaičiavus visus žodžius
+    let focusSel = "";       // kurį elementą atkurti po perpiešimo (LL-32)
+
+    const allCounted = () => counted.size === tokens.length;
+
+    function groups() {
+      const rows = new Map();
+      for (const [idx, t] of tokens.entries()) {
+        if (!rows.has(t.word)) rows.set(t.word, { word: t.word, count: 0 });
+        if (counted.has(idx)) rows.get(t.word).count += 1;
+      }
+      return [...rows.values()];
+    }
+
+    /* Dažniausias žodis išvedamas iš skaičių, o ne iš konfigūracijos
+       `truth`: jei tekstas pasikeistų, ekranas ir toliau sakytų tiesą. */
+    function result() {
+      const rows = groups().filter((r) => r.count > 0);
+      const max = rows.reduce((m, r) => Math.max(m, r.count), 0);
+      const top = rows.filter((r) => r.count === max && max > 0);
+      return { rows, max, top };
+    }
+
+    const guessLabel = (id) => {
+      const g = guesses.find((x) => x.id === id);
+      return g ? g.label : "";
+    };
+
+    function verdictFor(g, res) {
+      if (res.top.length > 1) return say("tie");
+      const winner = res.top[0].word;
+      if (g && g.label === winner) return say("right");
+      if (g && say(`why_${g.id}`)) return say(`why_${g.id}`);
+      return say("wrong");
+    }
+
+    function paint() {
+      const rows = result().rows;
+      const res = result();
+      const all = allCounted();
+      const showTable = rows.length > 0;
+
+      const tokensHtml = lineTokens.map((indices) => `<p style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;line-height:1.4">${
+        indices.map((i) => {
+          const done = counted.has(i);
+          const locked = !guessId;
+          return `<button type="button" class="btn secondary" data-token="${i}" aria-pressed="${done}" aria-label="Žodis ${esc(tokens[i].word)}" style="min-height:48px;padding:.35rem .55rem;font-size:clamp(1rem,4vw,1.15rem);${done ? "border-color:var(--ok);opacity:.78" : ""}${locked ? ";opacity:.65" : ""}">${done ? "✓ " : ""}${esc(tokens[i].word)}</button>`;
+        }).join("")
+      }<span aria-hidden="true">.</span></p>`).join("");
+
+      const tableHtml = showTable
+        ? `<ul style="list-style:none;padding:0;margin:0;display:grid;gap:.35rem">${rows.map((r) => {
+            const isTop = all && res.top.some((t) => t.word === r.word);
+            return `<li style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:clamp(1rem,4vw,1.1rem)"><span style="font-weight:900">${esc(r.word)}</span><span aria-hidden="true" style="letter-spacing:.08em">${"●".repeat(r.count)}</span><span style="font-weight:700">${r.count}</span>${isTop ? `<span style="font-weight:700">${esc(say("most"))}</span>` : ""}</li>`;
+          }).join("")}</ul>`
+        : `<p style="margin:0;color:var(--ink-soft)">${esc(say("tableEmpty"))}</p>`;
+
+      stage.innerHTML = `
+        <div style="width:100%;min-width:0;max-width:min(40rem,100%);display:grid;gap:.55rem">
+          <p id="kvt-q" style="margin:0;text-align:center;font-family:var(--font-head);font-weight:900;font-size:clamp(1.05rem,4.4vw,1.25rem);line-height:1.3;overflow-wrap:anywhere">${esc(say("question"))}</p>
+          <div id="kvt-guess" role="group" aria-label="${esc(say("guessTitle"))}" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+            ${guesses.map((g) => {
+              const chosen = guessId === g.id;
+              return `<button type="button" class="btn secondary" data-guess="${esc(g.id)}" aria-pressed="${chosen}" aria-label="Spėjimas: ${esc(g.label)}" style="min-height:48px;padding:.4rem .7rem;font-size:clamp(1rem,4vw,1.1rem);${chosen ? "border-color:var(--ok);font-weight:900" : ""}">${chosen ? "✓ " : ""}${esc(g.label)}</button>`;
+            }).join("")}
+          </div>
+          <div id="kvt-text" aria-label="${esc(say("textTitle"))}" style="border:3px solid var(--line);border-radius:var(--r-m);background:#fffdf6;padding:.6rem;display:grid;gap:.4rem">${tokensHtml}</div>
+          <div style="display:grid;gap:.3rem">
+            <p style="margin:0;font-weight:700;font-size:.95rem;color:var(--ink-soft)">${esc(say("tableTitle"))}</p>
+            <div id="kvt-table">${tableHtml}</div>
+          </div>
+        </div>`;
+
+      controls.innerHTML = `<button type="button" class="btn secondary" data-reset aria-label="${esc(say("reset"))}" style="min-height:48px">${esc(say("reset"))}</button>`;
+
+      stage.querySelectorAll("[data-guess]").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.guess;
+        if (counted.size > 0 && guessId) {
+          /* Spėjimas įrašytas iki skaičiavimo: keisti jo nebeleidžiama,
+             o priežastis pasakoma, vietoj tylios užrakto (LL-04). */
+          api.note(say("guessLocked"));
+          api.speak(say("guessLocked"));
+          return;
+        }
+        guessId = id;
+        api.speak(guessLabel(id));
+        api.note(say("chosen"));
+        api.readout(`${say("chosen")} ${guessLabel(id)}.`);
+        focusSel = '[data-token="0"]';
+        paint();
+      }));
+
+      stage.querySelectorAll("[data-token]").forEach((b) => b.addEventListener("click", () => {
+        const i = Number(b.dataset.token);
+        if (!guessId) {
+          api.note(say("guessLock"));
+          api.speak(say("guessLock"));
+          return;
+        }
+        if (counted.has(i)) {
+          api.note(say("counted"));
+          api.speak(say("counted"));
+          return;
+        }
+        counted.add(i);
+        api.speak(tokens[i].word);
+
+        if (!allCounted()) {
+          const msg = `${say("progress")} ${counted.size} / ${tokens.length}.`;
+          api.note(msg);
+          api.readout(msg);
+        } else {
+          const res = result();
+          const g = guesses.find((x) => x.id === guessId);
+          const verdict = verdictFor(g, res);
+          const conclusion = res.top.length > 1
+            ? `${say("done")} ${say("tie")}`
+            : `${say("done")} ${say("most")}: ${res.top[0].word} (${res.max}).`;
+          api.note(`${verdict} ${conclusion}`);
+          api.readout(`${verdict} ${conclusion}`);
+          api.speak(verdict);
+          /* Pažanga žymima tik suskaičiavus VISUS žodžius (LL-29):
+             vieno žodžio paspaudimas dar ne išvada. */
+          if (!reported) {
+            reported = true;
+            api.progress({ words: tokens.length, most: res.top.map((r) => r.word) });
+          }
+        }
+        focusSel = `[data-token="${i}"]`;
+        paint();
+      }));
+
+      controls.querySelector("[data-reset]").addEventListener("click", () => {
+        counted.clear();
+        api.note(say("resetNote"));
+        api.readout(say("resetNote"));
+        api.speak(say("resetNote"));
+        focusSel = "[data-reset]";
+        paint();
+      });
+
+      if (focusSel) {
+        const el = stage.querySelector(focusSel) || controls.querySelector(focusSel);
+        if (el) el.focus();
+        focusSel = "";
+      }
+    }
+
+    paint();
+    api.readout(say("question"));
+    api.note(say("start"));
+    api.speak(say("start"));
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "kas-parasyta-tekste": kasParasytaTekste,
+  "kalbos-vartojimo-tyrimas": kalbosVartojimoTyrimas,
   "garso-vieta": garsoVieta,
   "garso-raides": garsoRaides,
   "skiemenu-jungimas": skiemenuJungimas,

@@ -1,0 +1,151 @@
+{
+  "id": "20-kalbos-vartojimo-tyrimas",
+  "grade": 1,
+  "strand": "lietuviu-kalba",
+  "title": "Žodis, kuris kartojasi dažniausiai",
+  "subtitle": "Suskaičiuok visus teksto žodžius ir pamatysi, kuris kartojasi daugiausia",
+  "minutes": 9,
+  "outcomes": [
+    "Suskaičiuoju, kiek kartų tekste kartojasi kiekvienas žodis.",
+    "Iš skaičių pasakau, kuris žodis tekste dažniausias.",
+    "Palyginu savo spėjimą su skaičiais."
+  ],
+  "concept": {
+    "title": "Kalbą tiria skaičiuodami",
+    "big_idea": "Kalbos vartojimą galima tirti skaičiuojant žodžius. Dažniausias žodis ne tas, kuris ilgiausias ar pirmas. Jis tas, kurio tekste daugiausia.",
+    "steps": [
+      "Perskaityk klausimą: kuris žodis tekste kartojasi dažniausiai?",
+      "Pirma pasakyk, kuris žodis, tavo manymu, kartosis dažniausiai.",
+      "Spausk kiekvieną žodį po vieną. Skaičiuok, kiek kartų jis pasitaiko.",
+      "Palygink savo spėjimą su skaičiais ir pasakyk išvadą."
+    ],
+    "example": "Draugas sako, kad dažniausiai kartojasi ilgiausias žodis. Tu suskaičiuoji visus teksto žodžius. Pamatai, kad daugiausia kartų pasitaikė trumpas žodis „su“."
+  },
+  "sim": {
+    "component": "kalbos-vartojimo-tyrimas",
+    "config": {
+      "lines": [
+        {
+          "id": "s1",
+          "words": ["Ona", "ėjo", "su", "mama"]
+        },
+        {
+          "id": "s2",
+          "words": ["Tomas", "žaidė", "su", "draugu"]
+        },
+        {
+          "id": "s3",
+          "words": ["Visi", "grįžo", "su", "šypsena"]
+        }
+      ],
+      "guess": [
+        {
+          "id": "ilgas",
+          "label": "šypsena"
+        },
+        {
+          "id": "pirmas",
+          "label": "Ona"
+        },
+        {
+          "id": "trumpas",
+          "label": "su"
+        }
+      ],
+      "truth": "trumpas",
+      "sentences": {
+        "question": "Kuris žodis tekste kartojasi dažniausiai?",
+        "guessTitle": "Tavo spėjimas",
+        "textTitle": "Tekstas",
+        "tableTitle": "Kiek kartų žodis pasitaikė?",
+        "tableEmpty": "Spausk žodį tekste — jis atsiras lentelėje.",
+        "start": "Pirma spėk. Tada spausk kiekvieną žodį ir skaičiuok.",
+        "guessLock": "Pirma pasirink savo spėjimą. Tada galėsi skaičiuoti žodžius.",
+        "guessLocked": "Spėjimą jau pasirinkai. Skaičiuok žodžius toliau.",
+        "chosen": "Spėjimas įrašytas. Dabar spausk kiekvieną žodį po vieną.",
+        "counted": "Šis žodis jau suskaičiuotas.",
+        "progress": "Suskaičiuota žodžių:",
+        "most": "Daugiausia",
+        "done": "Suskaitei visus žodžius.",
+        "right": "Tu sakei „su“. Taip ir yra: jis pasitaikė tris kartus.",
+        "why_ilgas": "Tu sakei „šypsena“. Ji ilgiausia, bet pasitaikė tik kartą.",
+        "why_pirmas": "Tu sakei „Ona“. Ji pirmas žodis, bet pasitaikė tik kartą.",
+        "wrong": "Tavo spėjimas buvo kitas. Skaičiai rodo, kuris žodis dažniausias.",
+        "tie": "Du žodžiai pasitaikė po tiek pat kartų.",
+        "reset": "Skaičiuoti iš naujo",
+        "resetNote": "Skaičiai išvalyti. Tavo spėjimas liko. Skaičiuok iš naujo."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Tekstas: „Rytą paukštis giedojo. Vakare paukštis tylėjo. Naktį paukštis miegojo.“ Kuris žodis kartojasi dažniausiai?",
+      "options": [
+        "giedojo",
+        "paukštis",
+        "miegojo"
+      ],
+      "answer": 1,
+      "hint": "Skaičiuok kiekvieną žodį atskirai, o ne žiūrėk, kuris ilgiausias.",
+      "why": "Žodis „paukštis“ pasitaiko tris kartus, o kiti — po kartą."
+    },
+    {
+      "q": "Tekstas: „Mama virė sriubą. Močiutė virė košę. Tėtis virė arbatą.“ Kuris žodis kartojasi dažniausiai?",
+      "options": [
+        "sriubą",
+        "košę",
+        "virė"
+      ],
+      "answer": 2,
+      "hint": "Suskaityk, kuris žodis kartojasi kiekviename sakinyje.",
+      "why": "„Virė“ yra visuose trijuose sakiniuose, todėl jo daugiausia."
+    },
+    {
+      "q": "Draugas sako, kad dažniausias žodis yra ilgiausias. Kaip patikrinti?",
+      "options": [
+        "Skaičiuočiau visus teksto žodžius",
+        "Išmatuočiau ilgiausią žodį",
+        "Pasirinkčiau pirmą žodį"
+      ],
+      "answer": 0,
+      "hint": "Ilgis dar nepasako, kiek kartų žodis pasitaiko.",
+      "why": "Tik suskaičiavus, kiek kartų kiekvienas žodis pasitaiko, matyti, kuris dažniausias."
+    },
+    {
+      "q": "Tekste „su“ ir „ir“ pasitaiko po tris kartus. Kiti žodžiai — po kartą. Ką sakai apie dažniausius žodžius?",
+      "options": [
+        "Vienas žodis yra pats dažniausias",
+        "Du žodžiai kartojasi vienodai dažnai",
+        "Nė vienas žodis nesikartoja"
+      ],
+      "answer": 1,
+      "hint": "Palygink, kiek kartų pasitaiko kiekvienas iš tų dviejų žodžių.",
+      "why": "Abu žodžiai pasitaiko po tris kartus, todėl jie lygiai dažni.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kaip sužinojai, kuris žodis tekste dažniausias? Kodėl vieno žvilgsnio neužtenka?",
+  "teacher": {
+    "goal": "Lietuvių kalbos D.5.2: „Pagal pavyzdį atlieka nesudėtingus kalbos vartojimo tyrimus (pvz., stebi kalbos vartojimo situacijas artimoje aplinkoje, daro išvadas pagal aiškiai pastebimus požymius)“. Vaikas atlieka nesudėtingą rašytinio teksto žodžių vartojimo tyrimą: kelia klausimą, skaičiuoja pasikartojančius žodžius, grupuoja juos ir iš suvestinės daro išvadą. Oficiali veikla „Kaip žmonės sveikinasi?“ jau nagrinėjama modulyje 04-kaip-zmones-sveikinasi; čia tas pats tyrimo kelias (klausimas → duomenys → grupavimas → išvada) taikomas teksto žodžių dažniui.",
+    "prompt": "Kuris žodis kartosis dažniausiai: ilgiausias, pirmas ar trumpas? Kodėl tavo spėjimas pasitvirtino arba ne?",
+    "offline": "Ant popieriaus užrašykite tris trumpus sakinius, supjaustykite juos į atskirų žodžių juosteles ir sumaišykite. Vaikas juosteles rūšiuoja į krūveles pagal tą patį žodį, skaičiuoja kiekvienoje krūvelėje ir sako išvadą, kuris žodis kartojasi daugiausia kartų. Pabaigoje patikrinkite, ar ilgiausias žodis tikrai buvo dažniausias.",
+    "misconceptions": [
+      "„Dažniausias žodis yra ilgiausias.“ Modelyje tekstas turi ilgą žodį „šypsena“, bet jis pasitaiko vieną kartą, o trumpas žodis „su“ — tris kartus; lentelė parodo priešingai.",
+      "„Dažniausias žodis yra pirmas, kuris pasitaikė.“ „Ona“ yra pirmas teksto žodis, bet pasitaiko vieną kartą; suskaičiavus visus žodžius, ji nėra dažniausia.",
+      "„Užtenka pažvelgti į tekstą ir pasakyti iš akies.“ Modelyje žodžiai spaudžiami po vieną, o grupės skaičius atsiranda tik suskaičiavus; spėjimas neįrašomas kaip išvada.",
+      "„Jei du žodžiai kartojasi po lygiai, vienas vis tiek turi būti pats dažniausias.“ Išvada remiasi skaičiais: kai dvi grupės lygios, sakoma, kad abu žodžiai vartojami vienodai dažnai."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), „Lietuvių kalba ir literatūra“, 1–2 kl. pasiekimas D.5.2: „Pagal pavyzdį atlieka nesudėtingus kalbos vartojimo tyrimus (pvz., stebi kalbos vartojimo situacijas artimoje aplinkoje, daro išvadas pagal aiškiai pastebimus požymius)“ (sources/pradinio-bp-rekomendacijos-2024.txt:324–329).",
+    "Ten pat, 1 kl. veiklos pavyzdys „Kaip žmonės sveikinasi?“ — tyrimas paremtas klausimo iškėlimu, pastebėjimų rinkimu, grupavimu ir išvada (sources/pradinio-bp-rekomendacijos-2024.txt:317–352).",
+    "Lietuvių kalbos ir literatūros bendroji programa (2022), kalbos pažinimo sritis D.5, 1–2 kl. pasiekimas D.5.2.",
+    "research/wiki/curriculum/lietuviu-kalba-1-klase.md:82 — „Kaip žmonės sveikinasi?“ (D.5.2) logika: problema → tyrimo planas → duomenų rinkimas → grupavimas → hipotezė → išvada."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena didelė idėja — apie kalbos vartojimą sprendžiama skaičiuojant, ne spėjant iš akies (T1.1, T1.2).",
+    "2 žingsnis — vertinimas perkėlimo situacijoje: ta pati skaičiavimo eiga taikoma naujam tekstui ir lygiai dažnų žodžių atvejui (T2.2).",
+    "3 žingsnis — pagalba laiku: spėjimas įrašomas prieš skaičiuojant, o užuomina nukreipia į ilgį ar pirmą žodį, ne į atsakymą (T3.1); jokių laikmačių.",
+    "8 žingsnis — mokytojas lieka mokytoju: veikla be ekrano su popieriaus juostelėmis ir krūvelėmis (T8.3)."
+  ]
+}

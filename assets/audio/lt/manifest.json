@@ -2291,6 +2291,10 @@
   "n": "n/8ca129f01548c8f0-eb30a505.mp3",
   "s": "s/8ca129f01548c8f0-df6c47b8.mp3"
  },
+ "Daugiausia": {
+  "n": "n/1d19b2a114306339-3342d927.mp3",
+  "s": "s/1d19b2a114306339-ffee61a8.mp3"
+ },
  "Daugiausia sveikinasi žodžiu.": {
   "n": "n/efe4d51e66541253-cd8860d1.mp3",
   "s": "s/efe4d51e66541253-e4b0472c.mp3"
@@ -2623,6 +2627,10 @@
   "n": "n/9af179ec453cc93e-98bb7754.mp3",
   "s": "s/9af179ec453cc93e-5d32908a.mp3"
  },
+ "Draugas sako, kad dažniausias žodis yra ilgiausias. Kaip patikrinti?": {
+  "n": "n/f72430014eb88341-1ae0eb01.mp3",
+  "s": "s/f72430014eb88341-fa0d5fd3.mp3"
+ },
  "Draugas sako, kad gėlė nekvėpuoja, nes neturi nosies. Kaip jam paaiškintum?": {
   "n": "n/3691ef3fcbcab3cf-d3426fe4.mp3",
   "s": "s/3691ef3fcbcab3cf-edccce39.mp3"
@@ -2762,6 +2770,14 @@
  "Du ženklai rodo vietą, nors joje nieko nėra.": {
   "n": "n/2cc25774f9d16526-cde74dfd.mp3",
   "s": "s/2cc25774f9d16526-6232ea33.mp3"
+ },
+ "Du žodžiai kartojasi vienodai dažnai": {
+  "n": "n/1ea4d144b9b3bc02-383e4e97.mp3",
+  "s": "s/1ea4d144b9b3bc02-195021b1.mp3"
+ },
+ "Du žodžiai pasitaikė po tiek pat kartų.": {
+  "n": "n/c998a7686045541f-544b0f06.mp3",
+  "s": "s/c998a7686045541f-e9922df6.mp3"
  },
  "Du: paė ir mė": {
   "n": "n/09fdaddbd15ed3ac-e17ba0a8.mp3",
@@ -3459,6 +3475,10 @@
   "n": "n/76ee5adca156fd25-c28d40f9.mp3",
   "s": "s/76ee5adca156fd25-53d5503b.mp3"
  },
+ "Ilgis dar nepasako, kiek kartų žodis pasitaiko.": {
+  "n": "n/3a52628bec93da3f-34a92707.mp3",
+  "s": "s/3a52628bec93da3f-9dbdc1b7.mp3"
+ },
  "Ilgis keičiasi, o galai — ne.": {
   "n": "n/01f1158bb73feae2-f847562a.mp3",
   "s": "s/01f1158bb73feae2-6b41b1a8.mp3"
@@ -3674,6 +3694,10 @@
  "Iškvėpti lėtai ir ilgai": {
   "n": "n/548aa8b2cc07efdc-a51c2672.mp3",
   "s": "s/548aa8b2cc07efdc-e076ce72.mp3"
+ },
+ "Išmatuočiau ilgiausią žodį": {
+  "n": "n/56467f1f0245318b-0fa5a4a3.mp3",
+  "s": "s/56467f1f0245318b-7383467b.mp3"
  },
  "Išmesiu": {
   "n": "n/fbb720fdb8de8edc-3605f717.mp3",
@@ -4823,6 +4847,10 @@
   "n": "n/e918a6a89273eaec-1229eadd.mp3",
   "s": "s/e918a6a89273eaec-970025cd.mp3"
  },
+ "Kiek kartų žodis pasitaikė?": {
+  "n": "n/b8b9981909568f9c-bd8b0d29.mp3",
+  "s": "s/b8b9981909568f9c-71aaa62e.mp3"
+ },
  "Kiek laiko lašai ten buvo": {
   "n": "n/80623f6b244904fa-8415f4d2.mp3",
   "s": "s/80623f6b244904fa-30eb6962.mp3"
@@ -5898,6 +5926,10 @@
  "Kuris žodis sakinyje „Vaikai žaidžia kieme“ atsako į klausimą kur?": {
   "n": "n/5d2863c46a532821-66d2de23.mp3",
   "s": "s/5d2863c46a532821-a42bd0d5.mp3"
+ },
+ "Kuris žodis tekste kartojasi dažniausiai?": {
+  "n": "n/52f416a1739df68b-0d65d6be.mp3",
+  "s": "s/52f416a1739df68b-031e416f.mp3"
  },
  "Kuris žodis turi tris skiemenis?": {
   "n": "n/5768492edec174d2-1660059b.mp3",
@@ -8115,6 +8147,10 @@
   "n": "n/5de1c752af6fec51-5628e6cc.mp3",
   "s": "s/5de1c752af6fec51-47640501.mp3"
  },
+ "Nė vienas žodis nesikartoja": {
+  "n": "n/3c58f748ff17185d-3d970b30.mp3",
+  "s": "s/3c58f748ff17185d-10f30888.mp3"
+ },
  "Nė vienas, nes obelis nejuda": {
   "n": "n/cf22591c7c8c03ce-f96a49f5.mp3",
   "s": "s/cf22591c7c8c03ce-f8b14fa7.mp3"
@@ -8979,6 +9015,10 @@
   "n": "n/6723ada1795ed372-56b290ce.mp3",
   "s": "s/6723ada1795ed372-d3063836.mp3"
  },
+ "Palygink, kiek kartų pasitaiko kiekvienas iš tų dviejų žodžių.": {
+  "n": "n/34a17f1bb81e231e-548d83c2.mp3",
+  "s": "s/34a17f1bb81e231e-f5174efa.mp3"
+ },
  "Palygink, kiek laiko dėmė galėjo plisti.": {
   "n": "n/c175a1e4a5cf5ccd-78f79b17.mp3",
   "s": "s/c175a1e4a5cf5ccd-a282eefe.mp3"
@@ -9270,6 +9310,10 @@
  "Pasirinkai drabužį. Dabar pasirink pintinę.": {
   "n": "n/0a6a5af7043ff2c1-3da6b6eb.mp3",
   "s": "s/0a6a5af7043ff2c1-d8ae75a9.mp3"
+ },
+ "Pasirinkčiau pirmą žodį": {
+  "n": "n/630b79bd5b4097fb-3c5302ab.mp3",
+  "s": "s/630b79bd5b4097fb-0b1c5761.mp3"
  },
  "Pasitikrink": {
   "n": "n/216bd6e5bd7d6af6-85fde14e.mp3",
@@ -10055,6 +10099,10 @@
   "n": "n/292e88542c997e14-1ddd1e29.mp3",
   "s": "s/292e88542c997e14-8e4afad4.mp3"
  },
+ "Pirma pasirink savo spėjimą. Tada galėsi skaičiuoti žodžius.": {
+  "n": "n/42573a96da16b4c9-269ece34.mp3",
+  "s": "s/42573a96da16b4c9-0c044890.mp3"
+ },
  "Pirma pasirink spėjimą.": {
   "n": "n/2b5967579bba100e-64dc8f5a.mp3",
   "s": "s/2b5967579bba100e-17979f37.mp3"
@@ -10154,6 +10202,10 @@
  "Pirma spėk. Tada rinkis klausimą.": {
   "n": "n/58af89ab25a878c7-ee802349.mp3",
   "s": "s/58af89ab25a878c7-1949a00c.mp3"
+ },
+ "Pirma spėk. Tada spausk kiekvieną žodį ir skaičiuok.": {
+  "n": "n/3736f3ef8eee59d8-3cdedaa4.mp3",
+  "s": "s/3736f3ef8eee59d8-21962242.mp3"
  },
  "Pirma spėk. Tada įjunk jungiklį.": {
   "n": "n/fe164bd6a1648cee-43918563.mp3",
@@ -11827,6 +11879,10 @@
   "n": "n/67c97d7c41c325da-5715e333.mp3",
   "s": "s/67c97d7c41c325da-c66d4d24.mp3"
  },
+ "Skaičiai išvalyti. Tavo spėjimas liko. Skaičiuok iš naujo.": {
+  "n": "n/fbca7e0205fb1333-502b5c87.mp3",
+  "s": "s/fbca7e0205fb1333-9ab1890a.mp3"
+ },
  "Skaičiuje 25 kiek dešimčių?": {
   "n": "n/b3028b034f6de4b8-70e51da9.mp3",
   "s": "s/b3028b034f6de4b8-f1244916.mp3"
@@ -11859,6 +11915,10 @@
   "n": "n/ecbde03491cc0ed1-4015a416.mp3",
   "s": "s/ecbde03491cc0ed1-44e72dbe.mp3"
  },
+ "Skaičiuok kiekvieną žodį atskirai, o ne žiūrėk, kuris ilgiausias.": {
+  "n": "n/fae97e520c7df489-c7bdebb7.mp3",
+  "s": "s/fae97e520c7df489-77daf43c.mp3"
+ },
  "Skaičiuok nuo kirčio: pirmas takto dūžys yra stiprus.": {
   "n": "n/34f132b719a542ff-d4d9560d.mp3",
   "s": "s/34f132b719a542ff-695bae49.mp3"
@@ -11875,6 +11935,10 @@
   "n": "n/b5220a910210a679-6fe21870.mp3",
   "s": "s/b5220a910210a679-1bed4639.mp3"
  },
+ "Skaičiuoti iš naujo": {
+  "n": "n/5929652c68913aac-db72d273.mp3",
+  "s": "s/5929652c68913aac-b6e59c00.mp3"
+ },
  "Skaičiuoti po vieną iki galo": {
   "n": "n/00b51f301e5593d5-13174e52.mp3",
   "s": "s/00b51f301e5593d5-f7b8fbfb.mp3"
@@ -11886,6 +11950,10 @@
  "Skaičiuoti toliau po vieną": {
   "n": "n/7c0a6b25d2e91356-3584869c.mp3",
   "s": "s/7c0a6b25d2e91356-27dbd333.mp3"
+ },
+ "Skaičiuočiau visus teksto žodžius": {
+  "n": "n/360c2bb926b2a4d3-436eed20.mp3",
+  "s": "s/360c2bb926b2a4d3-17f574ad.mp3"
  },
  "Skaičius 29 yra vienu mažesnis už 30.": {
   "n": "n/374c224a3c0ed6ed-20abfe79.mp3",
@@ -12147,6 +12215,10 @@
   "n": "n/aa0a9837eba9b964-68031d86.mp3",
   "s": "s/aa0a9837eba9b964-1da3adc9.mp3"
  },
+ "Spausk žodį tekste — jis atsiras lentelėje.": {
+  "n": "n/52d33067623ae31c-cc4261ae.mp3",
+  "s": "s/52d33067623ae31c-4ed0f790.mp3"
+ },
  "Spausk „Paleisk“ ir klausykis pokalbio.": {
   "n": "n/18a31f4a8caa6bf0-34513eb5.mp3",
   "s": "s/18a31f4a8caa6bf0-577a5f0e.mp3"
@@ -12339,6 +12411,10 @@
   "n": "n/5f943f1299b5b693-b6b090de.mp3",
   "s": "s/5f943f1299b5b693-f5b5d7f0.mp3"
  },
+ "Spėjimas įrašytas. Dabar spausk kiekvieną žodį po vieną.": {
+  "n": "n/7e706407aeec77b4-281f3613.mp3",
+  "s": "s/7e706407aeec77b4-d66cb51c.mp3"
+ },
  "Spėjimas įrašytas. Dabar spausk luitą.": {
   "n": "n/f8faf581737ff447-a0afa4a7.mp3",
   "s": "s/f8faf581737ff447-e6162728.mp3"
@@ -12370,6 +12446,10 @@
  "Spėjimas įrašytas. Įkerpk vieną skylę.": {
   "n": "n/56d006ecc3abcb62-e6b40008.mp3",
   "s": "s/56d006ecc3abcb62-657bb79b.mp3"
+ },
+ "Spėjimą jau pasirinkai. Skaičiuok žodžius toliau.": {
+  "n": "n/9096b552d8ec071e-60e9c8d9.mp3",
+  "s": "s/9096b552d8ec071e-c55f6100.mp3"
  },
  "Spėk pirmiau, o paskui dėk monetas.": {
   "n": "n/31b724f7ccf97a60-864de50e.mp3",
@@ -12699,6 +12779,14 @@
   "n": "n/0ac33785e197212a-7f7215b8.mp3",
   "s": "s/0ac33785e197212a-0320af33.mp3"
  },
+ "Suskaitei visus žodžius.": {
+  "n": "n/e3ff7d6917115393-028b0d69.mp3",
+  "s": "s/e3ff7d6917115393-65326699.mp3"
+ },
+ "Suskaityk, kuris žodis kartojasi kiekviename sakinyje.": {
+  "n": "n/b52ad1b2ad06ccff-c75e97ea.mp3",
+  "s": "s/b52ad1b2ad06ccff-9fee7a33.mp3"
+ },
  "Suskaičiavai visas figūras. Apskritimų daugiau, nors jie mažesni.": {
   "n": "n/bf35e2dc555cc020-03cd6819.mp3",
   "s": "s/bf35e2dc555cc020-90379820.mp3"
@@ -12818,6 +12906,10 @@
  "Suskaičiuok, kiek trikampių rodo aukštyn.": {
   "n": "n/1fbc3cbfd14d5b61-a2ad020c.mp3",
   "s": "s/1fbc3cbfd14d5b61-8d848bdf.mp3"
+ },
+ "Suskaičiuota žodžių:": {
+  "n": "n/de9256401ecbeea8-85e8081a.mp3",
+  "s": "s/de9256401ecbeea8-3e4b22b3.mp3"
  },
  "Sustabdyta.": {
   "n": "n/e358e7bc4c1c3bd7-204f1457.mp3",
@@ -13419,6 +13511,10 @@
   "n": "n/23031df5276b5de6-411c940f.mp3",
   "s": "s/23031df5276b5de6-c59e5864.mp3"
  },
+ "Tavo spėjimas buvo kitas. Skaičiai rodo, kuris žodis dažniausias.": {
+  "n": "n/81e425278c6873f3-21df9469.mp3",
+  "s": "s/81e425278c6873f3-4edf7137.mp3"
+ },
  "Tavo taisyklė kartoja tris grupes.": {
   "n": "n/f0a180c64eb22ebe-ba06fa48.mp3",
   "s": "s/f0a180c64eb22ebe-e25b50af.mp3"
@@ -13646,6 +13742,10 @@
  "Teisingai! Abu minkšti, bet plastilinas lieka įdubęs, o kempinė grįžta.": {
   "n": "n/e8faddfd122875ac-82f42ed2.mp3",
   "s": "s/e8faddfd122875ac-2cf5a163.mp3"
+ },
+ "Teisingai! Abu žodžiai pasitaiko po tris kartus, todėl jie lygiai dažni.": {
+  "n": "n/6047815c9e72123b-44474b92.mp3",
+  "s": "s/6047815c9e72123b-dfa5b88d.mp3"
  },
  "Teisingai! Abu žodžiai vienodo ilgio: skiriasi tik vienas garsas.": {
   "n": "n/a8fd727a129d9a74-0a780673.mp3",
@@ -15243,6 +15343,10 @@
   "n": "n/b8654e517dfe44da-e89eddfe.mp3",
   "s": "s/b8654e517dfe44da-6991a8ed.mp3"
  },
+ "Teisingai! Tik suskaičiavus, kiek kartų kiekvienas žodis pasitaiko, matyti, kuris dažniausias.": {
+  "n": "n/dc084078a3928b4e-1ae9cc2e.mp3",
+  "s": "s/dc084078a3928b4e-7e624e35.mp3"
+ },
  "Teisingai! Tiltą pastatyti galima tik kartu. Todėl laimi abu.": {
   "n": "n/14e85e83dc3ad5bc-cda107cb.mp3",
   "s": "s/14e85e83dc3ad5bc-aa38c948.mp3"
@@ -15551,6 +15655,10 @@
   "n": "n/ede402a37236348f-143ea7fc.mp3",
   "s": "s/ede402a37236348f-dcc04af8.mp3"
  },
+ "Teisingai! Žodis „paukštis“ pasitaiko tris kartus, o kiti — po kartą.": {
+  "n": "n/ac7fe25f4db6fee6-7d88c7d5.mp3",
+  "s": "s/ac7fe25f4db6fee6-25aecd46.mp3"
+ },
  "Teisingai! Žymė sukasi ratu apie centrą, todėl kryptis keičiasi.": {
   "n": "n/584370c6af5e023c-3f946ff6.mp3",
   "s": "s/584370c6af5e023c-f98847c9.mp3"
@@ -15587,6 +15695,10 @@
   "n": "n/b5b9fa55fba850a8-8ba5061a.mp3",
   "s": "s/b5b9fa55fba850a8-7644a52a.mp3"
  },
+ "Teisingai! „Virė“ yra visuose trijuose sakiniuose, todėl jo daugiausia.": {
+  "n": "n/a4047b67aa8d6e23-51e9873e.mp3",
+  "s": "s/a4047b67aa8d6e23-ddf3ffad.mp3"
+ },
  "Teisingai! „mmm“ gali tempti, nors lūpos kelyje užsidaro. Oras išeina pro nosį.": {
   "n": "n/7b9c1770102a16d4-7e1c7a71.mp3",
   "s": "s/7b9c1770102a16d4-f3a53923.mp3"
@@ -15598,6 +15710,10 @@
  "Teisingai! „Žengti“ visada veda į priekį, o priekis pasisuko į tave.": {
   "n": "n/db01375a7d52fb75-b839c56d.mp3",
   "s": "s/db01375a7d52fb75-45bcb57c.mp3"
+ },
+ "Tekstas": {
+  "n": "n/19dbaf9ed9505b38-3dd3052f.mp3",
+  "s": "s/19dbaf9ed9505b38-e7a3c61b.mp3"
  },
  "Tekstas to nesako": {
   "n": "n/93f08c4da2459e02-572111bf.mp3",
@@ -15611,9 +15727,17 @@
   "n": "n/62b8c86d191435d2-8502339a.mp3",
   "s": "s/62b8c86d191435d2-e85dfe8a.mp3"
  },
+ "Tekstas: „Mama virė sriubą. Močiutė virė košę. Tėtis virė arbatą.“ Kuris žodis kartojasi dažniausiai?": {
+  "n": "n/181b24b9fb23ffc5-f38bd897.mp3",
+  "s": "s/181b24b9fb23ffc5-ce7a632c.mp3"
+ },
  "Tekstas: „Rytą Ilzė padėjo močiutei virtuvėje. Jiedvi kepė obuolių pyragą. Pyragas iškepė prieš pietus.“ Ką jos kepė?": {
   "n": "n/24012f9419e88d15-cf00fa2c.mp3",
   "s": "s/24012f9419e88d15-a2bd53ac.mp3"
+ },
+ "Tekstas: „Rytą paukštis giedojo. Vakare paukštis tylėjo. Naktį paukštis miegojo.“ Kuris žodis kartojasi dažniausiai?": {
+  "n": "n/017ddcc88fdc62a7-08504283.mp3",
+  "s": "s/017ddcc88fdc62a7-286cbfed.mp3"
  },
  "Tekstas: „Vaidas turi dviratį. Dviratis raudonas. Vaidas juo važiuoja į treniruotę.“ Kokio amžiaus Vaidas?": {
   "n": "n/dd637095b084e939-26f0a314.mp3",
@@ -15622,6 +15746,10 @@
  "Tekste parašyta, kad berniukas turi dvi kates. Brolis sako, kad yra ir šuo. Kuo remtis?": {
   "n": "n/336079501376cf66-549e269a.mp3",
   "s": "s/336079501376cf66-0132a73e.mp3"
+ },
+ "Tekste „su“ ir „ir“ pasitaiko po tris kartus. Kiti žodžiai — po kartą. Ką sakai apie dažniausius žodžius?": {
+  "n": "n/5e40c6738f93861c-0e58a21d.mp3",
+  "s": "s/5e40c6738f93861c-16d19b24.mp3"
  },
  "Telefone parašyta 14:00. Kiek valandų rodo laikrodis su rodyklėmis?": {
   "n": "n/22a02dc224360cd4-7e1df781.mp3",
@@ -16250,6 +16378,18 @@
  "Tu sakei toje pusėje. Dažai persikėlė į kitą.": {
   "n": "n/5bdfe0f8155f3ba0-2793c06b.mp3",
   "s": "s/5bdfe0f8155f3ba0-9c28c86d.mp3"
+ },
+ "Tu sakei „Ona“. Ji pirmas žodis, bet pasitaikė tik kartą.": {
+  "n": "n/072e576b5a9a3a81-ad4cf40f.mp3",
+  "s": "s/072e576b5a9a3a81-637fb863.mp3"
+ },
+ "Tu sakei „su“. Taip ir yra: jis pasitaikė tris kartus.": {
+  "n": "n/d4d2e9cc5984204f-4feef573.mp3",
+  "s": "s/d4d2e9cc5984204f-a17c5643.mp3"
+ },
+ "Tu sakei „šypsena“. Ji ilgiausia, bet pasitaikė tik kartą.": {
+  "n": "n/ab0141045db2c800-6556f123.mp3",
+  "s": "s/ab0141045db2c800-89796fc2.mp3"
  },
  "Tu sakei, kad akies nesimatys. O matyti viena.": {
   "n": "n/85477d73ad023693-95ba2496.mp3",
@@ -17059,6 +17199,10 @@
   "n": "n/a71cef622bfc85f0-7fd5b1ec.mp3",
   "s": "s/a71cef622bfc85f0-243dbb81.mp3"
  },
+ "Vienas žodis yra pats dažniausias": {
+  "n": "n/c828c270ba9458ac-c2c79d9b.mp3",
+  "s": "s/c828c270ba9458ac-e8a8e5ee.mp3"
+ },
  "Vienetai baigėsi ties 40. Nuo ko pradedi vienetus?": {
   "n": "n/3724b48b58208197-8cc99940.mp3",
   "s": "s/3724b48b58208197-f2271a12.mp3"
@@ -17218,6 +17362,10 @@
  "Visas vietas bandei. Taisyklė viena.": {
   "n": "n/daefa9d960b4a7a1-a518fe7c.mp3",
   "s": "s/daefa9d960b4a7a1-0cb5f638.mp3"
+ },
+ "Visi": {
+  "n": "n/89906de164357f43-d1e0b84a.mp3",
+  "s": "s/89906de164357f43-4705a03f.mp3"
  },
  "Visi daiktai numatyti. Pažiūrėk į krūvą.": {
   "n": "n/34af930cf67a5dc9-e0d0f859.mp3",
@@ -17527,6 +17675,10 @@
   "n": "n/d9c64e4f5da5cab4-d63494b7.mp3",
   "s": "s/d9c64e4f5da5cab4-9ecd3a16.mp3"
  },
+ "draugu": {
+  "n": "n/12269c8853dc2b7a-31755080.mp3",
+  "s": "s/12269c8853dc2b7a-ac4db785.mp3"
+ },
  "drugelis": {
   "n": "n/153421e6ca3d2dfe-74051fe0.mp3",
   "s": "s/153421e6ca3d2dfe-f9581874.mp3"
@@ -17591,9 +17743,17 @@
   "n": "n/ae87882bd34b6c51-e646447c.mp3",
   "s": "s/ae87882bd34b6c51-bcf9e576.mp3"
  },
+ "giedojo": {
+  "n": "n/4574f3bad815b47a-a3d9aba2.mp3",
+  "s": "s/4574f3bad815b47a-ab087d8c.mp3"
+ },
  "gobšus": {
   "n": "n/d8b1dab1bf3ed948-0365a609.mp3",
   "s": "s/d8b1dab1bf3ed948-5d6cc88a.mp3"
+ },
+ "grįžo": {
+  "n": "n/786892219e5af33e-cd4a23d4.mp3",
+  "s": "s/786892219e5af33e-afdb94f8.mp3"
  },
  "gėles": {
   "n": "n/49e3c0e395db3190-e63e631d.mp3",
@@ -17654,6 +17814,10 @@
  "knygą": {
   "n": "n/72e7d8afce87edf9-f6a2249b.mp3",
   "s": "s/72e7d8afce87edf9-be5e35d8.mp3"
+ },
+ "košę": {
+  "n": "n/bc5c5bc2d1f6b7cd-d62b74a5.mp3",
+  "s": "s/bc5c5bc2d1f6b7cd-24be77f8.mp3"
  },
  "kyk": {
   "n": "n/8b6c2979aad8c381-b7ad0fb6.mp3",
@@ -17743,6 +17907,10 @@
   "n": "n/56047ef90a7d8923-46fad0c4.mp3",
   "s": "s/56047ef90a7d8923-3004b62b.mp3"
  },
+ "miegojo": {
+  "n": "n/95874f842c2d18d3-ab1ecba0.mp3",
+  "s": "s/95874f842c2d18d3-2ea43f6a.mp3"
+ },
  "mo": {
   "n": "n/f4a4ce5fa6340a35-85e71ab2.mp3",
   "s": "s/f4a4ce5fa6340a35-787e453b.mp3"
@@ -17818,6 +17986,10 @@
  "pa": {
   "n": "n/9513229d43597826-d3e7a355.mp3",
   "s": "s/9513229d43597826-ab8f9601.mp3"
+ },
+ "paukštis": {
+  "n": "n/234dc12ccd299d47-d383f2eb.mp3",
+  "s": "s/234dc12ccd299d47-a0a32c61.mp3"
  },
  "paukščiukas": {
   "n": "n/cc83a5e156fc0226-e6f0477e.mp3",
@@ -17931,6 +18103,10 @@
   "n": "n/fdbaf8cc6204639c-b2e5369d.mp3",
   "s": "s/fdbaf8cc6204639c-5cfbf11c.mp3"
  },
+ "sriubą": {
+  "n": "n/cbbbf2d0fd88217a-b7083979.mp3",
+  "s": "s/cbbbf2d0fd88217a-5823e887.mp3"
+ },
  "su": {
   "n": "n/0a64ce10853f25cb-d99e3374.mp3",
   "s": "s/0a64ce10853f25cb-937f999a.mp3"
@@ -17990,6 +18166,10 @@
  "varlytė": {
   "n": "n/fdb4ed1d5efe99f5-5864b6d2.mp3",
   "s": "s/fdb4ed1d5efe99f5-6ce1c94d.mp3"
+ },
+ "virė": {
+  "n": "n/386292c8bd84f5ee-665fb771.mp3",
+  "s": "s/386292c8bd84f5ee-824907f6.mp3"
  },
  "y": {
   "n": "n/a1fce4363854ff88-af3e54bb.mp3",
@@ -18078,6 +18258,10 @@
  "ė": {
   "n": "n/731213862be15789-6988949b.mp3",
   "s": "s/731213862be15789-8fa14359.mp3"
+ },
+ "ėjo": {
+  "n": "n/b6582af80faa1ed0-d28f9aba.mp3",
+  "s": "s/b6582af80faa1ed0-15e416cb.mp3"
  },
  "Ę": {
   "n": "n/ef9409f53a544fde-dfadb767.mp3",
@@ -18487,6 +18671,10 @@
   "n": "n/dec4eba0208d9d30-105b4b4f.mp3",
   "s": "s/dec4eba0208d9d30-5b7ba0fa.mp3"
  },
+ "Šis žodis jau suskaičiuotas.": {
+  "n": "n/b96ece64cbdcdd80-55a48332.mp3",
+  "s": "s/b96ece64cbdcdd80-cff8491f.mp3"
+ },
  "Šitą eilę jau radai. Pabandyk kitą.": {
   "n": "n/3438d2ddc8030b74-64bb35bd.mp3",
   "s": "s/3438d2ddc8030b74-850443ad.mp3"
@@ -18650,6 +18838,10 @@
  "šviečia": {
   "n": "n/d67909131777db70-8baf1359.mp3",
   "s": "s/d67909131777db70-54e59213.mp3"
+ },
+ "šypsena": {
+  "n": "n/5b1e15d3d8ed8989-40c16341.mp3",
+  "s": "s/5b1e15d3d8ed8989-17bfa6d3.mp3"
  },
  "Ū": {
   "n": "n/a4c0c391b1c8e4ef-47a0a814.mp3",
@@ -18946,6 +19138,10 @@
  "ž": {
   "n": "n/4b6877a9d48058e5-2f50e91b.mp3",
   "s": "s/4b6877a9d48058e5-76492022.mp3"
+ },
+ "žaidė": {
+  "n": "n/9dafaf58ee7efa61-b96b5658.mp3",
+  "s": "s/9dafaf58ee7efa61-f3e23983.mp3"
  },
  "žaidžia": {
   "n": "n/adb96e58edb1ac83-2fc8933a.mp3",

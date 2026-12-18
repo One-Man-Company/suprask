@@ -148,6 +148,14 @@
           "file": "grade-01/lietuviu-kalba/19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p.json",
           "minutes": 9,
           "sim": "kas-parasyta-tekste"
+        },
+        {
+          "id": "20-kalbos-vartojimo-tyrimas",
+          "title": "Žodis, kuris kartojasi dažniausiai",
+          "subtitle": "Suskaičiuok visus teksto žodžius ir pamatysi, kuris kartojasi daugiausia",
+          "file": "grade-01/lietuviu-kalba/20-kalbos-vartojimo-tyrimas.json",
+          "minutes": 9,
+          "sim": "kalbos-vartojimo-tyrimas"
         }
       ]
     },

@@ -1,0 +1,157 @@
+{
+  "id": "07-skulptura-turi-daug-pusiu",
+  "grade": 1,
+  "strand": "daile",
+  "title": "Skulptūrą apžiūri iš visų pusių",
+  "subtitle": "Tą pačią molio katę pasukus atsiranda kita pusė",
+  "minutes": 9,
+  "outcomes": [
+    "Pasuku skulptūrą ir pasakau, ką matau iš trijų pusių.",
+    "Suskaičiuoju, kiek akių matyti iš kiekvienos pusės.",
+    "Paaiškinu, kodėl pasukus paveikslą vaizdas nesikeičia."
+  ],
+  "concept": {
+    "title": "Skulptūra turi kelias puses",
+    "big_idea": "Skulptūra yra erdvinis daiktas. Pasukus tą pačią molio katę matai kitą pusę. Iš priekio matyti tik dalis jos.",
+    "steps": [
+      "Pirma spėk, kiek akių matysi iš šono.",
+      "Pasuk katę į priekį, šoną ar nugarą.",
+      "Palygink: priekyje dvi akys, šone viena, nugaroje nė vienos.",
+      "Pasukus tą pačią katę matai kitą pusę."
+    ],
+    "example": "Molio katė stovi ant sukamo padėklo. Pasukus ją šonu, vietoj veido matyti viena akis ir uodega."
+  },
+  "sim": {
+    "component": "skulptura-is-pusiu",
+    "config": {
+      "start": "priekis",
+      "objectLabel": "Ta pati molio katė",
+      "views": [
+        {
+          "id": "priekis",
+          "label": "Priekis",
+          "eyes": 2,
+          "ears": 2,
+          "tail": false,
+          "words": ["Veidas", "Dvi akys", "Ūsai"]
+        },
+        {
+          "id": "sonas",
+          "label": "Šonas",
+          "eyes": 1,
+          "ears": 1,
+          "tail": true,
+          "words": ["Viena akis", "Viena ausis", "Uodega"]
+        },
+        {
+          "id": "nugara",
+          "label": "Nugara",
+          "eyes": 0,
+          "ears": 2,
+          "tail": true,
+          "words": ["Nugara", "Dvi ausys", "Uodega"]
+        }
+      ],
+      "predictions": [
+        { "id": "dvi", "label": "Dvi akys", "eyes": 2 },
+        { "id": "viena", "label": "Viena akis", "eyes": 1 },
+        { "id": "nulis", "label": "Nė viena akis", "eyes": 0 }
+      ],
+      "sentences": {
+        "guess": "Pirma spėk: iš šono kiek akių matysi?",
+        "locked": "Pirma pasirink spėjimą.",
+        "ready": "Dabar pasuk katę į kitą pusę.",
+        "afterGuess": "Spėjimas bus palygintas pasukus į šoną.",
+        "priekis": "Priekis. Matyti veidas ir dvi akys.",
+        "sonas": "Šonas. Matyti viena akis ir uodega.",
+        "nugara": "Nugara. Veido nesimato, matyti uodega.",
+        "guessRight": "Taip ir yra: iš šono matyti viena akis.",
+        "guessWrongTwo": "Tu sakei: dvi akys. O iš šono matyti viena.",
+        "guessWrongNone": "Tu sakei, kad akies nesimatys. O matyti viena.",
+        "guessLocked": "Spėjimas jau palygintas.",
+        "noteFront": "Veidas matomas iš priekio. Uodega paslėpta už kūno.",
+        "noteSide": "Kita akis paslėpta už galvos.",
+        "noteBack": "Priekyje veidas, nugaroje uodega. Molio katė ta pati.",
+        "sameCat": "Katė ta pati. Pasukai ją, o ne pakeitei.",
+        "ruleOne": "Ta pati katė.",
+        "ruleTwo": "Pasukus matyti kita pusė.",
+        "reset": "Katė vėl stovi iš priekio. Pradėk iš naujo.",
+        "buttonReset": "Iš naujo",
+        "broken": "Katė nesuderinta su pusėmis."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Molio katė stovi šonu. Kiek akių matyti?",
+      "options": [
+        "Dvi akys",
+        "Viena akis",
+        "Nė viena akis"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, kuri akis paslėpta už galvos.",
+      "why": "Iš šono matyti tik viena akis, kita paslėpta."
+    },
+    {
+      "q": "Molio katę pasukai nugara. Ko dabar nesimato?",
+      "options": [
+        "Veido",
+        "Uodegos",
+        "Ausų"
+      ],
+      "answer": 0,
+      "hint": "Pagalvok, kas yra katės priekyje, o kas gale.",
+      "why": "Iš nugaros matyti uodega, o veidas paslėptas."
+    },
+    {
+      "q": "Paveikslas su žuvele kabo ant sienos. Paslink į šoną. Ką pamatysi?",
+      "options": [
+        "Žuvį iš nugaros",
+        "Tą patį žuvies vaizdą",
+        "Tuščią popierių"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok, ar nupieštas daiktas turi nugarą.",
+      "why": "Paveikslas turi vieną vaizdą, jis nesikeičia."
+    },
+    {
+      "q": "Kodėl skulptūrą apžiūri iš kelių pusių, o paveikslo ne?",
+      "options": [
+        "Nes skulptūra yra didesnė",
+        "Nes skulptūra yra sunkesnė",
+        "Nes skulptūra turi kelias puses"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok, ką pasukei, kad pamatytum katę kitaip.",
+      "why": "Pasukus skulptūrą matyti kita pusė, o paveikslo vaizdas nesikeičia.",
+      "optional": true
+    }
+  ],
+  "reflect": "Kuo molio katė iš priekio skiriasi nuo jos iš nugaros?",
+  "teacher": {
+    "goal": "Suprasti, kad skulptūra yra erdvinis daiktas: ją pasukus matai kitą pusę, o paveikslo vaizdas nesikeičia.",
+    "prompt": "Ką matai, kai molio katę pasuki šonu? Ko nėra iš priekio?",
+    "offline": "Mokytojas padeda vieną molio ar plastilino katę ant sukamo padėklo. Vaikai eina ratu aplink ją ir sako, ką mato iš priekio, šono ir nugaros. Paskui rodo į katės paveikslėlį ant sienos ir bando jį pasukti: vaizdas nesikeičia.",
+    "misconceptions": [
+      "„Skulptūra yra paveikslas su iškiliomis vietomis, todėl užtenka pažiūrėti iš priekio.“ Modelis pasuka tą pačią katę: iš šono atsiranda uodega, kurios iš priekio nesimato, o veidas lieka tik viena akimi.",
+      "„Skulptūra iš visų pusių atrodo taip pat.“ Trys vaizdai skiriasi skaičiumi: priekis — dvi akys, šonas — viena akis, nugara — nė vienos akies.",
+      "„Kad pamatyčiau kitą pusę, reikia kitos skulptūros.“ Tas pats padėklas, ta pati molio spalva ir etiketė „Ta pati molio katė“ lieka; grįžimas į priekį atkuria pradinį vaizdą.",
+      "„Paveikslą pažiūrėjus iš šono pamatysi ir jo antrą pusę.“ Paveikslas su žuvele turi vieną vaizdą ir paslinkus nepasikeičia."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), dailė, 1 kl. veiklos pavyzdys „Dekoruotos ir erdvinės raidės“: „Lipdo iš molio ir plastilino“; reikšminiai žodžiai: „Dailės rūšys: tapyba, skulptūra, grafika, keramika“; „Skulptūra dailės rūšis: erdviniai kūriniai: paminklas, statula“; „Erdvinė raiška: lipdyba iš molio ar plastilino“.",
+    "Dailės bendroji programa (2022), 1–2 klasė, pasiekimai A2 (taiko dailės technikas, eksperimentuoja), B1 (paaiškina dailės sąvokas, jas vartoja apibūdindamas kūrinius), B3 (atidžiai stebi dailės kūrinius ir pasako, kodėl patiko).",
+    "Frick, A., Möhring, W., & Newcombe, N. S. (2014). Picturing perspectives: development of perspective-taking abilities in 4- to 8-year-olds. Frontiers in Psychology, 5, 386. https://doi.org/10.3389/fpsyg.2014.00386",
+    "Borke, H. (1975). Piaget's mountains revisited: Changes in the egocentric landscape. Developmental Psychology, 11(2), 240–243. https://doi.org/10.1037/h0076459",
+    "Roberts, R. J., & Aman, C. J. (1993). Developmental differences in giving directions: Spatial frames of reference and mental rotation. Child Development, 64(4), 1258–1270. https://doi.org/10.2307/1131338",
+    "research/wiki/foundations/skulptura-ir-ziurovo-kampas.md — skulptūros ir žiūrovo kampo tyrimų santrauka, M-26 dizaino argumentas."
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena sąvoka (skulptūra turi kelias puses), o ne skulptūros rūšių apžvalga.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo pritaikyti „matoma dalis priklauso nuo pusės“ naujoje situacijoje (paveikslas su žuvele), o ne atkartoti sakinį.",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, modelis nieko nebaudžia ir leidžia bandyti dar kartą.",
+    "T3.4 — praplėtimas: papildoma užduotis, kodėl skulptūra apžiūrima iš kelių pusių, o paveikslas ne."
+  ]
+}

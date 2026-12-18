@@ -1655,6 +1655,10 @@
   "n": "n/f20673ee72d1a95b-40556302.mp3",
   "s": "s/f20673ee72d1a95b-d1afc259.mp3"
  },
+ "Ausų": {
+  "n": "n/d7253033cd4a1c6a-3f357d52.mp3",
+  "s": "s/d7253033cd4a1c6a-f637e6dc.mp3"
+ },
  "Autobusas": {
   "n": "n/2aafccf540cec4c7-7972ba49.mp3",
   "s": "s/2aafccf540cec4c7-2cf108dd.mp3"
@@ -2106,6 +2110,10 @@
  "Dabar pasirink, kas eina su tavimi.": {
   "n": "n/50ca71d5f2cbe5a0-b8dd6069.mp3",
   "s": "s/50ca71d5f2cbe5a0-a372bc8f.mp3"
+ },
+ "Dabar pasuk katę į kitą pusę.": {
+  "n": "n/6440e3d5fc8b8baf-d2c1be44.mp3",
+  "s": "s/6440e3d5fc8b8baf-47e60801.mp3"
  },
  "Dabar pažymėk ir dydį. Tiks tik tie, kurie turi abu.": {
   "n": "n/e96340a1275241f8-78f3a611.mp3",
@@ -2795,6 +2803,10 @@
   "n": "n/75139104f45c79c9-40cfbd34.mp3",
   "s": "s/75139104f45c79c9-b523e765.mp3"
  },
+ "Dvi akys": {
+  "n": "n/4611f87244564805-15c9d08e.mp3",
+  "s": "s/4611f87244564805-2a6cce0d.mp3"
+ },
  "Dvi atkarpos: trumpa ir ilga. Kuo jos visada vienodos?": {
   "n": "n/1a0c3aad4aebf8be-a9a5a47c.mp3",
   "s": "s/1a0c3aad4aebf8be-4dc1e64c.mp3"
@@ -2802,6 +2814,10 @@
  "Dvi atskiras puses su tarpu": {
   "n": "n/1d1f48d6aa4886a1-c2e700b6.mp3",
   "s": "s/1d1f48d6aa4886a1-8b9cc8b0.mp3"
+ },
+ "Dvi ausys": {
+  "n": "n/bec174ae06d847c7-3b1d6eb5.mp3",
+  "s": "s/bec174ae06d847c7-039371f3.mp3"
  },
  "Dvi dalys yra žodžiai.": {
   "n": "n/b71261dab17b8962-d8b1056b.mp3",
@@ -4607,9 +4623,17 @@
   "n": "n/ad9539701905406c-172505fb.mp3",
   "s": "s/ad9539701905406c-0b3ee197.mp3"
  },
+ "Katė nesuderinta su pusėmis.": {
+  "n": "n/1940c69984fec136-2c63f628.mp3",
+  "s": "s/1940c69984fec136-2f02d1c1.mp3"
+ },
  "Katė pati vandens į dubenėlį nepila.": {
   "n": "n/c22a5beb4c1e18e3-a46a1b86.mp3",
   "s": "s/c22a5beb4c1e18e3-ce15ccc5.mp3"
+ },
+ "Katė ta pati. Pasukai ją, o ne pakeitei.": {
+  "n": "n/37f5ce2cd299b8e8-837ba67b.mp3",
+  "s": "s/37f5ce2cd299b8e8-38856923.mp3"
  },
  "Katė vandens negeria": {
   "n": "n/fa9215d4cc50e856-8ea78b2d.mp3",
@@ -4618,6 +4642,10 @@
  "Katė vandens nepaprašo. Pažiūrėk į dubenėlį.": {
   "n": "n/4a88db81fbc62622-d3555803.mp3",
   "s": "s/4a88db81fbc62622-dce890a0.mp3"
+ },
+ "Katė vėl stovi iš priekio. Pradėk iš naujo.": {
+  "n": "n/729499dfe8441418-4cabbf3b.mp3",
+  "s": "s/729499dfe8441418-52f88b69.mp3"
  },
  "Katė ėda iš savo lėkštės.": {
   "n": "n/8b8b412d30eb00b7-20fc83c9.mp3",
@@ -4931,6 +4959,10 @@
   "n": "n/09b1bf4744ac961d-692d4c93.mp3",
   "s": "s/09b1bf4744ac961d-0ecef9c5.mp3"
  },
+ "Kita akis paslėpta už galvos.": {
+  "n": "n/0e92c81f16242a91-82e5989c.mp3",
+  "s": "s/0e92c81f16242a91-2f5264a0.mp3"
+ },
  "Kita juosta": {
   "n": "n/9fe59ebe8741d907-4bfffc49.mp3",
   "s": "s/9fe59ebe8741d907-80e0fc08.mp3"
@@ -5230,6 +5262,10 @@
  "Kodėl rašydami dedame tarpus, jei kalbėdami jų nedarome?": {
   "n": "n/13d562d0616a549d-728bdfc2.mp3",
   "s": "s/13d562d0616a549d-f81b48dc.mp3"
+ },
+ "Kodėl skulptūrą apžiūri iš kelių pusių, o paveikslo ne?": {
+  "n": "n/95399aa8d2fbe94a-af24200c.mp3",
+  "s": "s/95399aa8d2fbe94a-fd024abd.mp3"
  },
  "Kodėl spintoje daigas ilgas ir blyškus?": {
   "n": "n/9863faa9583f594e-2c788e3f.mp3",
@@ -6787,6 +6823,14 @@
   "n": "n/f9f411c36e3b59d7-162e6bbb.mp3",
   "s": "s/f9f411c36e3b59d7-a719c867.mp3"
  },
+ "Molio katė stovi šonu. Kiek akių matyti?": {
+  "n": "n/1164e553170cc6ab-64debee7.mp3",
+  "s": "s/1164e553170cc6ab-ca00139f.mp3"
+ },
+ "Molio katę pasukai nugara. Ko dabar nesimato?": {
+  "n": "n/ffa8d4a904e37047-4160b1a8.mp3",
+  "s": "s/ffa8d4a904e37047-0034ecb5.mp3"
+ },
  "Monetos": {
   "n": "n/03f7277ab9eb7c9b-14167ed8.mp3",
   "s": "s/03f7277ab9eb7c9b-cd2efeed.mp3"
@@ -7615,6 +7659,18 @@
   "n": "n/1e3516506b8bc46f-731f5bc1.mp3",
   "s": "s/1e3516506b8bc46f-61b931cc.mp3"
  },
+ "Nes skulptūra turi kelias puses": {
+  "n": "n/2bc4add39eecc968-b5006869.mp3",
+  "s": "s/2bc4add39eecc968-00961321.mp3"
+ },
+ "Nes skulptūra yra didesnė": {
+  "n": "n/1b7e758ee3cc592f-bb3f41e1.mp3",
+  "s": "s/1b7e758ee3cc592f-46ab1c14.mp3"
+ },
+ "Nes skulptūra yra sunkesnė": {
+  "n": "n/72a5ae7541e209db-fea62545.mp3",
+  "s": "s/72a5ae7541e209db-4d3a31d8.mp3"
+ },
  "Nes spinta per maža": {
   "n": "n/34b01d6dba5f2096-3a58b7a7.mp3",
   "s": "s/34b01d6dba5f2096-c74f2522.mp3"
@@ -7907,6 +7963,14 @@
   "n": "n/684afa92aff21e34-78526203.mp3",
   "s": "s/684afa92aff21e34-aceadbf2.mp3"
  },
+ "Nugara": {
+  "n": "n/e448573d1a5cfbe9-edfd5b02.mp3",
+  "s": "s/e448573d1a5cfbe9-ba116fd5.mp3"
+ },
+ "Nugara. Veido nesimato, matyti uodega.": {
+  "n": "n/1ee2ff08044be620-56c6d9f1.mp3",
+  "s": "s/1ee2ff08044be620-74666ae8.mp3"
+ },
  "Nuimk obuolius po vieną. Stebėk kortelę ir tiesę.": {
   "n": "n/a316cf1e915eb3e8-c04019db.mp3",
   "s": "s/a316cf1e915eb3e8-cbf9d790.mp3"
@@ -8034,6 +8098,10 @@
  "Nė viena": {
   "n": "n/e5b320c307a9786d-a508e1dc.mp3",
   "s": "s/e5b320c307a9786d-43e70114.mp3"
+ },
+ "Nė viena akis": {
+  "n": "n/6790875ec1dbe484-40e7f9fd.mp3",
+  "s": "s/6790875ec1dbe484-60ffeace.mp3"
  },
  "Nė viena dalis nėra žodis.": {
   "n": "n/94d2e38f44129b96-5364e2ae.mp3",
@@ -8343,6 +8411,10 @@
   "n": "n/56e4a94ba0ca2c87-13f828dd.mp3",
   "s": "s/56e4a94ba0ca2c87-ed2f6336.mp3"
  },
+ "Pagalvok, ar nupieštas daiktas turi nugarą.": {
+  "n": "n/3e2f03f6af885d7c-d8377068.mp3",
+  "s": "s/3e2f03f6af885d7c-55a9e5e3.mp3"
+ },
  "Pagalvok, ar pats vaikas gali susižeisti.": {
   "n": "n/42b0357416d15e6c-9780de6b.mp3",
   "s": "s/42b0357416d15e6c-545b8169.mp3"
@@ -8483,6 +8555,10 @@
   "n": "n/c2b3c0483f69bfd6-72a39edb.mp3",
   "s": "s/c2b3c0483f69bfd6-812c08d3.mp3"
  },
+ "Pagalvok, kas yra katės priekyje, o kas gale.": {
+  "n": "n/b74f49d070aa2c81-6431751c.mp3",
+  "s": "s/b74f49d070aa2c81-8188e933.mp3"
+ },
  "Pagalvok, kas yra ore šaltoje šaldyklėje.": {
   "n": "n/98c8bed532085d70-d63aac55.mp3",
   "s": "s/98c8bed532085d70-d29b4b0f.mp3"
@@ -8514,6 +8590,10 @@
  "Pagalvok, kur yra suaugęs ir kur vaikas.": {
   "n": "n/d69920b45dae509f-9723c7f8.mp3",
   "s": "s/d69920b45dae509f-433dac06.mp3"
+ },
+ "Pagalvok, kuri akis paslėpta už galvos.": {
+  "n": "n/43c09db3dec90d69-49c77407.mp3",
+  "s": "s/43c09db3dec90d69-b9fb4c3f.mp3"
  },
  "Pagalvok, kuri vieta buvo vėsiausia.": {
   "n": "n/6cab1eedd88ee868-9a3fe855.mp3",
@@ -8562,6 +8642,10 @@
  "Pagalvok, ką nepažįstamas žmogus galėtų rasti sužinojęs šį įrašą.": {
   "n": "n/998ae9de9120758a-9161a4b8.mp3",
   "s": "s/998ae9de9120758a-911a5fed.mp3"
+ },
+ "Pagalvok, ką pasukei, kad pamatytum katę kitaip.": {
+  "n": "n/abec72b06b5bb972-ac889cfa.mp3",
+  "s": "s/abec72b06b5bb972-3b914db9.mp3"
  },
  "Pagalvok, ką reikia padaryti pirmiau.": {
   "n": "n/3d7f6a6f96fd12c9-9a40468d.mp3",
@@ -9235,6 +9319,10 @@
   "n": "n/b10231b717167765-06c7e1d3.mp3",
   "s": "s/b10231b717167765-59496223.mp3"
  },
+ "Pasukus matyti kita pusė.": {
+  "n": "n/5819ac353302cb88-4ebb2b94.mp3",
+  "s": "s/5819ac353302cb88-db4e1fd5.mp3"
+ },
  "Patikrink, ar abi dalys yra tikri žodžiai.": {
   "n": "n/5968e7efeedf6ed6-e2f752c4.mp3",
   "s": "s/5968e7efeedf6ed6-d250da65.mp3"
@@ -9282,6 +9370,10 @@
  "Paveikslas labai gražus, spalvos ryškios. Ar lenta bus tinkamo ilgio?": {
   "n": "n/81fdce0e23011078-ee1ba683.mp3",
   "s": "s/81fdce0e23011078-9b4728f7.mp3"
+ },
+ "Paveikslas su žuvele kabo ant sienos. Paslink į šoną. Ką pamatysi?": {
+  "n": "n/966646b283847002-c63d3a04.mp3",
+  "s": "s/966646b283847002-cb20b0c5.mp3"
  },
  "Paveikslėliai": {
   "n": "n/112ede0c10887c64-1707b0bc.mp3",
@@ -10075,6 +10167,10 @@
   "n": "n/b816c0c230daf71e-c30d4f25.mp3",
   "s": "s/b816c0c230daf71e-bc59301a.mp3"
  },
+ "Pirma spėk: iš šono kiek akių matysi?": {
+  "n": "n/557c1167cd9c1f0c-2a24a8ad.mp3",
+  "s": "s/557c1167cd9c1f0c-00e2a38e.mp3"
+ },
  "Pirma sudėk dešimtis, paskui atskirai vienetus.": {
   "n": "n/3f8d894a5520c639-3f7b4d67.mp3",
   "s": "s/3f8d894a5520c639-f56ae3a8.mp3"
@@ -10610,6 +10706,18 @@
  "Prieglaudoje šunį šėrė žmonės. Ar jis ten buvo laukinis?": {
   "n": "n/3f72b76923437127-7f4bc638.mp3",
   "s": "s/3f72b76923437127-045a8acd.mp3"
+ },
+ "Priekis": {
+  "n": "n/c29edbe8f6739bc6-f7ef62b8.mp3",
+  "s": "s/c29edbe8f6739bc6-221f7db8.mp3"
+ },
+ "Priekis. Matyti veidas ir dvi akys.": {
+  "n": "n/e19a7d437253a1b4-e311a48b.mp3",
+  "s": "s/e19a7d437253a1b4-31640bbe.mp3"
+ },
+ "Priekyje veidas, nugaroje uodega. Molio katė ta pati.": {
+  "n": "n/006f46c26ca08e3b-9bd7066f.mp3",
+  "s": "s/006f46c26ca08e3b-d5fc4365.mp3"
  },
  "Priemonė netinka.": {
   "n": "n/7bb8a5c5e36ba5ff-565f60e6.mp3",
@@ -12159,6 +12267,14 @@
   "n": "n/7c2f9613c254ffad-ea1a463b.mp3",
   "s": "s/7c2f9613c254ffad-f3badd00.mp3"
  },
+ "Spėjimas bus palygintas pasukus į šoną.": {
+  "n": "n/52cb92d08b09d7cb-456ad006.mp3",
+  "s": "s/52cb92d08b09d7cb-95d7040a.mp3"
+ },
+ "Spėjimas jau palygintas.": {
+  "n": "n/7acda30bb20e87ae-f2e509e8.mp3",
+  "s": "s/7acda30bb20e87ae-78d76f9c.mp3"
+ },
  "Spėjimas jau įrašytas.": {
   "n": "n/c924af7a26420fdd-1794695f.mp3",
   "s": "s/c924af7a26420fdd-18fc410b.mp3"
@@ -12815,6 +12931,10 @@
   "n": "n/61e41a9b2c78f610-c7ee6aad.mp3",
   "s": "s/61e41a9b2c78f610-8039f34d.mp3"
  },
+ "Ta pati katė.": {
+  "n": "n/ad78171a5a097287-10219cca.mp3",
+  "s": "s/ad78171a5a097287-d1772826.mp3"
+ },
  "Ta pati lygybė.": {
   "n": "n/a9dad1a5182e618f-eddbe215.mp3",
   "s": "s/a9dad1a5182e618f-ee034586.mp3"
@@ -12886,6 +13006,10 @@
  "Taip ir yra: dažai atsidūrė kitoje pusėje.": {
   "n": "n/1b21ea3f6f6b4775-ea1d9799.mp3",
   "s": "s/1b21ea3f6f6b4775-43417937.mp3"
+ },
+ "Taip ir yra: iš šono matyti viena akis.": {
+  "n": "n/3e5dadbbba6cbaf4-29f4a55f.mp3",
+  "s": "s/3e5dadbbba6cbaf4-250f819c.mp3"
  },
  "Taip ir yra: jie jaučiasi skirtingai.": {
   "n": "n/ba8cb74f673436c8-53fc588c.mp3",
@@ -13959,6 +14083,10 @@
   "n": "n/2bfc214b163b0d74-6b538486.mp3",
   "s": "s/2bfc214b163b0d74-afbf683d.mp3"
  },
+ "Teisingai! Iš nugaros matyti uodega, o veidas paslėptas.": {
+  "n": "n/1294f15ef7b0c461-189194ae.mp3",
+  "s": "s/1294f15ef7b0c461-24b377bc.mp3"
+ },
  "Teisingai! Iš penkių paimk 2, gausi dešimt. Paskui pridėk likusius 3 ir gausi 13.": {
   "n": "n/8828bd9204e3ef32-f50eb7fd.mp3",
   "s": "s/8828bd9204e3ef32-19508e34.mp3"
@@ -13974,6 +14102,10 @@
  "Teisingai! Iš viso — abi grupės kartu. Trys ir penkios yra aštuonios kriaušės.": {
   "n": "n/bfb0071827e17534-7768afdf.mp3",
   "s": "s/bfb0071827e17534-0a2ec95b.mp3"
+ },
+ "Teisingai! Iš šono matyti tik viena akis, kita paslėpta.": {
+  "n": "n/1eb80fbd2aa5d164-6f39a9cd.mp3",
+  "s": "s/1eb80fbd2aa5d164-2a27887b.mp3"
  },
  "Teisingai! Išmestas lapas ne dingsta, o atsiduria krūvoje.": {
   "n": "n/c6932107f0fb3bdb-efdc11a8.mp3",
@@ -14611,6 +14743,10 @@
   "n": "n/b1c116cba33b0eca-2c2fcbcb.mp3",
   "s": "s/b1c116cba33b0eca-1663b43b.mp3"
  },
+ "Teisingai! Pasukus skulptūrą matyti kita pusė, o paveikslo vaizdas nesikeičia.": {
+  "n": "n/0e01270db35553fa-13554f16.mp3",
+  "s": "s/0e01270db35553fa-88c5ab91.mp3"
+ },
  "Teisingai! Pats pirmas garsas virto kitu garsu, o kiti liko vietoje.": {
   "n": "n/417cdb6f912016ad-cef0bc47.mp3",
   "s": "s/417cdb6f912016ad-b5ebc829.mp3"
@@ -14618,6 +14754,10 @@
  "Teisingai! Pavasarį diena ilgėja ir atšyla, todėl pumpurai skleidžiasi.": {
   "n": "n/7aa32e3801cdd4dc-378a7ddc.mp3",
   "s": "s/7aa32e3801cdd4dc-04cc6344.mp3"
+ },
+ "Teisingai! Paveikslas turi vieną vaizdą, jis nesikeičia.": {
+  "n": "n/93b63c4a3cf66bff-92ca9f08.mp3",
+  "s": "s/93b63c4a3cf66bff-5aeabe53.mp3"
  },
  "Teisingai! Paveiksle yra spalva, o žymės nėra. Todėl meistras nupjauna savaip.": {
   "n": "n/767e5624b2daf7ca-13dee4a5.mp3",
@@ -16111,6 +16251,10 @@
   "n": "n/5bdfe0f8155f3ba0-2793c06b.mp3",
   "s": "s/5bdfe0f8155f3ba0-9c28c86d.mp3"
  },
+ "Tu sakei, kad akies nesimatys. O matyti viena.": {
+  "n": "n/85477d73ad023693-95ba2496.mp3",
+  "s": "s/85477d73ad023693-11a75c91.mp3"
+ },
  "Tu sakei, kad daiktas dingsta. Jis guli krūvoje.": {
   "n": "n/2dea6b1ac56433fd-ec9919e8.mp3",
   "s": "s/2dea6b1ac56433fd-c925921f.mp3"
@@ -16150,6 +16294,10 @@
  "Tu sakei, kad šešėlis liks. O jis dingo.": {
   "n": "n/ed48514631929449-64134381.mp3",
   "s": "s/ed48514631929449-c558f22e.mp3"
+ },
+ "Tu sakei: dvi akys. O iš šono matyti viena.": {
+  "n": "n/4229993e81f75709-ec74f0b5.mp3",
+  "s": "s/4229993e81f75709-2010e6ab.mp3"
  },
  "Tu sakei: greitas kvėpavimas ramina.": {
   "n": "n/90a4ce47cc7e87fa-c5233c54.mp3",
@@ -16267,6 +16415,10 @@
   "n": "n/ad3e7c941049de7b-dd8c1a54.mp3",
   "s": "s/ad3e7c941049de7b-d82691d7.mp3"
  },
+ "Tuščią popierių": {
+  "n": "n/1b66a4bbd93b55b9-bd9fe751.mp3",
+  "s": "s/1b66a4bbd93b55b9-3a314c37.mp3"
+ },
  "Tvarka netinkama. Pagalba atėjo, kol vaikas prie stiklo.": {
   "n": "n/14fd9cd38babf007-df1adf15.mp3",
   "s": "s/14fd9cd38babf007-39c8ec6c.mp3"
@@ -16327,6 +16479,10 @@
   "n": "n/a27ad724d0cd3805-3c9d3c76.mp3",
   "s": "s/a27ad724d0cd3805-b6450c0f.mp3"
  },
+ "Tą patį žuvies vaizdą": {
+  "n": "n/188fc1944fdffd36-b39741e4.mp3",
+  "s": "s/188fc1944fdffd36-5a825365.mp3"
+ },
  "Tą pačią liniuotę muši ir brauki. Kas skiria tuos garsus?": {
   "n": "n/c22708d8dcb88044-0c7278bc.mp3",
   "s": "s/c22708d8dcb88044-1c4dd626.mp3"
@@ -16334,6 +16490,14 @@
  "U": {
   "n": "n/a25513c7e0f6eaa8-b4e039e2.mp3",
   "s": "s/a25513c7e0f6eaa8-cefa011a.mp3"
+ },
+ "Uodega": {
+  "n": "n/fc7b6ea4b0936362-7352a574.mp3",
+  "s": "s/fc7b6ea4b0936362-e0e24871.mp3"
+ },
+ "Uodegos": {
+  "n": "n/c81ebb306dc11b67-d0f54259.mp3",
+  "s": "s/c81ebb306dc11b67-4ac72b50.mp3"
  },
  "Upė gili, o tilto nėra.": {
   "n": "n/7f84ccacd112152c-db6b4943.mp3",
@@ -16679,6 +16843,18 @@
   "n": "n/f7851ad7dc9f4822-63bded22.mp3",
   "s": "s/f7851ad7dc9f4822-05843011.mp3"
  },
+ "Veidas": {
+  "n": "n/5b4103c3ade1c46b-0a6e0d4c.mp3",
+  "s": "s/5b4103c3ade1c46b-ff038e81.mp3"
+ },
+ "Veidas matomas iš priekio. Uodega paslėpta už kūno.": {
+  "n": "n/c83d16bdd61fb42f-1c03c4ef.mp3",
+  "s": "s/c83d16bdd61fb42f-1acd618d.mp3"
+ },
+ "Veido": {
+  "n": "n/4a4e0e6782911b64-3144abae.mp3",
+  "s": "s/4a4e0e6782911b64-fc14f412.mp3"
+ },
  "Veidrodėliui": {
   "n": "n/2dc519478367e4ca-0614d9b8.mp3",
   "s": "s/2dc519478367e4ca-7899429c.mp3"
@@ -16710,6 +16886,14 @@
  "Viena": {
   "n": "n/6dcd1bfd7fda0f6a-c8c0ed21.mp3",
   "s": "s/6dcd1bfd7fda0f6a-27b0f4cd.mp3"
+ },
+ "Viena akis": {
+  "n": "n/9d3c9e2376b2b5c5-2c748742.mp3",
+  "s": "s/9d3c9e2376b2b5c5-9b477b79.mp3"
+ },
+ "Viena ausis": {
+  "n": "n/cb6b5a72c8182dd9-cda2aa32.mp3",
+  "s": "s/cb6b5a72c8182dd9-1fc0146a.mp3"
  },
  "Viena didesnė moneta atstoja kelias mažesnes. Skaičiuok pinigus kiekviename rinkinyje.": {
   "n": "n/f061ef325199d17b-3d85f61e.mp3",
@@ -18367,6 +18551,14 @@
   "n": "n/b884c619db132783-3b869aac.mp3",
   "s": "s/b884c619db132783-d83b306a.mp3"
  },
+ "Šonas": {
+  "n": "n/ed51be7023b01c02-131fa01c.mp3",
+  "s": "s/ed51be7023b01c02-3778f7f6.mp3"
+ },
+ "Šonas. Matyti viena akis ir uodega.": {
+  "n": "n/327e5e3bcbbd7a77-e91977ef.mp3",
+  "s": "s/327e5e3bcbbd7a77-a98b1d4e.mp3"
+ },
  "Štai kur tai parašyta:": {
   "n": "n/8eb090ae1035890f-74d0f841.mp3",
   "s": "s/8eb090ae1035890f-0c5ca747.mp3"
@@ -18466,6 +18658,10 @@
  "Ūgis": {
   "n": "n/bbe441b0c95d9f5e-ef47f4ad.mp3",
   "s": "s/bbe441b0c95d9f5e-4f54fa37.mp3"
+ },
+ "Ūsai": {
+  "n": "n/9d5bfca8403ca7c0-d150f20d.mp3",
+  "s": "s/9d5bfca8403ca7c0-8370744b.mp3"
  },
  "ū": {
   "n": "n/fb2d26378886d25f-3ce97ab3.mp3",
@@ -18718,6 +18914,10 @@
  "Žuvys": {
   "n": "n/a1793e00054053a4-d3300224.mp3",
   "s": "s/a1793e00054053a4-a76237b9.mp3"
+ },
+ "Žuvį iš nugaros": {
+  "n": "n/9ea4ca5b1cd973b2-c08d7fa2.mp3",
+  "s": "s/9ea4ca5b1cd973b2-bfd0aae2.mp3"
  },
  "Žydi!": {
   "n": "n/cdfe993b8d2eb096-20ff13d0.mp3",

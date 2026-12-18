@@ -1036,6 +1036,14 @@
           "file": "grade-01/daile/06-monotipija-atspaudas.json",
           "minutes": 9,
           "sim": "monotipija"
+        },
+        {
+          "id": "07-skulptura-turi-daug-pusiu",
+          "title": "Skulptūrą apžiūri iš visų pusių",
+          "subtitle": "Tą pačią molio katę pasukus atsiranda kita pusė",
+          "file": "grade-01/daile/07-skulptura-turi-daug-pusiu.json",
+          "minutes": 9,
+          "sim": "skulptura-is-pusiu"
         }
       ]
     }

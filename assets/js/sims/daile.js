@@ -1980,6 +1980,351 @@ const monotipija = {
   },
 };
 
+/* ------------------------------------------------------------------ */
+/* Skulptūra: ta pati molio katė, kita pusė (1 klasės dailė)          */
+/*                                                                    */
+/* Modelis: viena molio katė ant sukamo padėklo, keičiamas TIK vienas  */
+/* kintamasis — kuri pusė rodoma (priekis / šonas / nugara). Katė,     */
+/* padėklas, molio spalva ir etiketė nekinta nė karto; grįžimas į      */
+/* priekį atkuria lygiai tą patį vaizdą (kontrolinis bandymas kaip M-06, */
+/* M-18, M-21).                                                         */
+/*                                                                    */
+/* Ką vaikas mato, išvedama iš tų pačių kelių `views[]`: `eyes` (0/1/2)*/
+/* lemia akių skaičių ir žodį, `ears` — ausų skaičių, `tail` — uodegą.  */
+/* Jei `words` su jais nesutampa, komponentas rašo console.error ir    */
+/* rodo `broken`, o ne klaidingą būseną (LL-03, LL-33).               */
+/*                                                                    */
+/* Spėjimas (kiek akių matysi šonu) yra sąlyga: kol jis nepasirinktas, */
+/* pusių mygtukai `aria-disabled` (ne `disabled`, kad fokusas nebūtų   */
+/* numestas — LL-32), paspaudus paaiškinama ir fokusas perkeliamas į   */
+/* spėjimą (LL-04). Po palyginimo spėjimas užrakinamas, kad jo nebūtų  */
+/* galima pataisyti pamatytam rezultatui (LL-331); teisingas spėjimas  */
+/* išvedamas iš šono `eyes`, ne iš atskiro `truth` lauko.              */
+/*                                                                    */
+/* Pažanga žymima tik pamačius visas tris puses (LL-17, LL-29), o      */
+/* „Iš naujo“ jos netrina (LL-16).                                    */
+/* ------------------------------------------------------------------ */
+
+const SK_CLAY = "#b9795a";
+const SK_EDGE = "#8a563e";
+const SK_PED = "#d8c9b8";
+const SK_INK = "#2c2620";
+const SK_PAPER = "#fdfbf3";
+const SK_TEXT = "#3a342b";
+const SK_SOFT = "#5a5348";
+const SK_VIEWS = ["priekis", "sonas", "nugara"];
+
+const skulpturaIsPusiu = {
+  mount({ stage, controls, api, config = {} }) {
+    const SENT = config.sentences || {};
+    const START = typeof config.start === "string" ? config.start : "priekis";
+    const OBJECT_LABEL = typeof config.objectLabel === "string" ? config.objectLabel : "";
+    const VIEWS = Array.isArray(config.views)
+      ? config.views.filter((v) => v && typeof v === "object")
+      : [];
+    const PREDS = Array.isArray(config.predictions)
+      ? config.predictions.filter((p) => p && p.id && p.label)
+      : [];
+
+    const esc = (s) => String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const line = (key) => (typeof SENT[key] === "string" ? SENT[key] : "");
+
+    const EYE_TERM = { 2: "Dvi akys", 1: "Viena akis", 0: "Nė viena akis" };
+    const EAR_TERM = { 2: "Dvi ausys", 1: "Viena ausis" };
+
+    /* `words` ir skaitlingi laukai turi sutarti: kortelė negali sakyti
+       „Dvi ausys“, o paveikslas piešti vieną ausį (LL-33). */
+    function sideBroken(v) {
+      const words = Array.isArray(v.words) ? v.words.map(String) : [];
+      const eyes = Number(v.eyes);
+      const ears = Number(v.ears);
+      const tail = !!v.tail;
+      if (!Number.isInteger(eyes) || eyes < 0 || eyes > 2) return true;
+      if (!Number.isInteger(ears) || ears < 0 || ears > 2) return true;
+      if (!words.length) return true;
+      if (eyes === 0) {
+        if (words.some((w) => /ak[iy]/i.test(w))) return true;
+      } else if (!words.includes(EYE_TERM[eyes])) return true;
+      if (tail) {
+        if (!words.includes("Uodega")) return true;
+      } else if (words.some((w) => /uodeg/i.test(w))) return true;
+      const earWord = words.find((w) => /aus/i.test(w));
+      if (earWord && earWord !== EAR_TERM[ears]) return true;
+      if (ears === 0 && earWord) return true;
+      return false;
+    }
+
+    const bad = [];
+    if (VIEWS.length !== 3 || !SK_VIEWS.every((id) => VIEWS.filter((v) => v.id === id).length === 1)) {
+      bad.push("pusių sąrašas");
+      console.error("skulptura-is-pusiu: turi būti lygiai trys pusės", { views: VIEWS.length });
+    }
+    for (const v of VIEWS) {
+      if (sideBroken(v)) {
+        console.error("skulptura-is-pusiu: pusė nesuderinta su žodžiais", { view: v.id });
+        if (!bad.includes("žodžiai")) bad.push("žodžiai");
+      }
+    }
+    const sonasView = VIEWS.find((v) => v.id === "sonas");
+    const trueMatches = sonasView
+      ? PREDS.filter((p) => Number(p.eyes) === Number(sonasView.eyes))
+      : [];
+    if (!sonasView || trueMatches.length !== 1) {
+      console.error("skulptura-is-pusiu: spėjimas nesuderintas su šonu", { predictions: PREDS.length });
+      bad.push("spėjimas");
+    }
+    if (PREDS.length < 2) bad.push("spėjimai");
+
+    if (bad.length) {
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${esc(line("broken"))}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return () => {};
+    }
+
+    const startView = VIEWS.find((v) => v.id === START)
+      || VIEWS.find((v) => v.id === "priekis") || VIEWS[0];
+    const TRUTH_PRED = trueMatches[0];
+    const PRED_BY_ID = new Map(PREDS.map((p) => [p.id, p]));
+    const VIEW_BY_ID = new Map(VIEWS.map((v) => [v.id, v]));
+
+    const state = { view: startView.id, guess: "", compared: false, reported: false, said: "" };
+    let seen = new Set([startView.id]);
+
+    function earsMarkup(count) {
+      const one = (d) => `<path d="${d}" fill="${SK_CLAY}" stroke="${SK_EDGE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      if (count >= 2) return one("M134 96 L142 66 L162 90 Z") + one("M194 96 L186 66 L166 90 Z");
+      if (count === 1) return one("M146 94 L162 64 L180 88 Z");
+      return "";
+    }
+
+    /* Geometrija 328×270: kortelė 10,8–318,52; katė centre x=164; padėklas
+       cy=236; etiketė y=263. Viskas telpa į viewBox, kortelė neužkloja katės
+       (LL-24). Spalva niekada nėra vienintelis informacijos nešėjas: akys,
+       ausys ir uodega skaičiuojamos ir įvardijamos žodžiais. */
+    function sceneMarkup(v) {
+      const eyes = Number(v.eyes) || 0;
+      const ears = Number(v.ears) || 0;
+      const tail = v.tail
+        ? (v.id === "sonas"
+          ? art.stroke("M124 212 C96 212 90 188 94 168", 10, SK_EDGE)
+          : art.stroke("M204 212 C232 212 238 188 234 168", 10, SK_EDGE))
+        : "";
+      const eyeAt = eyes === 2 ? [148, 180] : eyes === 1 ? [182] : [];
+      const eyeMarkup = eyeAt.map((x) => `<circle cx="${x}" cy="128" r="5.5" fill="${SK_INK}"/>`).join("");
+      const face = v.id === "priekis"
+        ? `<path d="M164 143 L171 149 L157 149 Z" fill="#c9757a"/>`
+          + art.stroke("M122 140 L94 134", 2.4, SK_EDGE)
+          + art.stroke("M122 148 L94 149", 2.4, SK_EDGE)
+          + art.stroke("M206 140 L234 134", 2.4, SK_EDGE)
+          + art.stroke("M206 148 L234 149", 2.4, SK_EDGE)
+        : "";
+      const wordsLine = Array.isArray(v.words) ? v.words.join(" · ") : "";
+      return `
+        <rect x="10" y="8" width="308" height="44" rx="12" fill="${SK_PAPER}" stroke="${SK_PED}" stroke-width="2"/>
+        <text x="164" y="26" text-anchor="middle" font-size="15.5" font-weight="800" fill="${SK_TEXT}">${esc(v.label)}</text>
+        <text x="164" y="43" text-anchor="middle" font-size="15.5" font-weight="700" fill="${SK_SOFT}">${esc(wordsLine)}</text>
+        <ellipse cx="164" cy="236" rx="96" ry="13" fill="${SK_PED}" stroke="${SK_EDGE}" stroke-width="2"/>
+        ${tail}
+        <ellipse cx="164" cy="198" rx="44" ry="38" fill="${SK_CLAY}" stroke="${SK_EDGE}" stroke-width="2.5"/>
+        ${earsMarkup(ears)}
+        <circle cx="164" cy="132" r="42" fill="${SK_CLAY}" stroke="${SK_EDGE}" stroke-width="2.5"/>
+        ${eyeMarkup}
+        ${face}
+        <text x="164" y="263" text-anchor="middle" font-size="15.5" font-weight="800" fill="${SK_SOFT}">${esc(OBJECT_LABEL)}</text>`;
+    }
+
+    function sceneLabel(v) {
+      const words = Array.isArray(v.words) ? v.words : [];
+      return `${v.label}. ${words.join(", ")}. ${OBJECT_LABEL}.`;
+    }
+
+    function sideNote(id) {
+      if (id === "priekis") return line("noteFront");
+      if (id === "sonas") return line("noteSide");
+      return line("noteBack");
+    }
+
+    stage.innerHTML = `
+      <div style="display:grid;gap:.45rem;justify-items:center;width:100%;min-width:0">
+        <svg id="sk-scene" viewBox="0 0 328 270" width="100%" role="img" aria-label=""
+             style="display:block;max-width:328px;height:auto"></svg>
+        <div id="sk-rule" style="display:none;border:2px solid var(--line);border-radius:14px;background:#fdfbf3;padding:.35rem 1rem;text-align:center">
+          <div style="font-size:var(--fs-s);font-weight:800">${esc(line("ruleOne"))}</div>
+          <div style="font-size:var(--fs-s);font-weight:800;color:var(--ink-soft)">${esc(line("ruleTwo"))}</div>
+        </div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" aria-label="Spėjimas" id="sk-guess"
+           style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        ${PREDS.map((p) => `
+          <button class="btn secondary" type="button" data-guess="${esc(p.id)}" aria-pressed="false"
+            style="flex:1 1 6.5rem;min-height:48px;font-size:var(--fs-s);line-height:1.2">${esc(p.label)}</button>`).join("")}
+      </div>
+      <div role="group" aria-label="Katės pusė" id="sk-views"
+           style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        ${VIEWS.map((v) => `
+          <button class="btn secondary" type="button" data-view="${esc(v.id)}" aria-pressed="false" aria-disabled="true"
+            aria-label="${esc(`${v.label}: ${Array.isArray(v.words) ? v.words.join(", ") : ""}`)}"
+            style="flex:1 1 6.5rem;min-height:48px;font-size:var(--fs-s);line-height:1.2;opacity:.55">${esc(v.label)}</button>`).join("")}
+      </div>
+      <button class="btn secondary" type="button" id="sk-reset"
+        style="min-width:6rem;min-height:48px;font-size:var(--fs-s)">${esc(line("buttonReset"))}</button>`;
+
+    const scene = stage.querySelector("#sk-scene");
+    const ruleEl = stage.querySelector("#sk-rule");
+    const guessBtns = Array.from(controls.querySelectorAll("[data-guess]"));
+    const viewBtns = Array.from(controls.querySelectorAll("[data-view]"));
+    const resetBtn = controls.querySelector("#sk-reset");
+
+    function say(text) {
+      if (!text) return "";
+      if (text !== state.said) {
+        state.said = text;
+        api.readout(text);
+        api.speak(text, { rate: 0.95 });
+      }
+      return text;
+    }
+
+    function paint() {
+      const v = VIEW_BY_ID.get(state.view) || startView;
+      scene.innerHTML = sceneMarkup(v);
+      scene.setAttribute("aria-label", sceneLabel(v));
+      ruleEl.style.display = SK_VIEWS.every((id) => seen.has(id)) ? "grid" : "none";
+      guessBtns.forEach((b) => {
+        const on = b.dataset.guess === state.guess;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+        if (state.compared) {
+          b.setAttribute("aria-disabled", "true");
+          b.style.opacity = ".55";
+        } else {
+          b.removeAttribute("aria-disabled");
+          b.style.opacity = "1";
+        }
+      });
+      viewBtns.forEach((b) => {
+        const on = b.dataset.view === state.view;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+        if (!state.guess) {
+          b.setAttribute("aria-disabled", "true");
+          b.style.opacity = ".55";
+        } else {
+          b.removeAttribute("aria-disabled");
+          b.style.opacity = "1";
+        }
+      });
+    }
+
+    function chooseGuess(id) {
+      if (!PRED_BY_ID.has(id)) return;
+      if (state.compared) {
+        api.note(line("guessLocked"));
+        return;
+      }
+      if (id === state.guess) return;
+      state.guess = id;
+      paint();
+      api.readout(say(line("ready")));
+      api.note(line("afterGuess"));
+    }
+
+    function chooseView(id) {
+      if (!VIEW_BY_ID.has(id)) return;
+      if (!state.guess) {
+        api.readout(say(line("locked")));
+        api.note(line("locked"));
+        if (guessBtns[0]) guessBtns[0].focus();
+        return;
+      }
+      if (id === state.view) {
+        api.note(sideNote(id));
+        return;
+      }
+      const firstSide = id === "sonas" && !state.compared;
+      const g = PRED_BY_ID.get(state.guess) || {};
+      state.view = id;
+      if (firstSide) state.compared = true;
+      seen.add(id);
+
+      let text;
+      let noteText;
+      if (firstSide) {
+        if (state.guess === TRUTH_PRED.id) text = line("guessRight");
+        else if (Number(g.eyes) > Number(TRUTH_PRED.eyes)) text = line("guessWrongTwo");
+        else text = line("guessWrongNone");
+        noteText = line("noteSide");
+      } else if (id === "priekis") {
+        text = line("priekis");
+        noteText = line("noteFront");
+      } else if (id === "sonas") {
+        text = line("sonas");
+        noteText = line("noteSide");
+      } else {
+        text = line("nugara");
+        noteText = line("noteBack");
+      }
+
+      /* Visos trys pusės pamatytos → viena pažangos žyma (LL-17, LL-29);
+         taisyklės žodžiai ateina iš config, o ne iš kodo (LL-34). */
+      if (!state.reported && SK_VIEWS.every((v) => seen.has(v))) {
+        state.reported = true;
+        api.progress({ correct: true });
+        noteText = `${line("sameCat")} ${line("ruleOne")} ${line("ruleTwo")}`.trim();
+      }
+
+      paint();
+      api.readout(say(text));
+      api.note(noteText);
+    }
+
+    function reset() {
+      state.view = startView.id;
+      state.guess = "";
+      state.compared = false;
+      state.said = "";
+      seen = new Set([startView.id]);
+      paint();
+      api.readout(say(line("guess")));
+      api.note(line("reset"));
+      if (guessBtns[0]) guessBtns[0].focus();
+    }
+
+    guessBtns.forEach((b) => b.addEventListener("click", () => chooseGuess(b.dataset.guess)));
+    viewBtns.forEach((b) => b.addEventListener("click", () => chooseView(b.dataset.view)));
+    resetBtn?.addEventListener("click", reset);
+
+    controls.addEventListener("keydown", (e) => {
+      if (e.key === "r" || e.key === "R") {
+        reset();
+        return;
+      }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const active = document.activeElement;
+      const inGuess = guessBtns.indexOf(active);
+      const inView = viewBtns.indexOf(active);
+      const pool = inGuess >= 0 ? guessBtns : inView >= 0 ? viewBtns : null;
+      const from = inGuess >= 0 ? inGuess : inView;
+      if (!pool) return;
+      e.preventDefault();
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      pool[(from + step + pool.length) % pool.length].focus();
+    });
+
+    paint();
+    api.readout(say(line("guess")));
+    api.note(line("locked"));
+    if (guessBtns[0]) guessBtns[0].focus();
+
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "deme-ir-spalvos": demeIrSpalvos,
   "linijos-storis": linijosStoris,
@@ -1987,4 +2332,5 @@ export const SIMS = {
   "deme-ir-fonas": demeIrFonas,
   "rasto-zingsnis": rastoZingsnis,
   monotipija,
+  "skulptura-is-pusiu": skulpturaIsPusiu,
 };

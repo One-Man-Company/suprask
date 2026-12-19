@@ -1,0 +1,155 @@
+{
+  "id": "08-du-dazai-gimdo-nauja-spalva",
+  "grade": 1,
+  "strand": "daile",
+  "title": "Dailė: du dažai gimdo naują spalvą",
+  "subtitle": "Iš geltonų, raudonų ir mėlynų dažų gaunamos trys spalvos",
+  "minutes": 9,
+  "outcomes": [
+    "Įvardiju du dažus ir pasakau, kokią spalvą jie duoda.",
+    "Paaiškinu, kodėl trys naujos spalvos gaunamos iš tų pačių dažų.",
+    "Spėju naują spalvą ir palyginu su maišymo rezultatu."
+  ],
+  "concept": {
+    "title": "Du dažai gimdo naują spalvą",
+    "big_idea": "Iš tų pačių trijų dažų gaunamos trys naujos spalvos. Tas pats maišymas visada duoda tą pačią spalvą.",
+    "steps": [
+      "Ant lėkštės bakstelėk du skirtingus dažus.",
+      "Paskui spėk, kokia spalva išeis.",
+      "Spausk „Maišyti“ ir palygink su spėjimu.",
+      "Tas pats maišymas duoda tą pačią spalvą."
+    ],
+    "example": "Maišydamas geltonus ir mėlynus dažus gauni žalią spalvą. Raudoni ir geltoni dažai duoda oranžinę."
+  },
+  "sim": {
+    "component": "du-dazai-nauja-spalva",
+    "config": {
+      "paints": [
+        { "id": "geltonas", "label": "Geltoni dažai", "hex": "#f2c33c" },
+        { "id": "raudonas", "label": "Raudoni dažai", "hex": "#d9534f" },
+        { "id": "melynas", "label": "Mėlyni dažai", "hex": "#4a7fbf" }
+      ],
+      "mixes": [
+        { "pair": ["geltonas", "melynas"], "result": "zalia", "label": "Žalia", "hex": "#57a05a" },
+        { "pair": ["raudonas", "geltonas"], "result": "oranzine", "label": "Oranžinė", "hex": "#e68a2e" },
+        { "pair": ["raudonas", "melynas"], "result": "violetine", "label": "Violetinė", "hex": "#8a5cb8" }
+      ],
+      "sentences": {
+        "start": "Pasirink du skirtingus dažus.",
+        "startNote": "Bakstelėk vieną dažą, paskui kitą.",
+        "pickSecond": "Pasirink antrą dažą.",
+        "pickSecondNote": "Du dažai dar nesumaišyti.",
+        "samePaint": "Šis dažas jau pasirinktas. Pasirink kitą.",
+        "guessPrompt": "Pirma spėk, kokia spalva išeis.",
+        "guessNote": "Spėk prieš maišydamas. Spalva dar nesumaišyta.",
+        "locked": "Pirma spėk, tada maišyk.",
+        "guessDone": "Spėjimas įrašytas. Dabar spausk „Maišyti“.",
+        "guessDoneNote": "Tavo spėjimas užrakinytas.",
+        "guessLocked": "Spėjimas jau užrakinytas.",
+        "result_zalia": "Geltoni ir mėlyni dažai duoda žalią.",
+        "note_zalia": "Žalia gaunama iš geltonų ir mėlynų dažų.",
+        "result_oranzine": "Raudoni ir geltoni dažai duoda oranžinę.",
+        "note_oranzine": "Oranžinė gaunama iš raudonų ir geltonų dažų.",
+        "result_violetine": "Raudoni ir mėlyni dažai duoda violetinę.",
+        "note_violetine": "Violetinė gaunama iš raudonų ir mėlynų dažų.",
+        "guessRight_zalia": "Taip ir yra: geltoni ir mėlyni dažai duoda žalią.",
+        "guessWrong_oranzine_zalia": "Tu sakei oranžinė. O geltoni ir mėlyni dažai duoda žalią.",
+        "guessWrong_violetine_zalia": "Tu sakei violetinė. O geltoni ir mėlyni dažai duoda žalią.",
+        "guessRight_oranzine": "Taip ir yra: raudoni ir geltoni dažai duoda oranžinę.",
+        "guessWrong_zalia_oranzine": "Tu sakei žalia. O raudoni ir geltoni dažai duoda oranžinę.",
+        "guessWrong_violetine_oranzine": "Tu sakei violetinė. O raudoni ir geltoni dažai duoda oranžinę.",
+        "guessRight_violetine": "Taip ir yra: raudoni ir mėlyni dažai duoda violetinę.",
+        "guessWrong_zalia_violetine": "Tu sakei žalia. O raudoni ir mėlyni dažai duoda violetinę.",
+        "guessWrong_oranzine_violetine": "Tu sakei oranžinė. O raudoni ir mėlyni dažai duoda violetinę.",
+        "symbol_zalia": "Geltoni + mėlyni → žalia.",
+        "symbol_oranzine": "Raudoni + geltoni → oranžinė.",
+        "symbol_violetine": "Raudoni + mėlyni → violetinė.",
+        "sameMix": "Tas pats maišymas. Vėl ta pati spalva.",
+        "nextPair": "Dabar pabandyk kitus du dažus.",
+        "allSeen": "Trys poros. Trys naujos spalvos.",
+        "ruleOne": "Du dažai gimdo naują spalvą.",
+        "ruleTwo": "Tas pats maišymas visada duoda tą pačią spalvą.",
+        "reset": "Lėkštė tuščia. Rinkis du dažus.",
+        "resetNote": "Spėjimas išvalytas. Pabandyk iš naujo.",
+        "broken": "Dažų maišymas nesutvarkytas. Sakyk mokytojui.",
+        "buttonMix": "Maišyti",
+        "buttonReset": "Iš naujo",
+        "plateLabel": "Maišymo lėkštė"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "q": "Kokia spalva išeina iš geltonų ir mėlynų dažų?",
+      "options": [
+        "Oranžinė",
+        "Žalia",
+        "Violetinė"
+      ],
+      "answer": 1,
+      "hint": "Pagalvok apie žolę. Kokie dažai jai reikalingi?",
+      "why": "Geltoni ir mėlyni dažai duoda žalią spalvą."
+    },
+    {
+      "q": "Raudonus ir geltonus dažus sumaišei. Kokia spalva išeis?",
+      "options": [
+        "Violetinė",
+        "Žalia",
+        "Oranžinė"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok apie apelsino žievelę.",
+      "why": "Raudoni ir geltoni dažai duoda oranžinę spalvą."
+    },
+    {
+      "q": "Piešinyje žolė nudažyta dviem dažais. Kuriais?",
+      "options": [
+        "Geltonais ir mėlynais",
+        "Raudonais ir geltonais",
+        "Raudonais ir mėlynais"
+      ],
+      "answer": 0,
+      "hint": "Pagalvok, kokios spalvos yra žolė.",
+      "why": "Žalia gaunama sumaišius geltonus ir mėlynus dažus."
+    },
+    {
+      "q": "Ant tamsiai mėlyno dažo uždedi balto. Kas atsitiks spalvai?",
+      "options": [
+        "Taps visai balta",
+        "Pavirs raudona",
+        "Pašviesės, bet liks mėlyna"
+      ],
+      "answer": 2,
+      "hint": "Pagalvok, ką baltas dažas daro su tamsa.",
+      "why": "Baltas dažas tamsią spalvą pašviesina, bet nepaverčia balta.",
+      "optional": true
+    }
+  ],
+  "reflect": "Ką sumaišei, kad gautum naują spalvą?",
+  "teacher": {
+    "goal": "Suprasti, kad nauja spalva gimsta iš dviejų turimų dažų: iš geltonų, raudonų ir mėlynų gaunamos trys naujos spalvos, o tas pats maišymas visada duoda tą pačią spalvą.",
+    "prompt": "Kokią spalvą gauni sumaišęs geltonus ir mėlynus dažus? Ką darei, kad ji atsirastų?",
+    "offline": "Duokite kiekvienam vaikui lėkštę ir po tris guašo ar akvarelės dažus: geltonus, raudonus ir mėlynus. Vaikas ant lėkštės padeda po du dažus, pirma spėja, kokia spalva išeis, paskui juodu sumaišo ir palygina su spėjimu. Paskui iš tų pačių trijų dažų gauna visas tris naujas spalvas. Ant tamsiai mėlyno dažo uždeda balto ir stebi, ar spalva liks mėlyna.",
+    "misconceptions": [
+      "„Žalia, oranžinė ir violetinė yra atskiri dažai, juos reikia turėti iš anksto.“ Paletėje yra tik trys dažai, o visas tris naujas spalvas vaikas gauna juos maišydamas.",
+      "„Sumaišius du dažus vienas nugali ir lieka jis.“ Modelis rodo, kad geltoni ir mėlyni dažai duoda žalią — ne geltoną ir ne mėlyną.",
+      "„Svarbu, kurį dažą patepi pirmiau.“ Geltoni su mėlynais bet kokia tvarka duoda tą pačią žalią spalvą.",
+      "„Baltas dažas paverčia spalvą balta.“ Iš tikrųjų baltas dažas tamsią spalvą pašviesina, bet jos nepaverčia balta."
+    ]
+  },
+  "sources": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), dailė, tarpdalykinė tema 14.4 „Saugus elgesys“: 1–2 klasė „Mokosi saugiai tapyti guašu ir akvarele, maišyti įvairias spalvas tarpusavyje, uždėti baltą dažą ant tamsių spalvų (guaše) … išgauti naujų spalvų“ (sources/pradinio-bp-rekomendacijos-2024.txt:10732–10734).",
+    "Ten pat, dailė, 1–2 kl. reikšminiai žodžiai: „spalvos (gryna, šilta, šalta, balta, juoda, pilka…) ir atspalviai“ (sources/pradinio-bp-rekomendacijos-2024.txt:13576) ir „Tapyba: paveikslas, akvarelė, guašas… spalvos ir atspalviai, … paletė“ (:13583).",
+    "Dailės bendroji programa (2022), 1–2 klasė: meninės raiškos srityje mokiniai eksperimentuoja su spalvomis ir jų maišymu.",
+    "research/wiki/foundations/maisymas-ir-nauja-spalva.md — maišymo ir naujos spalvos tyrimų santrauka, M-27 dizaino argumentas.",
+    "Gallegos-Cázares, L., Flores-Camacho, F., Calderón-Canales, E., Perrusquía-Máximo, E., & García-Rivera, B. E. (2014). Children's Models about Colours in Nahuatl-Speaking Communities. Research in Science Education, 44, 699–725. https://doi.org/10.1007/s11165-014-9399-9",
+    "Gallegos-Cázares, L., Flores-Camacho, F., & Calderón-Canales, E. (2009). Preschool science learning: The construction of representations and explanations about color, shadows, light and images. Review of Science, Mathematics and ICT Education, 3(1), 49–73. https://doi.org/10.26220/rev.121",
+    "Melniczuk, A., Nguyen, H.-A., Tran, P. T., & Glonner, A. J. (2025). Investigating Embodied Collaborative Manipulations to Enhance Young Children's Learning of Color Theory. IDC '25, 636–657. https://doi.org/10.1145/3713043.3728837"
+  ],
+  "svietimas1": [
+    "1 žingsnis — mažiau temų, daugiau gylio: viena didelė idėja (nauja spalva gimsta iš dviejų turimų dažų), o ne spalvų rato apžvalga.",
+    "2 žingsnis — vienodas vertinimas: užduotys prašo pritaikyti poros taisyklę piešinyje ir su baltu dažu, o ne atkartoti lentelę.",
+    "3 žingsnis — pagalba laiku: kiekviena klaida turi užuominą, spėjimas palyginamas su rezultatu, modelis nieko nebaudžia.",
+    "T3.4 — praplėtimas: papildoma užduotis, kaip baltas dažas pakeičia tamsią spalvą."
+  ]
+}

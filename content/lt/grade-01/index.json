@@ -1052,6 +1052,14 @@
           "file": "grade-01/daile/07-skulptura-turi-daug-pusiu.json",
           "minutes": 9,
           "sim": "skulptura-is-pusiu"
+        },
+        {
+          "id": "08-du-dazai-gimdo-nauja-spalva",
+          "title": "Dailė: du dažai gimdo naują spalvą",
+          "subtitle": "Iš geltonų, raudonų ir mėlynų dažų gaunamos trys spalvos",
+          "file": "grade-01/daile/08-du-dazai-gimdo-nauja-spalva.json",
+          "minutes": 9,
+          "sim": "du-dazai-nauja-spalva"
         }
       ]
     }

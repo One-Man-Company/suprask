@@ -1159,6 +1159,10 @@
   "n": "n/2a282de5270b0e74-02f7701f.mp3",
   "s": "s/2a282de5270b0e74-069d31f3.mp3"
  },
+ "Ant tamsiai mėlyno dažo uždedi balto. Kas atsitiks spalvai?": {
+  "n": "n/8ca72c136802a76a-6a90432b.mp3",
+  "s": "s/8ca72c136802a76a-f0409a74.mp3"
+ },
  "Ant tvoros buvo aštuoni paukščiai. Trys nuskrido.": {
   "n": "n/8c8856dac70a0171-3223418e.mp3",
   "s": "s/8c8856dac70a0171-f879ede3.mp3"
@@ -1759,6 +1763,10 @@
   "n": "n/11763d48f316f0bf-2d49b085.mp3",
   "s": "s/11763d48f316f0bf-e1b021ce.mp3"
  },
+ "Bakstelėk vieną dažą, paskui kitą.": {
+  "n": "n/3fc8105020b881c5-12f2a20b.mp3",
+  "s": "s/3fc8105020b881c5-c13f41ea.mp3"
+ },
  "Balkone žiemą": {
   "n": "n/d1e903dddc064792-ba236ce7.mp3",
   "s": "s/d1e903dddc064792-0f2e01d3.mp3"
@@ -2107,6 +2115,10 @@
   "n": "n/bdbc2f6c81ef8363-fb0a83cb.mp3",
   "s": "s/bdbc2f6c81ef8363-b30083bd.mp3"
  },
+ "Dabar pabandyk kitus du dažus.": {
+  "n": "n/fcf5181fdf0a414e-9d25adde.mp3",
+  "s": "s/fcf5181fdf0a414e-dcd1b0e5.mp3"
+ },
  "Dabar papuošk raidę. Paskui išjunk puošybą ir palygink.": {
   "n": "n/a931d3156caf116a-f207c787.mp3",
   "s": "s/a931d3156caf116a-021d9af1.mp3"
@@ -2318,6 +2330,10 @@
  "Dažų kraštas uždėtas ties kloste. Ką pamatysi atvėręs lapą?": {
   "n": "n/c37077e684680892-e86b7d29.mp3",
   "s": "s/c37077e684680892-f0749617.mp3"
+ },
+ "Dažų maišymas nesutvarkytas. Sakyk mokytojui.": {
+  "n": "n/db156bd1b8c17834-0ce98e98.mp3",
+  "s": "s/db156bd1b8c17834-68b4cc37.mp3"
  },
  "Delfinas": {
   "n": "n/9876039e0dd3dcb0-e2b5db09.mp3",
@@ -2682,6 +2698,14 @@
  "Du būgnininkai groja ratu. Kada jų pokalbis girdisi aiškiai?": {
   "n": "n/a42a1f559e966689-2e52ce20.mp3",
   "s": "s/a42a1f559e966689-e5225711.mp3"
+ },
+ "Du dažai dar nesumaišyti.": {
+  "n": "n/c9c44537c63d39b7-55c12966.mp3",
+  "s": "s/c9c44537c63d39b7-bcad3e82.mp3"
+ },
+ "Du dažai gimdo naują spalvą.": {
+  "n": "n/0ce5b40d481f4e35-d0c6e951.mp3",
+  "s": "s/0ce5b40d481f4e35-8e6516b4.mp3"
  },
  "Du gurkšniai dar liko": {
   "n": "n/f77debff62796e64-9b29b278.mp3",
@@ -3230,6 +3254,22 @@
  "Geltona dėmė. Formos tos pačios.": {
   "n": "n/68b5994a2d8b869e-159b3c97.mp3",
   "s": "s/68b5994a2d8b869e-97f53b18.mp3"
+ },
+ "Geltonais ir mėlynais": {
+  "n": "n/74bad47a3bd8aaee-ad9735b3.mp3",
+  "s": "s/74bad47a3bd8aaee-37e81a72.mp3"
+ },
+ "Geltoni + mėlyni → žalia.": {
+  "n": "n/397b0cb53158d47a-70181dcd.mp3",
+  "s": "s/397b0cb53158d47a-a0fa4056.mp3"
+ },
+ "Geltoni dažai": {
+  "n": "n/b88d440b9bcc798d-68d8314b.mp3",
+  "s": "s/b88d440b9bcc798d-65180930.mp3"
+ },
+ "Geltoni ir mėlyni dažai duoda žalią.": {
+  "n": "n/e0fe8e4251993256-cbe390ba.mp3",
+  "s": "s/e0fe8e4251993256-0b6a1f99.mp3"
  },
  "Gerai, eikime greitai.": {
   "n": "n/d55326baa99974a9-01eb4b4b.mp3",
@@ -5363,6 +5403,10 @@
   "n": "n/7a9fcc4c3432cd8a-3f2b9230.mp3",
   "s": "s/7a9fcc4c3432cd8a-8d28eab2.mp3"
  },
+ "Kokia spalva išeina iš geltonų ir mėlynų dažų?": {
+  "n": "n/9f636c2bc0079251-7b14d7f6.mp3",
+  "s": "s/9f636c2bc0079251-4f1dce59.mp3"
+ },
  "Kokie jie yra": {
   "n": "n/d3d2ac8ed0f92874-2e70ca84.mp3",
   "s": "s/d3d2ac8ed0f92874-16d79925.mp3"
@@ -6551,6 +6595,10 @@
   "n": "n/cc925416362a91c1-5748a692.mp3",
   "s": "s/cc925416362a91c1-c4100b22.mp3"
  },
+ "Lėkštė tuščia. Rinkis du dažus.": {
+  "n": "n/f046276cb3c75e02-ff5b75fb.mp3",
+  "s": "s/f046276cb3c75e02-06af3ef0.mp3"
+ },
  "Lėkštėje 4 obuoliai, krepšyje 3. Kiek obuolių iš viso?": {
   "n": "n/56befd36d22c1246-fa8136d7.mp3",
   "s": "s/56befd36d22c1246-cd4247bf.mp3"
@@ -6606,6 +6654,14 @@
  "Maišelyje 23 sagos, kitame 14. Kiek sagų iš viso?": {
   "n": "n/1cf0dbdaffa11ecd-a8eeb0b4.mp3",
   "s": "s/1cf0dbdaffa11ecd-f587c5a0.mp3"
+ },
+ "Maišymo lėkštė": {
+  "n": "n/017d8b614fb8b7a4-427d055c.mp3",
+  "s": "s/017d8b614fb8b7a4-0201a8b9.mp3"
+ },
+ "Maišyti": {
+  "n": "n/e46fb7c9e2e5369a-d50815e6.mp3",
+  "s": "s/e46fb7c9e2e5369a-c4611b2a.mp3"
  },
  "Mama": {
   "n": "n/fb9aa9a7b3d837e7-7772dc1c.mp3",
@@ -6990,6 +7046,10 @@
  "Mėlynas didelis trikampis": {
   "n": "n/1be79ecb4d5a917c-630f880d.mp3",
   "s": "s/1be79ecb4d5a917c-af7d666c.mp3"
+ },
+ "Mėlyni dažai": {
+  "n": "n/61e2180a4f57d9f9-70ec3698.mp3",
+  "s": "s/61e2180a4f57d9f9-24f5a8f0.mp3"
  },
  "N": {
   "n": "n/8ce86a6ae65d3692-84095ad0.mp3",
@@ -8247,6 +8307,14 @@
   "n": "n/a3805ff516d95a8c-f7a1c547.mp3",
   "s": "s/a3805ff516d95a8c-60efef37.mp3"
  },
+ "Oranžinė": {
+  "n": "n/08d601752470a6d4-050a7b20.mp3",
+  "s": "s/08d601752470a6d4-1ca1fc2e.mp3"
+ },
+ "Oranžinė gaunama iš raudonų ir geltonų dažų.": {
+  "n": "n/8491736c1c1c4eb2-abbfe0e2.mp3",
+  "s": "s/8491736c1c1c4eb2-2dbd5602.mp3"
+ },
  "Oras nuėjo iki galo. Kelyje nieko nebuvo.": {
   "n": "n/e0f7ab218c92635a-aa7d7a5a.mp3",
   "s": "s/e0f7ab218c92635a-f2f3e5cb.mp3"
@@ -8395,6 +8463,10 @@
   "n": "n/44ba592926dbed73-d01197e9.mp3",
   "s": "s/44ba592926dbed73-8730824b.mp3"
  },
+ "Pagalvok apie apelsino žievelę.": {
+  "n": "n/e8b4675f8457fc9a-6d82ce95.mp3",
+  "s": "s/e8b4675f8457fc9a-36c7ed19.mp3"
+ },
  "Pagalvok apie obels žiedus, sėklas ir lapus.": {
   "n": "n/b3cab5385f23c647-a1d1d100.mp3",
   "s": "s/b3cab5385f23c647-8e0a1f09.mp3"
@@ -8406,6 +8478,10 @@
  "Pagalvok apie tris vaikus: ar kas nors mokėjo viską?": {
   "n": "n/4a1558032dd25f86-dd26a63c.mp3",
   "s": "s/4a1558032dd25f86-e7f4a782.mp3"
+ },
+ "Pagalvok apie žolę. Kokie dažai jai reikalingi?": {
+  "n": "n/2fad116a9332b0a4-4c8480eb.mp3",
+  "s": "s/2fad116a9332b0a4-219bfe24.mp3"
  },
  "Pagalvok ir pasakyk": {
   "n": "n/7d0a64f2091b33af-346fa946.mp3",
@@ -8615,6 +8691,10 @@
   "n": "n/c10f38eeb32ee625-a0f2f700.mp3",
   "s": "s/c10f38eeb32ee625-0078292e.mp3"
  },
+ "Pagalvok, kokios spalvos yra žolė.": {
+  "n": "n/ef8dc5b9e561e4b6-c42571cf.mp3",
+  "s": "s/ef8dc5b9e561e4b6-6869cf07.mp3"
+ },
  "Pagalvok, kur išėjo spalva iš audinio.": {
   "n": "n/af9d0bce9bc3a64f-2727ace2.mp3",
   "s": "s/af9d0bce9bc3a64f-b15ca963.mp3"
@@ -8662,6 +8742,10 @@
  "Pagalvok, ką apie Rūtą sužinotum iš kiekvieno įrašo.": {
   "n": "n/5b4c088834eb4bb5-3dc91dbd.mp3",
   "s": "s/5b4c088834eb4bb5-19e66613.mp3"
+ },
+ "Pagalvok, ką baltas dažas daro su tamsa.": {
+  "n": "n/0caf76464b4c7ecf-96a0ad0a.mp3",
+  "s": "s/0caf76464b4c7ecf-e51f6224.mp3"
  },
  "Pagalvok, ką darai su ausimis, o ką su akimis.": {
   "n": "n/716c872d7994eb59-aa4ea001.mp3",
@@ -9223,6 +9307,10 @@
   "n": "n/f69262cf1e67eaa3-e8f70237.mp3",
   "s": "s/f69262cf1e67eaa3-b084eded.mp3"
  },
+ "Pasirink antrą dažą.": {
+  "n": "n/ea7992321afbdee4-2e002636.mp3",
+  "s": "s/ea7992321afbdee4-e71cffe1.mp3"
+ },
  "Pasirink bendruomenę.": {
   "n": "n/275639077a24abba-1c44dffa.mp3",
   "s": "s/275639077a24abba-a07b4bec.mp3"
@@ -9230,6 +9318,10 @@
  "Pasirink būtybę ir tikrink po vieną ženklą.": {
   "n": "n/e3699e467728c7ab-2306f6db.mp3",
   "s": "s/e3699e467728c7ab-a0d2f0e2.mp3"
+ },
+ "Pasirink du skirtingus dažus.": {
+  "n": "n/a4d60424b59231cb-213dcdce.mp3",
+  "s": "s/a4d60424b59231cb-10a23c24.mp3"
  },
  "Pasirink dėžutę, tada spėk.": {
   "n": "n/46fc1f119b037d5c-e1d0409f.mp3",
@@ -9451,6 +9543,10 @@
   "n": "n/f7939fa2f55cb84b-a0ffb4e2.mp3",
   "s": "s/f7939fa2f55cb84b-73492272.mp3"
  },
+ "Pavirs raudona": {
+  "n": "n/7d45ed25bdb585ab-82a5e690.mp3",
+  "s": "s/7d45ed25bdb585ab-f73ec108.mp3"
+ },
  "Paviršius pagaišvėjo, bet ryškaus taško nėra.": {
   "n": "n/047f8018022d4e01-2a8ef1e0.mp3",
   "s": "s/047f8018022d4e01-999d16a9.mp3"
@@ -9466,6 +9562,10 @@
  "Paėmei gilių. Ąžuolas stovi toliau.": {
   "n": "n/55070c66b3d5a453-d1f162df.mp3",
   "s": "s/55070c66b3d5a453-c7cc3923.mp3"
+ },
+ "Pašviesės, bet liks mėlyna": {
+  "n": "n/e809aa4a981590dd-5569069d.mp3",
+  "s": "s/e809aa4a981590dd-646c108c.mp3"
  },
  "Pažanga liko.": {
   "n": "n/6df4e2304f74b3d8-c8ff8219.mp3",
@@ -9887,6 +9987,10 @@
   "n": "n/c7779f02ae55d00f-189ac309.mp3",
   "s": "s/c7779f02ae55d00f-23f04c36.mp3"
  },
+ "Piešinyje žolė nudažyta dviem dažais. Kuriais?": {
+  "n": "n/e0e76ad735c95be6-5156fbe4.mp3",
+  "s": "s/e0e76ad735c95be6-70a11b4c.mp3"
+ },
  "Piešinys nesutvarkytas. Sakyk mokytojui.": {
   "n": "n/9b7a4d03b825dd71-c8e1c159.mp3",
   "s": "s/9b7a4d03b825dd71-10abf912.mp3"
@@ -10159,6 +10263,10 @@
   "n": "n/e0a0e43b16bef50a-d4003334.mp3",
   "s": "s/e0a0e43b16bef50a-cb66ccdd.mp3"
  },
+ "Pirma spėk, kokia spalva išeis.": {
+  "n": "n/fcd2a4bc619cfbdd-566b0bb7.mp3",
+  "s": "s/fcd2a4bc619cfbdd-4b868659.mp3"
+ },
  "Pirma spėk, tada atleisk.": {
   "n": "n/caea72e7630ffe19-43c476cb.mp3",
   "s": "s/caea72e7630ffe19-3e2f654e.mp3"
@@ -10166,6 +10274,10 @@
  "Pirma spėk, tada eik.": {
   "n": "n/beabeaa69634aa42-c61d7a1f.mp3",
   "s": "s/beabeaa69634aa42-194ea0fb.mp3"
+ },
+ "Pirma spėk, tada maišyk.": {
+  "n": "n/7a3e464cce790c18-e4f3b25e.mp3",
+  "s": "s/7a3e464cce790c18-e33bb0e2.mp3"
  },
  "Pirma spėk, tada matuok.": {
   "n": "n/ac090d01c5a41fa1-7058ffff.mp3",
@@ -11251,6 +11363,14 @@
   "n": "n/316fc841fb7bb7ab-1a800891.mp3",
   "s": "s/316fc841fb7bb7ab-3e0ad496.mp3"
  },
+ "Raudonais ir geltonais": {
+  "n": "n/9e438924e0f83932-b09fbf36.mp3",
+  "s": "s/9e438924e0f83932-888fb61e.mp3"
+ },
+ "Raudonais ir mėlynais": {
+  "n": "n/ddb30c34eebba2d9-59336a20.mp3",
+  "s": "s/ddb30c34eebba2d9-e4570534.mp3"
+ },
  "Raudonas": {
   "n": "n/70f957465b572ffc-e9fb2270.mp3",
   "s": "s/70f957465b572ffc-fe11a13a.mp3"
@@ -11262,6 +11382,30 @@
  "Raudonas mažas kvadratas": {
   "n": "n/6dbdbe0b6df31df8-0e6c281a.mp3",
   "s": "s/6dbdbe0b6df31df8-e13aefc4.mp3"
+ },
+ "Raudoni + geltoni → oranžinė.": {
+  "n": "n/31e39dfee976a261-a1326687.mp3",
+  "s": "s/31e39dfee976a261-14c330f1.mp3"
+ },
+ "Raudoni + mėlyni → violetinė.": {
+  "n": "n/1dabde296a912d02-537d95f6.mp3",
+  "s": "s/1dabde296a912d02-4bc15edf.mp3"
+ },
+ "Raudoni dažai": {
+  "n": "n/429cb9e5ac7d6511-abc48c35.mp3",
+  "s": "s/429cb9e5ac7d6511-bd426236.mp3"
+ },
+ "Raudoni ir geltoni dažai duoda oranžinę.": {
+  "n": "n/9c984554409565f3-13d6f16f.mp3",
+  "s": "s/9c984554409565f3-b7e27576.mp3"
+ },
+ "Raudoni ir mėlyni dažai duoda violetinę.": {
+  "n": "n/1e32c2614312c4a7-810b9366.mp3",
+  "s": "s/1e32c2614312c4a7-5f340d19.mp3"
+ },
+ "Raudonus ir geltonus dažus sumaišei. Kokia spalva išeis?": {
+  "n": "n/b2c7c5f7148c3a94-1d249377.mp3",
+  "s": "s/b2c7c5f7148c3a94-0fc9084d.mp3"
  },
  "Rašiklis": {
   "n": "n/7db90866fb127812-c49c78b1.mp3",
@@ -12339,9 +12483,17 @@
   "n": "n/52cb92d08b09d7cb-456ad006.mp3",
   "s": "s/52cb92d08b09d7cb-95d7040a.mp3"
  },
+ "Spėjimas išvalytas. Pabandyk iš naujo.": {
+  "n": "n/1bdf75fdb75ff652-e0081bfc.mp3",
+  "s": "s/1bdf75fdb75ff652-4434553f.mp3"
+ },
  "Spėjimas jau palygintas.": {
   "n": "n/7acda30bb20e87ae-f2e509e8.mp3",
   "s": "s/7acda30bb20e87ae-78d76f9c.mp3"
+ },
+ "Spėjimas jau užrakinytas.": {
+  "n": "n/4e1f0970e6f0d76d-f9a4f812.mp3",
+  "s": "s/4e1f0970e6f0d76d-f7a1f767.mp3"
  },
  "Spėjimas jau įrašytas.": {
   "n": "n/c924af7a26420fdd-1794695f.mp3",
@@ -12423,6 +12575,10 @@
   "n": "n/67bcc2f9eb836018-737e9053.mp3",
   "s": "s/67bcc2f9eb836018-746a8dfd.mp3"
  },
+ "Spėjimas įrašytas. Dabar spausk „Maišyti“.": {
+  "n": "n/71d74b7b957a7680-e0e83d78.mp3",
+  "s": "s/71d74b7b957a7680-9931e66f.mp3"
+ },
  "Spėjimas įrašytas. Dabar spausk „Sudėk“.": {
   "n": "n/fe2fc1e788a20a50-67cbf8b0.mp3",
   "s": "s/fe2fc1e788a20a50-f683410c.mp3"
@@ -12454,6 +12610,10 @@
  "Spėk pirmiau, o paskui dėk monetas.": {
   "n": "n/31b724f7ccf97a60-864de50e.mp3",
   "s": "s/31b724f7ccf97a60-06b5d917.mp3"
+ },
+ "Spėk prieš maišydamas. Spalva dar nesumaišyta.": {
+  "n": "n/c072b80749f29e33-42ca59ac.mp3",
+  "s": "s/c072b80749f29e33-c705f871.mp3"
  },
  "Spėk, kiek skylių bus, kai atversi lapą.": {
   "n": "n/a92d81806c612f44-c23f37e9.mp3",
@@ -13095,6 +13255,10 @@
   "n": "n/1b21ea3f6f6b4775-ea1d9799.mp3",
   "s": "s/1b21ea3f6f6b4775-43417937.mp3"
  },
+ "Taip ir yra: geltoni ir mėlyni dažai duoda žalią.": {
+  "n": "n/c2adf8ca143861c1-d0505f25.mp3",
+  "s": "s/c2adf8ca143861c1-da341e77.mp3"
+ },
  "Taip ir yra: iš šono matyti viena akis.": {
   "n": "n/3e5dadbbba6cbaf4-29f4a55f.mp3",
   "s": "s/3e5dadbbba6cbaf4-250f819c.mp3"
@@ -13106,6 +13270,14 @@
  "Taip ir yra: lėtas iškvėpimas širdį lėtino.": {
   "n": "n/19d59d9ae0cfdac5-4575d53a.mp3",
   "s": "s/19d59d9ae0cfdac5-6a055f4f.mp3"
+ },
+ "Taip ir yra: raudoni ir geltoni dažai duoda oranžinę.": {
+  "n": "n/8813857a533de2c2-ff7a1e50.mp3",
+  "s": "s/8813857a533de2c2-eb9a1b6a.mp3"
+ },
+ "Taip ir yra: raudoni ir mėlyni dažai duoda violetinę.": {
+  "n": "n/5588cc7a0af63c7b-70af290d.mp3",
+  "s": "s/5588cc7a0af63c7b-0f57db31.mp3"
  },
  "Taip ir yra: tarpai vienodi, tad juosta jau raštas.": {
   "n": "n/f025b2d3d3488fc2-1e9246b3.mp3",
@@ -13415,6 +13587,10 @@
   "n": "n/9b4d4cb9c87308e4-008dcc3f.mp3",
   "s": "s/9b4d4cb9c87308e4-1cd08105.mp3"
  },
+ "Taps visai balta": {
+  "n": "n/45ef151b675a78f9-62c55fff.mp3",
+  "s": "s/45ef151b675a78f9-db6eb674.mp3"
+ },
  "Tark garsą balsu, o delnu jausk orą prie lūpų.": {
   "n": "n/c53f46eb62435bc2-6fc2d605.mp3",
   "s": "s/c53f46eb62435bc2-01a38771.mp3"
@@ -13462,6 +13638,14 @@
  "Tas pats keturių dūžių laukas, tik abi frazės vienu metu.": {
   "n": "n/2e29a87d4993523a-e4ab05c2.mp3",
   "s": "s/2e29a87d4993523a-4d7a7d3c.mp3"
+ },
+ "Tas pats maišymas visada duoda tą pačią spalvą.": {
+  "n": "n/8fd5204e726e3821-1b61a304.mp3",
+  "s": "s/8fd5204e726e3821-2e97dd1a.mp3"
+ },
+ "Tas pats maišymas. Vėl ta pati spalva.": {
+  "n": "n/a7aaffcea5902c69-d9893c9a.mp3",
+  "s": "s/a7aaffcea5902c69-0f298209.mp3"
  },
  "Tas pats piešinys nudažytas geltonai ir mėlynai. Kas pasikeitė?": {
   "n": "n/3c52a02b61ea419d-8931522f.mp3",
@@ -13514,6 +13698,10 @@
  "Tavo spėjimas buvo kitas. Skaičiai rodo, kuris žodis dažniausias.": {
   "n": "n/81e425278c6873f3-21df9469.mp3",
   "s": "s/81e425278c6873f3-4edf7137.mp3"
+ },
+ "Tavo spėjimas užrakinytas.": {
+  "n": "n/faecad41c6a9755d-7cccbd87.mp3",
+  "s": "s/faecad41c6a9755d-b8fe96c1.mp3"
  },
  "Tavo taisyklė kartoja tris grupes.": {
   "n": "n/f0a180c64eb22ebe-ba06fa48.mp3",
@@ -13891,6 +14079,10 @@
   "n": "n/0aeb1e5a75f1060a-cdfef4a6.mp3",
   "s": "s/0aeb1e5a75f1060a-dda3b6fa.mp3"
  },
+ "Teisingai! Baltas dažas tamsią spalvą pašviesina, bet nepaverčia balta.": {
+  "n": "n/a81c032db56e5561-ded25375.mp3",
+  "s": "s/a81c032db56e5561-da7c5257.mp3"
+ },
  "Teisingai! Banguota siena yra aukšta, todėl linksta daug sunkiau.": {
   "n": "n/440fa60d45480896-6facad7f.mp3",
   "s": "s/440fa60d45480896-0dbd6374.mp3"
@@ -14118,6 +14310,10 @@
  "Teisingai! Garsumas keičia stiprumą, o paskirtį sprendžia tempas.": {
   "n": "n/85cf254ada8dc01f-26a7dc77.mp3",
   "s": "s/85cf254ada8dc01f-1288492f.mp3"
+ },
+ "Teisingai! Geltoni ir mėlyni dažai duoda žalią spalvą.": {
+  "n": "n/2bef6147175cde29-ba03624c.mp3",
+  "s": "s/2bef6147175cde29-20e1cb8f.mp3"
  },
  "Teisingai! Geras žodis pasiekia žmogų ir padeda jam.": {
   "n": "n/ad6b86aa6488a44f-0769cfd5.mp3",
@@ -15047,6 +15243,10 @@
   "n": "n/9518c9ebb94a916a-d44553fe.mp3",
   "s": "s/9518c9ebb94a916a-c9e7e792.mp3"
  },
+ "Teisingai! Raudoni ir geltoni dažai duoda oranžinę spalvą.": {
+  "n": "n/8ddd3079fc3b4779-86891f3a.mp3",
+  "s": "s/8ddd3079fc3b4779-68804c2a.mp3"
+ },
  "Teisingai! Raudonos dvi, žalia viena, todėl didesniame būryje dvi kepurės.": {
   "n": "n/0da507004fd54ad7-057bd3c0.mp3",
   "s": "s/0da507004fd54ad7-328682b8.mp3"
@@ -15643,6 +15843,10 @@
   "n": "n/955979d099d8b9d4-82dd13f8.mp3",
   "s": "s/955979d099d8b9d4-c8c4ce7c.mp3"
  },
+ "Teisingai! Žalia gaunama sumaišius geltonus ir mėlynus dažus.": {
+  "n": "n/78beddd925ec0f5b-ecdd7a1c.mp3",
+  "s": "s/78beddd925ec0f5b-23a37a67.mp3"
+ },
  "Teisingai! Žemė buvo laistoma — todėl sėkla sudygo.": {
   "n": "n/fa2a35ef5182fe9b-337ac3a0.mp3",
   "s": "s/fa2a35ef5182fe9b-f7a6a467.mp3"
@@ -16203,6 +16407,10 @@
   "n": "n/8d4e50889ceb3012-855ff2bb.mp3",
   "s": "s/8d4e50889ceb3012-8ea096ae.mp3"
  },
+ "Trys poros. Trys naujos spalvos.": {
+  "n": "n/1a0798f5ee9eec3a-d8cf5441.mp3",
+  "s": "s/1a0798f5ee9eec3a-0349a755.mp3"
+ },
  "Trys priemonės — trys storiai. Spaudimas keitė tik tamsumą.": {
   "n": "n/d21fe3ab484b8406-64889c20.mp3",
   "s": "s/d21fe3ab484b8406-9eaa1212.mp3"
@@ -16359,6 +16567,14 @@
   "n": "n/9dffc5c3ec505701-a9beff01.mp3",
   "s": "s/9dffc5c3ec505701-234a9594.mp3"
  },
+ "Tu sakei oranžinė. O geltoni ir mėlyni dažai duoda žalią.": {
+  "n": "n/28646013f4d4d116-f2c8b210.mp3",
+  "s": "s/28646013f4d4d116-1d1c5918.mp3"
+ },
+ "Tu sakei oranžinė. O raudoni ir mėlyni dažai duoda violetinę.": {
+  "n": "n/819a09b57a63c653-37ca7948.mp3",
+  "s": "s/819a09b57a63c653-602a9eb1.mp3"
+ },
  "Tu sakei parduotuvėje. Grandinė baigėsi miške.": {
   "n": "n/3d4333b4b9a00222-66ca3212.mp3",
   "s": "s/3d4333b4b9a00222-fff67fd8.mp3"
@@ -16378,6 +16594,22 @@
  "Tu sakei toje pusėje. Dažai persikėlė į kitą.": {
   "n": "n/5bdfe0f8155f3ba0-2793c06b.mp3",
   "s": "s/5bdfe0f8155f3ba0-9c28c86d.mp3"
+ },
+ "Tu sakei violetinė. O geltoni ir mėlyni dažai duoda žalią.": {
+  "n": "n/5a94cb605d1a7dd1-eb576e28.mp3",
+  "s": "s/5a94cb605d1a7dd1-fd470b20.mp3"
+ },
+ "Tu sakei violetinė. O raudoni ir geltoni dažai duoda oranžinę.": {
+  "n": "n/aff5bd920316daed-edc7521b.mp3",
+  "s": "s/aff5bd920316daed-cc5e1314.mp3"
+ },
+ "Tu sakei žalia. O raudoni ir geltoni dažai duoda oranžinę.": {
+  "n": "n/2783e4e9821cc2bd-61d83ffc.mp3",
+  "s": "s/2783e4e9821cc2bd-3687b832.mp3"
+ },
+ "Tu sakei žalia. O raudoni ir mėlyni dažai duoda violetinę.": {
+  "n": "n/00f4c9a4b32c004c-33729b87.mp3",
+  "s": "s/00f4c9a4b32c004c-5ee30b53.mp3"
  },
  "Tu sakei „Ona“. Ji pirmas žodis, bet pasitaikė tik kartą.": {
   "n": "n/072e576b5a9a3a81-ad4cf40f.mp3",
@@ -17302,6 +17534,14 @@
  "Viešą svetainę gali atidaryti kiekvienas.": {
   "n": "n/0aa8464df3b9189b-68a54314.mp3",
   "s": "s/0aa8464df3b9189b-e7d6a309.mp3"
+ },
+ "Violetinė": {
+  "n": "n/2c72e7fe703073cb-082e9382.mp3",
+  "s": "s/2c72e7fe703073cb-141145cf.mp3"
+ },
+ "Violetinė gaunama iš raudonų ir mėlynų dažų.": {
+  "n": "n/38bfb6fb0731870f-da612c89.mp3",
+  "s": "s/38bfb6fb0731870f-3eac3fcc.mp3"
  },
  "Virtuvėje": {
   "n": "n/7ff1b10766fabdcf-eb9f963b.mp3",
@@ -18623,6 +18863,10 @@
   "n": "n/cf11ae1bbf188e06-9ee1118d.mp3",
   "s": "s/cf11ae1bbf188e06-cac38cee.mp3"
  },
+ "Šis dažas jau pasirinktas. Pasirink kitą.": {
+  "n": "n/251fd14ecc631a9c-5dfacec2.mp3",
+  "s": "s/251fd14ecc631a9c-e7726f65.mp3"
+ },
  "Šis kamuoliukas jau turi numerį.": {
   "n": "n/cd1ff1efc238df1b-778ec704.mp3",
   "s": "s/cd1ff1efc238df1b-00c5c403.mp3"
@@ -18887,9 +19131,17 @@
   "n": "n/f59fe7c16d00d90c-f383f4db.mp3",
   "s": "s/f59fe7c16d00d90c-bf32d29b.mp3"
  },
+ "Žalia": {
+  "n": "n/f33e544559aeee47-2e478442.mp3",
+  "s": "s/f33e544559aeee47-24d51bd6.mp3"
+ },
  "Žalia dėmė. Formos tos pačios.": {
   "n": "n/7a2f9d68c20dab87-243248de.mp3",
   "s": "s/7a2f9d68c20dab87-ab7130b4.mp3"
+ },
+ "Žalia gaunama iš geltonų ir mėlynų dažų.": {
+  "n": "n/9d343a5ed4959b4a-8a37c138.mp3",
+  "s": "s/9d343a5ed4959b4a-ba0632d0.mp3"
  },
  "Žalias": {
   "n": "n/1a65592c2e227891-3d860160.mp3",

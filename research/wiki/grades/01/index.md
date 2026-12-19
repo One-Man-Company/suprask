@@ -39,11 +39,11 @@ atnaujinta: 2026-11-09
 | Technologijos | Elektra: kelias turi būti vientisas · Medžiagos: tinkamumą parodo bandymas · Vienas kirpimas — kelios skylės · Balti skalbsis atskirai nuo spalvotų · Batas išdžius toks, koks džiūsta · Mygtukas grįžta, jungiklis lieka · Kodėl kojinė pabyra, o džinsai ne · Maistas: vieta sprendžia, ne tik laikas · Baterija: įkraunama ar vienkartinė · Kieta dar nereiškia tvirta · Minkšta dar nereiškia plastiška · Blizgi dar nereiškia šviesi · Ta pati juostelė: forma duoda tvirtumą · Brėžinys sako, ką padaryti · Dėmė plinta toliau, nei palietei | 15 — gyva |
 | Gyvenimo įgūdžiai | Dovana: kodėl vienas džiaugiasi, kitas ne · Jausmas turi savo vardą | 2 — gyva |
 | Dorinis ugdymas | Kai vienas nustoja, nukenčia visi · Ekranas žmogaus nepaslepia · Asmens duomenys: adresas ne viešai · Saugu ar nesaugu: kas eina su tavimi | 4 — gyva |
-| Dailė | Dailė: ta pati forma, kita spalva · Dailė: raidė iš dalių · Dailė: ta pati linija, trys priemonės · Dailė: ta pati dėmė, trys lapai · Dailė: raštas iš žingsnio · Atspaudas: dažai persikelia į kitą pusę · Skulptūrą apžiūri iš visų pusių | 7 — gyva |
+| Dailė | Dailė: ta pati forma, kita spalva · Dailė: raidė iš dalių · Dailė: ta pati linija, trys priemonės · Dailė: ta pati dėmė, trys lapai · Dailė: raštas iš žingsnio · Atspaudas: dažai persikelia į kitą pusę · Skulptūrą apžiūri iš visų pusių · Dailė: du dažai gimdo naują spalvą | 8 — gyva |
 
 ## Statusas
 
-**Live.** 121 modulių, 9 kryptys. Skaičius imamas iš `content/lt/grade-01/index.json`; patikra — `python3 scripts/check_docs_facts.py`. Žr. `content/lt/grade-01/`.
+**Live.** 122 modulių, 9 kryptys. Skaičius imamas iš `content/lt/grade-01/index.json`; patikra — `python3 scripts/check_docs_facts.py`. Žr. `content/lt/grade-01/`.
 
 ## Susieti
 

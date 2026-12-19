@@ -2331,6 +2331,422 @@ const skulpturaIsPusiu = {
   },
 };
 
+/* ------------------------------------------------------------------ *
+ * M-27 — du dažai gimdo naują spalvą (08-du-dazai-gimdo-nauja-spalva).
+ *
+ * Paletėje tik trys dažai: geltoni, raudoni, mėlyni. Vaikas baksteli
+ * du skirtingus dažus, lėkštėje pamato du atskirus taškus, pirma spėja
+ * spalvą, tada spaudžia „Maišyti“ ir palygina spėjimą su rezultatu.
+ * Modelis keičia tik dažų porą; lėkštė, dažų mygtukų vieta ir taškų
+ * dydis nekinta. Rezultatas, spėjimo variantai ir žodžiai imami iš tų
+ * pačių `mixes[]` įrašų — todėl spėjimo žymė ir rezultato žymė negali
+ * išsiskirti (LL-33), o nesuderintas modelis rodo `broken` (LL-03).
+ * ------------------------------------------------------------------ */
+
+const DD_PLATE = "#fdfbf3";
+const DD_PLATE_EDGE = "#b9a98c";
+const DD_INK = "#2c2620";
+const DD_TEXT = "#3a342b";
+
+const DD_REQUIRED = [
+  "start", "startNote", "pickSecond", "pickSecondNote", "samePaint",
+  "guessPrompt", "guessNote", "locked", "guessDone", "guessDoneNote",
+  "guessLocked", "sameMix", "nextPair", "allSeen", "ruleOne", "ruleTwo",
+  "reset", "resetNote", "broken", "buttonMix", "buttonReset", "plateLabel",
+];
+
+function ddPairKey(a, b) {
+  return [String(a), String(b)].sort().join("+");
+}
+
+const duDazaiNaujaSpalva = {
+  mount({ stage, controls, api, config }) {
+    const esc = (s) => String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const cfg = config || {};
+    const PAINTS = Array.isArray(cfg.paints) ? cfg.paints.map((p) => ({
+      id: String((p && p.id) || ""),
+      label: String((p && p.label) || ""),
+      hex: String((p && p.hex) || ""),
+    })) : [];
+    const MIXES = Array.isArray(cfg.mixes) ? cfg.mixes.map((m) => ({
+      pair: Array.isArray(m && m.pair) ? m.pair.map(String) : [],
+      result: String((m && m.result) || ""),
+      label: String((m && m.label) || ""),
+      hex: String((m && m.hex) || ""),
+    })) : [];
+    const SENT = cfg.sentences && typeof cfg.sentences === "object" ? cfg.sentences : {};
+    const line = (key) => (typeof SENT[key] === "string" ? SENT[key] : "");
+
+    const bad = [];
+    const fail = (msg, extra) => {
+      console.error("du-dazai-nauja-spalva: " + msg, extra || {});
+      if (!bad.includes(msg)) bad.push(msg);
+    };
+
+    const HEX = /^#[0-9a-f]{6}$/i;
+    if (PAINTS.length !== 3) fail("turi būti lygiai trys dažai", { paints: PAINTS.length });
+    const paintIds = PAINTS.map((p) => p.id);
+    if (paintIds.some((id) => !id) || new Set(paintIds).size !== paintIds.length) {
+      fail("dažų ID netinkami", { paintIds });
+    }
+    for (const p of PAINTS) {
+      if (!p.label.trim()) fail("dažas be vardo", { paint: p.id });
+      if (!HEX.test(p.hex)) fail("dažo spalva netinkama", { paint: p.id, hex: p.hex });
+    }
+
+    const wantPairs = [];
+    for (let i = 0; i < PAINTS.length; i += 1) {
+      for (let j = i + 1; j < PAINTS.length; j += 1) {
+        wantPairs.push(ddPairKey(PAINTS[i].id, PAINTS[j].id));
+      }
+    }
+    const mixByKey = new Map();
+    for (const m of MIXES) {
+      if (m.pair.length !== 2) {
+        fail("maišymo pora neturi dviejų dažų", { pair: m.pair });
+        continue;
+      }
+      const k = ddPairKey(m.pair[0], m.pair[1]);
+      if (!wantPairs.includes(k)) {
+        fail("pora nėra tarp trijų dažų", { pair: m.pair });
+        continue;
+      }
+      if (mixByKey.has(k)) {
+        fail("pora kartojasi", { pair: m.pair });
+        continue;
+      }
+      mixByKey.set(k, m);
+    }
+    if (wantPairs.length === 3) {
+      for (const k of wantPairs) {
+        if (!mixByKey.has(k)) fail("trūksta dažų poros", { pair: k });
+      }
+    }
+    const results = MIXES.map((m) => m.result);
+    if (results.some((r) => !r) || new Set(results).size !== results.length) {
+      fail("rezultatai kartojasi", { results });
+    }
+    const mixByResult = new Map(MIXES.map((m) => [m.result, m]));
+    for (const m of MIXES) {
+      if (!m.label.trim()) fail("maišymo įrašas be rezultato vardo", { result: m.result });
+      if (!HEX.test(m.hex)) fail("rezultato spalva netinkama", { result: m.result, hex: m.hex });
+      const a = PAINTS.find((p) => p.id === m.pair[0]);
+      const b = PAINTS.find((p) => p.id === m.pair[1]);
+      if (a && b && (m.hex.toLowerCase() === a.hex.toLowerCase()
+        || m.hex.toLowerCase() === b.hex.toLowerCase())) {
+        fail("rezultatas sutampa su vienu dažu", { result: m.result });
+      }
+    }
+    if (MIXES.length === 3 && new Set(MIXES.map((m) => m.hex.toLowerCase())).size !== 3) {
+      fail("rezultatų spalvos nesiskiria", {});
+    }
+
+    for (const key of DD_REQUIRED) {
+      if (typeof SENT[key] !== "string" || !SENT[key].trim()) fail("trūksta sakinio", { key });
+    }
+    for (const m of MIXES) {
+      for (const key of [
+        `result_${m.result}`, `note_${m.result}`,
+        `symbol_${m.result}`, `guessRight_${m.result}`,
+      ]) {
+        if (typeof SENT[key] !== "string" || !SENT[key].trim()) fail("trūksta sakinio", { key });
+      }
+      for (const other of MIXES) {
+        if (other.result === m.result) continue;
+        const key = `guessWrong_${other.result}_${m.result}`;
+        if (typeof SENT[key] !== "string" || !SENT[key].trim()) fail("trūksta sakinio", { key });
+      }
+    }
+
+    if (bad.length) {
+      stage.innerHTML = `<p class="sim-note" style="margin:0">${esc(line("broken"))}</p>`;
+      controls.innerHTML = "";
+      api.readout(line("broken"));
+      return () => {};
+    }
+
+    const state = {
+      first: "", second: "", guess: "", mixed: false,
+      result: "", reported: false, said: "",
+    };
+    let seen = new Set();
+
+    /* Geometrija 328×260: etiketė y=22, lėkštė ellipse cx=164 cy=132
+       rx=96 ry=56, du taškai cx=136 ir cx=192 (r=24), po maišymo vienas
+       taškas cx=164 (r=32), po lėkšte eilutė y=226. Viskas telpa į
+       viewBox. Lėkštė yra modelio indas, ne lapas (LL-13 draudimas
+       elipsei lapui čia netaikomas). Spalva niekada nėra vienintelis
+       informacijos nešėjas: dažai ir rezultatas turi vardus, žodžius ir
+       aria-label. */
+    stage.innerHTML = `
+      <div style="display:grid;gap:.45rem;justify-items:center;width:100%;min-width:0">
+        <svg id="dd-scene" viewBox="0 0 328 260" width="100%" role="img" aria-label=""
+             style="display:block;max-width:328px;height:auto"></svg>
+        <div id="dd-rule" style="display:none;border:2px solid var(--line);border-radius:14px;background:#fdfbf3;padding:.35rem 1rem;text-align:center">
+          <div style="font-size:var(--fs-s);font-weight:800">${esc(line("ruleOne"))}</div>
+          <div style="font-size:var(--fs-s);font-weight:800;color:var(--ink-soft)">${esc(line("ruleTwo"))}</div>
+        </div>
+      </div>`;
+
+    controls.innerHTML = `
+      <div role="group" aria-label="${esc(line("start"))}" id="dd-paints"
+           style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        ${PAINTS.map((p) => `
+          <button class="btn secondary" type="button" data-paint="${esc(p.id)}" aria-pressed="false"
+            style="flex:1 1 6.5rem;min-height:56px;min-width:64px;font-size:var(--fs-s);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:.4rem">
+            <span aria-hidden="true" style="display:inline-block;width:1.15rem;height:1.15rem;flex:none;border-radius:4px;border:2px solid #2c2620;background:${esc(p.hex)}"></span>${esc(p.label)}</button>`).join("")}
+      </div>
+      <div role="group" aria-label="${esc(line("guessPrompt"))}" id="dd-guess"
+           style="display:none;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        ${MIXES.map((m) => `
+          <button class="btn secondary" type="button" data-guess="${esc(m.result)}" aria-pressed="false"
+            style="flex:1 1 6rem;min-height:48px;font-size:var(--fs-s);line-height:1.2">${esc(m.label)}</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;width:100%">
+        <button class="btn" type="button" id="dd-mix" aria-disabled="true"
+          style="min-height:48px;min-width:6rem;font-size:var(--fs-s);opacity:.55">${esc(line("buttonMix"))}</button>
+        <button class="btn secondary" type="button" id="dd-reset"
+          style="min-height:48px;min-width:6rem;font-size:var(--fs-s)">${esc(line("buttonReset"))}</button>
+      </div>`;
+
+    const scene = stage.querySelector("#dd-scene");
+    const ruleEl = stage.querySelector("#dd-rule");
+    const paintBtns = Array.from(controls.querySelectorAll("[data-paint]"));
+    const guessBtns = Array.from(controls.querySelectorAll("[data-guess]"));
+    const guessGroup = controls.querySelector("#dd-guess");
+    const mixBtn = controls.querySelector("#dd-mix");
+    const resetBtn = controls.querySelector("#dd-reset");
+
+    function pairReady() {
+      return !!(state.first && state.second && !state.mixed);
+    }
+
+    function sceneMarkup() {
+      const label = `<text x="164" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="${DD_TEXT}">${esc(line("plateLabel"))}</text>`;
+      const plate = `<ellipse cx="164" cy="132" rx="96" ry="56" fill="${DD_PLATE}" stroke="${DD_PLATE_EDGE}" stroke-width="3"/>`;
+      let dots = "";
+      let symbol = "";
+      if (state.mixed) {
+        const m = mixByResult.get(state.result);
+        if (m) {
+          dots = `<circle cx="164" cy="132" r="32" fill="${esc(m.hex)}" stroke="${DD_INK}" stroke-width="2"/>`;
+          symbol = `<text x="164" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="${DD_TEXT}">${esc(line("symbol_" + m.result))}</text>`;
+        }
+      } else {
+        const a = PAINTS.find((p) => p.id === state.first);
+        const b = PAINTS.find((p) => p.id === state.second);
+        if (a && b) {
+          dots = `<circle cx="136" cy="132" r="24" fill="${esc(a.hex)}" stroke="${DD_INK}" stroke-width="2"/>`
+            + `<circle cx="192" cy="132" r="24" fill="${esc(b.hex)}" stroke="${DD_INK}" stroke-width="2"/>`;
+        } else if (a) {
+          dots = `<circle cx="136" cy="132" r="24" fill="${esc(a.hex)}" stroke="${DD_INK}" stroke-width="2"/>`;
+        }
+      }
+      return `${label}${plate}${dots}${symbol}`;
+    }
+
+    function sceneLabel() {
+      const base = line("plateLabel");
+      if (state.mixed) {
+        const m = mixByResult.get(state.result);
+        return m ? `${base}. ${line("result_" + m.result)}` : base;
+      }
+      const a = PAINTS.find((p) => p.id === state.first);
+      const b = PAINTS.find((p) => p.id === state.second);
+      if (a && b) return `${base}. ${a.label}, ${b.label}`;
+      if (a) return `${base}. ${a.label}`;
+      return base;
+    }
+
+    function paint() {
+      scene.innerHTML = sceneMarkup();
+      scene.setAttribute("aria-label", sceneLabel());
+      ruleEl.style.display = seen.size >= 3 ? "grid" : "none";
+      paintBtns.forEach((b) => {
+        const id = b.dataset.paint;
+        const on = !state.mixed && (id === state.first || id === state.second);
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+      });
+      guessGroup.style.display = pairReady() ? "flex" : "none";
+      guessBtns.forEach((b) => {
+        const on = b.dataset.guess === state.guess;
+        b.setAttribute("aria-pressed", String(on));
+        b.className = on ? "btn" : "btn secondary";
+        if (state.guess) {
+          b.setAttribute("aria-disabled", "true");
+          b.style.opacity = ".55";
+        } else {
+          b.removeAttribute("aria-disabled");
+          b.style.opacity = "1";
+        }
+      });
+      const mixOn = pairReady() && !!state.guess;
+      mixBtn.setAttribute("aria-disabled", String(!mixOn));
+      mixBtn.style.opacity = mixOn ? "1" : ".55";
+    }
+
+    function say(text) {
+      if (!text) return "";
+      if (text !== state.said) {
+        state.said = text;
+        api.readout(text);
+        api.speak(text, { rate: 0.95 });
+      }
+      return text;
+    }
+
+    function choosePaint(id) {
+      if (!PAINTS.some((p) => p.id === id)) return;
+      if (state.mixed) {
+        state.first = id;
+        state.second = "";
+        state.guess = "";
+        state.mixed = false;
+        state.result = "";
+        paint();
+        say(line("pickSecond"));
+        api.note(line("pickSecondNote"));
+        return;
+      }
+      if (!state.first) {
+        state.first = id;
+        paint();
+        say(line("pickSecond"));
+        api.note(line("pickSecondNote"));
+        return;
+      }
+      if (state.first === id || state.second === id) {
+        api.note(line("samePaint"));
+        return;
+      }
+      if (!state.second) {
+        state.second = id;
+        state.guess = "";
+      } else {
+        state.second = id;
+        state.guess = "";
+      }
+      paint();
+      say(line("guessPrompt"));
+      api.note(line("guessNote"));
+    }
+
+    function chooseGuess(id) {
+      if (!pairReady() || !mixByResult.has(id)) return;
+      if (state.guess) {
+        api.note(line("guessLocked"));
+        return;
+      }
+      state.guess = id;
+      paint();
+      say(line("guessDone"));
+      api.note(line("guessDoneNote"));
+    }
+
+    function doMix() {
+      if (state.mixed) {
+        api.note(line("sameMix"));
+        return;
+      }
+      if (!state.first) {
+        say(line("start"));
+        api.note(line("startNote"));
+        if (paintBtns[0]) paintBtns[0].focus();
+        return;
+      }
+      if (!state.second) {
+        say(line("pickSecond"));
+        api.note(line("pickSecondNote"));
+        if (paintBtns[0]) paintBtns[0].focus();
+        return;
+      }
+      if (!state.guess) {
+        api.note(line("locked"));
+        if (guessBtns[0]) guessBtns[0].focus();
+        return;
+      }
+      const m = mixByKey.get(ddPairKey(state.first, state.second));
+      if (!m) {
+        api.note(line("broken"));
+        return;
+      }
+      const g = state.guess;
+      const wasSeen = seen.has(m.result);
+      seen.add(m.result);
+      state.mixed = true;
+      state.result = m.result;
+
+      const text = g === m.result
+        ? line("guessRight_" + m.result)
+        : line("guessWrong_" + g + "_" + m.result);
+      const finished = seen.size >= 3;
+      let noteText;
+      if (wasSeen) noteText = line("sameMix");
+      else if (finished) noteText = `${line("note_" + m.result)} ${line("allSeen")}`;
+      else noteText = `${line("note_" + m.result)} ${line("nextPair")}`;
+
+      if (finished && !state.reported) {
+        state.reported = true;
+        api.progress({ correct: true });
+      }
+
+      paint();
+      say(text);
+      api.note(noteText);
+    }
+
+    function reset() {
+      state.first = "";
+      state.second = "";
+      state.guess = "";
+      state.mixed = false;
+      state.result = "";
+      state.reported = false;
+      state.said = "";
+      /* Pažangos žyma „Iš naujo“ netrinama (LL-16) — tik vėliava,
+         kad antrą kartą po „Iš naujo“ taisyklė vėl būtų pasakyta. */
+      seen = new Set();
+      paint();
+      say(line("reset"));
+      api.note(line("resetNote"));
+      if (paintBtns[0]) paintBtns[0].focus();
+    }
+
+    paintBtns.forEach((b) => b.addEventListener("click", () => choosePaint(b.dataset.paint)));
+    guessBtns.forEach((b) => b.addEventListener("click", () => chooseGuess(b.dataset.guess)));
+    mixBtn.addEventListener("click", doMix);
+    resetBtn.addEventListener("click", reset);
+
+    controls.addEventListener("keydown", (e) => {
+      if (e.key === "r" || e.key === "R") {
+        reset();
+        return;
+      }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const active = document.activeElement;
+      const inPaint = paintBtns.indexOf(active);
+      const inGuess = guessBtns.indexOf(active);
+      const pool = inPaint >= 0
+        ? paintBtns
+        : (inGuess >= 0 && pairReady() ? guessBtns : null);
+      const from = inPaint >= 0 ? inPaint : inGuess;
+      if (!pool) return;
+      e.preventDefault();
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      pool[(from + step + pool.length) % pool.length].focus();
+    });
+
+    paint();
+    say(line("start"));
+    api.note(line("startNote"));
+
+    return () => {};
+  },
+};
+
 export const SIMS = {
   "deme-ir-spalvos": demeIrSpalvos,
   "linijos-storis": linijosStoris,
@@ -2339,4 +2755,5 @@ export const SIMS = {
   "rasto-zingsnis": rastoZingsnis,
   monotipija,
   "skulptura-is-pusiu": skulpturaIsPusiu,
+  "du-dazai-nauja-spalva": duDazaiNaujaSpalva,
 };

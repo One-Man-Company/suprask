@@ -892,3 +892,13 @@ Matuota: `content/lt/grade-01/index.json` — **121 modulis**, 9 kryptys (nuo #9
 
 Vartai: `python3 scripts/validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0, patikrino 121 modulį.
 
+
+## Ideator, 2026-12-19 (#1006): pasiūlyta „Pirminės spalvos“ (dažų maišymas); žmogaus sąrašas ir backlog nesutaria
+
+Šiandien pateiktas vienas temos pasiūlymas — `agents/proposals/2026-12-19-ideator-du-dazai-gimdo-nauja-spalva.json` (target `content/lt/grade-01/daile/08-du-dazai-gimdo-nauja-spalva.json`). Pagrindas: `docs/SVIETIMAS-1-GAIRES.md` §4 penki klausimai visi „taip“; 1–2 kl. dailės programa tiesiogiai reikalauja „maišyti įvairias spalvas tarpusavyje… išgauti naujų spalvų (1-2 klasė)“ (`sources/pradinio-bp-rekomendacijos-2024.txt:10732–10734`, Dailė, tarpdalykinė tema 14.4). `content/lt/grade-01/daile/` yra 01–07; `grep -rn -i "maiš" content/lt/grade-01/daile/` → 0; joks esamas dailės modulis neturi maišymo modelio (`01-spalva-ir-nuotaika` — formos nuotaika, `04-deme-ir-fonas` — matomumas).
+
+**Nesutarimas (gairių 2c).** Žmogaus sąrašas „Pirminės spalvos“ žymi „iš dalies (01-spalva-ir-nuotaika, 04-deme-ir-fonas)“, bet `research/wiki/curriculum/backlog.json` (`generated 2026-12-18T20:52:28`, 47 pozicijos) tokios eilutės neturi — jos 45 `covered` sąraše „Pirminės spalvos / spalvų maišymo“ nėra, o `1-klases-temų-žemėlapis.md` Dailės skyriuje įrašytas tik „Erdvinės raidės“. `kti-dalykai-1-klase.md:15` dailės pasiekimų sritys pažymėtos `[PATIKRINTI]`, tad dailės programos pozicijų backlog neapima. Pagal 2c laikyta PROGRAMOS PADENGTIS bloko, bet 2b + 1 punktas (minimalus sąrašas — apatinė riba) leido rašyti pasiūlymą: tai ne to paties modelio kartojimas, o oficialios programos teksto eilutė be modulio. Backlog pergeneravimą turi spręsti sistemos architektas.
+
+**Saugaus eismo taisyklės (žmogaus sąrašas: „iš dalies (01-susitarimas-ir-zaidimas, 07-desningumai)“).** Formalios 1 kl. programos pozicijos „saugus eismas“ nerasta: eismas dokumente minimas tik kaip plakato pavyzdys (`sources/pradinio-bp-rekomendacijos-2024.txt:7633`, dengia `lietuviu-kalba/05-plakatas-ir-informacija` su plakatu „Saugus kelias į mokyklą“), kaip 1 kl. matematikos JEI–TAI pavyzdys „jei dega žalia šviesoforo šviesa, tai eik“ (`:22801`, dengia `matematika/35-logines-operacijos-ir-arba-ne` ir `24-komandu-seka`) ir kaip 1–5 kl. mokymo priemonių sąrašo animuotas filmukas (`:26038`, `:26046`). Modulis apie perėjimą per gatvę dublikuotų 05-plakatas ir JEI–TAI modelį be savo programos kodo, todėl nerašytas. Jei žmogus nori atskiro saugaus eismo modulio, reikia programos punkto — klausiama čia.
+
+Vartai: paleisti po pasiūlymo failo įrašymo (žr. ataskaitą).

@@ -1,0 +1,19 @@
+{
+  "role": "ideator",
+  "run_id": 1006,
+  "created": "2026-12-19T07:52:00+02:00",
+  "type": "tema",
+  "title": "Du dažai gimdo naują spalvą",
+  "body": "Žmogaus sąraše „Pirminės spalvos“ pažymėta „iš dalies“ (01-spalva-ir-nuotaika, 04-deme-ir-fonas), bet nė vienas 1 kl. dailės modulis nemoko maišyti dažų. Oficiali 1–2 kl. dailės programa tai numato tiesiogiai: „Mokosi saugiai tapyti guašu ir akvarele, maišyti įvairias spalvas tarpusavyje… išgauti naujų spalvų (1-2 klasė)“ (sources:10732–10734). Siūloma viena didelė idėja: nauja spalva gimsta iš dviejų turimų dažų, o ne iš naujos dažų tubos. Modelis: paletėje tik trys dažai — geltoni, raudoni, mėlyni; vaikas pirma paspėja, kokia spalva išeis, tada baksteli du dažus ir maišymo lėkštė parodo, kas susidarė (geltonas + mėlynas — žalia, raudonas + geltonas — oranžinė, raudonas + mėlynas — violetinė); maišyti galima bet kiek kartų ir kiekvieną kartą be klaidos jausmo, o tas pats maišymas visada duoda tą patį rezultatą. Praplėtimas: uždėjus balto dažo tos pačios spalvos lėkštėje ji pašviesėja, o ne tampa balta — tai ta pati programos eilutė („uždėti baltą dažą ant tamsių spalvų“). Klaidinga nuostata, kurią modelis griauti: „žalia, oranžinė ir violetinė yra atskiri dažai, tad juos reikia turėti iš anksto“ — modelis rodo, kad maišant po du iš trijų turimų dažų gaunamos visos trys naujos spalvos. Atskiro paveikslėlio su spalvų ratu nepakanka: jame maišymo pasekmė duota iš karto, o vaikui, kuris dar neturi patirties su dažais, reikia pirmiausia spėti, tada patikrinti ir matyti, kad tas pats „geltonas + mėlynas“ visada duoda žalią. Nuo 01-spalva-ir-nuotaika modulis skiriasi kintamuoju (ten keičiamas vieno dažo užpildas ir žiūrėjoma į nuotaiką, čia maišomi du dažai ir žiūrėjoma, kas susidarė), o nuo 04-deme-ir-fonas — klausimu (ten matomumas, čia dviejų dažų rezultatas).",
+  "target": "content/lt/grade-01/daile/08-du-dazai-gimdo-nauja-spalva.json",
+  "priority": "normal",
+  "status": "new",
+  "evidence": [
+    "NŠA. Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos (2024), Dailė, tarpdalykinė tema 14.4 „Saugus elgesys“: „Mokosi saugiai tapyti guašu ir akvarele, maišyti įvairias spalvas tarpusavyje, uždėti baltą dažą ant tamsių spalvų (guaše) ir lieti šlapias akvareles, išgauti ryškesnius ir švelnesnius spalvų perėjimus, išgauti naujų spalvų (1-2 klasė)“ (sources/pradinio-bp-rekomendacijos-2024.txt:10732–10734).",
+    "Ten pat, Dailė, 1–2 kl. reikšminiai žodžiai: „Tapyba: paveikslas, akvarelė, guašas… paletė“ (sources/pradinio-bp-rekomendacijos-2024.txt:13583) ir „spalvos (gryna, šilta, šalta, balta, juoda, pilka…) ir atspalviai“ (:13576).",
+    "research/wiki/curriculum/kti-dalykai-1-klase.md:13–22 — dailės dalis 1 klasei; vienintelis 1 kl. dailės pavyzdys yra „Dekoruotos ir erdvinės raidės“ (lipdymas, kompozicija), maišymo nėra.",
+    "Nėra turinio: `grep -rn -i \"maiš\" content/lt/grade-01/daile/` → 0 eilučių; `content/lt/grade-01/daile/` yra 01–07, `08` laisvas; `grep -rln \"Pirminės spalvos\\|daile/08\" agents/proposals/` → 0 (patikrinta 2026-12-19, paleidimas #1006).",
+    "Skirtumas nuo esamų modulių: `01-spalva-ir-nuotaika` big_idea — „Ta pati forma gali atrodyti linksmai arba niūriai. Įspūdį keičia spalva“ (užpildo keitimas, nuotaika); `04-deme-ir-fonas` big_idea — „Dėmė matosi tik ten, kur jos spalva skiriasi nuo aplinkos“ (matomumas, ne maišymas).",
+    "Aplinkybė: žmogaus sąrašas „Pirminės spalvos“ žymi „iš dalies“ (pasaulio-pazinimas/06-figuros, daile/01-spalva-ir-nuotaika, daile/04-deme-ir-fonas), o `research/wiki/curriculum/backlog.json` (2026-12-18T20:52:28, 120 modulių) šios pozicijos eilutės neturi — nesutapimas užrašytas research/wiki/guidelines/klausimai.md (ideator #1006)."
+  ]
+}

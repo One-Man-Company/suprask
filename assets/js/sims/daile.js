@@ -2569,6 +2569,13 @@ const duDazaiNaujaSpalva = {
         const on = !state.mixed && (id === state.first || id === state.second);
         b.setAttribute("aria-pressed", String(on));
         b.className = on ? "btn" : "btn secondary";
+        /* Kai spėjimas užrakinytas, pora irgi užrakinama (LL-331): kitaip
+           trečio dažo paspaudimas tyliai išvalydavo spėjimą ir vaikas galėjo
+           spėti iš naujo net nepaspausdamas „Iš naujo“. */
+        const pairLocked = Boolean(state.guess) && !state.mixed;
+        if (pairLocked) b.setAttribute("aria-disabled", "true");
+        else b.removeAttribute("aria-disabled");
+        b.style.opacity = pairLocked ? ".55" : "1";
       });
       guessGroup.style.display = pairReady() ? "flex" : "none";
       guessBtns.forEach((b) => {
@@ -2600,6 +2607,13 @@ const duDazaiNaujaSpalva = {
 
     function choosePaint(id) {
       if (!PAINTS.some((p) => p.id === id)) return;
+      /* Užrakinus spėjimą, dažų poros keitimas išvalytų spėjimą ir jo
+         palyginimas su rezultatu netektų prasmės (LL-331). Porą keisti
+         galima tik prieš spėjimą, po maišymo arba paspaudus „Iš naujo“. */
+      if (state.guess && !state.mixed) {
+        api.note(line("guessLocked"));
+        return;
+      }
       if (state.mixed) {
         state.first = id;
         state.second = "";

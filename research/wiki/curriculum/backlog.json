@@ -1,6 +1,6 @@
 {
  "grade": 1,
- "generated": "2026-12-18T20:52:28",
+ "generated": "2026-12-19T09:03:28",
  "source_hash": "bde807872cc5f5b2",
  "source_files": {
   "1-klases-temų-žemėlapis.md": "d51dd4b59f29b1b5",
@@ -12,11 +12,11 @@
  },
  "curriculum_positions": 47,
  "counts": {
-  "covered": 45,
-  "partial": 2,
+  "covered": 46,
+  "partial": 1,
   "missing": 0
  },
- "modules_now": 120,
+ "modules_now": 121,
  "rows": [
   {
    "key": "26.1.1",
@@ -303,10 +303,11 @@
    "source": "research/wiki/curriculum/1-klases-temų-žemėlapis.md:29",
    "strand": "lietuviu-kalba",
    "modules": [
+    "20-kalbos-vartojimo-tyrimas",
     "17-kalbos-srautas"
    ],
-   "status": "partial",
-   "target": "content/lt/grade-01/lietuviu-kalba/20-kalbos-vartojimo-tyrimas.json"
+   "status": "covered",
+   "target": ""
   },
   {
    "key": "A:teksto-supratimas",
@@ -322,6 +323,7 @@
    "modules": [
     "11-teksto-supratimas",
     "19-teksto-skaitymas-su-supratimu-b-1-2-tiesiogine-p",
+    "20-kalbos-vartojimo-tyrimas",
     "14-veikejas-pagal-teksta"
    ],
    "status": "covered",

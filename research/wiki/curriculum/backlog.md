@@ -1,7 +1,7 @@
 ---
 title: "1 klasės programos padengties eilė"
 tipas: padengtis
-atnaujinta: 2026-12-18
+atnaujinta: 2026-12-19
 saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curriculum/"
 ---
 
@@ -11,18 +11,18 @@ saltinis: "sugeneruota `scripts/curriculum_backlog.py` iš research/wiki/curricu
 Šį failą agentų promptui paduoda `agents/run.py::scope_brief`.
 
 - Programos pozicijų: **47**
-- Modulių dabar: **120**
-- Padengta / iš dalies / nėra: **45 / 2 / 0**
+- Modulių dabar: **121**
+- Padengta / iš dalies / nėra: **46 / 1 / 0**
 
 ## Ko dar nėra (prioritetas)
 
 | Būsena | Tema | Kodas | Rezultatas | Šaltinis |
 |---|---|---|---|---|
-| partial | Kalbos vartojimo tyrimas | A:kalbos-vartojimo-tyrimas | „Pagal pavyzdį atlieka nesudėtingus kalbos vartojimo tyrimus“ (D.5.2) | `1-klases-temų-žemėlapis.md:29` |
 | partial | Funkciniai judesiai | D:funkciniai-judesiai | „Susipažinimas su mokinių turimais ir trūkstamais judėjimo gebėjimais“; „abi kūno pusės tolygiai“ | `1-klases-temų-žemėlapis.md:77` |
 | covered | Garsas kalbos sraute | A:garsas-kalbos-sraute | „Skiria lietuvių kalbos garsus kalbos sraute“ (D.1.1) | `1-klases-temų-žemėlapis.md:26` |
 | covered | Garsas vs raidė | A:garsas-vs-raide | „Paaiškina, kuo raidė skiriasi nuo garso“ (D.1.1) | `1-klases-temų-žemėlapis.md:27` |
 | covered | Garsinė sandara | A:garsine-sandara | „Žino garsinę sandarą: balsius, priebalsius, dvibalsius“ (1 lentelė) | `1-klases-temų-žemėlapis.md:28` |
+| covered | Kalbos vartojimo tyrimas | A:kalbos-vartojimo-tyrimas | „Pagal pavyzdį atlieka nesudėtingus kalbos vartojimo tyrimus“ (D.5.2) | `1-klases-temų-žemėlapis.md:29` |
 | covered | Kelių sakinių tekstas | A:keliu-sakiniu-tekstas | „Rašyti kelių sakinių tekstus saviraiškos tikslais“ (1–2 kl.) | `1-klases-temų-žemėlapis.md:32` |
 | covered | Teksto supratimas | A:teksto-supratimas | „Randa tekste aiškiai pateiktą informaciją“ (B.1.2) | `1-klases-temų-žemėlapis.md:30` |
 | covered | Veikėjas | A:veikejas | „Įvardija ir apibūdina bent vieną veikėją“ (B.2.1.1) | `1-klases-temų-žemėlapis.md:31` |

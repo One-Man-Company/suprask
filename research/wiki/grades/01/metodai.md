@@ -3,7 +3,7 @@ title: "1 klasės metodai"
 tipas: metodai
 klase: 1
 amzius: "6–7"
-atnaujinta: 2026-12-18
+atnaujinta: 2026-12-19
 ---
 
 # 1 klasės metodai
@@ -2845,6 +2845,158 @@ Atsakymų indeksai **1 / 0 / 1 / 2** — trys skirtingi indeksai, pasiskirstymas
 **Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po patikros ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „skulptura-is-pusiu“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų ilgiausias sakinys — **10 žodžių** (du sakiniai, abu 10); atsakymų indeksai `[1, 0, 1, 2]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; `svietimas_step_problems` → 0; teksto kiekis (`subtitle` + `concept.steps` + `concept.big_idea`) — **54 žodžiai** (1 kl. riba 60); `title` 31, `subtitle` 47, `big_idea` 109 simboliai. **Atkreipkite dėmesį:** oficiali Flavell ir kt. (1981) šaltinio antraštė turi žodį „Level“ („Further evidence for the Level 1–Level 2 distinction“), o `validate_content.py` draudžiamų UI žodžių paiešką taiko **visam** JSON (įskaitant `sources`), todėl toks šaltinio įrašas modulyje duoda klaidą „vartotojo sąsajoje rastas anglicizmas „level““. Todėl modulio `sources` sąraše Flavell šaltinio nėra (pilna citata yra šiame metode ir `foundations/skulptura-ir-ziurovo-kampas.md`), o modulio `sources` cituoja NŠA, Frick, Borke ir Roberts. Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai po darbo: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų (75 pastabos), rc 0; `check_docs_facts.py` → 0 klaidų, 0 įspėjimų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai), rc 0; `check_refs.py` → visos nuorodos gyvos; `check_lessons.py` → 334 įrašai, visi su 4 laukais (naujas LL-334 apie validatoriaus anglicizmų paiešką `sources` lauke); `check_art.py` → 10 simuliacijų failų naudoja `art.js`, legacy 1; `check_ui.py` → 0 klaidų, 0 įspėjimų.
 
 **Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, dailė, 1 kl. veiklos pavyzdys „Dekoruotos ir erdvinės raidės“ (`sources/pradinio-bp-rekomendacijos-2024.txt:2638`, `:2679–2680`), pasiekimai A2, B1, B3 (`:2701–2711`), reikšminiai žodžiai (`:13565`, `:13579`, `:13585`). Frick, A., Möhring, W., & Newcombe, N. S. (2014). Picturing perspectives: development of perspective-taking abilities in 4- to 8-year-olds. *Frontiers in Psychology, 5*, 386. https://doi.org/10.3389/fpsyg.2014.00386 · Flavell, J. H., Everett, B. A., Croft, K., & Flavell, E. R. (1981). Young children's knowledge about visual perception: Further evidence for the Level 1–Level 2 distinction. *Developmental Psychology, 17*(1), 99–103. https://doi.org/10.1037/0012-1649.17.1.99 · Masangkay, Z. S., McCluskey, K. A., McIntyre, C. W., Sims-Knight, J., Vaughn, B. E., & Flavell, J. H. (1974). The early development of inferences about the visual percepts of others. *Child Development, 45*(2), 357–366. https://doi.org/10.2307/1127956 · Borke, H. (1975). Piaget's mountains revisited: Changes in the egocentric landscape. *Developmental Psychology, 11*(2), 240–243. https://doi.org/10.1037/h0076459 · Newcombe, N., & Huttenlocher, J. (1992). Children's early ability to solve perspective-taking problems. *Developmental Psychology, 28*(4), 635–643. https://doi.org/10.1037/0012-1649.28.4.635 · Roberts, R. J., & Aman, C. J. (1993). Developmental differences in giving directions: Spatial frames of reference and mental rotation. *Child Development, 64*(4), 1258–1270. https://doi.org/10.2307/1131338
+
+### M-27 — Dailė: du dažai gimdo naują spalvą
+
+**Data:** 2026-12-19 · **Tema:** `agents/proposals/2026-12-19-ideator-du-dazai-gimdo-nauja-spalva.json` (#141604) · **Tikslas:** `content/lt/grade-01/daile/08-du-dazai-gimdo-nauja-spalva.json` · **Šaltinis:** `research/wiki/foundations/maisymas-ir-nauja-spalva.md`
+
+**Viena didelė idėja.** Nauja spalva gimsta iš dviejų turimų dažų. Iš tų pačių geltonų, raudonų ir mėlynų dažų gaunamos trys naujos spalvos: geltoni ir mėlyni duoda žalią, raudoni ir geltoni — oranžinę, raudoni ir mėlyni — violetinę. Tas pats maišymas visada duoda tą pačią spalvą, o poros tvarka nieko nekeičia.
+
+**Ką sako programa.** NŠA (2024) dailės rekomendacijose, tarpdalykinėje temoje 14.4 „Saugus elgesys“, 1–2 klasės mokiniams numatyta „saugiai tapyti guašu ir akvarele, maišyti įvairias spalvas tarpusavyje, uždėti baltą dažą ant tamsių spalvų (guaše) … išgauti naujų spalvų“ (`sources/pradinio-bp-rekomendacijos-2024.txt:10732–10734`). Reikšminiai žodžiai 1–2 klasei mini „spalvos … ir atspalviai“ (`:13576`) ir „Tapyba: paveikslas, akvarelė, guašas, … spalvos ir atspalviai, …, paletė“ (`:13583`). Platformoje dailėje yra 7 moduliai (`01`–`07`): `01-spalva-ir-nuotaika` keičia spalvą ir rodo įspūdį, `04-deme-ir-fonas` komentuoja matomumą, o maišymo nėra nė viename; numeris `08` laisvas, `content/lt/grade-01/path.json` turi 121 įrašą.
+
+**Kodėl modelis, o ne spalvų ratas ar paveikslėliai.** Spalvų ratas duoda gatavą lentelę („geltona + mėlyna = žalia“), kurią vaikas gali įsiminti nepatyręs, kad spalva atsiranda iš veiksmo; du paveikslėliai greta taip pat neįrodo, kad antrasis dažas yra tų pačių dviejų pasekmė, o ne atskira tuba. Modelis fiksuoja lėkštę, dažų dėžutės vietą ir dažų kiekį, keičia tik poros rezultatą ir grąžina tą patį vaizdą, kai pora kartojama arba patepama atvirkštine tvarka. Tai kontrolinis bandymas, kurio lentelė ar paveikslėlis negali duoti (ta pati sąlyga kaip M-06, M-18, M-21, M-26). Be to, vaikas pirmiausia spėja, o tik tada maišo — to nei vienas paveikslėlis nereikalauja.
+
+**Kodėl trys dažai ir trys poros, o ne spalvų ratas.** Trys dažai yra mažiausias rinkinys, iš kurio gaunamos visos trys naujos spalvos. Vaikas renkasi **porą** ({geltonas, mėlynas}, {raudonas, geltonas}, {raudonas, mėlynas}), o ne atskirą dažą; poros tvarka nevertinga, todėl sujungus bet kokia tvarka gaunamas tas pats `mixes` įrašas ir tas pats rezultatas. Trys poros = trys skirtingi rezultatai (`žalia`, `oranžinė`, `violetinė`), kurie visi skiriasi nuo abiejų įeinančių dažų spalvų. Kiekiai nemodeliuojami: maišoma po lygiai, o „daugiau geltono“ atvejis lieka modelio ribose. Terminai „pirminės“ ir „antrinės spalvos“ 1 klasėje nevartojami — tik dažų ir spalvų vardai, nes šiame amžiuje žodis „pirminė“ prideda naują sąvoką, o ne paaiškina patirtį (T1.2).
+
+**Kodėl lėkštė ir guašas, o ne abstraktūs apskritimai.** Programa maišymą sieja su guašu, akvarele ir palete (`:10732–10733`, `:13583`), o 6–7 metų vaikui reikia daikto, kurį galima pavadinti: lėkštė, du dažai ant jos ir naujas dažas po sumaišymo. Lėkštė yra tas pats klasės daiktas kaip ir `teacher.offline` veikloje, todėl ekrano ir tikro maišymo scenarijus sutampa. Modelis nevaizduoja teptuko potėpių, dažų tekėjimo ir džiūvimo: jis keičia tik lėkštės dažo spalvą ir prirašo, kuri pora davė rezultatą. Tai supaprastinimas, ir jis pasakomas, o ne slepiamas.
+
+**Klaidingos nuostatos ir kaip jos paneigiamos.**
+
+1. **„Žalia, oranžinė ir violetinė yra atskiri dažai, juos reikia turėti iš anksto.“** Tai spalvos kaip daikto savybės modelis (Gallegos-Cázares ir kt., 2014, 1 modelis). Paneigiama modeliu: paletėje yra tik trys dažai, o visos trys naujos spalvos gaunamos maišant po du iš jų. Užduotys 1 ir 3.
+2. **„Sumaišius du dažus vienas nugali ir lieka jis.“** Gallegos-Cázares ir kt. (2009) tarp ikimokyklinio amžiaus vaikų paaiškinimų rado būtent tokį aiškinimą („lieka stipriausias dažas“). Paneigiama tuo, kad rezultatas skiriasi nuo abiejų dažų: geltoni ir mėlyni duoda žalią, ne geltoną ir ne mėlyną. Užduotis 1.
+3. **„Svarbu, kurį dažą patepi pirmiau; antrasis nugali.“** Paneigiama poros nevertingumu: geltoni su mėlynais bet kokia tvarka duoda tą pačią žalią, o lėkštė ir žodžiai rodo tą patį rezultatą. Bandymas modelio būsenoje ir užduotis 2.
+4. **„Tas pats maišymas kartais duoda kitą spalvą.“** Paneigiama kartojimu: grįžus prie jau matytos poros, gaunama lygiai ta pati spalva ir tas pats leksinis sakinys; `api.note` sako `sameMix` („Tas pats maišymas. Vėl ta pati spalva.“). Tai kontrolinis bandymas.
+5. **„Baltas dažas paverčia spalvą balta.“** Paneigiama praplėtimo užduotyje 4: baltas dažas tamsiai mėlyną pašviesina, bet ji nelieka balta. Modelio būsenoje balto dažo nėra, nes tai antra taisyklė — pašviesinimas, ne naujos spalvos gavimas.
+
+**Seka (konkretumas → pusiau abstraktus modelis → simbolis → perkėlimas).**
+
+1. **Tikri dažai ant lėkštės be ekrano.** Mokytojas duoda geltonų, raudonų ir mėlynų guašo ar akvarelės dažų. Vaikas ant lėkštės padeda po du dažus, pirma spėja, kokia spalva išeis, paskui juodu sumaišo ir palygina su spėjimu. Paskui iš tų pačių trijų dažų gauna visas tris naujas spalvas. Tikslas: pajusti, kad nauja spalva atsiranda iš dviejų turimų dažų, o ne iš naujos tubos.
+2. **Ekranas, lėkštė ir du dažai.** Lėkštė tuščia, apačioje trys dažų mygtukai („Geltoni dažai“, „Raudoni dažai“, „Mėlyni dažai“). Vaikas baksteli du skirtingus dažus — lėkštėje atsiranda du atskiri dažo taškai, dar nesumaišyti. `api.readout`: „Pirma spėk, kokia spalva išeis.“ Tikslas: poros pasirinkimas ir prognozė prieš maišymą.
+3. **Maišymas ir palyginimas.** Pasirinkus spėjimą, vaikas spaudžia „Maišyti“; du taškai lėkštėje tampa vienu dažo tašku, kurio spalva yra `mixes[].hex` iš tos pačios poros įrašo. `api.readout` palygina spėjimą su rezultatu, `api.note` pasako, iš kokių dažų spalva gaunama. Tikslas: pamatyti rezultatą kaip poros pasekmę ir girdėti, kodėl būtent tas dažas atsirado.
+4. **Simbolis.** Po lėkšte atsiranda eilutė „Geltoni + mėlyni → žalia.“ (kiekviena pora turi savo `symbol_*` sakinį). Kai šiame apsilankyme sumaišytos visos trys poros, apačioje atsiranda taisyklės kortelė: „Du dažai gimdo naują spalvą.“ ir „Tas pats maišymas visada duoda tą pačią spalvą.“ Jokių spalvų ratų, formulių ir terminų. Tikslas: taisyklę įvardyti žodžiais po trijų patirtų rezultatų, o ne prieš juos.
+5. **Perkėlimas.** Be modelio: 3 užduotis — piešinyje žolė nudažyta dviem dažais, kuriais; 4 užduotis (praplėtimas) — ant tamsiai mėlyno dažo uždedi balto, kas atsitiks spalvai. Gyvenime: lapas, apelsino žievelė, vėliavos spalvos; balta spalva tik pašviesina. Tikslas: tą pačią taisyklę atpažinti ne ekrano lėkštėje ir atskirti maišymą nuo pašviesinimo.
+
+**Privalomas spėjimo žingsnis ir jo palyginimas (LL-15, LL-331).** Du dažai į lėkštę įdedami dar nesumaišyti; tada atsiranda trys spėjimo mygtukai — jie sudaromi iš `mixes[].result` ir `mixes[].label` („Žalia“, „Oranžinė“, „Violetinė“), todėl spėjimo žymė ir rezultato žymė negali išsiskirti (LL-33). Kol spėjimas nepasirinktas, „Maišyti“ yra ne `disabled`, o `aria-disabled="true"`; paspaudus sakoma `locked` („Pirma spėk, tada maišyk.“) ir fokusas perkeliamas į pirmą spėjimo mygtuką (LL-04, LL-32). Pasirinkus spėjimą, spėjimo mygtukai **iš karto užrakinami** (`aria-disabled="true"`, `aria-pressed="true"`); paspaudus bet kurį kitą, `api.note` sako `guessLocked` („Spėjimas jau užrakinytas.“) ir būsena nesikeičia — taip spėjimo negalima pataisyti mačius rezultatą (LL-331). „Maišyti“ tampa aktyvus. Paspaudus „Maišyti“, `api.readout` sako:
+
+- teisingas spėjimas → `guessRight_<result>`: „Taip ir yra: geltoni ir mėlyni dažai duoda žalią.“
+- neteisingas spėjimas → `guessWrong_<guessed>_<result>`: „Tu sakei oranžinė. O geltoni ir mėlyni dažai duoda žalią.“
+
+Nė vienas spėjimas nevadinamas klaida, netrinamas ir nedraudžiama bandyti dar kartą; „Iš naujo“ išvalo spėjimą ir grąžina pradžią. Porą galima kartoti; tada spėjama iš naujo, o rezultatas vėl tas pats `hex` ir tas pats `symbol_*` sakinys, `api.note` sako `sameMix`. Pora atvirkštine tvarka (mėlyni tada geltoni) suskaičiuojama kaip ta pati pora.
+
+**Simuliacijos specifikacija.** Komponentas `du-dazai-nauja-spalva`, failas `assets/js/sims/daile.js` (tas pats failas kaip M-06, M-18, M-21, M-26; ten jau importuojamas `art.js`). Registracija `SIMS` bloke eilute `"du-dazai-nauja-spalva": duDazaiNaujaSpalva,`. `config`:
+
+```json
+{
+  "paints": [
+    { "id": "geltonas", "label": "Geltoni dažai", "hex": "#f2c33c" },
+    { "id": "raudonas", "label": "Raudoni dažai", "hex": "#d9534f" },
+    { "id": "melynas", "label": "Mėlyni dažai", "hex": "#4a7fbf" }
+  ],
+  "mixes": [
+    { "pair": ["geltonas", "melynas"], "result": "zalia", "label": "Žalia", "hex": "#57a05a" },
+    { "pair": ["raudonas", "geltonas"], "result": "oranzine", "label": "Oranžinė", "hex": "#e68a2e" },
+    { "pair": ["raudonas", "melynas"], "result": "violetine", "label": "Violetinė", "hex": "#8a5cb8" }
+  ],
+  "sentences": {
+    "start": "Pasirink du skirtingus dažus.",
+    "startNote": "Bakstelėk vieną dažą, paskui kitą.",
+    "pickSecond": "Pasirink antrą dažą.",
+    "pickSecondNote": "Du dažai dar nesumaišyti.",
+    "samePaint": "Šis dažas jau pasirinktas. Pasirink kitą.",
+    "guessPrompt": "Pirma spėk, kokia spalva išeis.",
+    "guessNote": "Spėk prieš maišydamas. Spalva dar nesumaišyta.",
+    "locked": "Pirma spėk, tada maišyk.",
+    "guessDone": "Spėjimas įrašytas. Dabar spausk „Maišyti“.",
+    "guessDoneNote": "Tavo spėjimas užrakinytas.",
+    "guessLocked": "Spėjimas jau užrakinytas.",
+    "result_zalia": "Geltoni ir mėlyni dažai duoda žalią.",
+    "note_zalia": "Žalia gaunama iš geltonų ir mėlynų dažų.",
+    "result_oranzine": "Raudoni ir geltoni dažai duoda oranžinę.",
+    "note_oranzine": "Oranžinė gaunama iš raudonų ir geltonų dažų.",
+    "result_violetine": "Raudoni ir mėlyni dažai duoda violetinę.",
+    "note_violetine": "Violetinė gaunama iš raudonų ir mėlynų dažų.",
+    "guessRight_zalia": "Taip ir yra: geltoni ir mėlyni dažai duoda žalią.",
+    "guessWrong_oranzine_zalia": "Tu sakei oranžinė. O geltoni ir mėlyni dažai duoda žalią.",
+    "guessWrong_violetine_zalia": "Tu sakei violetinė. O geltoni ir mėlyni dažai duoda žalią.",
+    "guessRight_oranzine": "Taip ir yra: raudoni ir geltoni dažai duoda oranžinę.",
+    "guessWrong_zalia_oranzine": "Tu sakei žalia. O raudoni ir geltoni dažai duoda oranžinę.",
+    "guessWrong_violetine_oranzine": "Tu sakei violetinė. O raudoni ir geltoni dažai duoda oranžinę.",
+    "guessRight_violetine": "Taip ir yra: raudoni ir mėlyni dažai duoda violetinę.",
+    "guessWrong_zalia_violetine": "Tu sakei žalia. O raudoni ir mėlyni dažai duoda violetinę.",
+    "guessWrong_oranzine_violetine": "Tu sakei oranžinė. O raudoni ir mėlyni dažai duoda violetinę.",
+    "symbol_zalia": "Geltoni + mėlyni → žalia.",
+    "symbol_oranzine": "Raudoni + geltoni → oranžinė.",
+    "symbol_violetine": "Raudoni + mėlyni → violetinė.",
+    "sameMix": "Tas pats maišymas. Vėl ta pati spalva.",
+    "nextPair": "Dabar pabandyk kitus du dažus.",
+    "allSeen": "Trys poros. Trys naujos spalvos.",
+    "ruleOne": "Du dažai gimdo naują spalvą.",
+    "ruleTwo": "Tas pats maišymas visada duoda tą pačią spalvą.",
+    "reset": "Lėkštė tuščia. Rinkis du dažus.",
+    "resetNote": "Spėjimas išvalytas. Pabandyk iš naujo.",
+    "broken": "Dažų maišymas nesutvarkytas. Sakyk mokytojui.",
+    "buttonMix": "Maišyti",
+    "buttonReset": "Iš naujo",
+    "plateLabel": "Maišymo lėkštė"
+  }
+}
+```
+
+| Būsena | Ką vaikas mato | `readout` | `api.note` |
+|---|---|---|---|
+| pradžia | tuščia lėkštė, trys dažų mygtukai, spėjimų nėra, „Maišyti“ `aria-disabled` | `start` | `startNote` |
+| pasirinktas pirmas dažas | lėkštėje kairėje vienas dažo taškas, tas dažų mygtukas `aria-pressed` | `pickSecond` | `pickSecondNote` |
+| tas pats dažas antrą kartą | būsena nepakito | lieka `pickSecond` | `samePaint` |
+| pasirinkti du skirtingi dažai | lėkštėje du atskiri taškai (nesumaišyti), atsiranda trys spėjimo mygtukai, „Maišyti“ `aria-disabled` | `guessPrompt` | `guessNote` |
+| spaudžia „Maišyti“ iki spėjimo | būsena nepakito, fokusas į pirmą spėjimą | lieka `guessPrompt` | `locked` |
+| spėjimas pasirinktas | vienas spėjimo mygtukas `aria-pressed` ir `aria-disabled` (užrakintas), „Maišyti“ aktyvus | `guessDone` | `guessDoneNote` |
+| spaudžia kitą spėjimą po užrakinimo | nieko nekeičia | lieka `guessDone` | `guessLocked` |
+| paspaus „Maišyti“ (pora nauja) | lėkštėje vienas dažo taškas rezultato spalva, po ja `symbol_<result>`, jei pamatyta mažiau nei 3 poros — `nextPair` | `guessRight_<result>` arba `guessWrong_<guessed>_<result>` | `note_<result>` |
+| paspaus „Maišyti“ (pora kartojama) | tas pats `hex` ir tas pats `symbol_<result>` | palyginimas su nauju spėjimu | `sameMix` |
+| sumaišytos visos trys poros | lieka paskutinis rezultatas; atsiranda taisyklės kortelė `ruleOne` / `ruleTwo`; `api.progress` vieną kartą | palyginimas su paskutiniu spėjimu | `allSeen` |
+| „Iš naujo“ | tuščia lėkštė, spėjimas išvalytas, `seen` išvalytas, fokusas į pirmą dažą; pažanga netrinama | `reset` | `resetNote` |
+
+Dešimt savybių, kurių negalima praleisti:
+
+- **Vienas kintamasis:** dažų pora. Lėkštė, dažų dėžutės vieta, dažų taškų dydis ir figūros vieta nekinta nė karto; spėjimas yra vaiko prognozė, ne antras kintamasis, ir scenai neturi įtakos.
+- **Pora nevertinga:** `pairKey(a, b)` surikiuoja ID abėcėlės tvarka; `mixes` įrašas ieškomas tik pagal surikiuotą raktą. `["raudonas","geltonas"]` ir `["geltonas","raudonas"]` turi grąžinti tą patį įrašą ir tą patį `hex`. Trys `mixes` įrašai turi padengti lygiai tris skirtingas poras iš trijų `paints`; jei ne — `console.error("du-dazai-nauja-spalva: poros nesuderintos", …)` ir rodoma `broken`, o ne piešiama klaidinga būsena (LL-03).
+- **Rezultatas išvedamas iš poros:** lėkštės taško `fill` ir po ja esantys žodžiai (`symbol_*`) imami iš to paties `mixes` įrašo. Rezultato `hex` turi skirtis nuo abiejų poros dažų `hex` ir visi trys rezultatai turi būti skirtingi; kitu atveju `console.error` ir `broken` (LL-33).
+- **Spėjimas ne iš atskiro „tiesos“ lauko:** spėjimo variantai sudaromi iš `mixes[].result` ir `mixes[].label`, o teisingas spėjimas — spėjimo `id` lygybė su poros `result`. Jei kuris nors iš 9 palyginimo raktų (`guessRight_*` × 3, `guessWrong_*_*` × 6) trūksta `sentences`, komponentas rašo `console.error("du-dazai-nauja-spalva: trūksta sakinio", { key })` ir rodo `broken`; jokių kieto kodo sakinių (LL-42).
+- **Geometrija 360 px:** scena `viewBox="0 0 328 260"`, `width:100%`, `max-width:328px` (360 px ekrane mastelis ~0,918). Lėkštė `ellipse cx=164 cy=132 rx=96 ry=56` (vidus `#fdfbf3`, kraštas `#b9a98c`, 3 vnt.); prieš maišymą du taškai `circle cx=136/192 cy=132 r=24` su dažų `fill` ir 2 vnt. kontūru `#2c2620`; po maišymo vienas taškas `circle cx=164 cy=132 r=32` su rezultato `fill`. Virš lėkštės `plateLabel` (15 vnt. → ~13,8 px prie 360) — ne mažiau 14 px, kaip M-26; po lėkšte `symbol_*` eilutė `y=226` 16 vnt. → ~14,7 px. Lėkštė `ellipse` yra modelio indas, ne lapas; `art.js` elipsės draudimas lapui netaikomas. Visi elementai telpa į `viewBox`, jokia kortelė neužkloja lėkštės (LL-24).
+- **Įėjimai ir klaviatūra:** trys dažų `<button>` (kiekvienas ≥ 64 × 56 px, mėlyno dažo `fill` kvadratėlis + tekstas `label`), trys spėjimo `<button>` (≥ 48 px), „Maišyti“ ir „Iš naujo“ (≥ 48 px). `Tab` per visus, `Enter`/`Space` aktyvuoja, `←`/`→` perjungia tarp dažų arba spėjimų, `R` atstato. Spėjimų nėra, kol nepasirinkti du dažai (`hidden`), o „Maišyti“ visada yra, tik `aria-disabled`, kad fokusas nenukristų (LL-32).
+- **Fokusas (LL-32):** paspaudus `aria-disabled` „Maišyti“ prieš spėjimą, fokusas perkeliamas į pirmą spėjimo mygtuką. Užrakinus spėjimą, tas mygtukas netenka fokuso tik tada, jei jis buvo paspaustas kitu keliu — `Tab` eina toliau; `disabled` atributas nenaudojamas nė vienam, tik `aria-disabled`. Paspaudus „Iš naujo“, fokusas grąžinamas į pirmą dažo mygtuką; pasirinkus antrą dažą, fokusas lieka ant jo.
+- **Grįžtamasis ryšys:** `readout` įvardija palyginimą arba veiksmą, `api.note` pasako **kodėl** („Žalia gaunama iš geltonų ir mėlynų dažų.“ / „Tas pats maišymas. Vėl ta pati spalva.“). `api.progress({ correct: true })` — vieną kartą, kai šiame apsilankyme sumaišytos visos trys skirtingos poros (`seen.size === 3`), o ne po pirmos (LL-17, LL-29); „Iš naujo“ pažangos netrina (LL-16). Tekstai keičiami tik įvykus veiksmui, ne kas kadrą (LL-14).
+- **Garsas:** visi rodomi ir tariami sakiniai yra `config.sentences` (40 raktų; `paints[].label` ir `mixes[].label` yra atskiri žodžiai, kuriuos `generate_audio.py` renka iš `sentences` ir `label` raktų). Vienam būsenos pokyčiui — vienas `api.speak` kvietimas su visu sakiniu; jokių sulipdytų sakinių (LL-145). Garso išjungimas nepašalina nė vieno ekrano teksto.
+- **Prieinamumas:** SVG `role="img"` ir `aria-label` atnaujinamas po kiekvieno veiksmo (pvz., `plateLabel` + `result_zalia`: „Maišymo lėkštė. Geltoni ir mėlyni dažai duoda žalią.“), neperpasakoja `readout` žodis į žodį. Spalva niekada nėra vienintelis informacijos nešėjas: dažų ir rezultatų vardai užrašyti, pasakyti ir įskaitomi daltoniko; patiriamas skirtumas bus mažesnis — tai pasakoma mokytojo bloke, ne slepiama. `readout` turi `aria-live="polite"`.
+
+**Užduotys.**
+
+| # | Tipas | Klausimas ir variantai | Teisingas | Tipinė klaida | Užuomina |
+|---|---|---|---|---|---|
+| 1 | atpažinimas | „Kokia spalva išeina iš geltonų ir mėlynų dažų?“ — Oranžinė / Žalia / Violetinė | Žalia (1) | „Oranžinė“ — sumaišyta su raudonų ir geltonų pora; „Violetinė“ — su raudonų ir mėlynų pora | „Pagalvok apie žolę. Kokie dažai jai reikalingi?“ |
+| 2 | taikymas | „Raudonus ir geltonus dažus sumaišei. Kokia spalva išeis?“ — Violetinė / Žalia / Oranžinė | Oranžinė (2) | „Violetinė“ — raudona painiojama su raudonų ir mėlynų pora; „Žalia“ — su geltonų ir mėlynų pora | „Pagalvok apie apelsino žievelę.“ |
+| 3 | perkėlimas | „Piešinyje žolė nudažyta dviem dažais. Kuriais?“ — Geltonais ir mėlynais / Raudonais ir geltonais / Raudonais ir mėlynais | Geltonais ir mėlynais (0) | „Raudonais ir geltonais“ — oranžinė painiojama su žalia; „Raudonais ir mėlynais“ — violetinė painiojama su žalia | „Pagalvok, kokia spalva yra žolė.“ |
+| 4 | perkėlimas (`optional: true`) | „Ant tamsiai mėlyno dažo uždedi balto. Kas atsitiks spalvai?“ — Taps visai balta / Pavirs raudona / Pašviesės, bet liks mėlyna | Pašviesės, bet liks mėlyna (2) | „Taps visai balta“ — baltas dažas laikomas „uždažančiu“ visiškai; „Pavirs raudona“ — spalvos maišymas painiojamas su bet kokia spalva | „Pagalvok, ką baltas dažas daro su tamsa.“ |
+
+Atsakymų indeksai **1 / 2 / 0 / 2** — trys skirtingi indeksai, pasiskirstymas tenkina `validate_content.py`. Nė viena užuomina nekartoja teisingo varianto žodžių ir nepasako atsakymo (patikrinta `hint_leaks_option`: 0 radinių visose 4 užduotyse). `why` sakiniai: 1 — „Geltoni ir mėlyni dažai duoda žalią spalvą.“; 2 — „Raudoni ir geltoni dažai duoda oranžinę spalvą.“; 3 — „Žalia gaunama sumaišius geltonus ir mėlynus dažus.“; 4 — „Baltas dažas tamsią spalvą pašviesina, bet nepaverčia balta.“ (visi ≤ 10 žodžių; `check_language.py` — 0 radinių).
+
+**Refleksija.** „Ką sumaišei, kad gautum naują spalvą?“ Klausiama žodžiu, nevertinama; laukiamas atsakymas — pora dažų, o ne gatavas spalvos pavadinimas.
+
+**Modelio ribos (pasakomos vaikui ir mokytojui).**
+
+1. **Maišoma po lygiai; proporcijos nemodeliuojamos.** Tikrame maišyme daugiau geltonų duos geltonesnę žalią. Modelis parodo, kokie du dažai duoda kokią spalvą, o ne tikslų atspalvį. Proporcijos yra vėlesnių klasių arba mokytojo pokalbio dalis.
+2. **Hex reikšmės schematiškos.** Skirtingų guašo ar akvarelės gamintojų raudoni ir mėlyni dažai gali duoti kiek kitokią violetinę. Modelio taisyklė yra kokybinė: rezultatas skiriasi nuo abiejų dažų, tas pats maišymas kartojasi, poros tvarka nevertinga.
+3. **Tai dažų, ne šviesos maišymas.** Šviesos maišymas (adityvioji sankloda) veikia kitaip; jo modelis nevaizduoja ir nemini, kad vaikas nepainiotų dviejų sistemų. Tai vėlesnių klasių arba mokytojo paaiškinimo tema.
+4. **Geometrija ir judesys supaprastinti.** Modelis rodo du taškus, kurie tampa vienu tašku; nevaizduojamas teptukas, maišymo judesys, tekėjimas ir džiūvimas. Kriterijus yra spalva ir žodžiai, o ne tapymo technika.
+5. **Balto dažo modelio būsenoje nėra.** Pašviesinimas yra antra taisyklė ir antras veiksmas; jis lieka 4 užduotyje (`optional`) ir `teacher.offline` veikloje. Vaikas, norintis pabaltinti spalvą, turi suprasti, kad tai ne naujos spalvos gavimas, o tos pačios pašviesinimas.
+6. **Nėra „pirminių“ ir „antrinių“ terminų, nėra spalvų rato.** Modelis vartoja tris klasės dažus ir tris naujas spalvas; tai dailės mokymo schema, o ne universali spalvų sistema. Mokytojas gali pasakyti kitus spalvų vardus, bet modulyje jų nėra.
+7. **Teisingas atsakymas ekrane nėra ilgalaikio supratimo įrodymas.** Melniczuk ir kt. (2025) tyrė rankomis valdomas priemones su vaikais; vienas ekrano prisilietimas tik pradeda pokalbį. Ar vaikas savarankiškai sumaišys dažus ant lėkštės, reikia tikrinti mokytojo veikloje ir pilotu (`research/wiki/guidelines/pilotai.md`).
+
+**Ką tai reiškia modulio autoriui.** `id` — `08-du-dazai-gimdo-nauja-spalva`; `strand` — `daile`; `title` — „Dailė: du dažai gimdo naują spalvą“ (34 simboliai); `subtitle` — „Iš geltonų, raudonų ir mėlynų dažų gaunamos trys spalvos“ (56); `minutes` — 9. `outcomes` — trys: „Įvardiju du dažus ir pasakau, kokią spalvą jie duoda.“ (53), „Paaiškinu, kodėl trys naujos spalvos gaunamos iš tų pačių dažų.“ (63), „Spėju naują spalvą ir palyginu su maišymo rezultatu.“ (52). `concept.title` — „Du dažai gimdo naują spalvą“ (26); `concept.big_idea` — „Iš tų pačių trijų dažų gaunamos trys naujos spalvos. Tas pats maišymas visada duoda tą pačią spalvą.“ (100); `concept.steps` — keturi žingsniai iš šios sekos (63, 47, 31, 47); `concept.example` — „Maišydamas geltonus ir mėlynus dažus gauni žalią spalvą. Raudoni ir geltoni dažai duoda oranžinę.“; `teacher.goal`, `teacher.prompt`, `teacher.offline`, `teacher.misconceptions` — keturios nuostatos iš šio skyriaus; `reflect` — „Ką sumaišei, kad gautum naują spalvą?“; `sim` — `{ "component": "du-dazai-nauja-spalva", "config": { … } }`. Modulis įrašomas į `content/lt/grade-01/index.json` (dailė, po `07-skulptura-turi-daug-pusiu`) ir į `content/lt/grade-01/path.json` po `07-skulptura-turi-daug-pusiu`; indekso kortelės `title`, `subtitle`, `minutes`, `sim` turi sutapti su moduliu (`validate_content.py` tikrina). Numeris `08` kryptyje laisvas (dailėje yra 01–07); numerio pasirinkimas yra pasiūlymas, ne sutartis (LL-324): jei kūrėjas renkasi kitą laisvą numerį, `id`, failo vardas ir `index.json` turi sutapti, o šio metodo `target` tada atnaujinamas.
+
+**Patikra (tikra išvestis).** Modulio juodraštis su šio metodo tekstais (laikinai įrašytas, po patikros ištrintas): `validate_content.check_module` → **1 laukiama klaida** („simuliacija „du-dazai-nauja-spalva“ neegzistuoja registre“), **0 įspėjimų**; `check_language.check_module` → **0 radinių**; vaikui rodomų tekstų ilgiausias atskiras sakinys — **10 žodžių** (spėjimų palyginimai); atsakymų indeksai `[1, 2, 0, 2]`; `hint_leaks_option` → 0 radinių visose 4 užduotyse; `svietimas_step_problems` → 0; teksto kiekis (`subtitle` + `concept.steps` + `concept.big_idea`) — **56 žodžiai** (1 kl. riba 60); `title` 34, `subtitle` 56, `big_idea` 100 simboliai; `config.sentences` — 40 raktų, nė vienas sakinys ilgesnis nei 10 žodžių. Po juodraščio ištrynimo `git status` rodo tik šio paleidimo wiki ir pasiūlymo failus. Repozitorijos vartai po darbo: `validate_content.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0; `check_language.py --grade 1 --strict` → 0 klaidų, 0 įspėjimų, rc 0; `check_docs_facts.py` → 0 klaidų, 0 įspėjimų; `check_agents.py` → 15 vaidmenų, 0 klaidų (2 seni įspėjimai); `check_refs.py` → visos nuorodos gyvos; `check_art.py` → 10 simuliacijų failų naudoja `art.js`, legacy 1; `check_ui.py` → 0 klaidų, 0 įspėjimų; `check_lessons.py` → 338 įrašai, visi su 4 laukais.
+
+**Šaltiniai.** NŠA (2024). *Pradinio ugdymo bendrųjų programų įgyvendinimo rekomendacijos*, dailė, tarpdalykinė tema 14.4 „Saugus elgesys“ (`sources/pradinio-bp-rekomendacijos-2024.txt:10732–10734`), 1–2 kl. reikšminiai žodžiai (`:13576`, `:13583`). Gallegos-Cázares, L., Flores-Camacho, F., Calderón-Canales, E., Perrusquía-Máximo, E., & García-Rivera, B. E. (2014). Children's Models about Colours in Nahuatl-Speaking Communities. *Research in Science Education, 44*, 699–725. https://doi.org/10.1007/s11165-014-9399-9 · Gallegos-Cázares, L., Flores-Camacho, F., & Calderón-Canales, E. (2009). Preschool science learning: The construction of representations and explanations about color, shadows, light and images. *Review of Science, Mathematics and ICT Education, 3*(1), 49–73. https://doi.org/10.26220/rev.121 · Melniczuk, A., Nguyen, H.-A., Tran, P. T., & Glonner, A. J. (2025). Investigating Embodied Collaborative Manipulations to Enhance Young Children's Learning of Color Theory. *IDC '25: Proceedings of the 24th Interaction Design and Children*, 636–657. https://doi.org/10.1145/3713043.3728837
 
 ## Atviros prielaidos
 
